@@ -1,0 +1,239 @@
+{
+  "binding": "paper [frame 370, mask 1]",
+  "primary": "left",
+  "source_frame": 370,
+  "hands": {
+    "left": {
+      "hand": "left",
+      "start": 296,
+      "end": 536,
+      "close_range": [
+        277,
+        296
+      ],
+      "open_range": [
+        536,
+        555
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "stroke_start",
+          "frame": 350,
+          "offset_m": [
+            -0.0021,
+            -0.2119,
+            0.0172
+          ],
+          "rotation_deg": [
+            -7.77,
+            4.32,
+            -16.11
+          ]
+        },
+        {
+          "kind": "strokes",
+          "axis": [
+            -0.0507,
+            0.9987,
+            -0.0
+          ],
+          "pairs": 2,
+          "extra": true,
+          "far_cm": 19.48,
+          "near_cm": 0.82,
+          "drift_cm": 1.41,
+          "references": [
+            {
+              "frame": 386,
+              "offset_m": [
+                -0.0035,
+                -0.0091,
+                0.0398
+              ],
+              "rotation_deg": [
+                -24.96,
+                1.06,
+                -2.29
+              ]
+            },
+            {
+              "frame": 420,
+              "offset_m": [
+                0.0083,
+                -0.207,
+                0.0222
+              ],
+              "rotation_deg": [
+                -30.39,
+                31.81,
+                -9.23
+              ]
+            },
+            {
+              "frame": 453,
+              "offset_m": [
+                -0.027,
+                -0.0039,
+                0.0355
+              ],
+              "rotation_deg": [
+                -14.65,
+                25.1,
+                6.65
+              ]
+            },
+            {
+              "frame": 485,
+              "offset_m": [
+                -0.0087,
+                -0.186,
+                0.0109
+              ],
+              "rotation_deg": [
+                18.09,
+                -13.91,
+                -31.47
+              ]
+            },
+            {
+              "frame": 513,
+              "offset_m": [
+                -0.0132,
+                0.008,
+                0.0489
+              ],
+              "rotation_deg": [
+                -19.96,
+                11.76,
+                -1.52
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "finish_stroke",
+          "frame": 536,
+          "offset_m": [
+            -0.0169,
+            -0.1695,
+            0.0393
+          ],
+          "rotation_deg": [
+            -14.83,
+            30.07,
+            -15.72
+          ]
+        }
+      ],
+      "translation_track": "wrist",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0241,
+      "family": "back-and-forth strokes",
+      "withdraw_m": [
+        0.0086,
+        -0.0427,
+        -0.022
+      ],
+      "sha256": "f299cee3ee319d8e5d848a32f519f141e44acb1432e57d1987714aeb4dfa0e93",
+      "passes": 0,
+      "control": false
+    },
+    "right": {
+      "hand": "right",
+      "start": 407,
+      "end": 444,
+      "close_range": [
+        388,
+        407
+      ],
+      "open_range": [
+        444,
+        462
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "shift",
+          "frame": 444,
+          "offset_m": [
+            -0.0092,
+            0.1077,
+            0.007
+          ],
+          "rotation_deg": [
+            -6.12,
+            -14.04,
+            10.11
+          ]
+        }
+      ],
+      "translation_track": "wrist",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0,
+      "family": "translate while held",
+      "withdraw_m": [
+        0.0045,
+        -0.0943,
+        0.0013
+      ],
+      "sha256": "a632bcadea9d93b124490a4ecc5ae5e235d8a5d267f89cb8de32d5c2af319b1c",
+      "passes": 0,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        92,
+        129
+      ],
+      [
+        296,
+        536
+      ],
+      [
+        573,
+        610
+      ],
+      [
+        684,
+        832
+      ],
+      [
+        906,
+        925
+      ],
+      [
+        999,
+        1054
+      ]
+    ],
+    "right": [
+      [
+        111,
+        129
+      ],
+      [
+        333,
+        351
+      ],
+      [
+        407,
+        444
+      ],
+      [
+        629,
+        647
+      ],
+      [
+        1073,
+        1091
+      ]
+    ]
+  },
+  "id": "test/staple_paper/0"
+}

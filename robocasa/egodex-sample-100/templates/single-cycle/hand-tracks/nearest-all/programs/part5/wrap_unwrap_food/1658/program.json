@@ -1,0 +1,138 @@
+{
+  "binding": "chickenburger [frame 187, mask 0]",
+  "primary": "right",
+  "source_frame": 187,
+  "hands": {
+    "right": {
+      "hand": "right",
+      "start": 187,
+      "end": 253,
+      "close_range": [
+        173,
+        187
+      ],
+      "open_range": [
+        253,
+        258
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "lift",
+          "frame": 233,
+          "offset_m": [
+            0.0628,
+            0.0259,
+            0.0964
+          ],
+          "rotation_deg": [
+            32.54,
+            -8.29,
+            -0.21
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "carry",
+          "frame": 237,
+          "offset_m": [
+            0.1294,
+            -0.0222,
+            0.1007
+          ],
+          "rotation_deg": [
+            25.22,
+            -11.31,
+            -15.01
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "lower",
+          "frame": 253,
+          "offset_m": [
+            0.2004,
+            -0.067,
+            -0.0166
+          ],
+          "rotation_deg": [
+            3.49,
+            -6.58,
+            -25.12
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.1106,
+      "family": "lift or carry",
+      "withdraw_m": [
+        -0.1277,
+        -0.0099,
+        0.089
+      ],
+      "sha256": "3f2e918ae8e4161c5faddbd5423fc069e9d542abf88516fc707132147ca4db8e",
+      "passes": 2,
+      "control": false
+    },
+    "left": {
+      "hand": "left",
+      "start": 169,
+      "end": 200,
+      "close_range": [
+        155,
+        169
+      ],
+      "open_range": [
+        200,
+        231
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "tilt",
+          "frame": 200,
+          "offset_m": [
+            0.0009,
+            -0.014,
+            -0.0139
+          ],
+          "rotation_deg": [
+            -5.51,
+            20.92,
+            -14.43
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0,
+      "family": "turn or tilt while held",
+      "withdraw_m": [
+        0.0101,
+        0.003,
+        -0.0062
+      ],
+      "sha256": "2809e8c43f745c3fb8de8555db5111716b763f4e552a2150d4abe1136d7e5195",
+      "passes": 0,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        169,
+        200
+      ]
+    ],
+    "right": [
+      [
+        187,
+        253
+      ]
+    ]
+  },
+  "id": "part5/wrap_unwrap_food/1658"
+}

@@ -1,0 +1,121 @@
+{
+  "binding": "yellow cloth [frame 41, mask 0]",
+  "primary": "left",
+  "source_frame": 41,
+  "hands": {
+    "left": {
+      "hand": "left",
+      "start": 35,
+      "end": 51,
+      "close_range": [
+        25,
+        35
+      ],
+      "open_range": null,
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "shift",
+          "frame": 51,
+          "offset_m": [
+            0.0747,
+            0.0146,
+            -0.0438
+          ],
+          "rotation_deg": [
+            21.12,
+            -5.47,
+            35.42
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "end while held",
+      "common_rise_m": 0.0,
+      "family": "translate while held",
+      "sha256": "bc0733fb5346bd74a92269d8ecda9d7f173188fe9bc1d54c6e09f4c373db5d84",
+      "passes": 0,
+      "control": false
+    },
+    "right": {
+      "hand": "right",
+      "start": 0,
+      "end": 51,
+      "close_range": null,
+      "open_range": [
+        51,
+        56
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "shift",
+          "frame": 51,
+          "offset_m": [
+            0.0086,
+            0.0395,
+            -0.0089
+          ],
+          "rotation_deg": [
+            -37.03,
+            -5.36,
+            -33.25
+          ]
+        }
+      ],
+      "translation_track": "wrist",
+      "entry": "already held",
+      "exit": "observed separation",
+      "common_rise_m": 0.0,
+      "family": "translate while held",
+      "withdraw_m": [
+        0.0331,
+        0.0634,
+        -0.0525
+      ],
+      "sha256": "03d131a577c78709a409a642d650d63cb2d4af292bdd23b5a0a5d59885728e2b",
+      "passes": 2,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        35,
+        51
+      ],
+      [
+        81,
+        137
+      ],
+      [
+        177,
+        182
+      ],
+      [
+        213,
+        223
+      ],
+      [
+        253,
+        264
+      ],
+      [
+        274,
+        299
+      ]
+    ],
+    "right": [
+      [
+        0,
+        51
+      ],
+      [
+        253,
+        258
+      ]
+    ]
+  },
+  "id": "part1/dry_hands/1222"
+}

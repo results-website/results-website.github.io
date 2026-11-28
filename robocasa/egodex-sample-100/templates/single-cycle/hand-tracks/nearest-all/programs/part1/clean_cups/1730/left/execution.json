@@ -1,0 +1,331 @@
+{
+  "policy_sha256": "2e0f28e28f004c6b5b64bfcb21956a7311a60a65323dd070bae087ed4b425036",
+  "trials": [
+    {
+      "success": false,
+      "issues": [
+        "Object position error reached 3.1 cm (limit 3 cm)",
+        "Object rotation error reached 18.5\u00b0 (limit 15\u00b0)",
+        "Released object did not settle free of the hand on the support"
+      ],
+      "endpoints": [
+        {
+          "frame": 172,
+          "command": 4,
+          "object_delta_m": [
+            0.02388,
+            -0.01408,
+            0.02335
+          ],
+          "position_error_cm": 3.142,
+          "rotation_error_deg": 18.492,
+          "both_pads": true
+        }
+      ],
+      "physics": {
+        "completed": true,
+        "policy_error": null,
+        "grasp_contact": true,
+        "lift_m": 0.0232,
+        "released": true,
+        "support_contact": true,
+        "final_hand_contact": true,
+        "settle_drift_m": 0.0012,
+        "placed": false,
+        "duration_s": 9.09
+      },
+      "seed": 11,
+      "setup_commands": 0,
+      "commands": [
+        {
+          "api": "sample_grasp_pose",
+          "t": 0.44,
+          "line": 13,
+          "label": "sponge [frame 248, mask 0]"
+        },
+        {
+          "api": "open_gripper",
+          "t": 0.44,
+          "line": 14
+        },
+        {
+          "api": "goto_pose",
+          "t": 0.92,
+          "line": 15,
+          "target": [
+            0.411429,
+            -0.130036,
+            0.145781
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.06,
+          "measured_endpoint_error_m": 0.00198
+        },
+        {
+          "api": "close_gripper",
+          "t": 4.19,
+          "line": 16
+        },
+        {
+          "api": "goto_pose",
+          "t": 4.67,
+          "line": 21,
+          "target": [
+            0.418529,
+            -0.153236,
+            0.144181
+          ],
+          "quaternion_wxyz": [
+            0.217138,
+            0.874455,
+            -0.184295,
+            -0.392701
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.02181
+        },
+        {
+          "api": "open_gripper",
+          "t": 6.29,
+          "line": 22
+        },
+        {
+          "api": "goto_pose",
+          "t": 6.77,
+          "line": 24,
+          "target": [
+            0.418729,
+            -0.151636,
+            0.144881
+          ],
+          "quaternion_wxyz": [
+            0.217138,
+            0.874455,
+            -0.184295,
+            -0.392701
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.02155
+        }
+      ]
+    },
+    {
+      "success": false,
+      "issues": [
+        "Object position error reached 3.1 cm (limit 3 cm)",
+        "Object rotation error reached 18.7\u00b0 (limit 15\u00b0)",
+        "Released object did not settle free of the hand on the support"
+      ],
+      "endpoints": [
+        {
+          "frame": 172,
+          "command": 4,
+          "object_delta_m": [
+            0.02387,
+            -0.0141,
+            0.02339
+          ],
+          "position_error_cm": 3.144,
+          "rotation_error_deg": 18.689,
+          "both_pads": true
+        }
+      ],
+      "physics": {
+        "completed": true,
+        "policy_error": null,
+        "grasp_contact": true,
+        "lift_m": 0.0232,
+        "released": true,
+        "support_contact": true,
+        "final_hand_contact": true,
+        "settle_drift_m": 0.0019,
+        "placed": false,
+        "duration_s": 9.09
+      },
+      "seed": 29,
+      "setup_commands": 0,
+      "commands": [
+        {
+          "api": "sample_grasp_pose",
+          "t": 0.44,
+          "line": 13,
+          "label": "sponge [frame 248, mask 0]"
+        },
+        {
+          "api": "open_gripper",
+          "t": 0.44,
+          "line": 14
+        },
+        {
+          "api": "goto_pose",
+          "t": 0.92,
+          "line": 15,
+          "target": [
+            0.407502,
+            -0.129684,
+            0.145781
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.06,
+          "measured_endpoint_error_m": 0.00198
+        },
+        {
+          "api": "close_gripper",
+          "t": 4.19,
+          "line": 16
+        },
+        {
+          "api": "goto_pose",
+          "t": 4.67,
+          "line": 21,
+          "target": [
+            0.414602,
+            -0.152884,
+            0.144181
+          ],
+          "quaternion_wxyz": [
+            0.217138,
+            0.874455,
+            -0.184295,
+            -0.392701
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.02182
+        },
+        {
+          "api": "open_gripper",
+          "t": 6.29,
+          "line": 22
+        },
+        {
+          "api": "goto_pose",
+          "t": 6.77,
+          "line": 24,
+          "target": [
+            0.414802,
+            -0.151284,
+            0.144881
+          ],
+          "quaternion_wxyz": [
+            0.217138,
+            0.874455,
+            -0.184295,
+            -0.392701
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.0216
+        }
+      ]
+    }
+  ],
+  "disabled_close": {
+    "success": false,
+    "issues": [
+      "No bilateral grasp contact",
+      "Missing executed object poses",
+      "Released object did not settle free of the hand on the support"
+    ],
+    "endpoints": [],
+    "physics": {
+      "completed": true,
+      "policy_error": null,
+      "grasp_contact": false,
+      "lift_m": 0.0,
+      "released": false,
+      "support_contact": true,
+      "final_hand_contact": true,
+      "settle_drift_m": 0.0004,
+      "placed": false,
+      "duration_s": 9.09
+    },
+    "seed": 11,
+    "setup_commands": 0,
+    "commands": [
+      {
+        "api": "sample_grasp_pose",
+        "t": 0.44,
+        "line": 13,
+        "label": "sponge [frame 248, mask 0]"
+      },
+      {
+        "api": "open_gripper",
+        "t": 0.44,
+        "line": 14
+      },
+      {
+        "api": "goto_pose",
+        "t": 0.92,
+        "line": 15,
+        "target": [
+          0.411429,
+          -0.130036,
+          0.145781
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.06,
+        "measured_endpoint_error_m": 0.00198
+      },
+      {
+        "api": "open_gripper",
+        "t": 4.19,
+        "line": 16
+      },
+      {
+        "api": "goto_pose",
+        "t": 4.67,
+        "line": 21,
+        "target": [
+          0.418529,
+          -0.153236,
+          0.144181
+        ],
+        "quaternion_wxyz": [
+          0.217138,
+          0.874455,
+          -0.184295,
+          -0.392701
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.0221
+      },
+      {
+        "api": "open_gripper",
+        "t": 6.29,
+        "line": 22
+      },
+      {
+        "api": "goto_pose",
+        "t": 6.77,
+        "line": 24,
+        "target": [
+          0.418729,
+          -0.151636,
+          0.144881
+        ],
+        "quaternion_wxyz": [
+          0.217138,
+          0.874455,
+          -0.184295,
+          -0.392701
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.02164
+      }
+    ]
+  }
+}

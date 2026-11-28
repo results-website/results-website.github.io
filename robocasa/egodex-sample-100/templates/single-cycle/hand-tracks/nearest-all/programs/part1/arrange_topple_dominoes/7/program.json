@@ -1,0 +1,104 @@
+{
+  "binding": "dominoes [frame 62, mask 2]",
+  "primary": "right",
+  "source_frame": 62,
+  "hands": {
+    "right": {
+      "hand": "right",
+      "start": 33,
+      "end": 62,
+      "close_range": [
+        26,
+        33
+      ],
+      "open_range": [
+        62,
+        68
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "shift",
+          "frame": 62,
+          "offset_m": [
+            -0.005,
+            0.1264,
+            -0.0002
+          ],
+          "rotation_deg": [
+            -8.88,
+            -1.8,
+            16.04
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0019,
+      "family": "translate while held",
+      "withdraw_m": [
+        -0.0809,
+        -0.0196,
+        0.0337
+      ],
+      "sha256": "669530b6535ab8d5f0a11ebb91448aa0e41874c74c67fcda4d80b81597ebaaf7",
+      "passes": 2,
+      "control": false
+    },
+    "left": {
+      "hand": "left",
+      "start": 49,
+      "end": 65,
+      "close_range": [
+        42,
+        49
+      ],
+      "open_range": null,
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "lift",
+          "frame": 65,
+          "offset_m": [
+            0.0377,
+            0.0317,
+            0.0382
+          ],
+          "rotation_deg": [
+            -16.09,
+            -7.76,
+            -10.32
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "end while held",
+      "common_rise_m": 0.0079,
+      "family": "lift or carry",
+      "sha256": "d94d5a3dba27a6618025bc87fb28cf1a2cab8b060767cd8a222ab12ba5359e1a",
+      "passes": 2,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        49,
+        65
+      ],
+      [
+        91,
+        124
+      ]
+    ],
+    "right": [
+      [
+        33,
+        62
+      ]
+    ]
+  },
+  "id": "part1/arrange_topple_dominoes/7"
+}

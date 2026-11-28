@@ -1,0 +1,79 @@
+{
+  "binding": "egg [frame 721, mask 0]",
+  "primary": "left",
+  "source_frame": 721,
+  "hands": {
+    "left": {
+      "hand": "left",
+      "start": 705,
+      "end": 738,
+      "close_range": null,
+      "open_range": null,
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "lift",
+          "frame": 725,
+          "offset_m": [
+            -0.076,
+            0.0623,
+            0.0721
+          ],
+          "rotation_deg": [
+            -27.44,
+            -25.24,
+            -3.14
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "carry",
+          "frame": 730,
+          "offset_m": [
+            -0.0598,
+            0.1299,
+            0.0694
+          ],
+          "rotation_deg": [
+            -39.82,
+            -8.93,
+            7.45
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "carry",
+          "frame": 738,
+          "offset_m": [
+            -0.032,
+            0.124,
+            0.0525
+          ],
+          "rotation_deg": [
+            -37.77,
+            4.0,
+            6.16
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "already held",
+      "exit": "end while held",
+      "common_rise_m": 0.0436,
+      "family": "lift or carry",
+      "sha256": "d541cf4f442b71f0cbba71bbc45644bd33a8f3e320648bea42bb412f97f7a1ee",
+      "passes": 0,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        705,
+        738
+      ]
+    ],
+    "right": []
+  },
+  "id": "part1/boil_serve_egg/283"
+}

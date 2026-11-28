@@ -1,0 +1,60 @@
+{
+  "binding": "USB [frame 48, mask 0]",
+  "primary": "right",
+  "source_frame": 48,
+  "hands": {
+    "right": {
+      "hand": "right",
+      "start": 21,
+      "end": 126,
+      "close_range": [
+        15,
+        21
+      ],
+      "open_range": [
+        126,
+        132
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "carry",
+          "frame": 126,
+          "offset_m": [
+            0.0277,
+            0.1144,
+            0.0442
+          ],
+          "rotation_deg": [
+            16.42,
+            -23.67,
+            19.67
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0636,
+      "family": "lift or carry",
+      "withdraw_m": [
+        -0.099,
+        -0.0037,
+        0.051
+      ],
+      "sha256": "17b1e8442e49149ef509281cd392b15db503fc05b0bb89323d8cdec05de1b151",
+      "passes": 2,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [],
+    "right": [
+      [
+        21,
+        126
+      ]
+    ]
+  },
+  "id": "part3/insert_remove_usb/5358"
+}

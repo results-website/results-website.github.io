@@ -1,0 +1,258 @@
+{
+  "policy_sha256": "9a1fc27ce26b5ad9e563eac49ea5779762703cfa49ed9ae1419310d7da0383ad",
+  "trials": [
+    {
+      "success": false,
+      "issues": [
+        "Object position error reached 3.4 cm (limit 3 cm)"
+      ],
+      "endpoints": [
+        {
+          "frame": 27,
+          "command": 4,
+          "object_delta_m": [
+            0.02272,
+            -0.02234,
+            0.00505
+          ],
+          "position_error_cm": 3.384,
+          "rotation_error_deg": 9.66,
+          "both_pads": true
+        }
+      ],
+      "physics": {
+        "completed": true,
+        "policy_error": null,
+        "grasp_contact": true,
+        "lift_m": 0.0049,
+        "released": false,
+        "support_contact": true,
+        "final_hand_contact": true,
+        "settle_drift_m": 0.0015,
+        "placed": false,
+        "duration_s": 7.05
+      },
+      "seed": 11,
+      "setup_commands": 0,
+      "commands": [
+        {
+          "api": "sample_grasp_pose",
+          "t": 0.44,
+          "line": 13,
+          "label": "food item [frame 15, mask 2]"
+        },
+        {
+          "api": "open_gripper",
+          "t": 0.44,
+          "line": 14
+        },
+        {
+          "api": "goto_pose",
+          "t": 0.92,
+          "line": 15,
+          "target": [
+            0.411429,
+            -0.130036,
+            0.145781
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.06,
+          "measured_endpoint_error_m": 0.00198
+        },
+        {
+          "api": "close_gripper",
+          "t": 4.19,
+          "line": 16
+        },
+        {
+          "api": "goto_pose",
+          "t": 4.67,
+          "line": 21,
+          "target": [
+            0.419929,
+            -0.146536,
+            0.120681
+          ],
+          "quaternion_wxyz": [
+            -0.05796,
+            0.992767,
+            -0.035511,
+            -0.098957
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.02357
+        }
+      ]
+    },
+    {
+      "success": false,
+      "issues": [
+        "Object position error reached 3.4 cm (limit 3 cm)"
+      ],
+      "endpoints": [
+        {
+          "frame": 27,
+          "command": 4,
+          "object_delta_m": [
+            0.02282,
+            -0.02259,
+            0.00502
+          ],
+          "position_error_cm": 3.39,
+          "rotation_error_deg": 9.765,
+          "both_pads": true
+        }
+      ],
+      "physics": {
+        "completed": true,
+        "policy_error": null,
+        "grasp_contact": true,
+        "lift_m": 0.0048,
+        "released": false,
+        "support_contact": true,
+        "final_hand_contact": true,
+        "settle_drift_m": 0.0017,
+        "placed": false,
+        "duration_s": 7.05
+      },
+      "seed": 29,
+      "setup_commands": 0,
+      "commands": [
+        {
+          "api": "sample_grasp_pose",
+          "t": 0.44,
+          "line": 13,
+          "label": "food item [frame 15, mask 2]"
+        },
+        {
+          "api": "open_gripper",
+          "t": 0.44,
+          "line": 14
+        },
+        {
+          "api": "goto_pose",
+          "t": 0.92,
+          "line": 15,
+          "target": [
+            0.407502,
+            -0.129684,
+            0.145781
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.06,
+          "measured_endpoint_error_m": 0.00198
+        },
+        {
+          "api": "close_gripper",
+          "t": 4.19,
+          "line": 16
+        },
+        {
+          "api": "goto_pose",
+          "t": 4.67,
+          "line": 21,
+          "target": [
+            0.416002,
+            -0.146184,
+            0.120681
+          ],
+          "quaternion_wxyz": [
+            -0.05796,
+            0.992767,
+            -0.035511,
+            -0.098957
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.02361
+        }
+      ]
+    }
+  ],
+  "disabled_close": {
+    "success": false,
+    "issues": [
+      "No bilateral grasp contact",
+      "Missing executed object poses",
+      "Object was no longer held at the end"
+    ],
+    "endpoints": [],
+    "physics": {
+      "completed": true,
+      "policy_error": null,
+      "grasp_contact": false,
+      "lift_m": 0.0,
+      "released": false,
+      "support_contact": true,
+      "final_hand_contact": false,
+      "settle_drift_m": 0.0,
+      "placed": false,
+      "duration_s": 7.05
+    },
+    "seed": 11,
+    "setup_commands": 0,
+    "commands": [
+      {
+        "api": "sample_grasp_pose",
+        "t": 0.44,
+        "line": 13,
+        "label": "food item [frame 15, mask 2]"
+      },
+      {
+        "api": "open_gripper",
+        "t": 0.44,
+        "line": 14
+      },
+      {
+        "api": "goto_pose",
+        "t": 0.92,
+        "line": 15,
+        "target": [
+          0.411429,
+          -0.130036,
+          0.145781
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.06,
+        "measured_endpoint_error_m": 0.00198
+      },
+      {
+        "api": "open_gripper",
+        "t": 4.19,
+        "line": 16
+      },
+      {
+        "api": "goto_pose",
+        "t": 4.67,
+        "line": 21,
+        "target": [
+          0.419929,
+          -0.146536,
+          0.120681
+        ],
+        "quaternion_wxyz": [
+          -0.05796,
+          0.992767,
+          -0.035511,
+          -0.098957
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.02709
+      }
+    ]
+  }
+}

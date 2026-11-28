@@ -1,0 +1,151 @@
+{
+  "binding": "sponge [frame 86, mask 0]",
+  "primary": "left",
+  "source_frame": 86,
+  "hands": {
+    "left": {
+      "hand": "left",
+      "start": 5,
+      "end": 213,
+      "close_range": null,
+      "open_range": [
+        213,
+        223
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "tilt",
+          "frame": 27,
+          "offset_m": [
+            0.0092,
+            0.0137,
+            0.0092
+          ],
+          "rotation_deg": [
+            70.31,
+            -133.82,
+            -4.41
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "return_wrist",
+          "frame": 213,
+          "offset_m": [
+            0.0644,
+            0.0079,
+            -0.0604
+          ],
+          "rotation_deg": [
+            31.2,
+            -70.49,
+            -0.32
+          ]
+        }
+      ],
+      "translation_track": "wrist",
+      "entry": "already held",
+      "exit": "observed separation",
+      "common_rise_m": 0.0,
+      "family": "turn or tilt while held",
+      "withdraw_m": [
+        -0.0113,
+        -0.0066,
+        -0.0044
+      ],
+      "sha256": "b9893b921439d60098402cc2599739db2dbb22831f3b64d9bbf20a72810e8a32",
+      "passes": 0,
+      "control": false
+    },
+    "right": {
+      "hand": "right",
+      "start": 0,
+      "end": 228,
+      "close_range": null,
+      "open_range": [
+        228,
+        233
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "lift",
+          "frame": 188,
+          "offset_m": [
+            0.0188,
+            -0.0406,
+            0.056
+          ],
+          "rotation_deg": [
+            26.42,
+            19.12,
+            -7.32
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "carry",
+          "frame": 192,
+          "offset_m": [
+            -0.0102,
+            -0.0202,
+            0.0544
+          ],
+          "rotation_deg": [
+            23.18,
+            19.23,
+            5.79
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "lower",
+          "frame": 228,
+          "offset_m": [
+            -0.0376,
+            0.0141,
+            -0.0318
+          ],
+          "rotation_deg": [
+            -13.23,
+            -5.99,
+            9.56
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "already held",
+      "exit": "observed separation",
+      "common_rise_m": 0.0208,
+      "family": "lift or carry",
+      "withdraw_m": [
+        0.0147,
+        0.0024,
+        -0.0099
+      ],
+      "sha256": "06da140e1e26451d70d29574dc9838a17cfed243c949a9e51b22a9586d9c0f8e",
+      "passes": 0,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        5,
+        213
+      ],
+      [
+        274,
+        289
+      ]
+    ],
+    "right": [
+      [
+        0,
+        228
+      ]
+    ]
+  },
+  "id": "part1/clean_cups/1920"
+}

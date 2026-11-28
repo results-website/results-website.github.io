@@ -1,0 +1,113 @@
+{
+  "binding": "Rubik's cube [frame 12, mask 0]",
+  "primary": "left",
+  "source_frame": 12,
+  "hands": {
+    "left": {
+      "hand": "left",
+      "start": 0,
+      "end": 103,
+      "close_range": null,
+      "open_range": [
+        103,
+        115
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "carry",
+          "frame": 103,
+          "offset_m": [
+            -0.0574,
+            -0.0442,
+            0.029
+          ],
+          "rotation_deg": [
+            -5.98,
+            -10.89,
+            -14.4
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "already held",
+      "exit": "observed separation",
+      "common_rise_m": 0.0315,
+      "family": "lift or carry",
+      "withdraw_m": [
+        -0.0027,
+        0.0046,
+        0.0037
+      ],
+      "sha256": "7ab3f47f74ddd60020a57c5bfcf90f4b3feafe4f1ec045535364862f43866824",
+      "passes": 2,
+      "control": false
+    },
+    "right": {
+      "hand": "right",
+      "start": 9,
+      "end": 78,
+      "close_range": [
+        3,
+        9
+      ],
+      "open_range": [
+        78,
+        85
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "steady",
+          "frame": 78,
+          "offset_m": [
+            0.0057,
+            0.0043,
+            0.0079
+          ],
+          "rotation_deg": [
+            -2.86,
+            -7.87,
+            0.56
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0151,
+      "family": "steady hold",
+      "withdraw_m": [
+        -0.0059,
+        -0.0058,
+        0.0291
+      ],
+      "sha256": "e1c960b88f3d200c08d9b9a7ea19d2a3d71364974d5e29f9b2f2c55e3b60a88d",
+      "passes": 2,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        0,
+        103
+      ],
+      [
+        124,
+        157
+      ]
+    ],
+    "right": [
+      [
+        9,
+        78
+      ],
+      [
+        100,
+        157
+      ]
+    ]
+  },
+  "id": "part5/use_rubiks_cube/3787"
+}

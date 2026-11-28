@@ -1,0 +1,82 @@
+{
+  "binding": "plush [frame 27, mask 1]",
+  "primary": "right",
+  "source_frame": 27,
+  "hands": {
+    "right": {
+      "hand": "right",
+      "start": 12,
+      "end": 36,
+      "close_range": [
+        9,
+        12
+      ],
+      "open_range": null,
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "lift",
+          "frame": 24,
+          "offset_m": [
+            0.0751,
+            -0.0226,
+            0.0623
+          ],
+          "rotation_deg": [
+            13.42,
+            -8.16,
+            -13.04
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "carry",
+          "frame": 28,
+          "offset_m": [
+            0.1135,
+            -0.0265,
+            0.0604
+          ],
+          "rotation_deg": [
+            15.49,
+            -9.78,
+            -16.45
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "lower",
+          "frame": 36,
+          "offset_m": [
+            0.1226,
+            -0.0254,
+            0.0251
+          ],
+          "rotation_deg": [
+            13.73,
+            -5.76,
+            -16.13
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "end while held",
+      "common_rise_m": 0.0654,
+      "family": "lift or carry",
+      "sha256": "8a5362ece44cedce80130cb26206d4e0228e1c017cd7aa42be56afdb3d166f63",
+      "passes": 2,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [],
+    "right": [
+      [
+        12,
+        36
+      ]
+    ]
+  },
+  "id": "part5/stack/6261"
+}

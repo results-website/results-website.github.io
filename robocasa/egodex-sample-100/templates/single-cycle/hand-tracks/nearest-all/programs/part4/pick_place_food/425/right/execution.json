@@ -1,0 +1,485 @@
+{
+  "policy_sha256": "d785792808d950b7db9408f70aa59a786d657c44da3093926d4219bdd09fbca6",
+  "trials": [
+    {
+      "success": false,
+      "issues": [
+        "Object position error reached 5.5 cm (limit 3 cm)",
+        "Released object did not settle free of the hand on the support"
+      ],
+      "endpoints": [
+        {
+          "frame": 173,
+          "command": 4,
+          "object_delta_m": [
+            -0.06431,
+            -0.0437,
+            0.03031
+          ],
+          "position_error_cm": 0.298,
+          "rotation_error_deg": 3.987,
+          "both_pads": true
+        },
+        {
+          "frame": 176,
+          "command": 5,
+          "object_delta_m": [
+            -0.10613,
+            -0.08684,
+            0.03077
+          ],
+          "position_error_cm": 0.444,
+          "rotation_error_deg": 5.395,
+          "both_pads": true
+        },
+        {
+          "frame": 197,
+          "command": 6,
+          "object_delta_m": [
+            -0.09822,
+            -0.18366,
+            0.00905
+          ],
+          "position_error_cm": 5.523,
+          "rotation_error_deg": 10.893,
+          "both_pads": true
+        }
+      ],
+      "physics": {
+        "completed": true,
+        "policy_error": null,
+        "grasp_contact": true,
+        "lift_m": 0.0306,
+        "released": true,
+        "support_contact": true,
+        "final_hand_contact": true,
+        "settle_drift_m": 0.0084,
+        "placed": false,
+        "duration_s": 11.83
+      },
+      "seed": 11,
+      "setup_commands": 4,
+      "commands": [
+        {
+          "api": "sample_grasp_pose",
+          "t": 0.44,
+          "line": null,
+          "label": "food item [frame 180, mask 0]"
+        },
+        {
+          "api": "open_gripper",
+          "t": 0.44,
+          "line": null
+        },
+        {
+          "api": "goto_pose",
+          "t": 0.92,
+          "line": null,
+          "target": [
+            0.411429,
+            -0.130036,
+            0.145781
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.06,
+          "measured_endpoint_error_m": 0.00198
+        },
+        {
+          "api": "close_gripper",
+          "t": 4.19,
+          "line": null
+        },
+        {
+          "api": "goto_pose",
+          "t": 4.67,
+          "line": 19,
+          "target": [
+            0.346374,
+            -0.174761,
+            0.179204
+          ],
+          "quaternion_wxyz": [
+            -0.10965,
+            0.976217,
+            0.052414,
+            0.179526
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.0019
+        },
+        {
+          "api": "goto_pose",
+          "t": 5.82,
+          "line": 24,
+          "target": [
+            0.304174,
+            -0.219461,
+            0.180404
+          ],
+          "quaternion_wxyz": [
+            -0.210964,
+            0.959497,
+            0.079651,
+            0.168864
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00195
+        },
+        {
+          "api": "goto_pose",
+          "t": 6.87,
+          "line": 29,
+          "target": [
+            0.306874,
+            -0.312461,
+            0.100404
+          ],
+          "quaternion_wxyz": [
+            -0.280419,
+            0.957215,
+            -0.026283,
+            -0.066438
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.0381
+        },
+        {
+          "api": "open_gripper",
+          "t": 8.7,
+          "line": 30
+        },
+        {
+          "api": "goto_pose",
+          "t": 9.18,
+          "line": 32,
+          "target": [
+            0.358374,
+            -0.230661,
+            0.137404
+          ],
+          "quaternion_wxyz": [
+            -0.280419,
+            0.957215,
+            -0.026283,
+            -0.066438
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.0265
+        }
+      ]
+    },
+    {
+      "success": false,
+      "issues": [
+        "Object position error reached 5.5 cm (limit 3 cm)",
+        "Released object did not settle free of the hand on the support"
+      ],
+      "endpoints": [
+        {
+          "frame": 173,
+          "command": 4,
+          "object_delta_m": [
+            -0.06436,
+            -0.04376,
+            0.03038
+          ],
+          "position_error_cm": 0.288,
+          "rotation_error_deg": 4.21,
+          "both_pads": true
+        },
+        {
+          "frame": 176,
+          "command": 5,
+          "object_delta_m": [
+            -0.10617,
+            -0.08688,
+            0.03081
+          ],
+          "position_error_cm": 0.437,
+          "rotation_error_deg": 5.681,
+          "both_pads": true
+        },
+        {
+          "frame": 197,
+          "command": 6,
+          "object_delta_m": [
+            -0.0991,
+            -0.18222,
+            0.00906
+          ],
+          "position_error_cm": 5.514,
+          "rotation_error_deg": 11.53,
+          "both_pads": true
+        }
+      ],
+      "physics": {
+        "completed": true,
+        "policy_error": null,
+        "grasp_contact": true,
+        "lift_m": 0.0306,
+        "released": true,
+        "support_contact": true,
+        "final_hand_contact": true,
+        "settle_drift_m": 0.0077,
+        "placed": false,
+        "duration_s": 11.83
+      },
+      "seed": 29,
+      "setup_commands": 4,
+      "commands": [
+        {
+          "api": "sample_grasp_pose",
+          "t": 0.44,
+          "line": null,
+          "label": "food item [frame 180, mask 0]"
+        },
+        {
+          "api": "open_gripper",
+          "t": 0.44,
+          "line": null
+        },
+        {
+          "api": "goto_pose",
+          "t": 0.92,
+          "line": null,
+          "target": [
+            0.407502,
+            -0.129684,
+            0.145781
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.06,
+          "measured_endpoint_error_m": 0.00198
+        },
+        {
+          "api": "close_gripper",
+          "t": 4.19,
+          "line": null
+        },
+        {
+          "api": "goto_pose",
+          "t": 4.67,
+          "line": 19,
+          "target": [
+            0.342446,
+            -0.17441,
+            0.179204
+          ],
+          "quaternion_wxyz": [
+            -0.109649,
+            0.976217,
+            0.052413,
+            0.179526
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00187
+        },
+        {
+          "api": "goto_pose",
+          "t": 5.82,
+          "line": 24,
+          "target": [
+            0.300246,
+            -0.21911,
+            0.180404
+          ],
+          "quaternion_wxyz": [
+            -0.210963,
+            0.959498,
+            0.07965,
+            0.168864
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00194
+        },
+        {
+          "api": "goto_pose",
+          "t": 6.87,
+          "line": 29,
+          "target": [
+            0.302946,
+            -0.31211,
+            0.100404
+          ],
+          "quaternion_wxyz": [
+            -0.280418,
+            0.957215,
+            -0.026285,
+            -0.066439
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.03806
+        },
+        {
+          "api": "open_gripper",
+          "t": 8.7,
+          "line": 30
+        },
+        {
+          "api": "goto_pose",
+          "t": 9.18,
+          "line": 32,
+          "target": [
+            0.354446,
+            -0.23031,
+            0.137404
+          ],
+          "quaternion_wxyz": [
+            -0.280418,
+            0.957215,
+            -0.026285,
+            -0.066439
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.02552
+        }
+      ]
+    }
+  ],
+  "disabled_close": {
+    "success": false,
+    "issues": [
+      "No bilateral grasp contact",
+      "Missing executed object poses",
+      "Released object did not settle free of the hand on the support"
+    ],
+    "endpoints": [],
+    "physics": {
+      "completed": true,
+      "policy_error": null,
+      "grasp_contact": false,
+      "lift_m": 0.0,
+      "released": false,
+      "support_contact": true,
+      "final_hand_contact": false,
+      "settle_drift_m": 0.0,
+      "placed": false,
+      "duration_s": 11.89
+    },
+    "seed": 11,
+    "setup_commands": 4,
+    "commands": [
+      {
+        "api": "sample_grasp_pose",
+        "t": 0.44,
+        "line": null,
+        "label": "food item [frame 180, mask 0]"
+      },
+      {
+        "api": "open_gripper",
+        "t": 0.44,
+        "line": null
+      },
+      {
+        "api": "goto_pose",
+        "t": 0.92,
+        "line": null,
+        "target": [
+          0.411429,
+          -0.130036,
+          0.145781
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.06,
+        "measured_endpoint_error_m": 0.00198
+      },
+      {
+        "api": "open_gripper",
+        "t": 4.19,
+        "line": null
+      },
+      {
+        "api": "goto_pose",
+        "t": 4.67,
+        "line": 19,
+        "target": [
+          0.34629,
+          -0.174737,
+          0.179115
+        ],
+        "quaternion_wxyz": [
+          -0.10967,
+          0.976237,
+          0.052442,
+          0.179398
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00188
+      },
+      {
+        "api": "goto_pose",
+        "t": 5.82,
+        "line": 24,
+        "target": [
+          0.30409,
+          -0.219437,
+          0.180315
+        ],
+        "quaternion_wxyz": [
+          -0.21098,
+          0.959513,
+          0.079692,
+          0.168738
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00197
+      },
+      {
+        "api": "goto_pose",
+        "t": 6.87,
+        "line": 29,
+        "target": [
+          0.30679,
+          -0.312437,
+          0.100315
+        ],
+        "quaternion_wxyz": [
+          -0.280451,
+          0.957198,
+          -0.026241,
+          -0.066561
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.03983
+      },
+      {
+        "api": "open_gripper",
+        "t": 8.7,
+        "line": 30
+      },
+      {
+        "api": "goto_pose",
+        "t": 9.18,
+        "line": 32,
+        "target": [
+          0.35829,
+          -0.230637,
+          0.137315
+        ],
+        "quaternion_wxyz": [
+          -0.280451,
+          0.957198,
+          -0.026241,
+          -0.066561
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.02831
+      }
+    ]
+  }
+}

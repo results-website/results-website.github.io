@@ -1,0 +1,108 @@
+{
+  "binding": "white USB [frame 55, mask 1]",
+  "primary": "right",
+  "source_frame": 55,
+  "hands": {
+    "right": {
+      "hand": "right",
+      "start": 30,
+      "end": 116,
+      "close_range": [
+        24,
+        30
+      ],
+      "open_range": [
+        116,
+        119
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "lift",
+          "frame": 116,
+          "offset_m": [
+            0.0762,
+            -0.0148,
+            0.0578
+          ],
+          "rotation_deg": [
+            42.84,
+            19.29,
+            -17.48
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0212,
+      "family": "lift or carry",
+      "withdraw_m": [
+        -0.1163,
+        -0.059,
+        0.0408
+      ],
+      "sha256": "b4be02ddfa409e39ee4de546f7da6704e3fe04ffaaa4f23a8d8bb67f085cb7f2",
+      "passes": 2,
+      "control": false
+    },
+    "left": {
+      "hand": "left",
+      "start": 64,
+      "end": 119,
+      "close_range": [
+        43,
+        64
+      ],
+      "open_range": [
+        119,
+        125
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "lift",
+          "frame": 119,
+          "offset_m": [
+            -0.0201,
+            0.0269,
+            0.0445
+          ],
+          "rotation_deg": [
+            -12.1,
+            7.55,
+            0.84
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0032,
+      "family": "lift or carry",
+      "withdraw_m": [
+        -0.0977,
+        0.0335,
+        0.0123
+      ],
+      "sha256": "0c810c3209fdfd6ae7a93270f9388f1da955ff97669abd4c6fa2286c840bab83",
+      "passes": 2,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        64,
+        119
+      ]
+    ],
+    "right": [
+      [
+        30,
+        116
+      ]
+    ]
+  },
+  "id": "part3/insert_remove_usb/4769"
+}

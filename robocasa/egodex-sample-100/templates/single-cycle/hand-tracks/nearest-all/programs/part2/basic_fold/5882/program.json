@@ -1,0 +1,139 @@
+{
+  "binding": "tshirt [frame 69, mask 0]",
+  "primary": "right",
+  "source_frame": 69,
+  "hands": {
+    "right": {
+      "hand": "right",
+      "start": 54,
+      "end": 69,
+      "close_range": [
+        46,
+        54
+      ],
+      "open_range": null,
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "lift",
+          "frame": 69,
+          "offset_m": [
+            -0.1006,
+            -0.1135,
+            0.2591
+          ],
+          "rotation_deg": [
+            19.78,
+            -45.28,
+            -10.21
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "end while held",
+      "common_rise_m": 0.1487,
+      "family": "lift or carry",
+      "sha256": "29d14ec72e1a0e6a4774946caeda2af7a77f2724a6554ccad264fe02d049a976",
+      "passes": 2,
+      "control": false
+    },
+    "left": {
+      "hand": "left",
+      "start": 23,
+      "end": 69,
+      "close_range": [
+        15,
+        23
+      ],
+      "open_range": null,
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "carry",
+          "frame": 38,
+          "offset_m": [
+            -0.2032,
+            -0.0186,
+            -0.0523
+          ],
+          "rotation_deg": [
+            19.0,
+            -27.91,
+            -49.46
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "lift",
+          "frame": 69,
+          "offset_m": [
+            -0.0863,
+            0.0977,
+            0.1781
+          ],
+          "rotation_deg": [
+            6.75,
+            -44.99,
+            -8.23
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "end while held",
+      "common_rise_m": 0.152,
+      "family": "lift or carry",
+      "sha256": "fd1f8fb1095ada89b5af3c50204300b975404163584e29418ca20a22dfc1b680",
+      "passes": 0,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        23,
+        69
+      ],
+      [
+        100,
+        108
+      ],
+      [
+        139,
+        169
+      ],
+      [
+        215,
+        300
+      ],
+      [
+        315,
+        392
+      ],
+      [
+        439,
+        454
+      ]
+    ],
+    "right": [
+      [
+        54,
+        69
+      ],
+      [
+        185,
+        254
+      ],
+      [
+        269,
+        300
+      ],
+      [
+        377,
+        400
+      ]
+    ]
+  },
+  "id": "part2/basic_fold/5882"
+}

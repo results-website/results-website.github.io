@@ -1,0 +1,157 @@
+{
+  "binding": "legos [frame 179, mask 0]",
+  "primary": "right",
+  "source_frame": 179,
+  "hands": {
+    "right": {
+      "hand": "right",
+      "start": 151,
+      "end": 221,
+      "close_range": [
+        147,
+        151
+      ],
+      "open_range": [
+        221,
+        225
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "lift",
+          "frame": 168,
+          "offset_m": [
+            -0.0527,
+            0.0598,
+            0.0875
+          ],
+          "rotation_deg": [
+            34.24,
+            15.79,
+            15.19
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "return_wrist",
+          "frame": 221,
+          "offset_m": [
+            -0.0654,
+            0.0458,
+            0.0663
+          ],
+          "rotation_deg": [
+            -1.49,
+            -11.06,
+            11.04
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0846,
+      "family": "turn or tilt while held",
+      "withdraw_m": [
+        -0.0877,
+        -0.0097,
+        -0.0216
+      ],
+      "sha256": "47f4b25c04791cd1fd2660c064d3232842e24d7beb2a4ab4b972c749b8c43993",
+      "passes": 2,
+      "control": false
+    },
+    "left": {
+      "hand": "left",
+      "start": 159,
+      "end": 217,
+      "close_range": [
+        155,
+        159
+      ],
+      "open_range": [
+        217,
+        225
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "tilt",
+          "frame": 163,
+          "offset_m": [
+            0.0174,
+            0.0029,
+            0.0273
+          ],
+          "rotation_deg": [
+            -17.95,
+            8.51,
+            4.82
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "tilt",
+          "frame": 176,
+          "offset_m": [
+            0.0015,
+            0.0017,
+            0.0305
+          ],
+          "rotation_deg": [
+            -35.28,
+            37.82,
+            -0.35
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "lower",
+          "frame": 217,
+          "offset_m": [
+            -0.0046,
+            -0.0005,
+            -0.0184
+          ],
+          "rotation_deg": [
+            1.48,
+            2.89,
+            -5.92
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0236,
+      "family": "turn or tilt while held",
+      "withdraw_m": [
+        -0.0845,
+        0.0774,
+        -0.0081
+      ],
+      "sha256": "ea5b01773cc1c36cc7c4469b8a7e412cfed20642f17128355a29a68b14366d96",
+      "passes": 0,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        159,
+        217
+      ]
+    ],
+    "right": [
+      [
+        89,
+        101
+      ],
+      [
+        151,
+        221
+      ]
+    ]
+  },
+  "id": "part1/assemble_disassemble_legos/246"
+}

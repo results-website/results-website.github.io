@@ -1,0 +1,64 @@
+{
+  "binding": "black screwdriver [frame 24, mask 0]",
+  "primary": "right",
+  "source_frame": 24,
+  "hands": {
+    "right": {
+      "hand": "right",
+      "start": 24,
+      "end": 33,
+      "close_range": [
+        18,
+        24
+      ],
+      "open_range": [
+        33,
+        36
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "lower",
+          "frame": 33,
+          "offset_m": [
+            0.0164,
+            -0.006,
+            -0.0208
+          ],
+          "rotation_deg": [
+            -6.19,
+            5.62,
+            2.78
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0,
+      "family": "lift or carry",
+      "withdraw_m": [
+        0.0133,
+        0.2581,
+        0.1256
+      ],
+      "sha256": "68a2e1a0f24ba5ce65bbecdc5e27daf3eff79bd376da347efee193b5d93f001d",
+      "passes": 2,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [],
+    "right": [
+      [
+        24,
+        33
+      ],
+      [
+        42,
+        66
+      ]
+    ]
+  },
+  "id": "part2/basic_pick_place/13253"
+}

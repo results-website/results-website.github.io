@@ -1,0 +1,117 @@
+{
+  "binding": "beads [frame 172, mask 3]",
+  "primary": "left",
+  "source_frame": 172,
+  "hands": {
+    "left": {
+      "hand": "left",
+      "start": 137,
+      "end": 182,
+      "close_range": [
+        127,
+        137
+      ],
+      "open_range": null,
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "steady",
+          "frame": 182,
+          "offset_m": [
+            -0.0054,
+            0.0017,
+            0.0171
+          ],
+          "rotation_deg": [
+            -10.63,
+            -1.25,
+            -3.49
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "end while held",
+      "common_rise_m": 0.0,
+      "family": "steady hold",
+      "sha256": "0340d429cb8842e5789d16b522df43afc7ef64b3f5da8a57c02839669f116819",
+      "passes": 2,
+      "control": false
+    },
+    "right": {
+      "hand": "right",
+      "start": 127,
+      "end": 182,
+      "close_range": null,
+      "open_range": null,
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "lower",
+          "frame": 182,
+          "offset_m": [
+            -0.0478,
+            -0.0157,
+            -0.0585
+          ],
+          "rotation_deg": [
+            -6.0,
+            3.53,
+            -1.47
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "already held",
+      "exit": "end while held",
+      "common_rise_m": 0.0,
+      "family": "lift or carry",
+      "sha256": "817580727223e24db024f7eb91fb6f4bbdf5d91a0d227c50b92abbb63b691807",
+      "passes": 0,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        5,
+        15
+      ],
+      [
+        137,
+        182
+      ],
+      [
+        193,
+        203
+      ],
+      [
+        213,
+        223
+      ],
+      [
+        248,
+        299
+      ]
+    ],
+    "right": [
+      [
+        5,
+        20
+      ],
+      [
+        127,
+        182
+      ],
+      [
+        193,
+        203
+      ],
+      [
+        258,
+        299
+      ]
+    ]
+  },
+  "id": "part5/thread_unthread_bead_necklace/4225"
+}

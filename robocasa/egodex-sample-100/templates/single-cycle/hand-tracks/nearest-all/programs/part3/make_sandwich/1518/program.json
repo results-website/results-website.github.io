@@ -1,0 +1,153 @@
+{
+  "binding": "visual region [frame 525, mask 1]",
+  "primary": "left",
+  "source_frame": 525,
+  "hands": {
+    "left": {
+      "hand": "left",
+      "start": 471,
+      "end": 536,
+      "close_range": [
+        461,
+        471
+      ],
+      "open_range": [
+        536,
+        546
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "carry",
+          "frame": 496,
+          "offset_m": [
+            0.0901,
+            0.0545,
+            -0.0398
+          ],
+          "rotation_deg": [
+            5.08,
+            -9.13,
+            30.66
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "lift",
+          "frame": 504,
+          "offset_m": [
+            0.0296,
+            0.0452,
+            0.1031
+          ],
+          "rotation_deg": [
+            -38.54,
+            -31.88,
+            16.48
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "carry",
+          "frame": 510,
+          "offset_m": [
+            -0.036,
+            -0.0113,
+            0.1187
+          ],
+          "rotation_deg": [
+            -30.85,
+            -10.01,
+            -6.34
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "lower",
+          "frame": 536,
+          "offset_m": [
+            -0.0255,
+            0.0068,
+            0.0098
+          ],
+          "rotation_deg": [
+            20.29,
+            2.38,
+            -3.78
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0844,
+      "family": "lift or carry",
+      "withdraw_m": [
+        0.0698,
+        0.0619,
+        -0.0545
+      ],
+      "sha256": "3c0cd26f005ae21014a8bdab4b280c3b4e21d34bbe2c7ce9503dfa2ec7a4887d",
+      "passes": 0,
+      "control": false
+    },
+    "right": {
+      "hand": "right",
+      "start": 514,
+      "end": 536,
+      "close_range": [
+        503,
+        514
+      ],
+      "open_range": [
+        536,
+        546
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "shift",
+          "frame": 536,
+          "offset_m": [
+            0.0246,
+            -0.0059,
+            -0.0037
+          ],
+          "rotation_deg": [
+            -8.93,
+            1.59,
+            -6.93
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0,
+      "family": "translate while held",
+      "withdraw_m": [
+        0.0807,
+        0.0202,
+        -0.0068
+      ],
+      "sha256": "5f5603a5695d368cf73a1d21f8a5616053fef286eefdb154e3872284078aa5b4",
+      "passes": 2,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        471,
+        536
+      ]
+    ],
+    "right": [
+      [
+        514,
+        536
+      ]
+    ]
+  },
+  "id": "part3/make_sandwich/1518"
+}

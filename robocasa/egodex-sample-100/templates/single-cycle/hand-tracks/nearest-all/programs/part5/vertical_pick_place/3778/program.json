@@ -1,0 +1,90 @@
+{
+  "binding": "lid [frame 21, mask 0]",
+  "primary": "right",
+  "source_frame": 21,
+  "hands": {
+    "right": {
+      "hand": "right",
+      "start": 12,
+      "end": 37,
+      "close_range": [
+        6,
+        12
+      ],
+      "open_range": [
+        37,
+        40
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "lift",
+          "frame": 28,
+          "offset_m": [
+            0.0478,
+            -0.0603,
+            0.1451
+          ],
+          "rotation_deg": [
+            1.28,
+            -7.37,
+            -11.69
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "carry",
+          "frame": 34,
+          "offset_m": [
+            0.1144,
+            -0.1462,
+            0.1402
+          ],
+          "rotation_deg": [
+            -10.43,
+            -3.02,
+            -32.2
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "lower",
+          "frame": 37,
+          "offset_m": [
+            0.1186,
+            -0.1599,
+            0.1191
+          ],
+          "rotation_deg": [
+            -17.46,
+            1.04,
+            -34.75
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.1618,
+      "family": "lift or carry",
+      "withdraw_m": [
+        0.0046,
+        -0.002,
+        -0.0016
+      ],
+      "sha256": "be7733248f78e4f296e8eee8fafe39b45fb7715af0b35f8c6a3deed5b9ac2c5f",
+      "passes": 2,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [],
+    "right": [
+      [
+        12,
+        37
+      ]
+    ]
+  },
+  "id": "part5/vertical_pick_place/3778"
+}

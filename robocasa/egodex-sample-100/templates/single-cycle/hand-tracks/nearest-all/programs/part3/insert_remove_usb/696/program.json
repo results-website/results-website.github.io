@@ -1,0 +1,123 @@
+{
+  "binding": "visual region [frame 88, mask 7]",
+  "primary": "right",
+  "source_frame": 88,
+  "hands": {
+    "right": {
+      "hand": "right",
+      "start": 34,
+      "end": 113,
+      "close_range": [
+        29,
+        34
+      ],
+      "open_range": [
+        113,
+        118
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "lift",
+          "frame": 74,
+          "offset_m": [
+            -0.0364,
+            -0.0139,
+            0.0286
+          ],
+          "rotation_deg": [
+            41.39,
+            29.87,
+            -7.94
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "lift",
+          "frame": 113,
+          "offset_m": [
+            -0.0616,
+            0.0115,
+            0.0641
+          ],
+          "rotation_deg": [
+            22.67,
+            -4.38,
+            -3.38
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0375,
+      "family": "lift or carry",
+      "withdraw_m": [
+        -0.0559,
+        0.0378,
+        -0.0826
+      ],
+      "sha256": "1c051837ab2ea1eb56ee86c822038e01c8550944e55bc62b8a0f9c4a82704ecf",
+      "passes": 2,
+      "control": false
+    },
+    "left": {
+      "hand": "left",
+      "start": 34,
+      "end": 105,
+      "close_range": [
+        25,
+        34
+      ],
+      "open_range": [
+        105,
+        135
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "steady",
+          "frame": 105,
+          "offset_m": [
+            0.0097,
+            0.0024,
+            -0.003
+          ],
+          "rotation_deg": [
+            -2.78,
+            1.73,
+            3.74
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0,
+      "family": "steady hold",
+      "withdraw_m": [
+        0.0003,
+        0.0003,
+        -0.0001
+      ],
+      "sha256": "f91fe2eb5d7ef4e41cce670fa50d1fd331f7b4d4dec22e8570423fd693e0120a",
+      "passes": 2,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        34,
+        105
+      ]
+    ],
+    "right": [
+      [
+        34,
+        113
+      ]
+    ]
+  },
+  "id": "part3/insert_remove_usb/696"
+}

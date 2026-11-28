@@ -1,0 +1,134 @@
+{
+  "binding": "sponge [frame 248, mask 0]",
+  "primary": "right",
+  "source_frame": 248,
+  "hands": {
+    "right": {
+      "hand": "right",
+      "start": 20,
+      "end": 299,
+      "close_range": [
+        10,
+        20
+      ],
+      "open_range": null,
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "shift",
+          "frame": 156,
+          "offset_m": [
+            0.0655,
+            -0.041,
+            -0.0107
+          ],
+          "rotation_deg": [
+            7.11,
+            34.1,
+            -10.76
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "shift",
+          "frame": 203,
+          "offset_m": [
+            0.0176,
+            -0.0164,
+            0.0229
+          ],
+          "rotation_deg": [
+            5.02,
+            5.56,
+            -7.21
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "lower",
+          "frame": 299,
+          "offset_m": [
+            -0.012,
+            0.0249,
+            -0.0721
+          ],
+          "rotation_deg": [
+            -32.05,
+            37.91,
+            13.78
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "end while held",
+      "common_rise_m": 0.0192,
+      "family": "lift or carry",
+      "sha256": "b580e4b8c019fcb5e0e4f6a6dbebcace106798b644197ca0846aabff0590072f",
+      "passes": 0,
+      "control": false
+    },
+    "left": {
+      "hand": "left",
+      "start": 5,
+      "end": 172,
+      "close_range": [
+        0,
+        5
+      ],
+      "open_range": [
+        172,
+        203
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "tilt",
+          "frame": 172,
+          "offset_m": [
+            0.0071,
+            -0.0232,
+            -0.0016
+          ],
+          "rotation_deg": [
+            -25.98,
+            46.98,
+            -22.05
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0091,
+      "family": "turn or tilt while held",
+      "withdraw_m": [
+        0.0002,
+        0.0016,
+        0.0007
+      ],
+      "sha256": "2e0f28e28f004c6b5b64bfcb21956a7311a60a65323dd070bae087ed4b425036",
+      "passes": 0,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        5,
+        172
+      ]
+    ],
+    "right": [
+      [
+        0,
+        5
+      ],
+      [
+        20,
+        299
+      ]
+    ]
+  },
+  "id": "part1/clean_cups/1730"
+}

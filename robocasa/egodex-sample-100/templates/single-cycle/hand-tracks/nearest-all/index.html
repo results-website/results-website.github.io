@@ -1,10 +1,45 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nearest object · EgoDex</title><link rel="stylesheet" href="../../../comparison.css"><link rel="stylesheet" href="../../cycle.css"><script defer src="nearest.js"></script>
-<style>#scene{width:min(100%,820px);height:auto;display:block;border-radius:.35rem}#sample{width:min(64%,540px)}#totals{font-weight:600}#original{margin-left:.5rem}.controls select{max-width:100%}.readout{margin:.3rem 0 1rem}</style></head><body><main>
-<nav><a href="../">Hand-prompt comparison</a> / Nearest object</nav><h1>Nearest object</h1><p>For every clip, choose the mask that came closest in 3D to either tracked thumb or index fingertip in any sampled frame. Keep that object for the clip. SAM 2.1 follows it backward and forward from the selected frame.</p><p id="totals"></p>
-<div class="controls"><label>Recording<select id="recording"></select></label></div>
-<h2 id="caption"></h2><p id="binding"></p><canvas id="scene" width="800" height="450" aria-label="Selected object outline and projected fingertips"></canvas>
-<p class="small">Green outlines the selected object. At the selection frame, white outlines mark the other candidate masks. Cyan dots show left fingertips and orange dots show right fingertips.</p>
-<label>Sampled frame <input id="sample" type="range" value="0" min="0" max="0"></label> <button id="anchor">Go to selection</button><p class="readout" id="readout"></p>
-<p class="links"><a id="raw">Selection and distances</a><a id="original">Original video</a><a href="index.json">Results for every clip</a><a href="source.zip">Download source</a></p>
-<details><summary>Inputs and interpretation</summary><p>When a text query produced masks, all saved candidates enter the distance comparison. For clips without a saved candidate, SAM 2.1 proposes unlabeled regions around the projected hands. Those proposals exclude regions covering most of the image or the palm. Candidate generation can miss an item or include a piece of a larger object.</p><p>The comparison uses visible mask surfaces from VGGT-Ω and calibrated EgoDex camera and hand poses. A single observed distance qualifies, even with one candidate, a very small lead or a large absolute gap. Exact ties resolve by sample order, candidate order and hand. Objects near a resting hand can win. Each distance is an estimate, and the procedure supplies no independent label of the intended object or grasp time.</p></details>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From EgoDex hand motion to robot programs</title>
+<link rel="stylesheet" href="../../../comparison.css"><link rel="stylesheet" href="../../cycle.css">
+<script defer src="nearest.js"></script><script defer src="programs.js"></script>
+<style>
+#scene,#gap{width:100%;height:auto;display:block}#sample{width:min(60%,480px);vertical-align:middle}
+.controls select{max-width:100%}#events button{font:inherit}#program-panel[hidden],#hand-controls[hidden]{display:none}
+#policy{max-height:44rem;white-space:pre;overflow-x:auto}#human,#robot{display:block;width:100%;aspect-ratio:16/9;background:#192c24}
+#metrics li{margin:.4rem 0}#gap{max-width:800px}#summary{font-weight:600}.readout{font-variant-numeric:tabular-nums}
+.chart-key{font-size:.9rem}.chart-key span{margin-right:1rem}.lhand{color:#00788c}.rhand{color:#a84904}#actions{line-height:1.7}
+</style></head><body><main>
+<nav><a href="../">Hand-prompt comparison</a> / Generated programs</nav>
+<h1>From EgoDex hand motion to robot programs</h1>
+<p>Choose a recording to inspect the object, the inferred interaction, the generated CaP-X-style Python and the Franka executing it.</p>
+<p id="summary" aria-live="polite"></p>
+<div class="controls"><label>Recording<select id="recording"></select></label><label id="hand-controls" hidden>Hand<select id="side"></select></label></div>
+<p class="links"><a href="?clip=part1/clean_surface/3516">Scrub a surface</a><a href="?clip=part2/basic_pick_place/6896">Place a duck</a><a href="?clip=part3/lock_unlock_key/1259">Turn a key</a><a href="?clip=part2/basic_pick_place/1147">Inspect an unresolved grasp</a></p>
+<h2 id="caption"></h2><p id="binding"></p>
+<div class="row"><article><h3>Human demonstration</h3><video id="human" playsinline controls preload="metadata"></video></article>
+<article><h3>Selected object and fingertips</h3><canvas id="scene" width="800" height="450" aria-label="Selected object and fingertips"></canvas>
+<p class="small">Green outlines the tracked mask. White outlines show competing candidates at the selection frame. Cyan and orange dots mark the left and right fingertips.</p></article></div>
+<h3>Fingertip distance to the object</h3>
+<canvas id="gap" width="800" height="150" aria-label="Hand-to-object distances in centimeters over source frames"></canvas>
+<div class="chart-key"><span class="lhand">Left hand</span><span class="rhand">Right hand</span>Shading marks the inferred interval for the selected hand. Gaps are missing measurements.</div>
+<p><label>Source frame <input id="sample" type="range" value="0" min="0" max="0"></label> <button id="anchor">Closest approach</button></p>
+<p class="readout" id="readout"></p>
+<section><h2>Predicted interaction</h2><p id="phase" aria-live="polite"></p><div id="events"></div>
+<div id="program-panel" hidden><p id="actions"></p>
+<details><summary>Measured hand motion during the hold</summary><canvas id="held-path" width="820" height="208" style="width:100%;max-width:820px;height:auto" aria-label="Hand displacement during the inferred hold in horizontal and vertical views"></canvas><p class="small">Green marks the initial position and orange the final position. Black dots show the source poses retained by the motion fit. Both views use centimeters.</p></details>
+<div class="row"><article><h3>Generated Python</h3><pre id="policy"></pre><a id="python-link">Download this program</a></article>
+<article><h3>Executed Franka rollout</h3><label>Camera <select id="camera"><option value="external">External</option><option value="head">Registered EgoDex head view</option></select></label>
+<video id="robot" playsinline controls preload="metadata"></video><p class="small" id="setup"></p>
+<h3>Object outcome</h3><ul id="metrics"></ul><a id="trace">Commands and measured object poses</a></article></div></div>
+<p class="links"><a id="raw">Selection and distances</a><a id="ir">Inferred program structure</a><a id="inputs-link">Sampled distances and binding</a><a id="motion-link">3D tracks and orientations (.npz)</a><a id="original">Original video file</a><a href="programs/replay.zip">Compiler and all replay inputs</a><a href="programs/index.json">All program results</a></p></section>
+<details><summary>How the compiler infers an interaction</summary>
+<p id="totals"></p><p>For each clip, the selected mask is the one that came closest in 3D to either tracked thumb or index fingertip in any sampled frame. SAM 2.1 propagates that mask in both directions. Candidates can come from a named query or from visual proposals around the fingertips. An occluded object, a neighboring instance or a supporting hand can change which mask wins.</p>
+<p>The compiler takes the proximity interval containing that closest approach. It looks for two consecutive samples within 3 cm, starting and ending at samples within 3 cm. A missing measurement or a gap of 5 cm or more splits the interval. An observed separated sample provides an approach or departure bracket. Without an observed approach, the policy requires an object already in the gripper. Without an observed departure, it ends during the hold. Proximity estimates physical contact. No manually marked grasp or release frames enter this pipeline.</p>
+<p>The compiler fits measured displacements and wrist rotations to the full-rate hand track within the interval. Repeated planar reversals can form a loop. A prompt can supply a named receiver for placement when both edges and a shared rise of the hand and tracked surface support it. Otherwise the policy uses measured offsets. An unlabeled mask keeps its visual-region identifier.</p>
+</details>
+<details><summary>What the rollouts measure</summary><p>Each emitted Python program runs on a simulated Franka in two randomized tabletop layouts. The simulator supplies a top-down grasp proposal and object geometry. A conditional entry uses a fixture grasp at tabletop height, before the video and before the first policy command. The head view uses registered source camera poses over the inferred interval, resampled over execution time. The human and robot videos have independent clocks.</p>
+<p>For relative motion, the test checks the simulated object's displacement and rotation at each inferred motion endpoint against the human hand's displacement and wrist rotation, within 3 cm and 15°. It checks bilateral grasp contact and the predicted end condition. A release must leave the object supported, free of the hand and settled. A named placement must lift the object at least 2 cm and settle it inside the receiver footprint. Seed 11 supplies the video and the disabled-grasp control.</p>
+<p>The fixture uses a rigid object and one arm per execution. An overlapping second hand has its own policy and rollout. Cloth deformation, cleaning, liquid flow, key engagement and coordinated two-arm outcomes require additional scene state and tests.</p></details>
+<p class="links"><a href="index.json">All nearest-object selections</a><a href="source.zip">Object selection source</a></p>
 <p id="error" role="alert"></p></main></body></html>

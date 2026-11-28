@@ -1,0 +1,82 @@
+{
+  "binding": "legos [frame 198, mask 2]",
+  "primary": "right",
+  "source_frame": 198,
+  "hands": {
+    "right": {
+      "hand": "right",
+      "start": 194,
+      "end": 220,
+      "close_range": [
+        183,
+        194
+      ],
+      "open_range": null,
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "lift",
+          "frame": 202,
+          "offset_m": [
+            0.0314,
+            -0.093,
+            0.0768
+          ],
+          "rotation_deg": [
+            20.45,
+            -8.24,
+            -15.88
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "carry",
+          "frame": 207,
+          "offset_m": [
+            0.0443,
+            -0.1421,
+            0.0803
+          ],
+          "rotation_deg": [
+            16.3,
+            -10.64,
+            -25.3
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "lower",
+          "frame": 220,
+          "offset_m": [
+            0.0302,
+            -0.1805,
+            -0.0639
+          ],
+          "rotation_deg": [
+            -22.09,
+            29.32,
+            -20.02
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "end while held",
+      "common_rise_m": 0.0828,
+      "family": "lift or carry",
+      "sha256": "34d01cfec54c5bf93667208be51cb5cab6385b694b468ce6f074c996faa44754",
+      "passes": 0,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [],
+    "right": [
+      [
+        194,
+        220
+      ]
+    ]
+  },
+  "id": "part1/assemble_disassemble_legos/2412"
+}

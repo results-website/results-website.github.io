@@ -1,0 +1,90 @@
+{
+  "binding": "blue plate [frame 41, mask 0]",
+  "primary": "right",
+  "source_frame": 41,
+  "hands": {
+    "right": {
+      "hand": "right",
+      "start": 24,
+      "end": 65,
+      "close_range": [
+        16,
+        24
+      ],
+      "open_range": [
+        65,
+        73
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "lift",
+          "frame": 45,
+          "offset_m": [
+            0.021,
+            -0.0085,
+            0.085
+          ],
+          "rotation_deg": [
+            31.14,
+            19.3,
+            -12.52
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "carry",
+          "frame": 50,
+          "offset_m": [
+            -0.0061,
+            0.1392,
+            0.0904
+          ],
+          "rotation_deg": [
+            46.19,
+            14.15,
+            -2.92
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "lower",
+          "frame": 65,
+          "offset_m": [
+            -0.0073,
+            0.283,
+            -0.0565
+          ],
+          "rotation_deg": [
+            48.61,
+            3.93,
+            -30.96
+          ]
+        }
+      ],
+      "translation_track": "wrist",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0955,
+      "family": "lift or carry",
+      "withdraw_m": [
+        -0.0014,
+        -0.0193,
+        0.0166
+      ],
+      "sha256": "3aa3fc6c5543a87e9fba4bc3c0af69e4e88cc2a62a0c3893e4ae823dbedcec76",
+      "passes": 0,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [],
+    "right": [
+      [
+        24,
+        65
+      ]
+    ]
+  },
+  "id": "part4/setup_cleanup_table/172"
+}

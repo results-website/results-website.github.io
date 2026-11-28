@@ -1,0 +1,105 @@
+{
+  "binding": "square table [frame 9, mask 0]",
+  "primary": "left",
+  "source_frame": 9,
+  "hands": {
+    "left": {
+      "hand": "left",
+      "start": 0,
+      "end": 54,
+      "close_range": null,
+      "open_range": [
+        54,
+        57
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "shift",
+          "frame": 54,
+          "offset_m": [
+            0.0709,
+            -0.0274,
+            0.0043
+          ],
+          "rotation_deg": [
+            13.53,
+            -6.15,
+            11.86
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "already held",
+      "exit": "observed separation",
+      "common_rise_m": 0.0003,
+      "family": "translate while held",
+      "withdraw_m": [
+        -0.0,
+        -0.0002,
+        -0.0007
+      ],
+      "sha256": "cf4f8cdce25607761e2384ed95a7f80ca9f6b73ea1146ff664dc3a351ca6f5c2",
+      "passes": 2,
+      "control": false
+    },
+    "right": {
+      "hand": "right",
+      "start": 27,
+      "end": 54,
+      "close_range": [
+        21,
+        27
+      ],
+      "open_range": [
+        54,
+        57
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "shift",
+          "frame": 54,
+          "offset_m": [
+            0.0707,
+            0.1532,
+            0.0897
+          ],
+          "rotation_deg": [
+            -15.5,
+            7.72,
+            44.0
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0007,
+      "family": "translate while held",
+      "withdraw_m": [
+        0.0069,
+        0.0061,
+        0.005
+      ],
+      "sha256": "c82405b995af2f48a0b5bab0764bd21a473e71af1ea7582fde26a6524370fdf1",
+      "passes": 2,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        0,
+        54
+      ]
+    ],
+    "right": [
+      [
+        27,
+        54
+      ]
+    ]
+  },
+  "id": "part2/assemble_disassemble_furniture_bench_square_table/7801"
+}

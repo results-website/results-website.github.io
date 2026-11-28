@@ -1,0 +1,83 @@
+{
+  "binding": "remote [frame 233, mask 0]",
+  "primary": "left",
+  "source_frame": 233,
+  "hands": {
+    "left": {
+      "hand": "left",
+      "start": 132,
+      "end": 289,
+      "close_range": [
+        127,
+        132
+      ],
+      "open_range": [
+        289,
+        294
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "shift",
+          "frame": 282,
+          "offset_m": [
+            0.0461,
+            0.0413,
+            -0.0187
+          ],
+          "rotation_deg": [
+            -27.09,
+            47.04,
+            7.22
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "return_wrist",
+          "frame": 289,
+          "offset_m": [
+            0.0513,
+            0.0435,
+            -0.017
+          ],
+          "rotation_deg": [
+            -0.12,
+            22.91,
+            22.19
+          ]
+        }
+      ],
+      "translation_track": "wrist",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0001,
+      "family": "turn or tilt while held",
+      "withdraw_m": [
+        0.0326,
+        0.0508,
+        -0.012
+      ],
+      "sha256": "77bcd5088188a8894a0fb622a2d288da106fee776e29378d1010d7883bb8b1eb",
+      "passes": 0,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        5,
+        10
+      ],
+      [
+        20,
+        96
+      ],
+      [
+        132,
+        289
+      ]
+    ],
+    "right": []
+  },
+  "id": "part4/point_and_click_remote/522"
+}

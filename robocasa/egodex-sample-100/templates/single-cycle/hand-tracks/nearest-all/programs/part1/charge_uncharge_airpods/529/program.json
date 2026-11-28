@@ -1,0 +1,92 @@
+{
+  "binding": "airpods [frame 61, mask 0]",
+  "primary": "right",
+  "source_frame": 61,
+  "hands": {
+    "right": {
+      "hand": "right",
+      "start": 6,
+      "end": 88,
+      "close_range": [
+        3,
+        6
+      ],
+      "open_range": null,
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "carry",
+          "frame": 88,
+          "offset_m": [
+            0.0454,
+            0.0131,
+            0.0079
+          ],
+          "rotation_deg": [
+            18.42,
+            19.29,
+            -20.5
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "end while held",
+      "common_rise_m": 0.0283,
+      "family": "lift or carry",
+      "sha256": "cbb2150b7a7ace621f52cf53e4c174af2ddd1e87fcde36fc602145465ad9c828",
+      "passes": 2,
+      "control": false
+    },
+    "left": {
+      "hand": "left",
+      "start": 30,
+      "end": 88,
+      "close_range": [
+        15,
+        30
+      ],
+      "open_range": null,
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "shift",
+          "frame": 88,
+          "offset_m": [
+            -0.0047,
+            -0.0097,
+            -0.018
+          ],
+          "rotation_deg": [
+            2.77,
+            4.19,
+            0.03
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "end while held",
+      "common_rise_m": 0.0004,
+      "family": "translate while held",
+      "sha256": "30a2b7f1a8406875fbf934fb2f34515499fdec4f4cef3c04caad41bf897e3e39",
+      "passes": 2,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        30,
+        88
+      ]
+    ],
+    "right": [
+      [
+        6,
+        88
+      ]
+    ]
+  },
+  "id": "part1/charge_uncharge_airpods/529"
+}

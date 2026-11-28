@@ -1,0 +1,116 @@
+{
+  "binding": "plush toy [frame 84, mask 0]",
+  "primary": "right",
+  "source_frame": 84,
+  "hands": {
+    "right": {
+      "hand": "right",
+      "start": 0,
+      "end": 123,
+      "close_range": null,
+      "open_range": null,
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "steady",
+          "frame": 123,
+          "offset_m": [
+            0.0129,
+            -0.0038,
+            -0.0034
+          ],
+          "rotation_deg": [
+            -7.3,
+            -0.62,
+            -5.62
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "already held",
+      "exit": "end while held",
+      "common_rise_m": 0.0005,
+      "family": "steady hold",
+      "sha256": "3b44fd3f2d11e75d114db8f3d7499eec14d108b4c4f53add5f091b01015dfa72",
+      "passes": 2,
+      "control": false
+    },
+    "left": {
+      "hand": "left",
+      "start": 15,
+      "end": 42,
+      "close_range": [
+        12,
+        15
+      ],
+      "open_range": [
+        42,
+        45
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "tilt",
+          "frame": 33,
+          "offset_m": [
+            0.0216,
+            0.0094,
+            -0.0228
+          ],
+          "rotation_deg": [
+            27.32,
+            -57.32,
+            -3.46
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "return_wrist",
+          "frame": 42,
+          "offset_m": [
+            0.0172,
+            0.0078,
+            0.0115
+          ],
+          "rotation_deg": [
+            16.26,
+            -34.95,
+            3.6
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0,
+      "family": "turn or tilt while held",
+      "withdraw_m": [
+        0.0853,
+        0.0317,
+        0.0648
+      ],
+      "sha256": "0d5cee0e1138de254b8e7fd9623eb3eb250ede745589b79834d2aaa8a5cfe801",
+      "passes": 0,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        15,
+        42
+      ],
+      [
+        84,
+        87
+      ]
+    ],
+    "right": [
+      [
+        0,
+        123
+      ]
+    ]
+  },
+  "id": "part3/open_close_insert_remove_tupperware/3582"
+}

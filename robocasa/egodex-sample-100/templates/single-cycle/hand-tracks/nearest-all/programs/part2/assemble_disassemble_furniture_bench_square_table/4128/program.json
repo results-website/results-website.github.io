@@ -1,0 +1,82 @@
+{
+  "binding": "visual region [frame 82, mask 2]",
+  "primary": "left",
+  "source_frame": 82,
+  "hands": {
+    "left": {
+      "hand": "left",
+      "start": 9,
+      "end": 103,
+      "close_range": [
+        3,
+        9
+      ],
+      "open_range": null,
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "lift",
+          "frame": 15,
+          "offset_m": [
+            -0.0056,
+            0.0027,
+            0.0756
+          ],
+          "rotation_deg": [
+            -38.18,
+            -4.99,
+            -3.66
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "carry",
+          "frame": 25,
+          "offset_m": [
+            -0.049,
+            -0.0477,
+            0.0729
+          ],
+          "rotation_deg": [
+            -42.72,
+            -8.21,
+            -22.65
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "lower",
+          "frame": 103,
+          "offset_m": [
+            -0.0432,
+            -0.0558,
+            0.0461
+          ],
+          "rotation_deg": [
+            -31.99,
+            -2.35,
+            -16.22
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "end while held",
+      "common_rise_m": 0.0557,
+      "family": "lift or carry",
+      "sha256": "3105de5e86065c5c6baa4e4a5269f88b1de94200c0b68ca0e62ff6231c81792d",
+      "passes": 2,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        9,
+        103
+      ]
+    ],
+    "right": []
+  },
+  "id": "part2/assemble_disassemble_furniture_bench_square_table/4128"
+}

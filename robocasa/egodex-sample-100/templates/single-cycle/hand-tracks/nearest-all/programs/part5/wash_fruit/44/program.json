@@ -1,0 +1,120 @@
+{
+  "binding": "fruit [frame 30, mask 0]",
+  "primary": "right",
+  "source_frame": 30,
+  "hands": {
+    "right": {
+      "hand": "right",
+      "start": 25,
+      "end": 71,
+      "close_range": [
+        20,
+        25
+      ],
+      "open_range": [
+        71,
+        81
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "shift",
+          "frame": 71,
+          "offset_m": [
+            -0.0025,
+            0.0097,
+            0.0183
+          ],
+          "rotation_deg": [
+            -6.75,
+            -7.88,
+            -1.39
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0163,
+      "family": "translate while held",
+      "withdraw_m": [
+        -0.0019,
+        0.0023,
+        0.0326
+      ],
+      "sha256": "d2c2f71ede5688a8f4897ffa77eab1eadc5ffb489a76fb3e1e15bb5e720187b3",
+      "passes": 2,
+      "control": false
+    },
+    "left": {
+      "hand": "left",
+      "start": 61,
+      "end": 101,
+      "close_range": [
+        51,
+        61
+      ],
+      "open_range": [
+        101,
+        106
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "tilt",
+          "frame": 101,
+          "offset_m": [
+            0.0124,
+            0.0208,
+            -0.0217
+          ],
+          "rotation_deg": [
+            -15.91,
+            15.55,
+            9.0
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0,
+      "family": "turn or tilt while held",
+      "withdraw_m": [
+        -0.0019,
+        0.0134,
+        0.0212
+      ],
+      "sha256": "a1de3f22bf4f9610a2a7fc3eb7a6303faa2965ae35bb31dd8d47e453fbc3cc97",
+      "passes": 0,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        0,
+        20
+      ],
+      [
+        61,
+        101
+      ],
+      [
+        152,
+        157
+      ]
+    ],
+    "right": [
+      [
+        25,
+        71
+      ],
+      [
+        162,
+        177
+      ]
+    ]
+  },
+  "id": "part5/wash_fruit/44"
+}

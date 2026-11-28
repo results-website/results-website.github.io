@@ -1,0 +1,130 @@
+{
+  "binding": "key [frame 33, mask 1]",
+  "primary": "right",
+  "source_frame": 33,
+  "hands": {
+    "right": {
+      "hand": "right",
+      "start": 12,
+      "end": 93,
+      "close_range": [
+        9,
+        12
+      ],
+      "open_range": [
+        93,
+        99
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "tilt",
+          "frame": 93,
+          "offset_m": [
+            -0.0083,
+            -0.0177,
+            0.0098
+          ],
+          "rotation_deg": [
+            20.31,
+            23.8,
+            8.38
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "observed separation",
+      "common_rise_m": 0.0264,
+      "family": "turn or tilt while held",
+      "withdraw_m": [
+        0.0423,
+        -0.0319,
+        -0.0036
+      ],
+      "sha256": "71d1cc63ceec7c443a0d46b88223074a263a4a82e7b907282e844d964b50e2a6",
+      "passes": 2,
+      "control": false
+    },
+    "left": {
+      "hand": "left",
+      "start": 15,
+      "end": 108,
+      "close_range": [
+        9,
+        15
+      ],
+      "open_range": null,
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "lift",
+          "frame": 39,
+          "offset_m": [
+            -0.0554,
+            -0.0067,
+            0.0538
+          ],
+          "rotation_deg": [
+            -1.12,
+            -17.9,
+            -19.52
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "lower",
+          "frame": 95,
+          "offset_m": [
+            -0.0755,
+            -0.0218,
+            0.0249
+          ],
+          "rotation_deg": [
+            -2.89,
+            10.92,
+            -22.51
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "carry",
+          "frame": 108,
+          "offset_m": [
+            -0.0406,
+            -0.001,
+            0.0004
+          ],
+          "rotation_deg": [
+            25.81,
+            -21.41,
+            -7.94
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "end while held",
+      "common_rise_m": 0.0546,
+      "family": "lift or carry",
+      "sha256": "bd78f4239bcb3b73552e2a82276ca9b8b48f0e901e99aa4d77ea01ef26062ff8",
+      "passes": 2,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        15,
+        108
+      ]
+    ],
+    "right": [
+      [
+        12,
+        93
+      ]
+    ]
+  },
+  "id": "part3/lock_unlock_key/1259"
+}

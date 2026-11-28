@@ -1,0 +1,57 @@
+{
+  "binding": "screw [frame 52, mask 3]",
+  "primary": "left",
+  "source_frame": 52,
+  "hands": {
+    "left": {
+      "hand": "left",
+      "start": 13,
+      "end": 105,
+      "close_range": null,
+      "open_range": null,
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "steady",
+          "frame": 105,
+          "offset_m": [
+            -0.0006,
+            -0.0006,
+            -0.0008
+          ],
+          "rotation_deg": [
+            0.52,
+            -0.05,
+            0.63
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "already held",
+      "exit": "end while held",
+      "common_rise_m": 0.0,
+      "family": "steady hold",
+      "sha256": "c5c56e0fdf5c982b70c05867f14b4e2252c372ee7c45dd2ef0c075c92b9fc8ba",
+      "passes": 2,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        13,
+        105
+      ],
+      [
+        445,
+        485
+      ],
+      [
+        629,
+        642
+      ]
+    ],
+    "right": []
+  },
+  "id": "part4/screw_unscrew_allen_fixture/508"
+}

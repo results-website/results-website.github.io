@@ -1,0 +1,116 @@
+{
+  "binding": "tshirt [frame 154, mask 0]",
+  "primary": "right",
+  "source_frame": 154,
+  "hands": {
+    "right": {
+      "hand": "right",
+      "start": 131,
+      "end": 154,
+      "close_range": [
+        116,
+        131
+      ],
+      "open_range": null,
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "tilt",
+          "frame": 154,
+          "offset_m": [
+            -0.0715,
+            -0.0551,
+            0.1158
+          ],
+          "rotation_deg": [
+            -55.09,
+            -49.72,
+            -26.85
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "end while held",
+      "common_rise_m": 0.1058,
+      "family": "turn or tilt while held",
+      "sha256": "f5a3940cb40b73a8697a69430b4bce7408cf40be6fbde5195a6b5a4ff4e00912",
+      "passes": 2,
+      "control": false
+    },
+    "left": {
+      "hand": "left",
+      "start": 62,
+      "end": 154,
+      "close_range": [
+        54,
+        62
+      ],
+      "open_range": null,
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "lift",
+          "frame": 154,
+          "offset_m": [
+            -0.0442,
+            -0.1269,
+            0.2255
+          ],
+          "rotation_deg": [
+            -3.25,
+            -49.56,
+            -3.18
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "end while held",
+      "common_rise_m": 0.139,
+      "family": "lift or carry",
+      "sha256": "ba13e670c40686c689bada0d8d68b97c23e8528e27a5bf1d1ecc0b54a2292e2a",
+      "passes": 2,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        62,
+        154
+      ],
+      [
+        185,
+        239
+      ],
+      [
+        262,
+        285
+      ]
+    ],
+    "right": [
+      [
+        23,
+        100
+      ],
+      [
+        131,
+        154
+      ],
+      [
+        193,
+        224
+      ],
+      [
+        378,
+        416
+      ],
+      [
+        432,
+        440
+      ]
+    ]
+  },
+  "id": "part2/basic_fold/1607"
+}

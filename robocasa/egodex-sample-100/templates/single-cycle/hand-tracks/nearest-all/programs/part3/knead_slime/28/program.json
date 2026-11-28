@@ -1,0 +1,76 @@
+{
+  "binding": "visual region [frame 243, mask 1]",
+  "primary": "left",
+  "source_frame": 243,
+  "hands": {
+    "left": {
+      "hand": "left",
+      "start": 0,
+      "end": 248,
+      "close_range": null,
+      "open_range": [
+        248,
+        253
+      ],
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "shift",
+          "frame": 240,
+          "offset_m": [
+            -0.0637,
+            -0.0222,
+            -0.0136
+          ],
+          "rotation_deg": [
+            56.82,
+            19.04,
+            -19.75
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "return_wrist",
+          "frame": 248,
+          "offset_m": [
+            -0.0442,
+            -0.0043,
+            0.009
+          ],
+          "rotation_deg": [
+            28.04,
+            5.45,
+            -13.74
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "already held",
+      "exit": "observed separation",
+      "common_rise_m": 0.0001,
+      "family": "turn or tilt while held",
+      "withdraw_m": [
+        0.0083,
+        0.005,
+        -0.0053
+      ],
+      "sha256": "c039b9ee723c42c566fbd90b03871b06feff77c7b487b79974c223745ff56e78",
+      "passes": 0,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        0,
+        248
+      ],
+      [
+        258,
+        294
+      ]
+    ],
+    "right": []
+  },
+  "id": "part3/knead_slime/28"
+}

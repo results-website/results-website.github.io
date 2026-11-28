@@ -1,0 +1,122 @@
+{
+  "binding": "visual region [frame 31, mask 2]",
+  "primary": "right",
+  "source_frame": 31,
+  "hands": {
+    "right": {
+      "hand": "right",
+      "start": 16,
+      "end": 62,
+      "close_range": [
+        6,
+        16
+      ],
+      "open_range": null,
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "lift",
+          "frame": 47,
+          "offset_m": [
+            -0.0251,
+            0.0142,
+            0.0441
+          ],
+          "rotation_deg": [
+            2.55,
+            -10.77,
+            17.89
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "lower",
+          "frame": 62,
+          "offset_m": [
+            -0.0251,
+            0.015,
+            0.0237
+          ],
+          "rotation_deg": [
+            -4.15,
+            -1.72,
+            18.0
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "end while held",
+      "common_rise_m": 0.0354,
+      "family": "lift or carry",
+      "sha256": "4f2fbbf85e831fbe9986c6f1ae24d6be9e1046478bec255d24745438bc22a803",
+      "passes": 2,
+      "control": false
+    },
+    "left": {
+      "hand": "left",
+      "start": 12,
+      "end": 62,
+      "close_range": [
+        3,
+        12
+      ],
+      "open_range": null,
+      "steps": [
+        {
+          "kind": "pose",
+          "label": "carry",
+          "frame": 37,
+          "offset_m": [
+            -0.0615,
+            -0.0492,
+            0.0149
+          ],
+          "rotation_deg": [
+            -19.8,
+            -1.14,
+            -25.01
+          ]
+        },
+        {
+          "kind": "pose",
+          "label": "carry",
+          "frame": 62,
+          "offset_m": [
+            -0.0287,
+            0.0101,
+            0.0137
+          ],
+          "rotation_deg": [
+            -30.48,
+            -5.73,
+            4.56
+          ]
+        }
+      ],
+      "translation_track": "pinch",
+      "entry": "observed approach",
+      "exit": "end while held",
+      "common_rise_m": 0.0256,
+      "family": "lift or carry",
+      "sha256": "a8d10bb4ef338c6960ab8e7b6d5f109d716c0138c8e5b1305e0fa0fa4d95616f",
+      "passes": 2,
+      "control": false
+    }
+  },
+  "intervals": {
+    "left": [
+      [
+        12,
+        62
+      ]
+    ],
+    "right": [
+      [
+        16,
+        62
+      ]
+    ]
+  },
+  "id": "part1/charge_uncharge_airpods/1068"
+}
