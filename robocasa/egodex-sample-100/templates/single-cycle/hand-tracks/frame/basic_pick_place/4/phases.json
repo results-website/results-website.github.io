@@ -1,0 +1,123 @@
+{
+  "caption": "Pick up a brown bread from a blue bowl and place it in the orange bowl.",
+  "item": "brown bread",
+  "target": {
+    "relation": "in",
+    "name": "orange bowl"
+  },
+  "episodes": [
+    {
+      "first_near": 22,
+      "last_near": 121,
+      "close_frame": 22,
+      "open_frame": 121,
+      "sharp_close": true,
+      "sharp_open": true,
+      "fall_cm": 7.92,
+      "rise_cm": 26.51,
+      "hand": "right",
+      "middle": {
+        "hand_delta_m": [
+          0.2223,
+          0.2686,
+          -0.0459
+        ],
+        "object_delta_m": [
+          0.2452,
+          0.2822,
+          0.035
+        ],
+        "interior_pose": {
+          "frame": 100,
+          "offset_m": [
+            0.2104,
+            0.2653,
+            -0.0303
+          ],
+          "rotation_deg": [
+            27.71,
+            3.99,
+            -20.66
+          ]
+        },
+        "orientation_known": true,
+        "release_rotation_deg": [
+          26.17,
+          3.91,
+          -20.71
+        ],
+        "peak_turn_deg": 34.8,
+        "lift_m": 0.1114,
+        "joint_rise_m": 0.1114,
+        "lower_from_peak_m": 0.1572,
+        "post_release_delta_m": [
+          -0.0725,
+          -0.0908,
+          0.1645
+        ]
+      }
+    }
+  ],
+  "status": "compiled",
+  "pattern": "one cycle",
+  "mode": "placement",
+  "hand": "right",
+  "close_frame": 22,
+  "open_frame": 121,
+  "motion": {
+    "hand_delta_m": [
+      0.2223,
+      0.2686,
+      -0.0459
+    ],
+    "object_delta_m": [
+      0.2452,
+      0.2822,
+      0.035
+    ],
+    "interior_pose": {
+      "frame": 100,
+      "offset_m": [
+        0.2104,
+        0.2653,
+        -0.0303
+      ],
+      "rotation_deg": [
+        27.71,
+        3.99,
+        -20.66
+      ]
+    },
+    "orientation_known": true,
+    "release_rotation_deg": [
+      26.17,
+      3.91,
+      -20.71
+    ],
+    "peak_turn_deg": 34.8,
+    "lift_m": 0.1114,
+    "joint_rise_m": 0.1114,
+    "lower_from_peak_m": 0.1572,
+    "post_release_delta_m": [
+      -0.0725,
+      -0.0908,
+      0.1645
+    ]
+  },
+  "phases": [
+    "reach with open gripper",
+    "close gripper",
+    "act while held",
+    "open gripper",
+    "withdraw"
+  ],
+  "id": "basic_pick_place/4",
+  "group": "plotted clips",
+  "fps": 30.0,
+  "frames": 158,
+  "tracked_hands": [
+    "left",
+    "right"
+  ],
+  "query_source": "caption and object inventory"
+}

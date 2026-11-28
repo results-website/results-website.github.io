@@ -1,0 +1,120 @@
+{
+  "caption": "Pick up the duck from the pink tablecloth and place it vertically.",
+  "item": "yellow toy duck",
+  "target": null,
+  "episodes": [
+    {
+      "first_near": 17,
+      "last_near": 48,
+      "close_frame": 17,
+      "open_frame": 48,
+      "sharp_close": true,
+      "sharp_open": true,
+      "fall_cm": 3.05,
+      "rise_cm": 17.04,
+      "hand": "right",
+      "middle": {
+        "hand_delta_m": [
+          0.095,
+          -0.0385,
+          0.1007
+        ],
+        "object_delta_m": [
+          0.0365,
+          -0.0339,
+          0.1639
+        ],
+        "interior_pose": {
+          "frame": 48,
+          "offset_m": [
+            0.0962,
+            -0.0409,
+            0.0996
+          ],
+          "rotation_deg": [
+            11.95,
+            -15.44,
+            -19.43
+          ]
+        },
+        "orientation_known": true,
+        "release_rotation_deg": [
+          11.95,
+          -15.44,
+          -19.43
+        ],
+        "peak_turn_deg": 27.5,
+        "lift_m": 0.106,
+        "joint_rise_m": 0.106,
+        "lower_from_peak_m": 0.0053,
+        "post_release_delta_m": [
+          -0.0324,
+          -0.0041,
+          -0.0202
+        ]
+      }
+    }
+  ],
+  "status": "compiled",
+  "pattern": "one cycle",
+  "mode": "placement",
+  "hand": "right",
+  "close_frame": 17,
+  "open_frame": 48,
+  "motion": {
+    "hand_delta_m": [
+      0.095,
+      -0.0385,
+      0.1007
+    ],
+    "object_delta_m": [
+      0.0365,
+      -0.0339,
+      0.1639
+    ],
+    "interior_pose": {
+      "frame": 48,
+      "offset_m": [
+        0.0962,
+        -0.0409,
+        0.0996
+      ],
+      "rotation_deg": [
+        11.95,
+        -15.44,
+        -19.43
+      ]
+    },
+    "orientation_known": true,
+    "release_rotation_deg": [
+      11.95,
+      -15.44,
+      -19.43
+    ],
+    "peak_turn_deg": 27.5,
+    "lift_m": 0.106,
+    "joint_rise_m": 0.106,
+    "lower_from_peak_m": 0.0053,
+    "post_release_delta_m": [
+      -0.0324,
+      -0.0041,
+      -0.0202
+    ]
+  },
+  "phases": [
+    "reach with open gripper",
+    "close gripper",
+    "act while held",
+    "open gripper",
+    "withdraw"
+  ],
+  "id": "vertical_pick_place/4",
+  "group": "plotted clips",
+  "fps": 30.0,
+  "frames": 63,
+  "tracked_hands": [
+    "left",
+    "right"
+  ],
+  "query_source": "supplied segmentation query"
+}

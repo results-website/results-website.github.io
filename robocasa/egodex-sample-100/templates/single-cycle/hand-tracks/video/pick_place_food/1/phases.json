@@ -1,0 +1,123 @@
+{
+  "caption": "Pick a food item from the food basket and place it onto the plate next to it.",
+  "item": "green grapes",
+  "target": {
+    "relation": "on",
+    "name": "plate"
+  },
+  "episodes": [
+    {
+      "first_near": 18,
+      "last_near": 57,
+      "close_frame": 18,
+      "open_frame": 57,
+      "sharp_close": true,
+      "sharp_open": true,
+      "fall_cm": 21.62,
+      "rise_cm": 23.81,
+      "hand": "right",
+      "middle": {
+        "hand_delta_m": [
+          0.0551,
+          0.1464,
+          0.0474
+        ],
+        "object_delta_m": [
+          0.0093,
+          0.2307,
+          0.1808
+        ],
+        "interior_pose": {
+          "frame": 44,
+          "offset_m": [
+            0.0113,
+            0.0552,
+            0.0582
+          ],
+          "rotation_deg": [
+            40.36,
+            -52.81,
+            -8.01
+          ]
+        },
+        "orientation_known": true,
+        "release_rotation_deg": [
+          37.12,
+          -17.9,
+          9.41
+        ],
+        "peak_turn_deg": 66.9,
+        "lift_m": 0.0646,
+        "joint_rise_m": 0.0646,
+        "lower_from_peak_m": 0.0172,
+        "post_release_delta_m": [
+          -0.0568,
+          -0.134,
+          -0.008
+        ]
+      }
+    }
+  ],
+  "status": "compiled",
+  "pattern": "one cycle",
+  "mode": "placement",
+  "hand": "right",
+  "close_frame": 18,
+  "open_frame": 57,
+  "motion": {
+    "hand_delta_m": [
+      0.0551,
+      0.1464,
+      0.0474
+    ],
+    "object_delta_m": [
+      0.0093,
+      0.2307,
+      0.1808
+    ],
+    "interior_pose": {
+      "frame": 44,
+      "offset_m": [
+        0.0113,
+        0.0552,
+        0.0582
+      ],
+      "rotation_deg": [
+        40.36,
+        -52.81,
+        -8.01
+      ]
+    },
+    "orientation_known": true,
+    "release_rotation_deg": [
+      37.12,
+      -17.9,
+      9.41
+    ],
+    "peak_turn_deg": 66.9,
+    "lift_m": 0.0646,
+    "joint_rise_m": 0.0646,
+    "lower_from_peak_m": 0.0172,
+    "post_release_delta_m": [
+      -0.0568,
+      -0.134,
+      -0.008
+    ]
+  },
+  "phases": [
+    "reach with open gripper",
+    "close gripper",
+    "act while held",
+    "open gripper",
+    "withdraw"
+  ],
+  "id": "pick_place_food/1",
+  "group": "plotted clips",
+  "fps": 30.0,
+  "frames": 76,
+  "tracked_hands": [
+    "left",
+    "right"
+  ],
+  "query_source": "supplied segmentation query"
+}

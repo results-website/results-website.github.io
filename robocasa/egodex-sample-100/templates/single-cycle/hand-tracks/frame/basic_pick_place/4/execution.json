@@ -1,0 +1,500 @@
+{
+  "policy_sha256": "6598efc9f92ecd3fb48699800c1486a2911867a4af3606af3dd798a70f17a3eb",
+  "trials": [
+    {
+      "seed": 11,
+      "result": {
+        "policy_error": null,
+        "completed": true,
+        "grasp_contact": true,
+        "final_hand_contact": false,
+        "lift_m": 0.1085,
+        "released": true,
+        "inside": true,
+        "support_contact": true,
+        "final_xy_error_m": 0.0021,
+        "support_gap_m": -0.0002,
+        "settle_drift_m": 0.0,
+        "placed": true,
+        "success": true,
+        "duration_s": 13.75,
+        "program_result": null
+      },
+      "commands": [
+        {
+          "api": "sample_grasp_pose",
+          "t": 0.44,
+          "line": 3,
+          "label": "brown bread"
+        },
+        {
+          "api": "open_gripper",
+          "t": 0.44,
+          "line": 4
+        },
+        {
+          "api": "goto_pose",
+          "t": 0.92,
+          "line": 5,
+          "target": [
+            0.411429,
+            -0.130036,
+            0.145781
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.06,
+          "measured_endpoint_error_m": 0.00198
+        },
+        {
+          "api": "close_gripper",
+          "t": 4.19,
+          "line": 6
+        },
+        {
+          "api": "get_object_pose",
+          "t": 4.67,
+          "line": 8,
+          "label": "brown bread",
+          "center_xyz": [
+            0.4114083,
+            -0.1300487,
+            0.1455978
+          ],
+          "quaternion_wxyz": [
+            0.9986703,
+            3.51e-05,
+            4.92e-05,
+            -0.0515516
+          ],
+          "extent_xyz": [
+            0.052,
+            0.036,
+            0.032
+          ]
+        },
+        {
+          "api": "get_object_pose",
+          "t": 4.67,
+          "line": 12,
+          "label": "inside floor of the orange bowl",
+          "center_xyz": [
+            0.4971049,
+            0.1070082,
+            0.136
+          ],
+          "quaternion_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "extent_xyz": [
+            0.1494,
+            0.1152,
+            0.0
+          ]
+        },
+        {
+          "api": "get_object_pose",
+          "t": 4.67,
+          "line": 13,
+          "label": "orange bowl",
+          "center_xyz": [
+            0.4971049,
+            0.1070082,
+            0.145
+          ],
+          "quaternion_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "extent_xyz": [
+            0.166,
+            0.128,
+            0.03
+          ]
+        },
+        {
+          "api": "goto_pose",
+          "t": 4.67,
+          "line": 17,
+          "target": [
+            0.411429,
+            -0.130036,
+            0.257181
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00195
+        },
+        {
+          "api": "get_object_pose",
+          "t": 6.06,
+          "line": 18,
+          "label": "brown bread",
+          "center_xyz": [
+            0.412068,
+            -0.1300308,
+            0.2523584
+          ],
+          "quaternion_wxyz": [
+            0.9999414,
+            0.0002609,
+            0.0005809,
+            -0.0108074
+          ],
+          "extent_xyz": [
+            0.052,
+            0.036,
+            0.032
+          ]
+        },
+        {
+          "api": "goto_pose",
+          "t": 6.06,
+          "line": 21,
+          "target": [
+            0.497105,
+            0.107008,
+            0.257181
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00192
+        },
+        {
+          "api": "goto_pose",
+          "t": 8.14,
+          "line": 22,
+          "target": [
+            0.497105,
+            0.107008,
+            0.156184
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00195
+        },
+        {
+          "api": "open_gripper",
+          "t": 9.47,
+          "line": 23
+        },
+        {
+          "api": "goto_pose",
+          "t": 9.95,
+          "line": 25,
+          "target": [
+            0.497105,
+            0.107008,
+            0.257181
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00187
+        },
+        {
+          "api": "goto_pose",
+          "t": 11.26,
+          "line": 27,
+          "target": [
+            0.424605,
+            0.016208,
+            0.320684
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00198
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "result": {
+        "policy_error": null,
+        "completed": true,
+        "grasp_contact": true,
+        "final_hand_contact": false,
+        "lift_m": 0.1083,
+        "released": true,
+        "inside": true,
+        "support_contact": true,
+        "final_xy_error_m": 0.0022,
+        "support_gap_m": -0.0002,
+        "settle_drift_m": 0.0,
+        "placed": true,
+        "success": true,
+        "duration_s": 13.84,
+        "program_result": null
+      },
+      "commands": [
+        {
+          "api": "sample_grasp_pose",
+          "t": 0.44,
+          "line": 3,
+          "label": "brown bread"
+        },
+        {
+          "api": "open_gripper",
+          "t": 0.44,
+          "line": 4
+        },
+        {
+          "api": "goto_pose",
+          "t": 0.92,
+          "line": 5,
+          "target": [
+            0.407502,
+            -0.129684,
+            0.145781
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.06,
+          "measured_endpoint_error_m": 0.00198
+        },
+        {
+          "api": "close_gripper",
+          "t": 4.19,
+          "line": 6
+        },
+        {
+          "api": "get_object_pose",
+          "t": 4.67,
+          "line": 8,
+          "label": "brown bread",
+          "center_xyz": [
+            0.4074811,
+            -0.1296973,
+            0.1455984
+          ],
+          "quaternion_wxyz": [
+            0.998524,
+            3.5e-05,
+            5.16e-05,
+            -0.0543114
+          ],
+          "extent_xyz": [
+            0.052,
+            0.036,
+            0.032
+          ]
+        },
+        {
+          "api": "get_object_pose",
+          "t": 4.67,
+          "line": 12,
+          "label": "inside floor of the orange bowl",
+          "center_xyz": [
+            0.4913464,
+            0.1235642,
+            0.136
+          ],
+          "quaternion_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "extent_xyz": [
+            0.1494,
+            0.1152,
+            0.0
+          ]
+        },
+        {
+          "api": "get_object_pose",
+          "t": 4.67,
+          "line": 13,
+          "label": "orange bowl",
+          "center_xyz": [
+            0.4913464,
+            0.1235642,
+            0.145
+          ],
+          "quaternion_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "extent_xyz": [
+            0.166,
+            0.128,
+            0.03
+          ]
+        },
+        {
+          "api": "goto_pose",
+          "t": 4.67,
+          "line": 17,
+          "target": [
+            0.407502,
+            -0.129684,
+            0.257181
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00195
+        },
+        {
+          "api": "get_object_pose",
+          "t": 6.06,
+          "line": 18,
+          "label": "brown bread",
+          "center_xyz": [
+            0.4081516,
+            -0.1296784,
+            0.2523501
+          ],
+          "quaternion_wxyz": [
+            0.9999359,
+            0.0002609,
+            0.0005858,
+            -0.0113027
+          ],
+          "extent_xyz": [
+            0.052,
+            0.036,
+            0.032
+          ]
+        },
+        {
+          "api": "goto_pose",
+          "t": 6.06,
+          "line": 21,
+          "target": [
+            0.491346,
+            0.123564,
+            0.257181
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.0019
+        },
+        {
+          "api": "goto_pose",
+          "t": 8.23,
+          "line": 22,
+          "target": [
+            0.491346,
+            0.123564,
+            0.156183
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00197
+        },
+        {
+          "api": "open_gripper",
+          "t": 9.56,
+          "line": 23
+        },
+        {
+          "api": "goto_pose",
+          "t": 10.04,
+          "line": 25,
+          "target": [
+            0.491346,
+            0.123564,
+            0.257181
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00187
+        },
+        {
+          "api": "goto_pose",
+          "t": 11.35,
+          "line": 27,
+          "target": [
+            0.418846,
+            0.032764,
+            0.320683
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00198
+        }
+      ]
+    }
+  ],
+  "disabled_close": {
+    "policy_error": "The object did not lift with the gripper",
+    "completed": false,
+    "grasp_contact": false,
+    "final_hand_contact": false,
+    "lift_m": 0.0,
+    "released": false,
+    "inside": false,
+    "support_contact": false,
+    "final_xy_error_m": 0.2521,
+    "support_gap_m": -0.0062,
+    "settle_drift_m": 0.0,
+    "placed": false,
+    "success": false,
+    "duration_s": 7.04,
+    "program_result": null
+  }
+}

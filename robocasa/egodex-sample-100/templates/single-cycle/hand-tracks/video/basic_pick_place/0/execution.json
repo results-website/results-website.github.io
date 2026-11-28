@@ -1,0 +1,500 @@
+{
+  "policy_sha256": "129a92bfbffb25983c669b831c79f34ca501b7ba953b24cedad0708b2287e5b6",
+  "trials": [
+    {
+      "seed": 11,
+      "result": {
+        "policy_error": null,
+        "completed": true,
+        "grasp_contact": true,
+        "final_hand_contact": false,
+        "lift_m": 0.0488,
+        "released": true,
+        "inside": true,
+        "support_contact": true,
+        "final_xy_error_m": 0.0012,
+        "support_gap_m": -0.0002,
+        "settle_drift_m": 0.0,
+        "placed": true,
+        "success": true,
+        "duration_s": 12.93,
+        "program_result": null
+      },
+      "commands": [
+        {
+          "api": "sample_grasp_pose",
+          "t": 0.44,
+          "line": 3,
+          "label": "black stapler"
+        },
+        {
+          "api": "open_gripper",
+          "t": 0.44,
+          "line": 4
+        },
+        {
+          "api": "goto_pose",
+          "t": 0.92,
+          "line": 5,
+          "target": [
+            0.411429,
+            -0.130036,
+            0.145781
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.06,
+          "measured_endpoint_error_m": 0.00198
+        },
+        {
+          "api": "close_gripper",
+          "t": 4.19,
+          "line": 6
+        },
+        {
+          "api": "get_object_pose",
+          "t": 4.67,
+          "line": 8,
+          "label": "black stapler",
+          "center_xyz": [
+            0.4114083,
+            -0.1300487,
+            0.1455978
+          ],
+          "quaternion_wxyz": [
+            0.9986703,
+            3.51e-05,
+            4.92e-05,
+            -0.0515516
+          ],
+          "extent_xyz": [
+            0.052,
+            0.036,
+            0.032
+          ]
+        },
+        {
+          "api": "get_object_pose",
+          "t": 4.67,
+          "line": 12,
+          "label": "inside floor of the box lid",
+          "center_xyz": [
+            0.4971049,
+            0.1070082,
+            0.136
+          ],
+          "quaternion_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "extent_xyz": [
+            0.1494,
+            0.1152,
+            0.0
+          ]
+        },
+        {
+          "api": "get_object_pose",
+          "t": 4.67,
+          "line": 13,
+          "label": "box lid",
+          "center_xyz": [
+            0.4971049,
+            0.1070082,
+            0.145
+          ],
+          "quaternion_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "extent_xyz": [
+            0.166,
+            0.128,
+            0.03
+          ]
+        },
+        {
+          "api": "goto_pose",
+          "t": 4.67,
+          "line": 17,
+          "target": [
+            0.411429,
+            -0.130036,
+            0.197381
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00193
+        },
+        {
+          "api": "get_object_pose",
+          "t": 5.68,
+          "line": 18,
+          "label": "black stapler",
+          "center_xyz": [
+            0.4114783,
+            -0.1300115,
+            0.1932442
+          ],
+          "quaternion_wxyz": [
+            0.9998672,
+            0.0001781,
+            0.0006798,
+            -0.0162804
+          ],
+          "extent_xyz": [
+            0.052,
+            0.036,
+            0.032
+          ]
+        },
+        {
+          "api": "goto_pose",
+          "t": 5.68,
+          "line": 21,
+          "target": [
+            0.497105,
+            0.107008,
+            0.197381
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00188
+        },
+        {
+          "api": "goto_pose",
+          "t": 7.79,
+          "line": 22,
+          "target": [
+            0.497105,
+            0.107008,
+            0.156184
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00196
+        },
+        {
+          "api": "open_gripper",
+          "t": 8.68,
+          "line": 23
+        },
+        {
+          "api": "goto_pose",
+          "t": 9.16,
+          "line": 25,
+          "target": [
+            0.497105,
+            0.107008,
+            0.197381
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00195
+        },
+        {
+          "api": "goto_pose",
+          "t": 10.05,
+          "line": 27,
+          "target": [
+            0.395605,
+            -0.079292,
+            0.197381
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00188
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "result": {
+        "policy_error": null,
+        "completed": true,
+        "grasp_contact": true,
+        "final_hand_contact": false,
+        "lift_m": 0.0488,
+        "released": true,
+        "inside": true,
+        "support_contact": true,
+        "final_xy_error_m": 0.0013,
+        "support_gap_m": -0.0002,
+        "settle_drift_m": 0.0,
+        "placed": true,
+        "success": true,
+        "duration_s": 12.99,
+        "program_result": null
+      },
+      "commands": [
+        {
+          "api": "sample_grasp_pose",
+          "t": 0.44,
+          "line": 3,
+          "label": "black stapler"
+        },
+        {
+          "api": "open_gripper",
+          "t": 0.44,
+          "line": 4
+        },
+        {
+          "api": "goto_pose",
+          "t": 0.92,
+          "line": 5,
+          "target": [
+            0.407502,
+            -0.129684,
+            0.145781
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.06,
+          "measured_endpoint_error_m": 0.00198
+        },
+        {
+          "api": "close_gripper",
+          "t": 4.19,
+          "line": 6
+        },
+        {
+          "api": "get_object_pose",
+          "t": 4.67,
+          "line": 8,
+          "label": "black stapler",
+          "center_xyz": [
+            0.4074811,
+            -0.1296973,
+            0.1455984
+          ],
+          "quaternion_wxyz": [
+            0.998524,
+            3.5e-05,
+            5.16e-05,
+            -0.0543114
+          ],
+          "extent_xyz": [
+            0.052,
+            0.036,
+            0.032
+          ]
+        },
+        {
+          "api": "get_object_pose",
+          "t": 4.67,
+          "line": 12,
+          "label": "inside floor of the box lid",
+          "center_xyz": [
+            0.4913464,
+            0.1235642,
+            0.136
+          ],
+          "quaternion_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "extent_xyz": [
+            0.1494,
+            0.1152,
+            0.0
+          ]
+        },
+        {
+          "api": "get_object_pose",
+          "t": 4.67,
+          "line": 13,
+          "label": "box lid",
+          "center_xyz": [
+            0.4913464,
+            0.1235642,
+            0.145
+          ],
+          "quaternion_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "extent_xyz": [
+            0.166,
+            0.128,
+            0.03
+          ]
+        },
+        {
+          "api": "goto_pose",
+          "t": 4.67,
+          "line": 17,
+          "target": [
+            0.407502,
+            -0.129684,
+            0.197381
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00193
+        },
+        {
+          "api": "get_object_pose",
+          "t": 5.68,
+          "line": 18,
+          "label": "black stapler",
+          "center_xyz": [
+            0.4075555,
+            -0.1296568,
+            0.1932382
+          ],
+          "quaternion_wxyz": [
+            0.9998546,
+            0.0001833,
+            0.0006846,
+            -0.017037
+          ],
+          "extent_xyz": [
+            0.052,
+            0.036,
+            0.032
+          ]
+        },
+        {
+          "api": "goto_pose",
+          "t": 5.68,
+          "line": 21,
+          "target": [
+            0.491346,
+            0.123564,
+            0.197381
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00191
+        },
+        {
+          "api": "goto_pose",
+          "t": 7.85,
+          "line": 22,
+          "target": [
+            0.491346,
+            0.123564,
+            0.156183
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00198
+        },
+        {
+          "api": "open_gripper",
+          "t": 8.74,
+          "line": 23
+        },
+        {
+          "api": "goto_pose",
+          "t": 9.22,
+          "line": 25,
+          "target": [
+            0.491346,
+            0.123564,
+            0.197381
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00196
+        },
+        {
+          "api": "goto_pose",
+          "t": 10.11,
+          "line": 27,
+          "target": [
+            0.389846,
+            -0.062736,
+            0.197381
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00187
+        }
+      ]
+    }
+  ],
+  "disabled_close": {
+    "policy_error": "The object did not lift with the gripper",
+    "completed": false,
+    "grasp_contact": false,
+    "final_hand_contact": false,
+    "lift_m": 0.0,
+    "released": false,
+    "inside": false,
+    "support_contact": false,
+    "final_xy_error_m": 0.2521,
+    "support_gap_m": -0.0062,
+    "settle_drift_m": 0.0,
+    "placed": false,
+    "success": false,
+    "duration_s": 6.66,
+    "program_result": null
+  }
+}

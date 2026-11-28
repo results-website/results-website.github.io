@@ -1,0 +1,120 @@
+{
+  "caption": "Pick up a brown bread from a blue bowl and place it in the orange bowl.",
+  "item": "brown bread",
+  "target": {
+    "relation": "in",
+    "name": "orange bowl"
+  },
+  "episodes": [
+    {
+      "first_near": 0,
+      "last_near": 18,
+      "close_frame": null,
+      "open_frame": 18,
+      "sharp_close": false,
+      "sharp_open": true,
+      "fall_cm": 0.0,
+      "rise_cm": 5.39,
+      "hand": "right",
+      "middle": {
+        "hand_delta_m": [
+          0.0292,
+          0.0109,
+          0.093
+        ],
+        "object_delta_m": [
+          0.0176,
+          -0.0155,
+          0.0071
+        ],
+        "interior_pose": {
+          "frame": 18,
+          "offset_m": [
+            0.0352,
+            0.0204,
+            0.1072
+          ],
+          "rotation_deg": [
+            -23.34,
+            -24.5,
+            -1.52
+          ]
+        },
+        "orientation_known": true,
+        "release_rotation_deg": [
+          -23.34,
+          -24.5,
+          -1.52
+        ],
+        "peak_turn_deg": 33.9,
+        "lift_m": 0.1072,
+        "joint_rise_m": 0.0081,
+        "lower_from_peak_m": 0.0142,
+        "post_release_delta_m": [
+          0.0572,
+          0.0994,
+          0.0462
+        ]
+      }
+    },
+    {
+      "first_near": 22,
+      "last_near": 60,
+      "close_frame": 22,
+      "open_frame": null,
+      "sharp_close": true,
+      "sharp_open": false,
+      "fall_cm": 5.22,
+      "rise_cm": 0.0,
+      "hand": "right",
+      "middle": {
+        "hand_delta_m": [
+          0.0187,
+          0.0235,
+          -0.0168
+        ],
+        "object_delta_m": [
+          -0.0658,
+          -0.0193,
+          0.0059
+        ],
+        "interior_pose": {
+          "frame": 40,
+          "offset_m": [
+            0.0405,
+            0.0311,
+            -0.0151
+          ],
+          "rotation_deg": [
+            -19.72,
+            18.68,
+            -4.22
+          ]
+        },
+        "orientation_known": true,
+        "release_rotation_deg": [
+          -14.39,
+          -0.49,
+          2.49
+        ],
+        "peak_turn_deg": 27.5,
+        "lift_m": 0.0006,
+        "joint_rise_m": 0.0,
+        "lower_from_peak_m": 0.0174,
+        "post_release_delta_m": null
+      }
+    }
+  ],
+  "status": "partial",
+  "pattern": "incomplete",
+  "reason": "Acquisition and separation were not both observed on an uninterrupted track.",
+  "id": "basic_pick_place/4",
+  "group": "plotted clips",
+  "fps": 30.0,
+  "frames": 158,
+  "tracked_hands": [
+    "left",
+    "right"
+  ],
+  "query_source": "caption and object inventory"
+}

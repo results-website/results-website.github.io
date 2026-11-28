@@ -1,0 +1,123 @@
+{
+  "caption": "Pick up the pink duck from the table with the left hand and place it onto the blue plate.",
+  "item": "pink duck",
+  "target": {
+    "relation": "on",
+    "name": "blue plate"
+  },
+  "episodes": [
+    {
+      "first_near": 28,
+      "last_near": 98,
+      "close_frame": 28,
+      "open_frame": 98,
+      "sharp_close": true,
+      "sharp_open": true,
+      "fall_cm": 6.66,
+      "rise_cm": 19.98,
+      "hand": "left",
+      "middle": {
+        "hand_delta_m": [
+          0.1233,
+          -0.0841,
+          -0.0214
+        ],
+        "object_delta_m": [
+          0.1895,
+          -0.1335,
+          0.0171
+        ],
+        "interior_pose": {
+          "frame": 98,
+          "offset_m": [
+            0.124,
+            -0.0847,
+            -0.02
+          ],
+          "rotation_deg": [
+            -2.31,
+            -5.59,
+            5.91
+          ]
+        },
+        "orientation_known": true,
+        "release_rotation_deg": [
+          -2.31,
+          -5.59,
+          5.91
+        ],
+        "peak_turn_deg": 8.8,
+        "lift_m": 0.0441,
+        "joint_rise_m": 0.0441,
+        "lower_from_peak_m": 0.0655,
+        "post_release_delta_m": [
+          -0.0021,
+          0.021,
+          0.057
+        ]
+      }
+    }
+  ],
+  "status": "compiled",
+  "pattern": "one cycle",
+  "mode": "placement",
+  "hand": "left",
+  "close_frame": 28,
+  "open_frame": 98,
+  "motion": {
+    "hand_delta_m": [
+      0.1233,
+      -0.0841,
+      -0.0214
+    ],
+    "object_delta_m": [
+      0.1895,
+      -0.1335,
+      0.0171
+    ],
+    "interior_pose": {
+      "frame": 98,
+      "offset_m": [
+        0.124,
+        -0.0847,
+        -0.02
+      ],
+      "rotation_deg": [
+        -2.31,
+        -5.59,
+        5.91
+      ]
+    },
+    "orientation_known": true,
+    "release_rotation_deg": [
+      -2.31,
+      -5.59,
+      5.91
+    ],
+    "peak_turn_deg": 8.8,
+    "lift_m": 0.0441,
+    "joint_rise_m": 0.0441,
+    "lower_from_peak_m": 0.0655,
+    "post_release_delta_m": [
+      -0.0021,
+      0.021,
+      0.057
+    ]
+  },
+  "phases": [
+    "reach with open gripper",
+    "close gripper",
+    "act while held",
+    "open gripper",
+    "withdraw"
+  ],
+  "id": "basic_pick_place/7",
+  "group": "plotted clips",
+  "fps": 30.0,
+  "frames": 113,
+  "tracked_hands": [
+    "left",
+    "right"
+  ],
+  "query_source": "caption and object inventory"
+}

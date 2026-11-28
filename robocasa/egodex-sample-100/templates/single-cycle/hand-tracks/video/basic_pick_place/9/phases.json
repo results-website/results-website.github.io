@@ -1,0 +1,73 @@
+{
+  "caption": "Pick up a blue lego brick from the table and place it on a lid.",
+  "item": "blue lego brick",
+  "target": {
+    "relation": "on",
+    "name": "lid"
+  },
+  "episodes": [
+    {
+      "first_near": 45,
+      "last_near": 48,
+      "close_frame": 45,
+      "open_frame": null,
+      "sharp_close": true,
+      "sharp_open": false,
+      "fall_cm": 45.01,
+      "rise_cm": 0.0,
+      "hand": "right",
+      "middle": {
+        "hand_delta_m": [
+          -0.0103,
+          -0.0069,
+          -0.0097
+        ],
+        "object_delta_m": [
+          -0.0001,
+          -0.0028,
+          -0.0018
+        ],
+        "interior_pose": {
+          "frame": 48,
+          "offset_m": [
+            -0.0166,
+            -0.012,
+            -0.0189
+          ],
+          "rotation_deg": [
+            -3.29,
+            8.83,
+            -1.55
+          ]
+        },
+        "orientation_known": true,
+        "release_rotation_deg": [
+          -3.29,
+          8.83,
+          -1.55
+        ],
+        "peak_turn_deg": 9.6,
+        "lift_m": 0.0099,
+        "joint_rise_m": 0.0099,
+        "lower_from_peak_m": 0.0196,
+        "post_release_delta_m": null
+      },
+      "open_range": [
+        48,
+        55
+      ]
+    }
+  ],
+  "status": "partial",
+  "pattern": "cycle compatible across a gap",
+  "reason": "The hand was separated, near, then separated again. A tracking gap bounds the possible event time. Additional motion during the gap is unknown.",
+  "id": "basic_pick_place/9",
+  "group": "plotted clips",
+  "fps": 30.0,
+  "frames": 63,
+  "tracked_hands": [
+    "left",
+    "right"
+  ],
+  "query_source": "caption and object inventory"
+}

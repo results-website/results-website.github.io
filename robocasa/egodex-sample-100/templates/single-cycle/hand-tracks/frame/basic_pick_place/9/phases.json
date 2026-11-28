@@ -1,0 +1,123 @@
+{
+  "caption": "Pick up a blue lego brick from the table and place it on a lid.",
+  "item": "blue lego brick",
+  "target": {
+    "relation": "on",
+    "name": "lid"
+  },
+  "episodes": [
+    {
+      "first_near": 45,
+      "last_near": 54,
+      "close_frame": 45,
+      "open_frame": 54,
+      "sharp_close": true,
+      "sharp_open": true,
+      "fall_cm": 43.83,
+      "rise_cm": 48.44,
+      "hand": "right",
+      "middle": {
+        "hand_delta_m": [
+          -0.0312,
+          -0.0415,
+          -0.0334
+        ],
+        "object_delta_m": [
+          -0.0028,
+          0.0035,
+          -0.0093
+        ],
+        "interior_pose": {
+          "frame": 54,
+          "offset_m": [
+            -0.0328,
+            -0.0564,
+            -0.0246
+          ],
+          "rotation_deg": [
+            7.05,
+            3.08,
+            -6.36
+          ]
+        },
+        "orientation_known": true,
+        "release_rotation_deg": [
+          7.05,
+          3.08,
+          -6.36
+        ],
+        "peak_turn_deg": 12.0,
+        "lift_m": 0.0099,
+        "joint_rise_m": 0.0099,
+        "lower_from_peak_m": 0.0433,
+        "post_release_delta_m": [
+          0.0109,
+          -0.1876,
+          -0.0109
+        ]
+      }
+    }
+  ],
+  "status": "compiled",
+  "pattern": "one cycle",
+  "mode": "placement",
+  "hand": "right",
+  "close_frame": 45,
+  "open_frame": 54,
+  "motion": {
+    "hand_delta_m": [
+      -0.0312,
+      -0.0415,
+      -0.0334
+    ],
+    "object_delta_m": [
+      -0.0028,
+      0.0035,
+      -0.0093
+    ],
+    "interior_pose": {
+      "frame": 54,
+      "offset_m": [
+        -0.0328,
+        -0.0564,
+        -0.0246
+      ],
+      "rotation_deg": [
+        7.05,
+        3.08,
+        -6.36
+      ]
+    },
+    "orientation_known": true,
+    "release_rotation_deg": [
+      7.05,
+      3.08,
+      -6.36
+    ],
+    "peak_turn_deg": 12.0,
+    "lift_m": 0.0099,
+    "joint_rise_m": 0.0099,
+    "lower_from_peak_m": 0.0433,
+    "post_release_delta_m": [
+      0.0109,
+      -0.1876,
+      -0.0109
+    ]
+  },
+  "phases": [
+    "reach with open gripper",
+    "close gripper",
+    "act while held",
+    "open gripper",
+    "withdraw"
+  ],
+  "id": "basic_pick_place/9",
+  "group": "plotted clips",
+  "fps": 30.0,
+  "frames": 63,
+  "tracked_hands": [
+    "left",
+    "right"
+  ],
+  "query_source": "caption and object inventory"
+}

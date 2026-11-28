@@ -1,0 +1,120 @@
+{
+  "caption": "Pick a food item from the food basket and place it onto the plate next to it.",
+  "item": "hamburger",
+  "target": {
+    "relation": "on",
+    "name": "plate"
+  },
+  "episodes": [
+    {
+      "first_near": 23,
+      "last_near": 26,
+      "close_frame": 23,
+      "open_frame": null,
+      "sharp_close": true,
+      "sharp_open": false,
+      "fall_cm": 18.53,
+      "rise_cm": 0.0,
+      "hand": "right",
+      "middle": {
+        "hand_delta_m": [
+          0.0031,
+          0.0123,
+          -0.0029
+        ],
+        "object_delta_m": [
+          -0.0132,
+          -0.0041,
+          0.0001
+        ],
+        "interior_pose": {
+          "frame": 26,
+          "offset_m": [
+            0.0066,
+            0.0198,
+            -0.0106
+          ],
+          "rotation_deg": [
+            -22.62,
+            3.0,
+            0.56
+          ]
+        },
+        "orientation_known": true,
+        "release_rotation_deg": [
+          -22.62,
+          3.0,
+          0.56
+        ],
+        "peak_turn_deg": 22.8,
+        "lift_m": 0.0014,
+        "joint_rise_m": 0.0,
+        "lower_from_peak_m": 0.0044,
+        "post_release_delta_m": null
+      }
+    },
+    {
+      "first_near": 45,
+      "last_near": 79,
+      "close_frame": null,
+      "open_frame": 79,
+      "sharp_close": false,
+      "sharp_open": true,
+      "fall_cm": 0.0,
+      "rise_cm": 11.44,
+      "hand": "right",
+      "middle": {
+        "hand_delta_m": [
+          -0.0413,
+          -0.2964,
+          -0.1017
+        ],
+        "object_delta_m": [
+          -0.0006,
+          -0.3433,
+          -0.1159
+        ],
+        "interior_pose": {
+          "frame": 65,
+          "offset_m": [
+            -0.0415,
+            -0.2723,
+            -0.0788
+          ],
+          "rotation_deg": [
+            67.58,
+            -3.7,
+            -22.84
+          ]
+        },
+        "orientation_known": true,
+        "release_rotation_deg": [
+          22.54,
+          7.09,
+          -25.34
+        ],
+        "peak_turn_deg": 71.4,
+        "lift_m": 0.0124,
+        "joint_rise_m": 0.0124,
+        "lower_from_peak_m": 0.1141,
+        "post_release_delta_m": [
+          -0.0051,
+          -0.092,
+          -0.0417
+        ]
+      }
+    }
+  ],
+  "status": "partial",
+  "pattern": "incomplete",
+  "reason": "Acquisition and separation were not both observed on an uninterrupted track.",
+  "id": "pick_place_food/3",
+  "group": "plotted clips",
+  "fps": 30.0,
+  "frames": 93,
+  "tracked_hands": [
+    "left",
+    "right"
+  ],
+  "query_source": "supplied segmentation query"
+}
