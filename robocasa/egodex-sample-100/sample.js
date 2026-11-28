@@ -77,22 +77,49 @@ function selectClip(r, replace=false) {
   video.poster=base+'poster.jpg';media(video,base+'human.mp4');overlay();
   get(base+'poses.json').then(p=>{if(revision===ticket){poses=p;overlay();}}).catch(e=>{if(revision===ticket)fail(e)});
   el('downloads').replaceChildren(link('Original 3D poses (.hdf5.gz)',base+'original.hdf5.gz'),link('2D hand tracks',base+'poses.json'),link('Clip measurements',base+'clip.json'));
-  el('run').hidden=!r.robot;el('code-detail').open=false;el('code').textContent='';
-  if(!r.robot){media(robot,null);el('robot-note').textContent=r.reason;return;}
-  const lead=r.compiler==='routed'?'Hand-assigned policy':'Single-arm baseline';
-  el('robot-note').textContent=lead+' · '+(r.robot.passed?'Passed':'Failed')+' the simulated task check.'+(r.compiler==='baseline'?' The baseline executes the extracted motion with one Franka.':'');
-  media(robot,base+'robot/'+el('camera').value+'.mp4');
-  const files=base+'robot/';
-  el('robot-links').replaceChildren(link('Python',files+r.robot.source),link('Action representation',files+r.robot.representation),link('API trace',files+'trace.json'),link('Executed joint states',files+'robot-states.npz'));
-  get(files+r.robot.source,'text').then(s=>{if(revision===ticket)el('code').textContent=s}).catch(e=>{if(revision===ticket)fail(e)});
+  el('version-box').hidden=!r.legacy;el('version').value='observed';showProgram();
 }
+let programRevision=0;
+function currentRun(){return el('version').value==='legacy'?active?.legacy:active?.robot;}
+function showProgram(){
+  const r=active,run=currentRun(),seq=++programRevision;
+  el('run').hidden=!run;el('code-detail').open=false;el('code').textContent='';el('fit').replaceChildren();
+  if(!run){media(robot,null);el('robot-note').textContent=r.reason;return;}
+  const files=folder(r)+run.directory+'/';
+  if(el('version').value==='legacy'){
+    const name=run.kind==='routed'?'Earlier hand-assigned policy':'Earlier single-arm baseline';
+    el('robot-note').textContent=name+' · '+(run.passed?'Passed':'Failed')+' the object-effect check in its task fixture.';
+  } else {
+    el('robot-note').textContent='Compiled from 3D hand motion with the task name and caption hidden. The execution measures how closely each Franka follows the demonstrated motion.';
+    const box=el('fit'),details=r.motion_detail;
+    if(details){
+      const bits=[];
+      if(details.cycles)bits.push(details.cycles+' repeated stroke cycles');
+      if(details.grip_transitions)bits.push(details.grip_transitions+' inferred finger opening/closing transitions');
+      if(details.relative.length)bits.push('moving origin for the '+details.relative.join(' and ')+' hand');
+      if(details.partial)bits.push('only reliably moving hands included');
+      if(bits.length)box.append(node('p',bits.join(' · ')+'.'));
+    }
+    for(const [side,m] of Object.entries(run.arms)){
+      box.append(node('p',side[0].toUpperCase()+side.slice(1)+' gripper · '+m.position_rmse_cm+' cm RMS position error against the hand track ('+m.generated_path_rmse_cm+' cm for the commanded path, '+m.hold_still_rmse_cm+' cm if the gripper stayed at its starting position). Scored '+Math.round(m.coverage*100)+'% of source frames.'));
+    }
+    if(Object.keys(run.arms).length===2)box.append(node('p','Contact between the two robots in '+run.interarm_contact_frames+' of '+run.frames+' simulated frames.'));
+    for(const [side,m] of Object.entries(run.proxy))box.append(node('p',side+' pinch-site proxy · '+m.two_pad_frames+' frames of two-finger contact, '+m.peak_rise_cm+' cm maximum rise.'));
+    box.append(node('small','The scene uses a generic work surface. A pinch followed by a lift can add a test block at that site. The demonstrated object and task outcome are unverified.'));
+  }
+  media(robot,files+el('camera').value+'.mp4');
+  el('robot-links').replaceChildren(link('Python',files+run.source),link('Action representation',files+run.representation),link('Execution trace',files+'trace.json'),link('Executed joint states and goals',files+'robot-states.npz'));
+  get(files+run.source,'text').then(s=>{if(seq===programRevision)el('code').textContent=s}).catch(e=>{if(seq===programRevision)fail(e)});
+}
+el('version').onchange=showProgram;
+
 function refresh(want,replace=true) {
   const q=el('query').value.trim().toLowerCase().replaceAll('_',' ');
   const hand=el('hand').value, program=el('program').value;
   const counts={both:0,left:0,right:0,unresolved:0};
   visible=rows.filter(r=>{
     const h=state(r);counts[h]++;
-    return (!hand||hand===h) && (!program||Boolean(r.robot)===(program==='executed')) && (!q || (r.id.replaceAll('_',' ')+' '+r.caption).toLowerCase().includes(q));
+    return (!hand||hand===h) && (!program||(program==='previous'?Boolean(r.legacy):Boolean(r.robot)===(program==='executed'))) && (!q || (r.id.replaceAll('_',' ')+' '+r.caption).toLowerCase().includes(q));
   });
   el('totals').textContent='At '+Math.round(Number(el('threshold').value)*100)+'% activity: '+counts.both+' two hands · '+counts.left+' left only · '+counts.right+' right only · '+counts.unresolved+' unresolved';
   el('matches').textContent=visible.length+' of '+rows.length;
@@ -115,7 +142,7 @@ function fromUrl() {
   const u=new URL(location.href);
   el('query').value=u.searchParams.get('q') || '';
   const h=u.searchParams.get('hand');el('hand').value=h&&Object.hasOwn(labels,h)?h:'';
-  const prog=u.searchParams.get('program');el('program').value=['executed','none'].includes(prog)?prog:'';
+  const prog=u.searchParams.get('program');el('program').value=['executed','none','previous'].includes(prog)?prog:'';
   const cutoff=u.searchParams.get('cutoff');el('threshold').value=Array.from(el('threshold').options).some(o=>o.value===cutoff)?cutoff:'.15';
   refresh(decodeURIComponent(u.hash.slice(1)));
 }
@@ -124,9 +151,9 @@ el('next').onclick=()=>selectClip(visible[visible.indexOf(active)+1]);
 el('query').oninput=el('hand').onchange=el('program').onchange=el('threshold').onchange=()=>refresh(active?.id);
 el('pose-toggle').onchange=overlay;
 el('browse-link').onclick=e=>{e.preventDefault();el('browse').scrollIntoView();};
-el('camera').onchange=()=>{if(!active?.robot)return;const t=robot.currentTime,wasPlaying=!robot.paused,seq=revision;
-  robot.addEventListener('loadedmetadata',()=>{if(revision===seq){robot.currentTime=t;if(wasPlaying)robot.play().catch(fail)}},{once:true});
-  media(robot,folder(active)+'robot/'+el('camera').value+'.mp4');
+el('camera').onchange=()=>{if(!currentRun())return;const t=robot.currentTime,wasPlaying=!robot.paused,seq=programRevision;
+  robot.addEventListener('loadedmetadata',()=>{if(programRevision===seq){robot.currentTime=t;if(wasPlaying)robot.play().catch(fail)}},{once:true});
+  media(robot,folder(active)+currentRun().directory+'/'+el('camera').value+'.mp4');
 };
 for (const ev of ['loadeddata','seeked','timeupdate'])video.addEventListener(ev,overlay);
 function animate(){if(!video.paused)overlay();requestAnimationFrame(animate);}
@@ -134,5 +161,7 @@ Promise.all([get('index.json'),get('sample.json')]).then(([index,sample])=>{
   rows=index.clips;draw=sample;
   el('scope').textContent='A uniform random sample of '+rows.length+' of the '+draw.population.toLocaleString('en-US')+' EgoDex recordings. The draw spans '+index.tasks+' task types across all seven release archives.';
   el('method').textContent='Each recording had equal probability. Seed '+sample.seed+' selected the clips without replacement before measuring motion or running the compiler. Results use the original draw order.';
+  const observed=rows.filter(r=>r.compiler==='observed').length, previous=rows.filter(r=>r.legacy).length;
+  el('experiment').textContent='The motion compiler produced '+observed+' programs for this draw. Earlier task-specific executions remain available on '+previous+' clips. Change the program selector on those clips to compare the two.';
   fromUrl();window.addEventListener('popstate',fromUrl);window.addEventListener('hashchange',fromUrl);requestAnimationFrame(animate);
 }).catch(fail);

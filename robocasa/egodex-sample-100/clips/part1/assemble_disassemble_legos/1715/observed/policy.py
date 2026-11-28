@@ -1,0 +1,42 @@
+from motion_plan import ArmPlan, run_together
+
+def perform():
+
+    left = ArmPlan(goto_pose_arm0, open_gripper_arm0, close_gripper_arm0, relative_to=None)
+    left.begin(0, [0.30602, 0.12585, 0.25996], xyzw=[1.0, 0.0, 0.0, 0.0])
+    left.translate([0.00501, -0.00518, 0.00912], turn_deg=[2.21678, -3.71066, 0.19152], frames=7)
+    left.lift(meters=0.06299, drift_xy=[0.03587, -0.04813], turn_deg=[1.29027, -14.54126, 0.86696], frames=6)
+    left.translate([0.07866, -0.12327, -0.00208], turn_deg=[13.10108, -5.50085, 4.89649], frames=8)
+    left.close_at(frame=29)
+    left.translate([0.03038, -0.06152, -0.04003], turn_deg=[-1.21489, 0.52507, 0.14227], frames=8)
+    left.lift(meters=0.03492, drift_xy=[0.0, 0.01709], turn_deg=[-10.25288, -5.63378, -1.0145], frames=4)
+    left.translate([0.03363, 0.07241, 0.0546], turn_deg=[-12.11282, -1.82121, 10.60125], frames=4)
+    left.translate([0.08856, 0.15, -0.076], turn_deg=[23.13839, 14.60033, 24.87447], frames=6)
+    left.lower(meters=0.05281, drift_xy=[0.01172, 0.04542], turn_deg=[5.10905, 11.41856, 2.70516], frames=5)
+    left.translate([-0.01541, -0.02161, 0.01015], turn_deg=[2.94148, -1.16997, -3.33025], frames=8)
+    left.open_at(frame=60)
+    left.translate([-0.09493, -0.1394, 0.04421], turn_deg=[-26.11894, 4.69522, -20.64338], frames=7)
+    left.translate([-0.04229, -0.04569, -0.00301], turn_deg=[-10.46371, 13.19239, -10.45908], frames=6)
+    left.translate([0.00291, 0.03417, 0.01554], turn_deg=[-0.44087, -0.25271, 5.92069], frames=6)
+    left.translate([0.04471, 0.12905, -0.00592], turn_deg=[6.41199, -5.73954, 19.14932], frames=7)
+    left.translate([0.012, 0.05477, -0.0408], turn_deg=[4.53631, 1.01575, 3.16211], frames=6)
+    left.translate([-0.0176, -0.01115, -0.01975], turn_deg=[8.07991, -4.717, -2.69312], frames=17)
+    left.translate([-0.11627, -0.02726, 0.02999], turn_deg=[-15.17577, -0.59225, -12.56538], frames=10)
+
+    right = ArmPlan(goto_pose_arm1, open_gripper_arm1, close_gripper_arm1, relative_to=None)
+    right.begin(0, [0.32408, -0.01279, 0.26704], xyzw=[1.0, 0.0, 0.0, 0.0])
+    right.open_at(frame=11)
+    right.translate([0.02297, -0.02003, 0.02837], turn_deg=[6.70137, 0.74851, -9.3908], frames=11)
+    right.translate([0.08356, -0.04416, -0.00219], turn_deg=[0.24838, 12.39757, -18.87586], frames=6)
+    right.translate([0.06082, -0.00451, -0.03884], turn_deg=[-7.647, 5.76017, 1.08748], frames=7)
+    right.hold(frames=35)
+    right.translate([-0.0433, 0.04507, 0.06408], turn_deg=[12.60489, -7.19734, 13.3601], frames=11)
+    right.lift(meters=0.03766, drift_xy=[-0.00099, 0.00648], turn_deg=[-14.52129, -15.95186, -9.79597], frames=9)
+    right.translate([0.10075, 0.11451, -0.08796], turn_deg=[-15.47168, 19.58628, 2.19868], frames=12)
+    right.lower(meters=0.03805, drift_xy=[0.02204, 0.01506], turn_deg=[-7.35799, 0.0893, -1.03905], frames=6)
+    right.translate([-0.02219, -0.02002, 0.00087], turn_deg=[-6.52623, -1.02156, 3.26825], frames=8)
+    right.translate([-0.14923, -0.05009, 0.02112], turn_deg=[13.9934, -5.18611, 11.15517], frames=10)
+
+    run_together({'left': left, 'right': right}, frame_count=116, step=advance_frame)
+
+perform()

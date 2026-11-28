@@ -1,0 +1,47 @@
+from motion_plan import ArmPlan, run_together
+
+def perform():
+
+    left = ArmPlan(goto_pose_arm0, open_gripper_arm0, close_gripper_arm0, relative_to=None)
+    # A pinch followed by a lift suggests a candidate grasp location.
+    left_site, _ = sample_grasp_pose('left pinch site')
+    left.begin(0, left_site + [0.06822, 0.12142, 0.01781], xyzw=[1.0, 0.0, 0.0, 0.0])
+    left.open_at(frame=7)
+    left.translate([-0.00576, -0.06936, -0.02708], turn_deg=[37.6174, 15.38873, -24.03853], frames=13)
+    left.turn(rotvec_deg=[-18.61155, 6.66973, 6.147], drift_m=[0.01132, -0.00219, 0.00828], frames=11)
+    left.turn(rotvec_deg=[24.31748, -3.50722, -1.51429], drift_m=[-0.00581, 0.01244, -0.01072], frames=6)
+    left.open_at(frame=36)
+    left.translate([-0.06672, -0.01718, -0.01244], turn_deg=[7.57707, 11.1183, -25.04507], frames=6)
+    left.translate([-0.01986, -0.0361, 0.00822], turn_deg=[-19.88426, 10.04163, -2.37609], frames=3)
+    left.close_at(frame=42)
+    left.translate([0.03253, 0.00214, 0.0254], turn_deg=[-28.46634, 7.97565, 32.40166], frames=7)
+    left.lift(meters=0.01667, drift_xy=[0.00029, 0.00297], turn_deg=[-1.66262, -0.70013, 3.24521], frames=15)
+    left.close_at(frame=68)
+    left.lift(meters=0.12742, drift_xy=[-0.00169, 0.05695], turn_deg=[13.09332, -35.20231, 21.50997], frames=9)
+    left.translate([0.00621, 0.046, 0.00845], turn_deg=[26.22997, -17.01171, 25.95537], frames=4)
+    left.lower(meters=0.06216, drift_xy=[0.01946, -0.00201], turn_deg=[33.64418, -0.95448, 8.31703], frames=4)
+    left.lower(meters=0.09265, drift_xy=[0.02335, -0.01236], turn_deg=[16.67297, 12.47001, -1.89233], frames=7)
+    left.lower(meters=0.01913, drift_xy=[-0.01255, 0.00042], turn_deg=[-4.40826, 24.77669, -6.76567], frames=9)
+    left.translate([0.01008, 0.05814, 0.04318], turn_deg=[-30.94308, -13.04141, 21.54939], frames=5)
+    left.translate([-0.00017, 0.06117, -0.02076], turn_deg=[-26.77896, 6.18864, 19.60621], frames=6)
+
+    right = ArmPlan(goto_pose_arm1, open_gripper_arm1, close_gripper_arm1, relative_to=None)
+    right.begin(0, [0.49357, -0.14203, 0.30659], xyzw=[1.0, 0.0, 0.0, 0.0])
+    right.close_at(frame=0)
+    right.translate([-0.01857, 0.08208, -0.0676], turn_deg=[-62.11227, 25.45244, 34.42051], frames=15)
+    right.translate([0.005, -0.00452, 0.00656], turn_deg=[-5.40725, -8.03914, -1.41796], frames=12)
+    right.translate([0.00562, -0.01635, 0.01759], turn_deg=[-29.26827, -5.26152, -5.75572], frames=5)
+    right.translate([0.01233, 0.05767, -0.01783], turn_deg=[14.66604, 23.32137, 10.88831], frames=10)
+    right.translate([-0.00051, 0.00401, 0.00736], turn_deg=[0.26045, 3.74931, 0.11224], frames=15)
+    right.lift(meters=0.04484, drift_xy=[0.02195, -0.00152], turn_deg=[3.01126, -21.3132, -9.45842], frames=5)
+    right.close_at(frame=65)
+    right.lift(meters=0.12001, drift_xy=[-0.04752, -0.00142], turn_deg=[30.14404, -28.41316, 5.85715], frames=8)
+    right.lower(meters=0.11605, drift_xy=[-0.01493, 0.0211], turn_deg=[-42.42787, 4.40817, 10.16527], frames=8)
+    right.lower(meters=0.03957, drift_xy=[-0.00415, -0.00017], turn_deg=[-19.9012, 6.36489, 0.46128], frames=6)
+    right.hold(frames=10)
+    right.lift(meters=0.07311, drift_xy=[0.00485, -0.02831], turn_deg=[33.12317, -13.44925, -5.73726], frames=5)
+    right.translate([0.03179, -0.08362, -0.06155], turn_deg=[-0.28423, 10.07954, -24.59258], frames=6)
+
+    run_together({'left': left, 'right': right}, frame_count=106, step=advance_frame)
+
+perform()
