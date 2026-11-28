@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare 20 EgoDex demonstrations with the CaP-X-style programs compiled from them and the Franka rollouts those programs produced.">
+<title>EgoDex program atlas · Research results</title><link rel="stylesheet" href="atlas.css"><script src="atlas.js" defer></script></head>
+<body><main>
+<nav class="crumb"><a href="../../">Research results</a><span>/</span><span>EgoDex</span></nav>
+<header><h1>From hand motion to robot programs</h1><p>Explore 20 EgoDex tasks. Watch the demonstration, inspect what the compiler recovered, and compare it with what a simulated Franka did when it ran the generated Python.</p></header>
+<div class="taskbar"><label for="task">Demonstration</label><select id="task"></select><div class="stepper"><button id="prev" aria-label="Previous task">←</button><span id="position"></span><button id="next" aria-label="Next task">→</button></div><a href="#browse" id="browseLink">Browse all tasks ↓</a></div>
+<section id="example" aria-live="off"><div class="intro"><div><p id="split" class="meta"></p><h2 id="heading">Loading demonstration…</h2><blockquote id="caption"></blockquote></div><span class="outcome" id="badge"></span></div>
+<div class="views">
+<article class="player"><div class="bar"><h3>Human demonstration</h3><label class="check"><input type="checkbox" id="overlay" checked> Hand poses</label></div>
+<div class="film"><video id="human" controls playsinline preload="metadata"></video><canvas id="skeleton" aria-hidden="true"></canvas></div>
+<div class="readout"><span id="humanTime"></span><span id="humanPhase"></span></div></article>
+<article class="player"><div class="bar"><h3>Executed program</h3><select id="camera" aria-label="Robot camera"><option value="external">External camera</option><option value="head">EgoDex head camera</option></select></div>
+<div class="film"><video id="robot" controls playsinline preload="metadata"></video></div><div class="readout"><span id="robotTime"></span><span id="robotPhase"></span></div></article>
+</div>
+<div class="playbar"><button id="playPair">▶ Play both</button><button id="match">Show matching source frame</button><span>Each video has its own clock. Frame matching follows inferred action phases.</span></div>
+<div class="inspect">
+<section class="code box"><div class="section-title"><h3>Generated program</h3><a id="pyDownload" download>Download Python ↓</a></div>
+<div class="tabs" role="group" aria-label="Program view"><button data-tab="plan" aria-pressed="true">Action plan</button><button data-tab="python" aria-pressed="false">Full Python</button><button data-tab="ir" aria-pressed="false">Action IR</button></div>
+<div class="codeScroll" id="codeScroll"><ol id="plan"></ol><pre id="code" hidden tabindex="0"></pre></div></section>
+<aside class="box details"><h3>Execution result</h3><dl id="measures"></dl><p id="criterion"></p><h3>Where the motion came from</h3><p id="evidence"></p><p id="special"></p></aside>
+</div>
+<div class="downloads" id="downloads"></div>
+</section>
+<p id="error" role="alert"></p>
+<section id="browse"><div class="section-title"><h2>All demonstrations</h2><span id="total"></span></div><div id="cards"></div></section>
+<section class="method"><h2>Reading the experiment</h2><p>The task label selects a shared action rule. An extractor estimates phases and motion parameters from the recording. A deterministic compiler emits Python for CaP-X’s Franka API. The programs query target geometry and grasp proposals at runtime. The transfer example also uses an optional support-depth adapter. <a href="compiler.zip">Download the compiler, fixture definitions, and reproduction commands</a>.</p>
+<p>Every robot movie shows a dynamic MuJoCo execution. A Cartesian controller uses IK to carry out the program’s pose commands. The pass checks use measured contacts, object motion, or fixture state. The proxy supplies object geometry, initial conditions and grasp proposals. Each task has one selected clip and one scored layout. A pass concerns the physical check described beside that clip.</p>
+<p>The head view uses the source camera’s recorded motion and intrinsics. We align gravity and the initial heading, then anchor a demonstrated interaction point to the proxy. Source frames are matched by action phase. The object shapes, workspace, and absolute robot base placement are approximations.</p>
+<div id="comparison"></div><p class="links"><a href="../egodex-actions/">Earlier rolling and wiping experiments</a> · <a href="../egodex-so101/">Earlier transfer experiments</a> · <a href="https://github.com/capgym/cap-x/tree/acac62fcb1b6f9e02975004a2c729a65e11bffed">Official CaP-X code</a></p>
+</section><footer>Original demonstrations and tracking data from Hoque et al., EgoDex (2025). <a href="https://github.com/apple-aiml-research/ml-egodex#license">Dataset and license</a> · <a href="https://arxiv.org/abs/2505.11709">Paper</a></footer>
+</main></body></html>
