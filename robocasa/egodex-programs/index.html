@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Compare 20 EgoDex demonstrations with the CaP-X-style programs compiled from them and the Franka rollouts those programs produced.">
-<title>EgoDex program atlas · Research results</title><link rel="stylesheet" href="atlas.css"><script src="atlas.js" defer></script></head>
+<title>EgoDex program atlas · Research results</title><link rel="stylesheet" href="atlas.css"><script src="hand_overlay.js" defer></script><script src="atlas.js" defer></script></head>
 <body><main>
-<nav class="crumb"><a href="../../">Research results</a><span>/</span><span>EgoDex</span></nav>
+<nav class="crumb"><a href="../../">Research results</a><span>/</span><span>EgoDex</span><span id="handSep" hidden>/</span><a id="handNav" hidden href="hands/">Hand assignments and two-arm rollouts</a></nav>
 <header><h1>From hand motion to robot programs</h1><p>Explore 20 EgoDex tasks. Watch the demonstration, inspect what the compiler recovered, and compare it with what a simulated Franka did when it ran the generated Python.</p></header>
 <div class="taskbar"><label for="task">Demonstration</label><select id="task"></select><div class="stepper"><button id="prev" aria-label="Previous task">←</button><span id="position"></span><button id="next" aria-label="Next task">→</button></div><a href="#browse" id="browseLink">Browse all tasks ↓</a></div>
-<section id="example" aria-live="off"><div class="intro"><div><p id="split" class="meta"></p><h2 id="heading">Loading demonstration…</h2><blockquote id="caption"></blockquote></div><span class="outcome" id="badge"></span></div>
+<section id="example" aria-live="off"><div class="intro"><div><p id="split" class="meta"></p><h2 id="heading">Loading demonstration…</h2><blockquote id="caption"></blockquote><a id="handLink" hidden href="hands/">See this clip’s hand assignments and robot prompt →</a></div><span class="outcome" id="badge"></span></div>
 <div class="views">
 <article class="player"><div class="bar"><h3>Human demonstration</h3><label class="check"><input type="checkbox" id="overlay" checked> Hand poses</label></div>
 <div class="film"><video id="human" controls playsinline preload="metadata"></video><canvas id="skeleton" aria-hidden="true"></canvas></div>
 <div class="readout"><span id="humanTime"></span><span id="humanPhase"></span></div></article>
-<article class="player"><div class="bar"><h3>Executed program</h3><select id="camera" aria-label="Robot camera"><option value="external">External camera</option><option value="head">EgoDex head camera</option></select></div>
+<article class="player"><div class="bar"><h3>Single-arm baseline</h3><select id="camera" aria-label="Robot camera"><option value="external">External camera</option><option value="head">EgoDex head camera</option></select></div>
 <div class="film"><video id="robot" controls playsinline preload="metadata"></video></div><div class="readout"><span id="robotTime"></span><span id="robotPhase"></span></div></article>
 </div>
 <div class="playbar"><button id="playPair">▶ Play both</button><button id="match">Show matching source frame</button><span>Each video has its own clock. Frame matching follows inferred action phases.</span></div>

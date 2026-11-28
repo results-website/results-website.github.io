@@ -1,0 +1,38 @@
+import numpy as np
+from scipy.spatial.transform import Rotation
+
+
+def perform():
+    # Maintain supporting contact during manipulation.
+    brace, brace_q = sample_grasp_pose('bottle body')
+    open_gripper_arm0()
+    goto_pose_arm0(brace, brace_q, z_approach=0.05)
+    close_gripper_arm0()
+
+    tool = 'bottle cap'
+    target = 'bottle neck'
+    # Demonstration frames 35–54
+    grasp, q = sample_grasp_pose(tool)
+    open_gripper_arm1()
+    goto_pose_arm1(grasp, q, z_approach=0.06)
+    close_gripper_arm1()
+    # Demonstration frames 54–71
+    center, axes, _ = get_object_pose(target, return_bbox_extent=True)
+    turn_about_spindle(grasp, q, center, axes, degrees=-36.6)
+    # Demonstration frames 71–71
+    open_gripper_arm1()
+
+
+    # Release after the working hand finishes.
+    open_gripper_arm0()
+
+
+def turn_about_spindle(grasp, q, center, axes, degrees):
+    axis=Rotation.from_quat(np.roll(axes,-1)).apply([0.,0.,1.])
+    initial=Rotation.from_quat(np.roll(q,-1))
+    for angle in np.linspace(0.,degrees,max(2,int(np.ceil(abs(degrees)/15))+1))[1:]:
+        rotation=Rotation.from_rotvec(axis*np.deg2rad(angle))
+        goto_pose_arm1(center+rotation.apply(grasp-center),np.roll((rotation*initial).as_quat(),1))
+
+
+perform()

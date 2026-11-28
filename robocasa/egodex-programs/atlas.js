@@ -132,11 +132,7 @@ function tick(){
 function draw(frame){
   const overlay=node('skeleton');const ctx=overlay.getContext('2d');overlay.width=960;overlay.height=540;
   if(!node('overlay').checked||!hand)return;
-  for(const [side,color] of [['left','#70edff'],['right','#ffc04d']]){
-    const joints=hand.sides[side][frame];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=3;ctx.lineCap='round';
-    hand.chains.forEach(chain=>{ctx.beginPath();let connected=false;chain.forEach(idx=>{const [x,y]=joints[idx];if(x===hand.missing){connected=false;return}if(connected)ctx.lineTo(x*.96,y*.54);else ctx.moveTo(x*.96,y*.54);connected=true});ctx.stroke()});
-    for(const [x,y] of joints){if(x===hand.missing)continue;ctx.beginPath();ctx.arc(.96*x,.54*y,2.7,0,7);ctx.fill()}
-  }
+  drawHandPoses(ctx,hand,frame);
   const obj=ir.evidence?.rgb_vessel?.samples?.find(s=>Math.abs(s.frame-frame)<=2);
   if(obj){const [a,b]=obj.axis_uv;ctx.strokeStyle='#ef57bd';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(960*a[0],540*a[1]);ctx.lineTo(960*b[0],540*b[1]);ctx.stroke()}
   const ball=ir.evidence?.ball_center_track?.find(s=>Math.abs(s[0]-frame)<=1);
@@ -149,7 +145,8 @@ async function load(id){
   const [ex,rep,poses,exec,code]=await Promise.all([get(id+'/example.json'),get(id+'/actions.json'),get(id+'/hand.json'),get(id+'/trace.json'),get(id+'/policy.py','text')]);
   if(ticket!==revision)return;
   current=ex;ir=rep;hand=poses;trace=exec;source=code;active=-1;lastMark='';
-  node('heading').textContent=ex.title;node('caption').textContent='“'+ex.caption+'”';node('split').textContent='EgoDex test / '+id+' / clip '+ex.clip;
+  for(const key of ['handLink','handNav','handSep'])node(key).hidden=!catalog[ix].hand_assignment;
+  node('handLink').href='hands/#'+id;node('heading').textContent=ex.title;node('caption').textContent='“'+ex.caption+'”';node('split').textContent='EgoDex test / '+id+' / clip '+ex.clip;
   node('position').textContent=(ix+1)+' / '+catalog.length;node('badge').textContent=ex.result.success?'Proxy check passed':'Proxy check failed';node('badge').classList.toggle('fail',!ex.result.success);
   document.querySelectorAll('.card').forEach(c=>c.setAttribute('aria-current',c.hash==='#'+id));
   human.poster=id+'/poster.jpg';robot.removeAttribute('poster');media(human,id+'/human.mp4');media(robot,id+'/'+cam.value+'.mp4');
