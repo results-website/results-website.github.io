@@ -1,0 +1,159 @@
+{
+  "author": "codex",
+  "id": "part3/lock_unlock_key/835",
+  "request": {
+    "id": "codex/part3/lock_unlock_key/835",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Unlock the pink lock using the key.\", \"inventory\": {\"0\": \"key\", \"1\": \"lock\"}, \"candidates\": [{\"id\": \"F41/1\", \"task\": \"lock unlock key\", \"phases\": 4, \"source_instructions\": [\"Unlock the pink lock using the key.\", \"Pick up the pink lock and lock it using the key.\", \"Pick up the silver lock and lock it using the key.\"], \"motion\": [\"209f l+r l:......../3cm/46deg/2g r:U......R/18cm/89deg/1g\", \"152f l+r l:......../7cm/66deg/2g r:.L....../16cm/28deg/1g\", \"233f l+r l:......../8cm/51deg/6g r:....D.UR/24cm/93deg/2g\"]}, {\"id\": \"F41/2\", \"task\": \"lock unlock key\", \"phases\": 4, \"source_instructions\": [\"Pick up the silver lock and lock it using the key.\"], \"motion\": [\"292f l+r l:B......./32cm/73deg/2g r:RB...UD./30cm/73deg/3g\"]}, {\"id\": \"F52/1\", \"task\": \"screw unscrew allen fixture\", \"phases\": 8, \"source_instructions\": [\"Screw the screw into the fixture using an allen key while sitting at a table with a blue tablecloth and pink background.\"], \"motion\": [\"598f r l:......../1cm/2deg/0g r:LLR.RLDU/171cm/122deg/4g\"]}, {\"id\": \"F52/2\", \"task\": \"screw unscrew allen fixture\", \"phases\": 8, \"source_instructions\": [\"Screw the screw into the fixture using an allen key while sitting at a table with a blue tablecloth and pink background.\"], \"motion\": [\"645f r l:......../5cm/12deg/4g r:FR.DLRDB/180cm/48deg/4g\", \"678f r l:......../2cm/4deg/0g r:FR..LRDU/123cm/58deg/6g\"]}, {\"id\": \"F52/3\", \"task\": \"screw unscrew allen fixture\", \"phases\": 8, \"source_instructions\": [\"Screw the screw into the fixture using an allen key while sitting at a table with a blue tablecloth and pink background.\"], \"motion\": [\"540f r l:......../7cm/23deg/9g r:LDU.BF.U/175cm/63deg/4g\"]}, {\"id\": \"F21/1\", \"task\": \"clean cups\", \"phases\": 8, \"source_instructions\": [\"Clean two cups using a sponge and soap bottle on a pink tablecloth with a lavender background.\"], \"motion\": [\"300f l+r l:LBD...../49cm/110deg/4g r:.RURBL../108cm/88deg/7g\"]}, {\"id\": \"F21/2\", \"task\": \"clean cups\", \"phases\": 4, \"source_instructions\": [\"Clean four cups using a sponge and soap bottle on a pink tablecloth with a lavender background.\"], \"motion\": [\"300f l+r l:......../2cm/50deg/1g r:.RLL..../40cm/94deg/4g\", \"300f l+r l:......../2cm/44deg/1g r:LLD...../37cm/108deg/3g\"]}, {\"id\": \"F21/3\", \"task\": \"clean cups\", \"phases\": 2, \"source_instructions\": [\"Clean four cups using a sponge and soap bottle on a pink tablecloth with a lavender background.\"], \"motion\": [\"176f l+r l:......FB/14cm/47deg/1g r:.......R/19cm/25deg/1g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F41/1\",\"object\":0}\n```",
+  "pick": "F41/1",
+  "object": "key",
+  "task": "lock_unlock_key",
+  "support": "ABC",
+  "phases": 4,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 1.694,
+        "hold_cm": 3.023,
+        "command_cm": 1.675,
+        "angle_deg": 40.0,
+        "aperture_frames": 24,
+        "aperture_agreement": 0.667
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 2.852,
+        "hold_cm": 2.422,
+        "command_cm": 2.758,
+        "angle_deg": 29.75,
+        "aperture_frames": 111,
+        "aperture_agreement": 0.937
+      }
+    },
+    "robot_cm": 2.346,
+    "hold_cm": 2.739,
+    "command_cm": 2.282,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 160,
+    "frames": 209,
+    "same_hands": true
+  },
+  "events": [
+    {
+      "frame": 5,
+      "hand": "left",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 7,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 67,
+      "hand": "left",
+      "api": "close_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    3,
+    5,
+    8,
+    11,
+    13,
+    16,
+    18,
+    21,
+    24,
+    26,
+    29,
+    32,
+    34,
+    37,
+    39,
+    42,
+    45,
+    47,
+    50,
+    53,
+    55,
+    58,
+    61,
+    63,
+    66,
+    68,
+    71,
+    74,
+    76,
+    79,
+    82,
+    84,
+    87,
+    90,
+    92,
+    95,
+    97,
+    100,
+    103,
+    105,
+    108,
+    111,
+    113,
+    116,
+    118,
+    121,
+    124,
+    126,
+    129,
+    132,
+    134,
+    137,
+    140,
+    142,
+    145,
+    147,
+    150,
+    153,
+    155,
+    158,
+    161,
+    163,
+    166,
+    169,
+    171,
+    174,
+    176,
+    179,
+    182,
+    184,
+    187,
+    190,
+    192,
+    195,
+    197,
+    200,
+    203,
+    205,
+    208
+  ]
+}

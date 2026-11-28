@@ -1,0 +1,25 @@
+{
+  "author": "qwen",
+  "id": "extra/makeup/621",
+  "request": {
+    "id": "qwen/extra/makeup/621",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Apply makeup to the doll using three makeup brushes, perfume, shadow, and lipstick while sitting at a table with a blue tablecloth and a pink background.\", \"inventory\": {\"0\": \"makeup brushes\", \"1\": \"perfume\", \"2\": \"shadow\", \"3\": \"lipstick\", \"4\": \"doll\", \"5\": \"table\", \"6\": \"tablecloth\", \"7\": \"background\"}, \"candidates\": [{\"id\": \"F43/1\", \"task\": \"makeup\", \"phases\": 4, \"source_instructions\": [\"Apply makeup to the doll using three makeup brushes, perfume, shadow, and lipstick on a blue tablecloth while sitting at a table with a pink background.\", \"Apply makeup to the doll using three makeup brushes, perfume, shadow, and lipstick on a blue tablecloth.\"], \"motion\": [\"401f l l:RLR..R../67cm/94deg/4g\", \"305f r r:LLD....B/50cm/77deg/3g\"]}, {\"id\": \"F43/2\", \"task\": \"makeup\", \"phases\": 4, \"source_instructions\": [\"Apply makeup to the doll using the three makeup brushes, perfume, shadow, and lipstick on a blue tablecloth while sitting at a table with a pink background.\", \"Apply makeup to the doll using three makeup brushes, perfume, shadow, and lipstick on a blue tablecloth while sitting at a table with a pink background.\"], \"motion\": [\"324f r r:LRU.DLRB/98cm/77deg/2g\", \"341f r r:DRF..LBU/82cm/86deg/5g\"]}, {\"id\": \"F37/1\", \"task\": \"insert remove bookshelf\", \"phases\": 4, \"source_instructions\": [\"Remove three books from a bookshelf while sitting at a table with a blue tablecloth and pink background.\", \"Description unavailable.\"], \"motion\": [\"196f r l:......../1cm/1deg/0g r:FBRLBFFB/117cm/87deg/5g\", \"183f r l:......../0cm/1deg/0g r:FBULBFFB/122cm/67deg/7g\"]}, {\"id\": \"F37/2\", \"task\": \"insert remove bookshelf\", \"phases\": 4, \"source_instructions\": [\"Remove a book from a bookshelf while sitting at a table with a blue tablecloth and pink background.\", \"Description unavailable.\"], \"motion\": [\"147f r l:......../1cm/1deg/1g r:FBLRBFDB/137cm/64deg/3g\", \"103f r l:......../0cm/1deg/0g r:LLRRF.RF/59cm/85deg/4g\"]}, {\"id\": \"F52/1\", \"task\": \"screw unscrew allen fixture\", \"phases\": 4, \"source_instructions\": [\"Screw the screw into the fixture using an allen key while sitting at a table with a blue tablecloth and pink background.\"], \"motion\": [\"598f r l:......../1cm/2deg/0g r:LLR.RLDU/171cm/122deg/4g\", \"645f r l:......../5cm/12deg/4g r:FR.DLRDB/180cm/48deg/4g\"]}, {\"id\": \"F52/2\", \"task\": \"screw unscrew allen fixture\", \"phases\": 4, \"source_instructions\": [\"Screw the screw into the fixture using an allen key while sitting at a table with a blue tablecloth and pink background.\"], \"motion\": [\"540f r l:......../7cm/23deg/9g r:LDU.BF.U/175cm/63deg/4g\", \"678f r l:......../2cm/4deg/0g r:FR..LRDU/123cm/58deg/6g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F43/1\",\"object\":0}\n```",
+  "pick": "F43/1",
+  "object": "makeup brushes",
+  "task": "makeup",
+  "support": "AB",
+  "phases": 4,
+  "status": "unexecutable",
+  "reason": "no hand has a majority in this variant"
+}

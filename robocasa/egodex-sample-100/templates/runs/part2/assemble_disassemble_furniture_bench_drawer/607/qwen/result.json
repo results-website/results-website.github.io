@@ -1,0 +1,89 @@
+{
+  "author": "qwen",
+  "id": "part2/assemble_disassemble_furniture_bench_drawer/607",
+  "request": {
+    "id": "qwen/part2/assemble_disassemble_furniture_bench_drawer/607",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Disassemble the drawer from furniture bench while sitting at a table with a blue tablecloth and pink background.\", \"inventory\": {\"0\": \"drawer\"}, \"candidates\": [{\"id\": \"F22/1\", \"task\": \"assemble disassemble furniture bench drawer\", \"phases\": 4, \"source_instructions\": [\"Disassemble the drawer from furniture bench while sitting at a table with a red tablecloth and lavender background.\", \"Disassemble the drawer from furniture bench on a blue tablecloth with a pink background while sitting.\"], \"motion\": [\"59f l+r l:......../1cm/7deg/0g r:.LL.RRD./27cm/32deg/1g\", \"44f l+r l:......D./9cm/44deg/1g r:..UF.BBD/30cm/66deg/2g\"]}, {\"id\": \"F22/2\", \"task\": \"assemble disassemble furniture bench drawer\", \"phases\": 4, \"source_instructions\": [\"Disassemble the drawer from furniture bench while sitting at a table with a red tablecloth and lavender background.\", \"Assemble the drawer from stage 2 onto the furniture bench while sitting at a table with a blue tablecloth and pink background.\"], \"motion\": [\"80f r l:......../0cm/1deg/1g r:.L..RRD./26cm/41deg/1g\", \"71f l+r l:..UFD.../24cm/93deg/2g r:L....F../18cm/34deg/1g\"]}, {\"id\": \"F06/1\", \"task\": \"assemble disassemble furniture bench stool\", \"phases\": 4, \"source_instructions\": [\"Disassemble the leg from the stool while sitting at a table with a green tablecloth and blue background.\", \"Assemble the leg onto the furniture bench stool while sitting at a wooden table with a red background.\"], \"motion\": [\"152f l+r l:RF....BL/36cm/44deg/5g r:LF...RRB/43cm/40deg/3g\", \"105f r l:......B./5cm/16deg/1g r:UFLF...D/42cm/63deg/4g\"]}, {\"id\": \"F06/2\", \"task\": \"assemble disassemble furniture bench stool\", \"phases\": 4, \"source_instructions\": [\"Disassemble the lamp by removing the bulb while sitting at a table with a green tablecloth and blue background.\", \"Disassemble a furniture bench stool with a lamp shade while sitting at a green tablecloth with a blue background.\"], \"motion\": [\"201f l+r l:R.....L./38cm/55deg/2g r:LD..URR./63cm/69deg/2g\", \"99f l+r l:.FF...BL/40cm/76deg/1g r:.FFURDB./61cm/39deg/1g\"]}, {\"id\": \"F03/1\", \"task\": \"assemble disassemble furniture bench square table\", \"phases\": 4, \"source_instructions\": [\"Disassemble the square table from furniture bench while sitting at a green tablecloth-covered table with a white background.\", \"Disassemble a square table while sitting at a green tablecloth-covered table with a white background.\"], \"motion\": [\"39f l+r l:......../0cm/22deg/1g r:UU.....D/19cm/74deg/3g\", \"78f r l:......../0cm/0deg/0g r:L.....RD/27cm/30deg/4g\"]}, {\"id\": \"F03/2\", \"task\": \"assemble disassemble furniture bench square table\", \"phases\": 4, \"source_instructions\": [\"Assemble the square table while sitting at a green tablecloth-covered table with a white background.\"], \"motion\": [\"66f l+r l:......../0cm/3deg/1g r:LRD...../23cm/79deg/2g\", \"87f l l:URR...../23cm/51deg/2g r:......../0cm/0deg/1g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F22/1\",\"object\":0}\n```",
+  "pick": "F22/1",
+  "object": "drawer",
+  "task": "assemble_disassemble_furniture_bench_drawer",
+  "support": "AB",
+  "phases": 4,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 3.391,
+        "hold_cm": 3.155,
+        "command_cm": 3.341,
+        "angle_deg": 19.52,
+        "aperture_frames": 61,
+        "aperture_agreement": 1.0
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 11.644,
+        "hold_cm": 13.473,
+        "command_cm": 10.884,
+        "angle_deg": 52.21,
+        "aperture_frames": 40,
+        "aperture_agreement": 0.3
+      }
+    },
+    "robot_cm": 8.576,
+    "hold_cm": 9.785,
+    "command_cm": 8.051,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 72,
+    "frames": 52,
+    "same_hands": true
+  },
+  "events": [],
+  "movie_frames": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51
+  ]
+}

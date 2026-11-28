@@ -1,0 +1,109 @@
+{
+  "author": "qwen",
+  "id": "part2/basic_pick_place/14873",
+  "request": {
+    "id": "qwen/part2/basic_pick_place/14873",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Pick up the black tube from the wood table with the right hand and place it in the gray bowl.\", \"inventory\": {\"0\": \"tube\", \"1\": \"table\", \"2\": \"bowl\"}, \"candidates\": [{\"id\": \"F12/1\", \"task\": \"basic pick place\", \"phases\": 4, \"source_instructions\": [\"Pick up an orange ball from the metal table and place it on a plate.\", \"Pick up the white plushie from the table with the right hand and place it on the blue plate.\"], \"motion\": [\"83f l+r l:......../2cm/23deg/1g r:.ULLLRRR/112cm/84deg/2g\", \"85f r r:UUDDULDR/54cm/46deg/1g\"]}, {\"id\": \"F12/2\", \"task\": \"basic pick place\", \"phases\": 4, \"source_instructions\": [\"Pick up the bread from the orange bowl with the right hand and place it on the clear tupperwear.\", \"Pick up the blue tongs from the table with the left hand and place them on the gray tray.\"], \"motion\": [\"118f r l:......../1cm/2deg/1g r:.UDUDDRD/108cm/75deg/4g\", \"91f l l:.RDUFDDB/86cm/84deg/1g r:......../1cm/1deg/0g\"]}, {\"id\": \"F13/1\", \"task\": \"stack unstack tupperware\", \"phases\": 4, \"source_instructions\": [\"Unstack the clear tupperware from the shelf with the right hand and place it back onto the table.\", \"Stack the clear tupperware from the table onto the shelf using the left hand.\"], \"motion\": [\"363f r l:......../2cm/2deg/1g r:UUDFDUBR/347cm/85deg/4g\", \"609f l l:URRFBRL./304cm/87deg/8g r:......L./11cm/25deg/1g\"]}, {\"id\": \"F13/2\", \"task\": \"stack unstack tupperware\", \"phases\": 4, \"source_instructions\": [\"Pick up the clear tupperware from the wooden table with the right hand and place it on the shelf.\", \"Pick up the clear tupperware from the shelf with the right hand and place it back on the wooden table.\"], \"motion\": [\"137f r l:......../1cm/2deg/1g r:FLLRDULD/168cm/62deg/1g\", \"263f r l:......../3cm/17deg/2g r:UURLRBFR/275cm/76deg/5g\"]}, {\"id\": \"F16/1\", \"task\": \"pick up and put down case or bag\", \"phases\": 4, \"source_instructions\": [\"Put down the black case onto the wooden table using the right hand while sitting.\", \"Pick up the black case from the wooden table using the right hand while sitting.\"], \"motion\": [\"300f r l:......../1cm/1deg/1g r:UDB.FUDB/144cm/48deg/1g\", \"300f r l:......../1cm/1deg/1g r:DBFUDBFU/214cm/87deg/3g\"]}, {\"id\": \"F16/2\", \"task\": \"pick up and put down case or bag\", \"phases\": 4, \"source_instructions\": [\"Pick up the orange bag from the wooden table using the right hand while sitting.\"], \"motion\": [\"300f r l:......../2cm/2deg/1g r:UUDD.RU./173cm/48deg/7g\", \"300f r l:......../3cm/6deg/1g r:LUUDD.UU/223cm/62deg/5g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F12/1\",\"object\":0}\n```",
+  "pick": "F12/1",
+  "object": "tube",
+  "task": "basic_pick_place",
+  "support": "AB",
+  "phases": 4,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": false,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 0.349,
+        "hold_cm": 0.349,
+        "command_cm": 0.349,
+        "angle_deg": 9.3
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 21.269,
+        "hold_cm": 9.252,
+        "command_cm": 23.389,
+        "angle_deg": 32.45,
+        "aperture_frames": 11,
+        "aperture_agreement": 0.455
+      }
+    },
+    "robot_cm": 15.041,
+    "hold_cm": 6.547,
+    "command_cm": 16.54,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 80,
+    "frames": 84,
+    "same_hands": false
+  },
+  "events": [
+    {
+      "frame": 0,
+      "hand": "right",
+      "api": "close_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77,
+    79,
+    81,
+    83
+  ]
+}

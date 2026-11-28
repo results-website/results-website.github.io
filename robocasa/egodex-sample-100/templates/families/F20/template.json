@@ -1,0 +1,96 @@
+{
+  "task": "scoop_dump_ice",
+  "author_request": {
+    "id": "F20",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"178f l+r l:D....U../14cm/56deg/2g r:UFL.UBUD/73cm/113deg/3g\", \"B\": \"219f l+r l:R.U.FU.L/70cm/39deg/3g r:ULDDRUDD/126cm/100deg/1g\", \"C\": \"82f l l:LFUR.LDB/60cm/76deg/2g r:......../1cm/6deg/1g\", \"D\": \"233f l+r l:B.UUDF.L/70cm/27deg/3g r:UFDD.UUD/123cm/98deg/3g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 4]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part4/scoop_dump_ice/3253",
+      "sha256": "e2384a8eb1e1e0ca71107a9126044b863a958f652651ed1b7d614d87c454177d",
+      "session": "2025-03-11_14-30-54.mov",
+      "shared_gallery_session": false,
+      "caption": "Scoop ice cubes from the tray into the cup using the scooper.",
+      "frames": 178,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "178f l+r l:D....U../14cm/56deg/2g r:UFL.UBUD/73cm/113deg/3g"
+    },
+    "B": {
+      "id": "part4/scoop_dump_ice/3568",
+      "sha256": "332e9272d7e9d3d6c2f7a000c595b9ffd4ece47ed4e88b8bc50cab7037a3d2ff",
+      "session": "2025-03-14_10-39-07.mov",
+      "shared_gallery_session": false,
+      "caption": "Scoop ice cubes from the tray into the cup using the scooper.",
+      "frames": 219,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "219f l+r l:R.U.FU.L/70cm/39deg/3g r:ULDDRUDD/126cm/100deg/1g"
+    },
+    "C": {
+      "id": "part4/scoop_dump_ice/557",
+      "sha256": "8d9397ea3c7a74e00b416c323503de8fdb07d7532fa21cfff8a6098dda9ac02b",
+      "session": "2025-03-12_11-31-29.mov",
+      "shared_gallery_session": false,
+      "caption": "Dump ice cubes from the cup back into the tray using the scooper.",
+      "frames": 82,
+      "active": [
+        "left"
+      ],
+      "motion": "82f l l:LFUR.LDB/60cm/76deg/2g r:......../1cm/6deg/1g"
+    },
+    "D": {
+      "id": "part4/scoop_dump_ice/2743",
+      "sha256": "428b821978be5f573656decf92c5509ac3a9027799927f12e1e501d36808fec2",
+      "session": "2025-03-14_10-46-40.mov",
+      "shared_gallery_session": false,
+      "caption": "Scoop ice cubes from the tray into the cup using the scooper.",
+      "frames": 233,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "233f l+r l:B.UUDF.L/70cm/27deg/3g r:UFDD.UUD/123cm/98deg/3g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "A",
+        8
+      ],
+      [
+        "BD",
+        8
+      ],
+      [
+        "C",
+        8
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        4
+      ]
+    ]
+  }
+}

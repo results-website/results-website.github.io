@@ -1,0 +1,93 @@
+{
+  "task": "gather_roll_dice",
+  "author_request": {
+    "id": "F51",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"166f r l:......../1cm/2deg/1g r:FRFDB.LR/83cm/99deg/7g\", \"B\": \"258f r l:......../1cm/2deg/1g r:FLBLUD.R/120cm/102deg/4g\", \"C\": \"207f r l:......../2cm/4deg/1g r:FFLRLRRR/109cm/77deg/4g\", \"D\": \"133f r l:......../1cm/1deg/1g r:.FULRBRB/78cm/61deg/1g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 4]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part3/gather_roll_dice/1306",
+      "sha256": "8f24580eb35218f80abe0fbcba4c22125da543c4c5e9bdc3797e0cef1e041db8",
+      "session": "2025-03-06_14-59-01.mov",
+      "shared_gallery_session": false,
+      "caption": "Collect the rolled dice back into one hand from the brown background.",
+      "frames": 166,
+      "active": [
+        "right"
+      ],
+      "motion": "166f r l:......../1cm/2deg/1g r:FRFDB.LR/83cm/99deg/7g"
+    },
+    "B": {
+      "id": "part3/gather_roll_dice/162",
+      "sha256": "84981bf77d8a32a743e734e103c4a481cf24373edafd7bb3b49f26156f368a06",
+      "session": "2025-03-06_12-41-05.mov",
+      "shared_gallery_session": false,
+      "caption": "Gather the dice with one hand and roll the dice on a brown background while sitting.",
+      "frames": 258,
+      "active": [
+        "right"
+      ],
+      "motion": "258f r l:......../1cm/2deg/1g r:FLBLUD.R/120cm/102deg/4g"
+    },
+    "C": {
+      "id": "part3/gather_roll_dice/992",
+      "sha256": "36e95d79810732ca4ebd38753e8d5fa39bcf16fedc0e6ca15e555b8eca59146f",
+      "session": "2025-03-07_11-11-15.mov",
+      "shared_gallery_session": false,
+      "caption": "Gather the four dice with one hand and roll them on a brown background while sitting.",
+      "frames": 207,
+      "active": [
+        "right"
+      ],
+      "motion": "207f r l:......../2cm/4deg/1g r:FFLRLRRR/109cm/77deg/4g"
+    },
+    "D": {
+      "id": "part3/gather_roll_dice/1126",
+      "sha256": "8c3be4ccc79c6224ea068a5ec2c4576f1b29c0fe32439c61725d0108c88bd21c",
+      "session": "2025-03-06_09-37-13.mov",
+      "shared_gallery_session": false,
+      "caption": "Gather three dice with one hand and roll them on a brown background while sitting.",
+      "frames": 133,
+      "active": [
+        "right"
+      ],
+      "motion": "133f r l:......../1cm/1deg/1g r:.FULRBRB/78cm/61deg/1g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "AB",
+        8
+      ],
+      [
+        "C",
+        8
+      ],
+      [
+        "D",
+        8
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        4
+      ]
+    ]
+  }
+}

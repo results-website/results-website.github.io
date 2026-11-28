@@ -1,0 +1,99 @@
+{
+  "task": "wash_fruit",
+  "author_request": {
+    "id": "F14",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"300f r r:.BBUDDFB/133cm/68deg/3g\", \"B\": \"300f r r:......../6cm/57deg/4g\", \"C\": \"300f l+r l:.......L/22cm/80deg/1g r:......../4cm/13deg/1g\", \"D\": \"300f l+r l:.....LD./81cm/125deg/1g r:.......B/10cm/71deg/1g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 8]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part5/wash_fruit/11",
+      "sha256": "699b0f22e77f6508dca0f699d859fcba879b5b8174deee03050d53e77fb47e4b",
+      "session": "2025-03-04_12-24-44.mov",
+      "shared_gallery_session": true,
+      "caption": "Take fruit from fruit basket, turn on faucet and wash fruit, then place fruit in white bowl, and finally put fruit back in fruit basket.",
+      "frames": 300,
+      "active": [
+        "right"
+      ],
+      "motion": "300f r r:.BBUDDFB/133cm/68deg/3g"
+    },
+    "B": {
+      "id": "part5/wash_fruit/51",
+      "sha256": "2b5615543348261660c90445a3838f41e199a3da28fbadc5fb0b402465e7a5e4",
+      "session": "2025-03-04_12-24-44.mov",
+      "shared_gallery_session": true,
+      "caption": "Take fruit from fruit basket, turn on faucet and wash fruit, then place fruit in white bowl, and finally put fruit back in fruit basket.",
+      "frames": 300,
+      "active": [
+        "right"
+      ],
+      "motion": "300f r r:......../6cm/57deg/4g"
+    },
+    "C": {
+      "id": "part5/wash_fruit/15",
+      "sha256": "67e0adb7e6759626b9092b449f6648513c26a3f37e8165c7af826c529be1c922",
+      "session": "2025-03-04_12-24-44.mov",
+      "shared_gallery_session": true,
+      "caption": "Take fruit from fruit basket, turn on faucet and wash fruit, then place fruit in white bowl, and finally put fruit back in fruit basket.",
+      "frames": 300,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "300f l+r l:.......L/22cm/80deg/1g r:......../4cm/13deg/1g"
+    },
+    "D": {
+      "id": "part5/wash_fruit/38",
+      "sha256": "44e43273e4885a5b811409b02c800d44f50a059c1e031df8c5b48d399c5d9c11",
+      "session": "2025-03-04_12-24-44.mov",
+      "shared_gallery_session": true,
+      "caption": "Take fruit from fruit basket, turn on faucet and wash fruit, then place fruit in white bowl, and finally put fruit back in fruit basket.",
+      "frames": 300,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "300f l+r l:.....LD./81cm/125deg/1g r:.......B/10cm/71deg/1g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "A",
+        8
+      ],
+      [
+        "B",
+        4
+      ],
+      [
+        "C",
+        4
+      ],
+      [
+        "D",
+        4
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        8
+      ]
+    ]
+  }
+}

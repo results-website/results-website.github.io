@@ -1,0 +1,97 @@
+{
+  "task": "dry_hands",
+  "author_request": {
+    "id": "F17",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"300f l+r l:..BB..UD/34cm/150deg/5g r:ULRULBBR/64cm/49deg/6g\", \"B\": \"300f l+r l:.UD...BD/38cm/147deg/3g r:LDD.UUUR/71cm/41deg/4g\", \"C\": \"300f l+r l:......../1cm/1deg/1g r:......R./104cm/29deg/3g\", \"D\": \"94f l+r l:.....UB./39cm/62deg/1g r:..R.RDBD/35cm/96deg/3g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 2]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part1/dry_hands/677",
+      "sha256": "08358336f35ae17b6532451d7045e21ec025d49e1bc0f8808f5935f3d25a88ca",
+      "session": "2025-02-25_11-08-28.mov",
+      "shared_gallery_session": false,
+      "caption": "Dry hands using a yellow cloth while sitting at a wooden table with a brown background.",
+      "frames": 300,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "300f l+r l:..BB..UD/34cm/150deg/5g r:ULRULBBR/64cm/49deg/6g"
+    },
+    "B": {
+      "id": "part1/dry_hands/634",
+      "sha256": "883ad760ed0639934b5e2db7c0f9c11bf2b162ea9593ed1c2ce8f184dfda6a9c",
+      "session": "2025-02-14_16-07-40.mov",
+      "shared_gallery_session": false,
+      "caption": "Dry hands using a yellow cloth while sitting at a wooden table with a brown background.",
+      "frames": 300,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "300f l+r l:.UD...BD/38cm/147deg/3g r:LDD.UUUR/71cm/41deg/4g"
+    },
+    "C": {
+      "id": "part1/dry_hands/3847",
+      "sha256": "9db829a1b692719a21d8d5d9eed6c39aab4a80cfe06c2fd1095ca80f18f21485",
+      "session": "2025-02-25_13-14-47.mov",
+      "shared_gallery_session": false,
+      "caption": "Dry hands using a towel.",
+      "frames": 300,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "300f l+r l:......../1cm/1deg/1g r:......R./104cm/29deg/3g"
+    },
+    "D": {
+      "id": "part1/dry_hands/3493",
+      "sha256": "172a8e9e571ae1be8120bfdfe444e1938cacb4e2db2ff818533ac9d8b2f85528",
+      "session": "2025-02-26_09-52-24.mov",
+      "shared_gallery_session": false,
+      "caption": "Dry hands using a towel while sitting at a table with a green tablecloth and blue background.",
+      "frames": 94,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "94f l+r l:.....UB./39cm/62deg/1g r:..R.RDBD/35cm/96deg/3g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "AB",
+        8
+      ],
+      [
+        "C",
+        4
+      ],
+      [
+        "D",
+        4
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        2
+      ]
+    ]
+  }
+}

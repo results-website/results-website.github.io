@@ -1,0 +1,112 @@
+{
+  "author": "codex",
+  "id": "part5/use_rubiks_cube/3787",
+  "request": {
+    "id": "codex/part5/use_rubiks_cube/3787",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Twist the Rubik's cube three times while sitting at a table with a green tablecloth and white background.\", \"inventory\": {\"0\": \"rubiks cube\"}, \"candidates\": [{\"id\": \"F36/1\", \"task\": \"use rubiks cube\", \"phases\": 4, \"source_instructions\": [\"Twist a Rubik's cube three times while sitting at a wooden table with a white background.\", \"Twist the Rubik's cube three times while sitting at a wooden table with a white background.\"], \"motion\": [\"103f l+r l:......../1cm/53deg/1g r:......../1cm/54deg/3g\", \"52f l+r l:......../1cm/38deg/1g r:......../1cm/47deg/1g\", \"75f l+r l:......../1cm/42deg/1g r:......../1cm/51deg/2g\"]}, {\"id\": \"F36/2\", \"task\": \"use rubiks cube\", \"phases\": 4, \"source_instructions\": [\"Twist the Rubik's cube four times while sitting at a table with a green tablecloth and white background.\"], \"motion\": [\"67f l+r l:......../7cm/43deg/4g r:......../1cm/44deg/3g\"]}, {\"id\": \"F05/1\", \"task\": \"assemble disassemble furniture bench desk\", \"phases\": 4, \"source_instructions\": [\"Assemble the desk while sitting at a table with a green tablecloth and white background.\"], \"motion\": [\"137f l l:UR....../29cm/52deg/8g r:......../0cm/0deg/1g\"]}, {\"id\": \"F05/2\", \"task\": \"assemble disassemble furniture bench desk\", \"phases\": 4, \"source_instructions\": [\"Disassemble a square table while sitting at a wooden table with a brown background.\", \"Disassemble a square table on a wooden table while sitting with a brown background.\"], \"motion\": [\"149f l+r l:.R....LL/31cm/36deg/1g r:.UF...BD/70cm/87deg/6g\", \"135f l+r l:.FF...BL/18cm/28deg/1g r:.UUL..BD/77cm/82deg/5g\"]}, {\"id\": \"F05/3\", \"task\": \"assemble disassemble furniture bench desk\", \"phases\": 8, \"source_instructions\": [\"Assemble a square table while sitting at a wooden table with a brown background.\"], \"motion\": [\"141f l+r l:..RR...L/37cm/46deg/0g r:.LR.U..D/59cm/73deg/4g\"]}, {\"id\": \"F15/1\", \"task\": \"charge uncharge airpods\", \"phases\": 4, \"source_instructions\": [\"Charge the AirPods using a lightning connector while sitting at a table with a green tablecloth and white background.\", \"Charge the lightning-sized airpods on the green tablecloth.\"], \"motion\": [\"52f l+r l:...B...F/14cm/71deg/1g r:.......D/6cm/50deg/1g\", \"45f l+r l:...B...U/11cm/43deg/1g r:U......./13cm/40deg/1g\"]}, {\"id\": \"F15/2\", \"task\": \"charge uncharge airpods\", \"phases\": 4, \"source_instructions\": [\"Uncharge the AirPods by disconnecting the lightning connector on a green tablecloth with a white background while sitting.\"], \"motion\": [\"40f l+r l:....LF../15cm/22deg/1g r:....UR../11cm/34deg/1g\"]}, {\"id\": \"F15/3\", \"task\": \"charge uncharge airpods\", \"phases\": 4, \"source_instructions\": [\"Charge AirPods with a lightning connector on a green tablecloth.\"], \"motion\": [\"74f l+r l:......../7cm/31deg/1g r:...L..../14cm/85deg/4g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F36/1\",\"object\":0}\n```",
+  "pick": "F36/1",
+  "object": "rubiks cube",
+  "task": "use_rubiks_cube",
+  "support": "ABC",
+  "phases": 4,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 2.538,
+        "hold_cm": 0.708,
+        "command_cm": 0.862,
+        "angle_deg": 30.29,
+        "aperture_frames": 105,
+        "aperture_agreement": 0.933
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 2.561,
+        "hold_cm": 1.114,
+        "command_cm": 1.116,
+        "angle_deg": 37.23,
+        "aperture_frames": 54,
+        "aperture_agreement": 0.944
+      }
+    },
+    "robot_cm": 2.55,
+    "hold_cm": 0.933,
+    "command_cm": 0.997,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 158,
+    "frames": 75,
+    "same_hands": true
+  },
+  "events": [
+    {
+      "frame": 0,
+      "hand": "left",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 4,
+      "hand": "right",
+      "api": "open_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74
+  ]
+}

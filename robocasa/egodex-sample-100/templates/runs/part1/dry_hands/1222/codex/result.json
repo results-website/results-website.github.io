@@ -1,0 +1,131 @@
+{
+  "author": "codex",
+  "id": "part1/dry_hands/1222",
+  "request": {
+    "id": "codex/part1/dry_hands/1222",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Dry hands using the yellow cloth while sitting at a green tablecloth with a blue background.\", \"inventory\": {\"0\": \"cloth\", \"1\": \"tablecloth\"}, \"candidates\": [{\"id\": \"F17/1\", \"task\": \"dry hands\", \"phases\": 8, \"source_instructions\": [\"Dry hands using a yellow cloth while sitting at a wooden table with a brown background.\"], \"motion\": [\"300f l+r l:..BB..UD/34cm/150deg/5g r:ULRULBBR/64cm/49deg/6g\", \"300f l+r l:.UD...BD/38cm/147deg/3g r:LDD.UUUR/71cm/41deg/4g\"]}, {\"id\": \"F17/2\", \"task\": \"dry hands\", \"phases\": 4, \"source_instructions\": [\"Dry hands using a towel.\"], \"motion\": [\"300f l+r l:......../1cm/1deg/1g r:......R./104cm/29deg/3g\"]}, {\"id\": \"F17/3\", \"task\": \"dry hands\", \"phases\": 4, \"source_instructions\": [\"Dry hands using a towel while sitting at a table with a green tablecloth and blue background.\"], \"motion\": [\"94f l+r l:.....UB./39cm/62deg/1g r:..R.RDBD/35cm/96deg/3g\"]}, {\"id\": \"F42/1\", \"task\": \"clean surface\", \"phases\": 8, \"source_instructions\": [\"Scrub the surface while sitting with no tablecloth.\"], \"motion\": [\"300f l+r l:L..RBL../82cm/63deg/1g r:......../6cm/25deg/3g\"]}, {\"id\": \"F42/2\", \"task\": \"clean surface\", \"phases\": 8, \"source_instructions\": [\"Wipe the surface clean using a cloth while sitting.\"], \"motion\": [\"300f l+r l:DURLFRDB/169cm/74deg/3g r:F.RLR.../49cm/49deg/1g\"]}, {\"id\": \"F42/3\", \"task\": \"clean surface\", \"phases\": 8, \"source_instructions\": [\"Roll large shirt with roller while sitting.\"], \"motion\": [\"300f r l:......../1cm/3deg/1g r:RLFBFRBF/176cm/38deg/1g\"]}, {\"id\": \"F42/4\", \"task\": \"clean surface\", \"phases\": 8, \"source_instructions\": [\"Clean a large shirt surface using a roller while sitting.\"], \"motion\": [\"300f r l:......../1cm/1deg/1g r:RLRLRLRL/234cm/48deg/3g\"]}, {\"id\": \"F23/1\", \"task\": \"setup cleanup table\", \"phases\": 8, \"source_instructions\": [\"Unfold the red tablecloth and set up the blue and yellow plates, forks, spoons, knives, and cups on it while sitting and using the right hand.\", \"Unfold the green tablecloth and set up the blue and yellow plates, forks, spoons, knives, and cups on it while sitting and using the right hand.\"], \"motion\": [\"1605f l+r l:BL.....R/180cm/63deg/5g r:FRFDLRDB/797cm/85deg/12g\", \"1682f l+r l:BR..L..R/175cm/69deg/3g r:BFBLUDBB/682cm/97deg/11g\"]}, {\"id\": \"F23/2\", \"task\": \"setup cleanup table\", \"phases\": 8, \"source_instructions\": [\"Remove the croissant from the blue plate, pack up the blue and yellow tableware, and fold the green tablecloth.\", \"Remove the blue and red plates, forks, spoons, knives, and cups from the green tablecloth and fold it.\"], \"motion\": [\"1593f l+r l:....BDFF/161cm/88deg/4g r:LRLLRBFB/526cm/64deg/15g\", \"1349f l+r l:....LRFF/170cm/77deg/9g r:FBFLLRBF/674cm/85deg/17g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F17/3\",\"object\":0}\n```",
+  "pick": "F17/3",
+  "object": "cloth",
+  "task": "dry_hands",
+  "support": "D",
+  "phases": 4,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": true,
+        "active": true,
+        "coverage": 0.927,
+        "robot_cm": 9.168,
+        "hold_cm": 7.239,
+        "command_cm": 11.285,
+        "angle_deg": 82.25,
+        "aperture_frames": 55,
+        "aperture_agreement": 0.345
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 0.897,
+        "robot_cm": 14.859,
+        "hold_cm": 11.02,
+        "command_cm": 15.355,
+        "angle_deg": 44.03,
+        "aperture_frames": 47,
+        "aperture_agreement": 0.277
+      }
+    },
+    "robot_cm": 12.346,
+    "hold_cm": 9.323,
+    "command_cm": 13.475,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 300,
+    "frames": 94,
+    "same_hands": true
+  },
+  "events": [
+    {
+      "frame": 8,
+      "hand": "left",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 39,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 82,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 87,
+      "hand": "right",
+      "api": "close_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77,
+    79,
+    81,
+    83,
+    85,
+    87,
+    89,
+    91,
+    93
+  ]
+}

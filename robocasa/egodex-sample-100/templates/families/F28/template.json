@@ -1,0 +1,93 @@
+{
+  "task": "paint_clean_brush",
+  "author_request": {
+    "id": "F28",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"300f r l:......../3cm/24deg/1g r:...UD.../27cm/51deg/1g\", \"B\": \"300f r l:......../1cm/2deg/1g r:DRR...../40cm/42deg/3g\", \"C\": \"1008f r l:......../5cm/9deg/1g r:FLBR.LRL/217cm/74deg/1g\", \"D\": \"300f r l:......../1cm/2deg/0g r:..RBFL../31cm/62deg/1g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 8]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part3/paint_clean_brush/756",
+      "sha256": "1c8cf0f9f7d0394a7b0baf4a5abf84dae0df84adbb52695638565b6cc9b7c1be",
+      "session": "2025-03-11_11-05-47.mov",
+      "shared_gallery_session": false,
+      "caption": "Dip paintbrush or wet brush in paint and paint on the printer paper.",
+      "frames": 300,
+      "active": [
+        "right"
+      ],
+      "motion": "300f r l:......../3cm/24deg/1g r:...UD.../27cm/51deg/1g"
+    },
+    "B": {
+      "id": "part3/paint_clean_brush/1698",
+      "sha256": "fb9f543c7a44d5b37dad4e58e78c6158682ae3a242c04002caf7a215421f62e2",
+      "session": "2025-03-11_09-54-46.mov",
+      "shared_gallery_session": false,
+      "caption": "Dip paintbrush or wet brush in paint and paint on the printer paper.",
+      "frames": 300,
+      "active": [
+        "right"
+      ],
+      "motion": "300f r l:......../1cm/2deg/1g r:DRR...../40cm/42deg/3g"
+    },
+    "C": {
+      "id": "part3/paint_clean_brush/942",
+      "sha256": "d87dd6086a77a3edf4ad10eeb89819be2996ce7500c7757558d68cc6176e3d36",
+      "session": "2025-03-14_11-28-00.mov",
+      "shared_gallery_session": false,
+      "caption": "Dip wet water brush in paint, paint on printer paper, then squeeze brush handle to clean and dab brush dry on paper towel.",
+      "frames": 1008,
+      "active": [
+        "right"
+      ],
+      "motion": "1008f r l:......../5cm/9deg/1g r:FLBR.LRL/217cm/74deg/1g"
+    },
+    "D": {
+      "id": "part3/paint_clean_brush/1258",
+      "sha256": "04ae0b79792141f88cde7faac45fab133219004bd9e6e9fab78db095e94e1c1d",
+      "session": "2025-03-11_11-59-34.mov",
+      "shared_gallery_session": false,
+      "caption": "Dip paintbrush or wet brush in paint and paint on the printer paper.",
+      "frames": 300,
+      "active": [
+        "right"
+      ],
+      "motion": "300f r l:......../1cm/2deg/0g r:..RBFL../31cm/62deg/1g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "A",
+        4
+      ],
+      [
+        "BD",
+        8
+      ],
+      [
+        "C",
+        8
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        8
+      ]
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "task": "stamp_paper",
+  "author_request": {
+    "id": "F39",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"479f r r:LL.D.LRU/62cm/68deg/2g\", \"B\": \"178f r r:D.LRLDRD/62cm/79deg/2g\", \"C\": \"233f r r:LR.R..UD/68cm/62deg/1g\", \"D\": \"179f l+r l:......../1cm/25deg/1g r:LLRBBUFR/136cm/82deg/1g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 8]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "extra/stamp_paper/883",
+      "sha256": "0dc3809f90b131647f7b4d489a46f177501069bd3b7f9aafafbc543451cb6207",
+      "session": "2025-04-14_08-52-01.mov",
+      "shared_gallery_session": false,
+      "caption": "Pick up the stamp, press it onto the purple or red ink pad, stamp onto the paper, and place it back in its original spot on the blue tablecloth.",
+      "frames": 479,
+      "active": [
+        "right"
+      ],
+      "motion": "479f r r:LL.D.LRU/62cm/68deg/2g"
+    },
+    "B": {
+      "id": "extra/stamp_paper/913",
+      "sha256": "8f9abd8966c50df34b33330a66b284761d5e4a01084d74b9fda291638f11beed",
+      "session": "2025-04-10_5-17-05.mov",
+      "shared_gallery_session": false,
+      "caption": "Pick up the stamp, press it onto the purple and red ink pad, stamp onto the paper, and place it back in its original spot on the blue tablecloth.",
+      "frames": 178,
+      "active": [
+        "right"
+      ],
+      "motion": "178f r r:D.LRLDRD/62cm/79deg/2g"
+    },
+    "C": {
+      "id": "extra/stamp_paper/138",
+      "sha256": "c485af0cf813b7380f6e3ee38521173d21264462900782fdd38a9751db21fee5",
+      "session": "2025-04-14_08-20-38.mov",
+      "shared_gallery_session": false,
+      "caption": "Pick up the stamp, press it onto the purple and red ink pad, stamp it onto the paper, and place it back in its original spot on the blue tablecloth.",
+      "frames": 233,
+      "active": [
+        "right"
+      ],
+      "motion": "233f r r:LR.R..UD/68cm/62deg/1g"
+    },
+    "D": {
+      "id": "extra/stamp_paper/2069",
+      "sha256": "cd0ebf99d38531f309604e07e263cb8a494c8ea42f787536b25eace79a971c24",
+      "session": "2025-04-15_10-23-13.mov",
+      "shared_gallery_session": false,
+      "caption": "Pick up the stamp, press it onto the blue ink pad, stamp it onto the paper, and place it back in its original spot on the wooden tablecloth.",
+      "frames": 179,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "179f l+r l:......../1cm/25deg/1g r:LLRBBUFR/136cm/82deg/1g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "A",
+        8
+      ],
+      [
+        "BC",
+        8
+      ],
+      [
+        "D",
+        8
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        8
+      ]
+    ]
+  }
+}

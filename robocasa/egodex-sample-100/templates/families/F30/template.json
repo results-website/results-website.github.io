@@ -1,0 +1,99 @@
+{
+  "task": "thread_unthread_bead_necklace",
+  "author_request": {
+    "id": "F30",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"300f l+r l:..B..FLL/94cm/148deg/1g r:..BDUL.B/116cm/80deg/3g\", \"B\": \"300f r l:......../1cm/26deg/1g r:B.....F./21cm/50deg/1g\", \"C\": \"350f l+r l:R...LB.L/45cm/22deg/1g r:FL...FBR/61cm/76deg/1g\", \"D\": \"300f r l:......../1cm/3deg/1g r:..LR..L./19cm/113deg/3g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 4]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part5/thread_unthread_bead_necklace/3481",
+      "sha256": "0c71a4a57be83d37f6590a8d4085ab5d01168157236fea75f533a2c69706490f",
+      "session": "2025-03-25_11-39-49.mov",
+      "shared_gallery_session": false,
+      "caption": "Thread beads onto a thread while sitting at a table with a green tablecloth.",
+      "frames": 300,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "300f l+r l:..B..FLL/94cm/148deg/1g r:..BDUL.B/116cm/80deg/3g"
+    },
+    "B": {
+      "id": "part5/thread_unthread_bead_necklace/3542",
+      "sha256": "b34d5937b7e273985b5ef44b465cf41bc812922c4dfc45d0bafe59b89cc8eeea",
+      "session": "2025-03-24_09-42-47.mov",
+      "shared_gallery_session": false,
+      "caption": "Thread beads onto a thread while sitting at a table with a green tablecloth.",
+      "frames": 300,
+      "active": [
+        "right"
+      ],
+      "motion": "300f r l:......../1cm/26deg/1g r:B.....F./21cm/50deg/1g"
+    },
+    "C": {
+      "id": "part5/thread_unthread_bead_necklace/3733",
+      "sha256": "de5496e21e48794d359792268c1fba1dd655ada9e7af275e78be038f726ad962",
+      "session": "2025-03-27_14-34-24.mov",
+      "shared_gallery_session": false,
+      "caption": "Pick up beads and thread them onto a thread while sitting at a table with a brown background.",
+      "frames": 350,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "350f l+r l:R...LB.L/45cm/22deg/1g r:FL...FBR/61cm/76deg/1g"
+    },
+    "D": {
+      "id": "part5/thread_unthread_bead_necklace/1959",
+      "sha256": "ed2a4dd055953c63b12aec485611259c586021d53fc3a0022c703074674bf551",
+      "session": "2025-04-07_09-49-27.mov",
+      "shared_gallery_session": false,
+      "caption": "Thread beads onto a thread while sitting at a table with a green tablecloth.",
+      "frames": 300,
+      "active": [
+        "right"
+      ],
+      "motion": "300f r l:......../1cm/3deg/1g r:..LR..L./19cm/113deg/3g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "A",
+        8
+      ],
+      [
+        "B",
+        4
+      ],
+      [
+        "C",
+        8
+      ],
+      [
+        "D",
+        4
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        4
+      ]
+    ]
+  }
+}

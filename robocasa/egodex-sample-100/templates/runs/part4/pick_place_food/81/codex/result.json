@@ -1,0 +1,97 @@
+{
+  "author": "codex",
+  "id": "part4/pick_place_food/81",
+  "request": {
+    "id": "codex/part4/pick_place_food/81",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Pick the food item from the plate and place it back into the food basket.\", \"inventory\": {\"0\": \"food\", \"1\": \"food basket\", \"2\": \"plate\"}, \"candidates\": [{\"id\": \"F09/1\", \"task\": \"pick place food\", \"phases\": 4, \"source_instructions\": [\"Pick the food item from the plate and place it back into the food basket.\"], \"motion\": [\"64f l l:.B..ULF./27cm/74deg/3g\", \"57f l l:.BDUUF../39cm/81deg/2g\"]}, {\"id\": \"F09/2\", \"task\": \"pick place food\", \"phases\": 8, \"source_instructions\": [\"Pick a food item from the food basket and place it onto the plate next to it.\"], \"motion\": [\"382f r l:......../3cm/5deg/1g r:LRLRLRLR/301cm/88deg/5g\"]}, {\"id\": \"F09/3\", \"task\": \"pick place food\", \"phases\": 4, \"source_instructions\": [\"Pick the food item from the plate and place it back into the food basket.\"], \"motion\": [\"70f l l:.RD.UL.R/56cm/72deg/3g r:......../7cm/22deg/0g\"]}, {\"id\": \"F12/1\", \"task\": \"basic pick place\", \"phases\": 8, \"source_instructions\": [\"Pick up an orange ball from the metal table and place it on a plate.\"], \"motion\": [\"83f l+r l:......../2cm/23deg/1g r:.ULLLRRR/112cm/84deg/2g\"]}, {\"id\": \"F12/2\", \"task\": \"basic pick place\", \"phases\": 8, \"source_instructions\": [\"Pick up the white plushie from the table with the right hand and place it on the blue plate.\", \"Pick up the bread from the orange bowl with the right hand and place it on the clear tupperwear.\"], \"motion\": [\"85f r r:UUDDULDR/54cm/46deg/1g\", \"118f r l:......../1cm/2deg/1g r:.UDUDDRD/108cm/75deg/4g\"]}, {\"id\": \"F12/3\", \"task\": \"basic pick place\", \"phases\": 8, \"source_instructions\": [\"Pick up the blue tongs from the table with the left hand and place them on the gray tray.\"], \"motion\": [\"91f l l:.RDUFDDB/86cm/84deg/1g r:......../1cm/1deg/0g\"]}, {\"id\": \"F46/1\", \"task\": \"vertical pick place\", \"phases\": 8, \"source_instructions\": [\"Pick up the purell from the wooden table and place it vertically at a new location.\", \"Pick up the plush object from the brown table and place it vertically at a different location.\", \"Pick up the plush object from the wooden table and place it vertically.\"], \"motion\": [\"85f r l:......../1cm/1deg/1g r:.UL.U.BD/80cm/82deg/2g\", \"72f r l:......../0cm/2deg/0g r:.ULUR.DD/63cm/65deg/1g\", \"60f r l:......../0cm/2deg/0g r:.LUF..BD/56cm/59deg/1g\"]}, {\"id\": \"F46/2\", \"task\": \"vertical pick place\", \"phases\": 8, \"source_instructions\": [\"Pick up the plush object from the wooden table and place it vertically at another location.\"], \"motion\": [\"52f r l:......../0cm/0deg/1g r:LFF.UR.B/49cm/40deg/3g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F09/1\",\"object\":0}\n```",
+  "pick": "F09/1",
+  "object": "food",
+  "task": "pick_place_food",
+  "support": "AC",
+  "phases": 4,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 4.416,
+        "hold_cm": 0.855,
+        "command_cm": 5.921,
+        "angle_deg": 22.46,
+        "aperture_frames": 19,
+        "aperture_agreement": 0.0
+      },
+      "right": {
+        "executed": false,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 11.864,
+        "hold_cm": 11.864,
+        "command_cm": 11.864,
+        "angle_deg": 38.78
+      }
+    },
+    "robot_cm": 8.951,
+    "hold_cm": 8.411,
+    "command_cm": 9.376,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 64,
+    "frames": 60,
+    "same_hands": false
+  },
+  "events": [
+    {
+      "frame": 0,
+      "hand": "left",
+      "api": "close_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59
+  ]
+}

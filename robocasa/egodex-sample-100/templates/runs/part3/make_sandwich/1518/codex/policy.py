@@ -1,0 +1,43 @@
+from motion_plan import ArmPlan, run_together
+
+# Object metadata supplies names only. These commands are wrist-relative.
+# Object binding: None
+
+left = ArmPlan(goto_pose_arm0, open_gripper_arm0, close_gripper_arm0)
+left.begin(0, [0.49687, 0.18087, 0.32509], [1, 0, 0, 0])
+left.stroke([0.03117, 0.017, 0.02922], [46.06763, 28.96548, -20.51612], 17)
+left.stroke([-0.07821, -0.08371, -0.00349], [-1.7372, -5.475, -13.47554], 51)
+left.translate([0.00102, 0.00071, -0.01033], [-3.21588, -4.50848, 0.03738], 67)
+left.hold(68)
+left.hold(67)
+left.hold(68)
+left.hold(68)
+left.hold(67)
+left.stroke([0.13375, 0.00471, 0.0374], [22.89093, 15.82544, -3.0306], 34)
+left.stroke([-0.09633, -0.01125, 0.0206], [-42.67163, -35.00023, 0.79787], 34)
+left.open_at(2)
+left.close_at(76)
+left.open_at(498)
+
+right = ArmPlan(goto_pose_arm1, open_gripper_arm1, close_gripper_arm1)
+right.begin(0, [0.46313, -0.18087, 0.31491], [1, 0, 0, 0])
+right.translate([-0.03062, 0.09545, 0.02939], [-43.5616, -20.09141, 18.2118], 68)
+right.stroke([0.144, 0.0047, 0.01252], [9.27777, 22.40966, -10.71704], 34)
+right.stroke([-0.11637, -0.0346, -0.01831], [16.83591, -13.31898, -2.82601], 33)
+right.stroke([0.03652, -0.11599, -0.01686], [30.96292, 16.8797, -49.80047], 51)
+right.stroke([-0.00981, 0.18774, 0.06541], [32.6548, 7.54144, 50.80432], 17)
+right.stroke([0.05046, -0.17108, -0.03588], [-45.80872, 13.63218, -42.47722], 17)
+right.stroke([-0.01765, 0.03642, 3e-05], [11.57536, -10.98413, 14.09452], 50)
+right.translate([-0.06346, 0.1013, 0.01252], [-48.95428, -30.44608, 63.58069], 68)
+right.stroke([0.0921, -0.11472, 0.00432], [35.95027, 26.08801, -57.58988], 17)
+right.stroke([-0.0186, 0.07065, 0.01361], [18.01625, -0.63835, 29.52277], 51)
+right.stroke([0.05937, -0.06017, -0.03093], [-7.41713, 6.21928, -44.51712], 50)
+right.stroke([-0.1056, 0.10247, 0.04583], [-29.53118, -52.18544, 41.84735], 17)
+right.lower(0.07417, [-0.00407, -0.04697], [19.85735, 37.79314, -11.53979], 68)
+right.close_at(0)
+right.open_at(124)
+right.close_at(178)
+right.open_at(380)
+right.close_at(425)
+
+run_together({'left': left, 'right': right}, 542, step=advance_frame)

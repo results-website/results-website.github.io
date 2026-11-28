@@ -1,0 +1,177 @@
+{
+  "author": "codex",
+  "id": "part1/arrange_topple_dominoes/7",
+  "request": {
+    "id": "codex/part1/arrange_topple_dominoes/7",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Arrange dominoes upright in a pattern on a green table.\", \"inventory\": {\"0\": \"dominoes\", \"1\": \"table\"}, \"candidates\": [{\"id\": \"F18/1\", \"task\": \"arrange topple dominoes\", \"phases\": 8, \"source_instructions\": [\"Reset dominoes upright on a green table with a white background after toppling.\"], \"motion\": [\"2822f l+r l:R.RFBULL/99cm/55deg/12g r:UDBF..BR/129cm/51deg/11g\"]}, {\"id\": \"F18/2\", \"task\": \"arrange topple dominoes\", \"phases\": 2, \"source_instructions\": [\"Topple the arranged dominoes on the green table.\"], \"motion\": [\"45f l l:......../10cm/56deg/1g r:......../1cm/6deg/1g\"]}, {\"id\": \"F18/3\", \"task\": \"arrange topple dominoes\", \"phases\": 8, \"source_instructions\": [\"Reset dominoes upright on the metal table after toppling.\"], \"motion\": [\"726f l+r l:FDBRL..B/128cm/57deg/4g r:UFBFBFRB/151cm/61deg/5g\"]}, {\"id\": \"F18/4\", \"task\": \"arrange topple dominoes\", \"phases\": 8, \"source_instructions\": [\"Arrange dominoes upright in a pattern on a table with a lavender background.\"], \"motion\": [\"3149f r l:B......./43cm/57deg/6g r:LRLRLRFB/205cm/74deg/8g\"]}, {\"id\": \"F49/1\", \"task\": \"boil serve egg\", \"phases\": 8, \"source_instructions\": [\"Boil water in pot, take egg from carton, boil egg, cover pot with lid, then serve egg in gray bowl placed on round table.\"], \"motion\": [\"4880f l+r l:..L....L/51cm/83deg/15g r:DFB.LFUD/455cm/99deg/36g\"]}, {\"id\": \"F49/2\", \"task\": \"boil serve egg\", \"phases\": 8, \"source_instructions\": [\"Boil water in a pot, take an egg from the carton and boil it, then serve the boiled egg in a gray bowl placed on the round table, and finally place the pot and ladle in the sink.\"], \"motion\": [\"1105f r r:ULFBUUBD/531cm/105deg/19g\"]}, {\"id\": \"F49/3\", \"task\": \"boil serve egg\", \"phases\": 8, \"source_instructions\": [\"Boil water in a pot, take an egg from the carton, boil the egg, serve it in a gray bowl, and place the bowl on the round table.\"], \"motion\": [\"3002f r r:R.LDUDLR/394cm/98deg/18g\"]}, {\"id\": \"F49/4\", \"task\": \"boil serve egg\", \"phases\": 8, \"source_instructions\": [\"Remove egg from bowl, place back into carton, and remove pot lid.\"], \"motion\": [\"300f r r:UFB.FUUD/154cm/76deg/1g\"]}, {\"id\": \"F44/1\", \"task\": \"build unstack lego\", \"phases\": 8, \"source_instructions\": [\"Stake lego bricks to build freely in any form on a blue tablecloth.\"], \"motion\": [\"739f l+r l:R..UDRUU/83cm/98deg/8g r:UDUDFB../106cm/77deg/9g\"]}, {\"id\": \"F44/2\", \"task\": \"build unstack lego\", \"phases\": 8, \"source_instructions\": [\"Unstake lego bricks to disassemble the built structure on a blue tablecloth.\", \"Unstake lego bricks from the built form on a blue tablecloth.\"], \"motion\": [\"343f l+r l:DLD...../52cm/81deg/5g r:L.URFBDB/97cm/83deg/6g\", \"306f l+r l:.DRL.LRD/97cm/61deg/5g r:DL.DLLRU/119cm/73deg/8g\"]}, {\"id\": \"F44/3\", \"task\": \"build unstack lego\", \"phases\": 4, \"source_instructions\": [\"Unstake lego bricks to disassemble the built structure on a blue tablecloth.\"], \"motion\": [\"292f r r:..UUUDD./83cm/80deg/7g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F18/4\",\"object\":0}\n```",
+  "pick": "F18/4",
+  "object": "dominoes",
+  "task": "arrange_topple_dominoes",
+  "support": "D",
+  "phases": 8,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": false,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 4.843,
+        "hold_cm": 4.843,
+        "command_cm": 4.843,
+        "angle_deg": 26.97
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 16.129,
+        "hold_cm": 16.433,
+        "command_cm": 16.14,
+        "angle_deg": 48.33,
+        "aperture_frames": 150,
+        "aperture_agreement": 0.1
+      }
+    },
+    "robot_cm": 11.908,
+    "hold_cm": 12.114,
+    "command_cm": 11.915,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 193,
+    "frames": 3149,
+    "same_hands": false
+  },
+  "events": [
+    {
+      "frame": 0,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 25,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 116,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 639,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 645,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 894,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 903,
+      "hand": "right",
+      "api": "close_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    40,
+    80,
+    120,
+    159,
+    199,
+    239,
+    279,
+    319,
+    359,
+    398,
+    438,
+    478,
+    518,
+    558,
+    598,
+    638,
+    677,
+    717,
+    757,
+    797,
+    837,
+    877,
+    917,
+    956,
+    996,
+    1036,
+    1076,
+    1116,
+    1156,
+    1195,
+    1235,
+    1275,
+    1315,
+    1355,
+    1395,
+    1435,
+    1474,
+    1514,
+    1554,
+    1594,
+    1634,
+    1674,
+    1713,
+    1753,
+    1793,
+    1833,
+    1873,
+    1913,
+    1953,
+    1992,
+    2032,
+    2072,
+    2112,
+    2152,
+    2192,
+    2231,
+    2271,
+    2311,
+    2351,
+    2391,
+    2431,
+    2471,
+    2510,
+    2550,
+    2590,
+    2630,
+    2670,
+    2710,
+    2750,
+    2789,
+    2829,
+    2869,
+    2909,
+    2949,
+    2989,
+    3028,
+    3068,
+    3108,
+    3148
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "task": "insert_remove_furniture_bench_cabinet",
+  "author_request": {
+    "id": "F47",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"323f r l:......../1cm/1deg/1g r:L.BRR.../47cm/55deg/3g\", \"B\": \"300f r l:......../1cm/1deg/1g r:LL..R.R./52cm/63deg/5g\", \"C\": \"91f l l:DR..UDLL/43cm/122deg/2g r:......../1cm/6deg/0g\", \"D\": \"49f l l:.R.LL.../26cm/80deg/2g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 2]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part2/insert_remove_furniture_bench_cabinet/6421",
+      "sha256": "208c5e88ba2f2861b129ea68949fd39e21fbe55a7b7a9787fe09e3f08e61ed95",
+      "session": "2025-03-03_12-57-29.mov",
+      "shared_gallery_session": false,
+      "caption": "Remove a block from a cabinet while sitting against a white background.",
+      "frames": 323,
+      "active": [
+        "right"
+      ],
+      "motion": "323f r l:......../1cm/1deg/1g r:L.BRR.../47cm/55deg/3g"
+    },
+    "B": {
+      "id": "part2/insert_remove_furniture_bench_cabinet/6905",
+      "sha256": "5152a8dd06514041e6d9c6dfc5c65bd8b6de680581671993947c957b7f4c21ae",
+      "session": "2025-02-27_17-48-11.mov",
+      "shared_gallery_session": false,
+      "caption": "Insert a block into a cabinet with both doors open in a sitting position against a white background.",
+      "frames": 300,
+      "active": [
+        "right"
+      ],
+      "motion": "300f r l:......../1cm/1deg/1g r:LL..R.R./52cm/63deg/5g"
+    },
+    "C": {
+      "id": "part2/insert_remove_furniture_bench_cabinet/6770",
+      "sha256": "9bd024168c2c8358533f812d4d4832189e88c6ed64906987faed360a22adbf9a",
+      "session": "2025-03-05_09-01-01.mov",
+      "shared_gallery_session": false,
+      "caption": "Remove dice from the cabinet on a blue tablecloth with a pink background.",
+      "frames": 91,
+      "active": [
+        "left"
+      ],
+      "motion": "91f l l:DR..UDLL/43cm/122deg/2g r:......../1cm/6deg/0g"
+    },
+    "D": {
+      "id": "part2/insert_remove_furniture_bench_cabinet/1095",
+      "sha256": "9793064509216d0ce879da87bd0e9fd59dcc83fd2c4ea34bb2a2a771b292b849",
+      "session": "2025-03-05_09-31-04.mov",
+      "shared_gallery_session": false,
+      "caption": "Remove dice from the cabinet on a blue tablecloth with a pink background.",
+      "frames": 49,
+      "active": [
+        "left"
+      ],
+      "motion": "49f l l:.R.LL.../26cm/80deg/2g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "AB",
+        8
+      ],
+      [
+        "C",
+        8
+      ],
+      [
+        "D",
+        4
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        2
+      ]
+    ]
+  }
+}

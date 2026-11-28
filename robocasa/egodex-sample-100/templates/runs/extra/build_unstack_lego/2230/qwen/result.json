@@ -1,0 +1,164 @@
+{
+  "author": "qwen",
+  "id": "extra/build_unstack_lego/2230",
+  "request": {
+    "id": "qwen/extra/build_unstack_lego/2230",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Unstake the lego bricks to disassemble the structure.\", \"inventory\": {\"0\": \"lego\", \"1\": \"tablecloth\"}, \"candidates\": [{\"id\": \"F44/1\", \"task\": \"build unstack lego\", \"phases\": 4, \"source_instructions\": [\"Stake lego bricks to build freely in any form on a blue tablecloth.\", \"Unstake lego bricks to disassemble the built structure on a blue tablecloth.\"], \"motion\": [\"739f l+r l:R..UDRUU/83cm/98deg/8g r:UDUDFB../106cm/77deg/9g\", \"343f l+r l:DLD...../52cm/81deg/5g r:L.URFBDB/97cm/83deg/6g\"]}, {\"id\": \"F44/2\", \"task\": \"build unstack lego\", \"phases\": 4, \"source_instructions\": [\"Unstake lego bricks to disassemble the built structure on a blue tablecloth.\", \"Unstake lego bricks from the built form on a blue tablecloth.\"], \"motion\": [\"292f r r:..UUUDD./83cm/80deg/7g\", \"306f l+r l:.DRL.LRD/97cm/61deg/5g r:DL.DLLRU/119cm/73deg/8g\"]}, {\"id\": \"F06/1\", \"task\": \"assemble disassemble furniture bench stool\", \"phases\": 4, \"source_instructions\": [\"Disassemble the leg from the stool while sitting at a table with a green tablecloth and blue background.\", \"Assemble the leg onto the furniture bench stool while sitting at a wooden table with a red background.\"], \"motion\": [\"152f l+r l:RF....BL/36cm/44deg/5g r:LF...RRB/43cm/40deg/3g\", \"105f r l:......B./5cm/16deg/1g r:UFLF...D/42cm/63deg/4g\"]}, {\"id\": \"F06/2\", \"task\": \"assemble disassemble furniture bench stool\", \"phases\": 4, \"source_instructions\": [\"Disassemble the lamp by removing the bulb while sitting at a table with a green tablecloth and blue background.\", \"Disassemble a furniture bench stool with a lamp shade while sitting at a green tablecloth with a blue background.\"], \"motion\": [\"201f l+r l:R.....L./38cm/55deg/2g r:LD..URR./63cm/69deg/2g\", \"99f l+r l:.FF...BL/40cm/76deg/1g r:.FFURDB./61cm/39deg/1g\"]}, {\"id\": \"F22/1\", \"task\": \"assemble disassemble furniture bench drawer\", \"phases\": 4, \"source_instructions\": [\"Disassemble the drawer from furniture bench while sitting at a table with a red tablecloth and lavender background.\", \"Disassemble the drawer from furniture bench on a blue tablecloth with a pink background while sitting.\"], \"motion\": [\"59f l+r l:......../1cm/7deg/0g r:.LL.RRD./27cm/32deg/1g\", \"44f l+r l:......D./9cm/44deg/1g r:..UF.BBD/30cm/66deg/2g\"]}, {\"id\": \"F22/2\", \"task\": \"assemble disassemble furniture bench drawer\", \"phases\": 4, \"source_instructions\": [\"Disassemble the drawer from furniture bench while sitting at a table with a red tablecloth and lavender background.\", \"Assemble the drawer from stage 2 onto the furniture bench while sitting at a table with a blue tablecloth and pink background.\"], \"motion\": [\"80f r l:......../0cm/1deg/1g r:.L..RRD./26cm/41deg/1g\", \"71f l+r l:..UFD.../24cm/93deg/2g r:L....F../18cm/34deg/1g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F44/1\",\"object\":0}\n```",
+  "pick": "F44/1",
+  "object": "lego",
+  "task": "build_unstack_lego",
+  "support": "AB",
+  "phases": 4,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 11.223,
+        "hold_cm": 8.453,
+        "command_cm": 11.26,
+        "angle_deg": 65.78,
+        "aperture_frames": 63,
+        "aperture_agreement": 0.27
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 6.378,
+        "hold_cm": 5.656,
+        "command_cm": 6.285,
+        "angle_deg": 35.59,
+        "aperture_frames": 64,
+        "aperture_agreement": 0.641
+      }
+    },
+    "robot_cm": 9.128,
+    "hold_cm": 7.192,
+    "command_cm": 9.118,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 92,
+    "frames": 541,
+    "same_hands": true
+  },
+  "events": [
+    {
+      "frame": 0,
+      "hand": "left",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 5,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 323,
+      "hand": "left",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 493,
+      "hand": "left",
+      "api": "close_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    7,
+    14,
+    21,
+    27,
+    34,
+    41,
+    48,
+    55,
+    62,
+    68,
+    75,
+    82,
+    89,
+    96,
+    103,
+    109,
+    116,
+    123,
+    130,
+    137,
+    144,
+    150,
+    157,
+    164,
+    171,
+    178,
+    185,
+    191,
+    198,
+    205,
+    212,
+    219,
+    226,
+    232,
+    239,
+    246,
+    253,
+    260,
+    267,
+    273,
+    280,
+    287,
+    294,
+    301,
+    308,
+    314,
+    321,
+    328,
+    335,
+    342,
+    349,
+    355,
+    362,
+    369,
+    376,
+    383,
+    390,
+    396,
+    403,
+    410,
+    417,
+    424,
+    431,
+    437,
+    444,
+    451,
+    458,
+    465,
+    472,
+    478,
+    485,
+    492,
+    499,
+    506,
+    513,
+    519,
+    526,
+    533,
+    540
+  ]
+}

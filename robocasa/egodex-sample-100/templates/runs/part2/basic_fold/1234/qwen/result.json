@@ -1,0 +1,179 @@
+{
+  "author": "qwen",
+  "id": "part2/basic_fold/1234",
+  "request": {
+    "id": "qwen/part2/basic_fold/1234",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Fold a small tshirt on a wooden table while sitting.\", \"inventory\": {\"0\": \"tshirt\", \"1\": \"table\"}, \"candidates\": [{\"id\": \"F26/1\", \"task\": \"basic fold\", \"phases\": 4, \"source_instructions\": [\"Fold a small tshirt on a red tablecloth while standing.\", \"Fold a small tshirt on a green tablecloth while sitting.\"], \"motion\": [\"429f l+r l:UBUDBLUD/321cm/65deg/5g r:BUUDFLBF/416cm/104deg/9g\", \"318f l+r l:UFLBFRBF/314cm/129deg/9g r:UFBDLRUF/273cm/96deg/10g\"]}, {\"id\": \"F26/2\", \"task\": \"basic fold\", \"phases\": 4, \"source_instructions\": [\"Fold a small tshirt on a green tablecloth while sitting.\", \"Fold a small tshirt on a blue tablecloth.\"], \"motion\": [\"206f l+r l:ULDFRD../169cm/99deg/2g r:URDFBLR./202cm/98deg/4g\", \"307f l+r l:UUDRFBFR/362cm/72deg/7g r:UUDRFBLR/350cm/62deg/5g\"]}, {\"id\": \"F05/1\", \"task\": \"assemble disassemble furniture bench desk\", \"phases\": 4, \"source_instructions\": [\"Assemble the desk while sitting at a table with a green tablecloth and white background.\", \"Disassemble a square table while sitting at a wooden table with a brown background.\"], \"motion\": [\"137f l l:UR....../29cm/52deg/8g r:......../0cm/0deg/1g\", \"149f l+r l:.R....LL/31cm/36deg/1g r:.UF...BD/70cm/87deg/6g\"]}, {\"id\": \"F05/2\", \"task\": \"assemble disassemble furniture bench desk\", \"phases\": 4, \"source_instructions\": [\"Assemble a square table while sitting at a wooden table with a brown background.\", \"Disassemble a square table on a wooden table while sitting with a brown background.\"], \"motion\": [\"141f l+r l:..RR...L/37cm/46deg/0g r:.LR.U..D/59cm/73deg/4g\", \"135f l+r l:.FF...BL/18cm/28deg/1g r:.UUL..BD/77cm/82deg/5g\"]}, {\"id\": \"F02/1\", \"task\": \"clean tableware\", \"phases\": 4, \"source_instructions\": [\"Clean plates, forks, spoons, and knives using sponge and dish soap while sitting at a wooden table with a white background.\"], \"motion\": [\"300f l+r l:......../2cm/37deg/0g r:......FR/71cm/58deg/3g\", \"300f r l:......../1cm/24deg/1g r:.LFB.UDB/77cm/61deg/3g\"]}, {\"id\": \"F02/2\", \"task\": \"clean tableware\", \"phases\": 4, \"source_instructions\": [\"Clean plates, forks, spoons, and knives placed on a wooden table while sitting against a white background.\", \"Clean plates, forks, spoons, and knives using sponge and dish soap while sitting at a wooden table with a white background.\"], \"motion\": [\"300f l+r l:......../2cm/42deg/1g r:......../4cm/79deg/4g\", \"300f r l:......../1cm/19deg/7g r:......../2cm/24deg/2g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F26/1\",\"object\":0}\n```",
+  "pick": "F26/1",
+  "object": "tshirt",
+  "task": "basic_fold",
+  "support": "AB",
+  "phases": 4,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 19.263,
+        "hold_cm": 24.086,
+        "command_cm": 19.304,
+        "angle_deg": 42.34,
+        "aperture_frames": 184,
+        "aperture_agreement": 0.511
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 25.486,
+        "hold_cm": 27.189,
+        "command_cm": 25.374,
+        "angle_deg": 45.21,
+        "aperture_frames": 277,
+        "aperture_agreement": 0.509
+      }
+    },
+    "robot_cm": 22.59,
+    "hold_cm": 25.684,
+    "command_cm": 22.544,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 431,
+    "frames": 374,
+    "same_hands": true
+  },
+  "events": [
+    {
+      "frame": 1,
+      "hand": "left",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 4,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 18,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 32,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 345,
+      "hand": "left",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 349,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 363,
+      "hand": "left",
+      "api": "close_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    5,
+    9,
+    14,
+    19,
+    24,
+    28,
+    33,
+    38,
+    42,
+    47,
+    52,
+    57,
+    61,
+    66,
+    71,
+    76,
+    80,
+    85,
+    90,
+    94,
+    99,
+    104,
+    109,
+    113,
+    118,
+    123,
+    127,
+    132,
+    137,
+    142,
+    146,
+    151,
+    156,
+    161,
+    165,
+    170,
+    175,
+    179,
+    184,
+    189,
+    194,
+    198,
+    203,
+    208,
+    212,
+    217,
+    222,
+    227,
+    231,
+    236,
+    241,
+    246,
+    250,
+    255,
+    260,
+    264,
+    269,
+    274,
+    279,
+    283,
+    288,
+    293,
+    297,
+    302,
+    307,
+    312,
+    316,
+    321,
+    326,
+    331,
+    335,
+    340,
+    345,
+    349,
+    354,
+    359,
+    364,
+    368,
+    373
+  ]
+}

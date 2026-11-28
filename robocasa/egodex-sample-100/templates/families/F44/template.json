@@ -1,0 +1,96 @@
+{
+  "task": "build_unstack_lego",
+  "author_request": {
+    "id": "F44",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"739f l+r l:R..UDRUU/83cm/98deg/8g r:UDUDFB../106cm/77deg/9g\", \"B\": \"343f l+r l:DLD...../52cm/81deg/5g r:L.URFBDB/97cm/83deg/6g\", \"C\": \"292f r r:..UUUDD./83cm/80deg/7g\", \"D\": \"306f l+r l:.DRL.LRD/97cm/61deg/5g r:DL.DLLRU/119cm/73deg/8g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 4]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part1/build_unstack_lego/535",
+      "sha256": "3653a047c07e35c03ec011b5ba8b9916e6e8da35dff0840ed13c6bfe250744a7",
+      "session": "2025-04-07_13-55-47.mov",
+      "shared_gallery_session": false,
+      "caption": "Stake lego bricks to build freely in any form on a blue tablecloth.",
+      "frames": 739,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "739f l+r l:R..UDRUU/83cm/98deg/8g r:UDUDFB../106cm/77deg/9g"
+    },
+    "B": {
+      "id": "part1/build_unstack_lego/461",
+      "sha256": "a9c2af600b7ef1df6d16c48483da56bb03adf195979209ba57b17ef53b205364",
+      "session": "2025-04-08_10-51-17.mov",
+      "shared_gallery_session": false,
+      "caption": "Unstake lego bricks to disassemble the built structure on a blue tablecloth.",
+      "frames": 343,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "343f l+r l:DLD...../52cm/81deg/5g r:L.URFBDB/97cm/83deg/6g"
+    },
+    "C": {
+      "id": "part1/build_unstack_lego/1162",
+      "sha256": "3c2f96a2cf76c5ee98fd9a1b6319a82dc6146277afe780458bfcdf3a6b5e13f7",
+      "session": "2025-04-08_13-21-18.mov",
+      "shared_gallery_session": false,
+      "caption": "Unstake lego bricks to disassemble the built structure on a blue tablecloth.",
+      "frames": 292,
+      "active": [
+        "right"
+      ],
+      "motion": "292f r r:..UUUDD./83cm/80deg/7g"
+    },
+    "D": {
+      "id": "part1/build_unstack_lego/560",
+      "sha256": "9f803d0605c8adb0d25204b21b6ca4ba081b8b3e4644419fd9ae171917ef12e9",
+      "session": "2025-04-07_14-16-25.mov",
+      "shared_gallery_session": false,
+      "caption": "Unstake lego bricks from the built form on a blue tablecloth.",
+      "frames": 306,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "306f l+r l:.DRL.LRD/97cm/61deg/5g r:DL.DLLRU/119cm/73deg/8g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "A",
+        8
+      ],
+      [
+        "BD",
+        8
+      ],
+      [
+        "C",
+        4
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        4
+      ]
+    ]
+  }
+}

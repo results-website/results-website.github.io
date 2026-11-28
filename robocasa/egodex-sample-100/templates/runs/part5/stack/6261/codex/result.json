@@ -1,0 +1,99 @@
+{
+  "author": "codex",
+  "id": "part5/stack/6261",
+  "request": {
+    "id": "codex/part5/stack/6261",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Stack the plush object while sitting at a blue tablecloth with a pink background.\", \"inventory\": {\"0\": \"plush\"}, \"candidates\": [{\"id\": \"F35/1\", \"task\": \"stack\", \"phases\": 8, \"source_instructions\": [\"Place the Creamer on top of the box on the red tablecloth.\", \"Place the lid on top of the box.\"], \"motion\": [\"81f r l:......../0cm/2deg/1g r:..ULUUD./58cm/61deg/1g\", \"59f r l:......../1cm/1deg/1g r:.UUDUUFB/56cm/69deg/2g\"]}, {\"id\": \"F35/2\", \"task\": \"stack\", \"phases\": 8, \"source_instructions\": [\"Stack the block on top of another block while sitting at a table with a blue tablecloth and pink background.\", \"Stack the duck onto another duck while sitting at a blue tablecloth with a pink background.\"], \"motion\": [\"56f r l:......../0cm/1deg/0g r:.UL.FDRB/53cm/55deg/3g\", \"57f r l:......../0cm/0deg/0g r:.ULDURDB/49cm/55deg/2g\"]}, {\"id\": \"F04/1\", \"task\": \"open close insert remove tupperware\", \"phases\": 8, \"source_instructions\": [\"Open the small tupperware, remove the plush toy, and close the tupperware on a green tablecloth with a white background while sitting.\", \"Open the medium-sized tupperware, insert bread, and close it while sitting at a table with a green tablecloth and brown background.\"], \"motion\": [\"131f l+r l:......../1cm/15deg/1g r:L.RL.R../27cm/68deg/1g\", \"152f l+r l:......../1cm/4deg/1g r:.FR..L../14cm/54deg/4g\"]}, {\"id\": \"F04/2\", \"task\": \"open close insert remove tupperware\", \"phases\": 4, \"source_instructions\": [\"Open the medium-sized tupperware, insert bread, and close the tupperware on a green tablecloth with a brown background while sitting.\"], \"motion\": [\"318f l+r l:......../1cm/18deg/1g r:......R./13cm/97deg/3g\"]}, {\"id\": \"F04/3\", \"task\": \"open close insert remove tupperware\", \"phases\": 4, \"source_instructions\": [\"Remove the plush object from the small tupperware container and close it while sitting at a table with a green tablecloth and white background.\"], \"motion\": [\"65f l+r l:....U.LD/28cm/42deg/2g r:UUB...../23cm/98deg/1g\"]}, {\"id\": \"F46/1\", \"task\": \"vertical pick place\", \"phases\": 8, \"source_instructions\": [\"Pick up the purell from the wooden table and place it vertically at a new location.\", \"Pick up the plush object from the brown table and place it vertically at a different location.\", \"Pick up the plush object from the wooden table and place it vertically.\"], \"motion\": [\"85f r l:......../1cm/1deg/1g r:.UL.U.BD/80cm/82deg/2g\", \"72f r l:......../0cm/2deg/0g r:.ULUR.DD/63cm/65deg/1g\", \"60f r l:......../0cm/2deg/0g r:.LUF..BD/56cm/59deg/1g\"]}, {\"id\": \"F46/2\", \"task\": \"vertical pick place\", \"phases\": 8, \"source_instructions\": [\"Pick up the plush object from the wooden table and place it vertically at another location.\"], \"motion\": [\"52f r l:......../0cm/0deg/1g r:LFF.UR.B/49cm/40deg/3g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F35/2\",\"object\":0}\n```",
+  "pick": "F35/2",
+  "object": "plush",
+  "task": "stack",
+  "support": "CD",
+  "phases": 8,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": false,
+        "active": false,
+        "coverage": 1.0,
+        "robot_cm": 0.048,
+        "hold_cm": 0.048,
+        "command_cm": 0.048,
+        "angle_deg": 0.58
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 18.664,
+        "hold_cm": 19.558,
+        "command_cm": 18.967,
+        "angle_deg": 69.76,
+        "aperture_frames": 9,
+        "aperture_agreement": 0.778
+      }
+    },
+    "robot_cm": 18.664,
+    "hold_cm": 19.558,
+    "command_cm": 18.967,
+    "reference_active": [
+      "right"
+    ],
+    "reference_frames": 40,
+    "frames": 56,
+    "same_hands": true
+  },
+  "events": [
+    {
+      "frame": 2,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 23,
+      "hand": "right",
+      "api": "close_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55
+  ]
+}

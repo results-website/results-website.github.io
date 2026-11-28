@@ -1,0 +1,164 @@
+{
+  "author": "codex",
+  "id": "part1/assemble_disassemble_legos/2412",
+  "request": {
+    "id": "codex/part1/assemble_disassemble_legos/2412",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Disassemble six legos on a blue tablecloth while sitting against a pink background.\", \"inventory\": {\"0\": \"legos\", \"1\": \"tablecloth\"}, \"candidates\": [{\"id\": \"F50/1\", \"task\": \"assemble disassemble legos\", \"phases\": 8, \"source_instructions\": [\"Assemble five legos on a green tablecloth while sitting against a blue background.\", \"Disassemble three legos on a green tablecloth while sitting against a blue background.\"], \"motion\": [\"359f l+r l:FFB..LBL/80cm/55deg/7g r:FB...FBB/79cm/52deg/4g\", \"176f l+r l:UF..LU.B/73cm/96deg/4g r:FFL..D.B/69cm/58deg/3g\"]}, {\"id\": \"F50/2\", \"task\": \"assemble disassemble legos\", \"phases\": 8, \"source_instructions\": [\"Disassemble six legos while sitting at a table with a blue tablecloth and pink background.\"], \"motion\": [\"186f l+r l:R......./11cm/40deg/1g r:LRL..RLF/116cm/45deg/3g\"]}, {\"id\": \"F50/3\", \"task\": \"assemble disassemble legos\", \"phases\": 4, \"source_instructions\": [\"Assemble five legos on a green tablecloth while sitting against a blue background.\"], \"motion\": [\"343f l+r l:FD.....B/57cm/64deg/3g r:UD.RRL.B/84cm/65deg/1g\"]}, {\"id\": \"F22/1\", \"task\": \"assemble disassemble furniture bench drawer\", \"phases\": 8, \"source_instructions\": [\"Disassemble the drawer from furniture bench while sitting at a table with a red tablecloth and lavender background.\"], \"motion\": [\"59f l+r l:......../1cm/7deg/0g r:.LL.RRD./27cm/32deg/1g\", \"80f r l:......../0cm/1deg/1g r:.L..RRD./26cm/41deg/1g\"]}, {\"id\": \"F22/2\", \"task\": \"assemble disassemble furniture bench drawer\", \"phases\": 4, \"source_instructions\": [\"Disassemble the drawer from furniture bench on a blue tablecloth with a pink background while sitting.\"], \"motion\": [\"44f l+r l:......D./9cm/44deg/1g r:..UF.BBD/30cm/66deg/2g\"]}, {\"id\": \"F22/3\", \"task\": \"assemble disassemble furniture bench drawer\", \"phases\": 4, \"source_instructions\": [\"Assemble the drawer from stage 2 onto the furniture bench while sitting at a table with a blue tablecloth and pink background.\"], \"motion\": [\"71f l+r l:..UFD.../24cm/93deg/2g r:L....F../18cm/34deg/1g\"]}, {\"id\": \"F32/1\", \"task\": \"zip unzip bag\", \"phases\": 8, \"source_instructions\": [\"Unzip a big plastic bag placed on a box on a blue tablecloth with a pink background while sitting.\"], \"motion\": [\"73f l+r l:UFUB..../41cm/60deg/1g r:...FULFB/36cm/62deg/2g\"]}, {\"id\": \"F32/2\", \"task\": \"zip unzip bag\", \"phases\": 8, \"source_instructions\": [\"Zip a big plastic bag containing a block and a duck on a blue tablecloth with a pink background.\"], \"motion\": [\"205f l+r l:.ULUR..L/107cm/58deg/4g r:FUD.UR.R/64cm/61deg/4g\"]}, {\"id\": \"F32/3\", \"task\": \"zip unzip bag\", \"phases\": 8, \"source_instructions\": [\"Zip a big plastic bag containing a block and a donut on a green tablecloth.\"], \"motion\": [\"109f l+r l:URB.FL.L/51cm/78deg/2g r:......LR/15cm/55deg/1g\"]}, {\"id\": \"F32/4\", \"task\": \"zip unzip bag\", \"phases\": 8, \"source_instructions\": [\"Unzip a small plastic bag containing a plush toy on a blue tablecloth.\"], \"motion\": [\"158f l+r l:UU..RBFB/67cm/58deg/1g r:.U.FLRRB/87cm/66deg/3g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F50/2\",\"object\":0}\n```",
+  "pick": "F50/2",
+  "object": "legos",
+  "task": "assemble_disassemble_legos",
+  "support": "C",
+  "phases": 8,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 3.174,
+        "hold_cm": 2.352,
+        "command_cm": 3.223,
+        "angle_deg": 44.45,
+        "aperture_frames": 88,
+        "aperture_agreement": 1.0
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 9.132,
+        "hold_cm": 6.598,
+        "command_cm": 9.532,
+        "angle_deg": 22.36,
+        "aperture_frames": 114,
+        "aperture_agreement": 0.632
+      }
+    },
+    "robot_cm": 6.836,
+    "hold_cm": 4.953,
+    "command_cm": 7.115,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 221,
+    "frames": 186,
+    "same_hands": true
+  },
+  "events": [
+    {
+      "frame": 0,
+      "hand": "left",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 2,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 45,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 53,
+      "hand": "right",
+      "api": "open_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    2,
+    5,
+    7,
+    9,
+    12,
+    14,
+    16,
+    19,
+    21,
+    23,
+    26,
+    28,
+    30,
+    33,
+    35,
+    37,
+    40,
+    42,
+    44,
+    47,
+    49,
+    52,
+    54,
+    56,
+    59,
+    61,
+    63,
+    66,
+    68,
+    70,
+    73,
+    75,
+    77,
+    80,
+    82,
+    84,
+    87,
+    89,
+    91,
+    94,
+    96,
+    98,
+    101,
+    103,
+    105,
+    108,
+    110,
+    112,
+    115,
+    117,
+    119,
+    122,
+    124,
+    126,
+    129,
+    131,
+    133,
+    136,
+    138,
+    141,
+    143,
+    145,
+    148,
+    150,
+    152,
+    155,
+    157,
+    159,
+    162,
+    164,
+    166,
+    169,
+    171,
+    173,
+    176,
+    178,
+    180,
+    183,
+    185
+  ]
+}

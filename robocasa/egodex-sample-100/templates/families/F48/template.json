@@ -1,0 +1,93 @@
+{
+  "task": "insert_remove_drawer",
+  "author_request": {
+    "id": "F48",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"124f r l:......../0cm/1deg/1g r:LLB..RLR/57cm/79deg/3g\", \"B\": \"138f r l:......../1cm/4deg/0g r:L.UFRLFR/94cm/77deg/1g\", \"C\": \"102f r l:......../0cm/1deg/0g r:.FBB.BFR/34cm/33deg/3g\", \"D\": \"135f r l:......../2cm/8deg/4g r:LLB.R.../29cm/46deg/1g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 4]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part3/insert_remove_drawer/514",
+      "sha256": "339a8a6944dd2192907ecc6e9866a789bdb75a6819f1466b62dc7292e85d28f2",
+      "session": "2025-02-14_15-34-17",
+      "shared_gallery_session": false,
+      "caption": "Remove a plushie from a drawer while sitting against a lavender background.",
+      "frames": 124,
+      "active": [
+        "right"
+      ],
+      "motion": "124f r l:......../0cm/1deg/1g r:LLB..RLR/57cm/79deg/3g"
+    },
+    "B": {
+      "id": "part3/insert_remove_drawer/536",
+      "sha256": "3b34bc11666ac21effcdd39fc60a3e4e284510ddb1cf1f0ad18c4f8207205df2",
+      "session": "2025-02-14_09-39-17",
+      "shared_gallery_session": false,
+      "caption": "Remove a plushie from a drawer while sitting against a lavender background.",
+      "frames": 138,
+      "active": [
+        "right"
+      ],
+      "motion": "138f r l:......../1cm/4deg/0g r:L.UFRLFR/94cm/77deg/1g"
+    },
+    "C": {
+      "id": "part3/insert_remove_drawer/991",
+      "sha256": "eef3ded2c16a7e753b62116726539b3209ed83d0ef09f81338ddaada4a6a11ee",
+      "session": "2025-02-14_13-20-04",
+      "shared_gallery_session": false,
+      "caption": "Remove a plushie from a drawer while sitting in front of a lavender background without a tablecloth.",
+      "frames": 102,
+      "active": [
+        "right"
+      ],
+      "motion": "102f r l:......../0cm/1deg/0g r:.FBB.BFR/34cm/33deg/3g"
+    },
+    "D": {
+      "id": "part3/insert_remove_drawer/207",
+      "sha256": "b7b535b7d7bb9841bd04942c5ee92c8ca2de283a18cafa1a243b83f398df4ae0",
+      "session": "2025-02-14_10-53-09",
+      "shared_gallery_session": false,
+      "caption": "Insert a plushie into a drawer while sitting against a lavender background.",
+      "frames": 135,
+      "active": [
+        "right"
+      ],
+      "motion": "135f r l:......../2cm/8deg/4g r:LLB.R.../29cm/46deg/1g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "AD",
+        8
+      ],
+      [
+        "B",
+        8
+      ],
+      [
+        "C",
+        4
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        4
+      ]
+    ]
+  }
+}

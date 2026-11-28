@@ -1,0 +1,25 @@
+{
+  "author": "qwen",
+  "id": "part2/insert_remove_furniture_bench_cabinet/7015",
+  "request": {
+    "id": "qwen/part2/insert_remove_furniture_bench_cabinet/7015",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Remove the dice from the cabinet on the furniture bench.\", \"inventory\": {\"0\": \"dice\", \"1\": \"cabinet\"}, \"candidates\": [{\"id\": \"F47/1\", \"task\": \"insert remove furniture bench cabinet\", \"phases\": 4, \"source_instructions\": [\"Remove a block from a cabinet while sitting against a white background.\", \"Insert a block into a cabinet with both doors open in a sitting position against a white background.\"], \"motion\": [\"323f r l:......../1cm/1deg/1g r:L.BRR.../47cm/55deg/3g\", \"300f r l:......../1cm/1deg/1g r:LL..R.R./52cm/63deg/5g\"]}, {\"id\": \"F47/2\", \"task\": \"insert remove furniture bench cabinet\", \"phases\": 2, \"source_instructions\": [\"Remove dice from the cabinet on a blue tablecloth with a pink background.\"], \"motion\": [\"91f l l:DR..UDLL/43cm/122deg/2g r:......../1cm/6deg/0g\", \"49f l l:.R.LL.../26cm/80deg/2g\"]}, {\"id\": \"F22/1\", \"task\": \"assemble disassemble furniture bench drawer\", \"phases\": 4, \"source_instructions\": [\"Disassemble the drawer from furniture bench while sitting at a table with a red tablecloth and lavender background.\", \"Disassemble the drawer from furniture bench on a blue tablecloth with a pink background while sitting.\"], \"motion\": [\"59f l+r l:......../1cm/7deg/0g r:.LL.RRD./27cm/32deg/1g\", \"44f l+r l:......D./9cm/44deg/1g r:..UF.BBD/30cm/66deg/2g\"]}, {\"id\": \"F22/2\", \"task\": \"assemble disassemble furniture bench drawer\", \"phases\": 4, \"source_instructions\": [\"Disassemble the drawer from furniture bench while sitting at a table with a red tablecloth and lavender background.\", \"Assemble the drawer from stage 2 onto the furniture bench while sitting at a table with a blue tablecloth and pink background.\"], \"motion\": [\"80f r l:......../0cm/1deg/1g r:.L..RRD./26cm/41deg/1g\", \"71f l+r l:..UFD.../24cm/93deg/2g r:L....F../18cm/34deg/1g\"]}, {\"id\": \"F03/1\", \"task\": \"assemble disassemble furniture bench square table\", \"phases\": 4, \"source_instructions\": [\"Disassemble the square table from furniture bench while sitting at a green tablecloth-covered table with a white background.\", \"Disassemble a square table while sitting at a green tablecloth-covered table with a white background.\"], \"motion\": [\"39f l+r l:......../0cm/22deg/1g r:UU.....D/19cm/74deg/3g\", \"78f r l:......../0cm/0deg/0g r:L.....RD/27cm/30deg/4g\"]}, {\"id\": \"F03/2\", \"task\": \"assemble disassemble furniture bench square table\", \"phases\": 4, \"source_instructions\": [\"Assemble the square table while sitting at a green tablecloth-covered table with a white background.\"], \"motion\": [\"66f l+r l:......../0cm/3deg/1g r:LRD...../23cm/79deg/2g\", \"87f l l:URR...../23cm/51deg/2g r:......../0cm/0deg/1g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F47/2\",\"object\":0}\n```",
+  "pick": "F47/2",
+  "object": "dice",
+  "task": "insert_remove_furniture_bench_cabinet",
+  "support": "CD",
+  "phases": 2,
+  "status": "unexecutable",
+  "reason": "starting wrist pose unavailable for a required hand"
+}

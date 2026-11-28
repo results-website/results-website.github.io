@@ -1,0 +1,159 @@
+{
+  "author": "qwen",
+  "id": "part1/braid_unbraid/773",
+  "request": {
+    "id": "qwen/part1/braid_unbraid/773",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Unbraid the strands of the fishtail yarn while sitting against a brown background.\", \"inventory\": {\"0\": \"yarn\", \"1\": \"fishtail\"}, \"candidates\": [{\"id\": \"F24/1\", \"task\": \"braid unbraid\", \"phases\": 4, \"source_instructions\": [\"Unbraid the fishtail braid back into separate strands of yarn while sitting against a brown background.\", \"Braid the three strands of salmonpink yarn into a braid while sitting with a brown background.\"], \"motion\": [\"327f l+r l:RF....BL/114cm/33deg/2g r:LF....BR/140cm/53deg/2g\", \"383f l+r l:BRRLR..F/44cm/34deg/1g r:LUBL.B.R/81cm/52deg/4g\"]}, {\"id\": \"F24/2\", \"task\": \"braid unbraid\", \"phases\": 4, \"source_instructions\": [\"Braid the three strands of hotpink yarn into a braid.\", \"Unbraid the three salmonpink yarn strands while sitting against a brown background.\"], \"motion\": [\"503f l+r l:RL.R...F/61cm/63deg/6g r:LLRDL..F/111cm/44deg/3g\", \"285f l+r l:R..FLB.L/58cm/28deg/2g r:LF.UDRBR/72cm/51deg/1g\"]}, {\"id\": \"F27/1\", \"task\": \"stack unstack plates\", \"phases\": 4, \"source_instructions\": [\"Stack four plates on a green tablecloth while sitting against a brown background.\", \"Unstack four plates on a green tablecloth while sitting against a brown background.\"], \"motion\": [\"83f r l:......../0cm/8deg/1g r:L.R...../14cm/61deg/3g\", \"113f r l:......../1cm/8deg/0g r:...LRR../22cm/50deg/1g\"]}, {\"id\": \"F27/2\", \"task\": \"stack unstack plates\", \"phases\": 4, \"source_instructions\": [\"Stack four plates on a green tablecloth while sitting against a white background.\", \"Stack four plates on a green tablecloth while sitting against a brown background.\"], \"motion\": [\"72f r r:RFL..LLR/55cm/65deg/4g\", \"91f r r:...L..../14cm/80deg/3g\"]}, {\"id\": \"F33/1\", \"task\": \"insert remove usb\", \"phases\": 4, \"source_instructions\": [\"Remove the white USB from the port while sitting against a white background.\", \"Insert own USB into white USB while sitting at a green tablecloth with a blue background.\"], \"motion\": [\"130f r l:......../3cm/18deg/1g r:LL.UDLRR/64cm/47deg/1g\", \"301f l+r l:R......B/34cm/66deg/2g r:FL.BR..B/80cm/92deg/1g\"]}, {\"id\": \"F33/2\", \"task\": \"insert remove usb\", \"phases\": 4, \"source_instructions\": [\"Remove the white USB from the port while sitting at a table with a white background.\", \"Insert white USB into USB bank.\"], \"motion\": [\"170f l+r l:RR....L./14cm/11deg/2g r:LL.UD.B./40cm/48deg/1g\", \"175f l+r l:R......L/22cm/81deg/1g r:LUL....R/56cm/86deg/1g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F24/1\",\"object\":1}\n```",
+  "pick": "F24/1",
+  "object": "fishtail",
+  "task": "braid_unbraid",
+  "support": "AB",
+  "phases": 4,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 4.991,
+        "hold_cm": 5.835,
+        "command_cm": 5.029,
+        "angle_deg": 13.79,
+        "aperture_frames": 302,
+        "aperture_agreement": 0.914
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 5.873,
+        "hold_cm": 8.578,
+        "command_cm": 5.76,
+        "angle_deg": 20.01,
+        "aperture_frames": 322,
+        "aperture_agreement": 0.966
+      }
+    },
+    "robot_cm": 5.45,
+    "hold_cm": 7.336,
+    "command_cm": 5.407,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 401,
+    "frames": 355,
+    "same_hands": true
+  },
+  "events": [
+    {
+      "frame": 4,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 12,
+      "hand": "left",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 18,
+      "hand": "right",
+      "api": "close_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    4,
+    9,
+    13,
+    18,
+    22,
+    27,
+    31,
+    36,
+    40,
+    45,
+    49,
+    54,
+    58,
+    63,
+    67,
+    72,
+    76,
+    81,
+    85,
+    90,
+    94,
+    99,
+    103,
+    108,
+    112,
+    117,
+    121,
+    125,
+    130,
+    134,
+    139,
+    143,
+    148,
+    152,
+    157,
+    161,
+    166,
+    170,
+    175,
+    179,
+    184,
+    188,
+    193,
+    197,
+    202,
+    206,
+    211,
+    215,
+    220,
+    224,
+    229,
+    233,
+    237,
+    242,
+    246,
+    251,
+    255,
+    260,
+    264,
+    269,
+    273,
+    278,
+    282,
+    287,
+    291,
+    296,
+    300,
+    305,
+    309,
+    314,
+    318,
+    323,
+    327,
+    332,
+    336,
+    341,
+    345,
+    350,
+    354
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "task": "roll_ball",
+  "author_request": {
+    "id": "F38",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"300f l+r l:......../2cm/38deg/3g r:......../4cm/58deg/3g\", \"B\": \"300f l+r l:......../3cm/26deg/3g r:......../2cm/43deg/1g\", \"C\": \"300f l+r l:......../2cm/44deg/1g r:......../1cm/39deg/3g\", \"D\": \"300f l+r l:......../5cm/59deg/1g r:......../2cm/33deg/8g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 8]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part4/roll_ball/247",
+      "sha256": "2b3ce97183bed8dec6fe6a84bef19d896e585dde4e71cae7dbbacafaf9f593ad",
+      "session": "2025-02-18_10-20-15.mov",
+      "shared_gallery_session": false,
+      "caption": "Roll the red ball across the green tablecloth while sitting against a white background.",
+      "frames": 300,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "300f l+r l:......../2cm/38deg/3g r:......../4cm/58deg/3g"
+    },
+    "B": {
+      "id": "part4/roll_ball/800",
+      "sha256": "d188b82b1cd6d32177bdb8d8d7d77daf64991e3bdc7ba4f2d96145c11c154963",
+      "session": "2025-02-17_10-31-06.mov",
+      "shared_gallery_session": false,
+      "caption": "Roll the tennis ball across the green tablecloth while sitting against a white background.",
+      "frames": 300,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "300f l+r l:......../3cm/26deg/3g r:......../2cm/43deg/1g"
+    },
+    "C": {
+      "id": "part4/roll_ball/557",
+      "sha256": "519cf3c9936e3afb18c168e2e9eea78b88d6a6977800624caea0b199a2607285",
+      "session": "2025-02-18_12-28-48.mov",
+      "shared_gallery_session": false,
+      "caption": "Roll the red ball across the green tablecloth while sitting against a white background.",
+      "frames": 300,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "300f l+r l:......../2cm/44deg/1g r:......../1cm/39deg/3g"
+    },
+    "D": {
+      "id": "part4/roll_ball/1079",
+      "sha256": "a3c5da7b405aa8f887df61383e8d697e3f9d2177009c82a8aefb3a4b0a63755b",
+      "session": "2025-02-18_12-22-01.mov",
+      "shared_gallery_session": false,
+      "caption": "Roll the red ball across the green tablecloth while sitting against a white background.",
+      "frames": 300,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "300f l+r l:......../5cm/59deg/1g r:......../2cm/33deg/8g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "ABCD",
+        4
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        8
+      ]
+    ]
+  }
+}

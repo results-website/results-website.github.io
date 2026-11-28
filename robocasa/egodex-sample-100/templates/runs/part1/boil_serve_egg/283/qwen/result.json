@@ -1,0 +1,178 @@
+{
+  "author": "qwen",
+  "id": "part1/boil_serve_egg/283",
+  "request": {
+    "id": "qwen/part1/boil_serve_egg/283",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Boil water in a pot, take an egg from the egg carton, boil the egg, serve it in a gray bowl placed on the round table, and place the pot and ladle in the sink.\", \"inventory\": {\"0\": \"kitchen\", \"1\": \"egg\", \"2\": \"egg carton\", \"3\": \"pot\", \"4\": \"faucet\", \"5\": \"ladle\", \"6\": \"round table\", \"7\": \"bowl\"}, \"candidates\": [{\"id\": \"F49/1\", \"task\": \"boil serve egg\", \"phases\": 4, \"source_instructions\": [\"Boil water in pot, take egg from carton, boil egg, cover pot with lid, then serve egg in gray bowl placed on round table.\", \"Boil water in a pot, take an egg from the carton and boil it, then serve the boiled egg in a gray bowl placed on the round table, and finally place the pot and ladle in the sink.\"], \"motion\": [\"4880f l+r l:..L....L/51cm/83deg/15g r:DFB.LFUD/455cm/99deg/36g\", \"1105f r r:ULFBUUBD/531cm/105deg/19g\"]}, {\"id\": \"F49/2\", \"task\": \"boil serve egg\", \"phases\": 4, \"source_instructions\": [\"Boil water in a pot, take an egg from the carton, boil the egg, serve it in a gray bowl, and place the bowl on the round table.\", \"Remove egg from bowl, place back into carton, and remove pot lid.\"], \"motion\": [\"3002f r r:R.LDUDLR/394cm/98deg/18g\", \"300f r r:UFB.FUUD/154cm/76deg/1g\"]}, {\"id\": \"F14/1\", \"task\": \"wash fruit\", \"phases\": 4, \"source_instructions\": [\"Take fruit from fruit basket, turn on faucet and wash fruit, then place fruit in white bowl, and finally put fruit back in fruit basket.\"], \"motion\": [\"300f r r:.BBUDDFB/133cm/68deg/3g\", \"300f r r:......../6cm/57deg/4g\"]}, {\"id\": \"F14/2\", \"task\": \"wash fruit\", \"phases\": 8, \"source_instructions\": [\"Take fruit from fruit basket, turn on faucet and wash fruit, then place fruit in white bowl, and finally put fruit back in fruit basket.\"], \"motion\": [\"300f l+r l:.......L/22cm/80deg/1g r:......../4cm/13deg/1g\", \"300f l+r l:.....LD./81cm/125deg/1g r:.......B/10cm/71deg/1g\"]}, {\"id\": \"F12/1\", \"task\": \"basic pick place\", \"phases\": 4, \"source_instructions\": [\"Pick up an orange ball from the metal table and place it on a plate.\", \"Pick up the white plushie from the table with the right hand and place it on the blue plate.\"], \"motion\": [\"83f l+r l:......../2cm/23deg/1g r:.ULLLRRR/112cm/84deg/2g\", \"85f r r:UUDDULDR/54cm/46deg/1g\"]}, {\"id\": \"F12/2\", \"task\": \"basic pick place\", \"phases\": 4, \"source_instructions\": [\"Pick up the bread from the orange bowl with the right hand and place it on the clear tupperwear.\", \"Pick up the blue tongs from the table with the left hand and place them on the gray tray.\"], \"motion\": [\"118f r l:......../1cm/2deg/1g r:.UDUDDRD/108cm/75deg/4g\", \"91f l l:.RDUFDDB/86cm/84deg/1g r:......../1cm/1deg/0g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F49/1\",\"object\":1}\n```",
+  "pick": "F49/1",
+  "object": "egg",
+  "task": "boil_serve_egg",
+  "support": "AB",
+  "phases": 4,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 0.686,
+        "robot_cm": 31.195,
+        "hold_cm": 30.261,
+        "command_cm": 20.613,
+        "angle_deg": 70.69,
+        "aperture_frames": 406,
+        "aperture_agreement": 0.833
+      }
+    },
+    "robot_cm": 31.195,
+    "hold_cm": 30.261,
+    "command_cm": 20.613,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 968,
+    "frames": 2992,
+    "same_hands": false
+  },
+  "events": [
+    {
+      "frame": 0,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 85,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 196,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 918,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 1295,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 1409,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 1440,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 2122,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 2168,
+      "hand": "right",
+      "api": "close_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    38,
+    76,
+    114,
+    151,
+    189,
+    227,
+    265,
+    303,
+    341,
+    379,
+    416,
+    454,
+    492,
+    530,
+    568,
+    606,
+    644,
+    681,
+    719,
+    757,
+    795,
+    833,
+    871,
+    909,
+    947,
+    984,
+    1022,
+    1060,
+    1098,
+    1136,
+    1174,
+    1212,
+    1249,
+    1287,
+    1325,
+    1363,
+    1401,
+    1439,
+    1477,
+    1514,
+    1552,
+    1590,
+    1628,
+    1666,
+    1704,
+    1742,
+    1779,
+    1817,
+    1855,
+    1893,
+    1931,
+    1969,
+    2007,
+    2044,
+    2082,
+    2120,
+    2158,
+    2196,
+    2234,
+    2272,
+    2310,
+    2347,
+    2385,
+    2423,
+    2461,
+    2499,
+    2537,
+    2575,
+    2612,
+    2650,
+    2688,
+    2726,
+    2764,
+    2802,
+    2840,
+    2877,
+    2915,
+    2953,
+    2991
+  ]
+}

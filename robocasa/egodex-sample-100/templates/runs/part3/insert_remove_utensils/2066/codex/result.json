@@ -1,0 +1,184 @@
+{
+  "author": "codex",
+  "id": "part3/insert_remove_utensils/2066",
+  "request": {
+    "id": "codex/part3/insert_remove_utensils/2066",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Remove utensils from a wooden table while sitting against a white background.\", \"inventory\": {\"0\": \"utensils\", \"1\": \"table\"}, \"candidates\": [{\"id\": \"F40/1\", \"task\": \"insert remove utensils\", \"phases\": 8, \"source_instructions\": [\"Remove utensils from a wooden table while sitting against a white background.\"], \"motion\": [\"504f l+r l:LR..FBL./55cm/127deg/10g r:LLD.RLR./59cm/116deg/11g\"]}, {\"id\": \"F40/2\", \"task\": \"insert remove utensils\", \"phases\": 8, \"source_instructions\": [\"Insert utensils into a container while sitting at a table with a green tablecloth and white background.\"], \"motion\": [\"150f l l:RURBLRDL/88cm/76deg/8g\"]}, {\"id\": \"F40/3\", \"task\": \"insert remove utensils\", \"phases\": 8, \"source_instructions\": [\"Insert utensils into a container while sitting at a table with a green tablecloth and white background.\"], \"motion\": [\"81f r r:L..RDUFB/56cm/81deg/2g\"]}, {\"id\": \"F40/4\", \"task\": \"insert remove utensils\", \"phases\": 4, \"source_instructions\": [\"Remove utensils from the container on a green tablecloth while sitting against a white background.\"], \"motion\": [\"102f r r:UU...RDR/40cm/116deg/1g\"]}, {\"id\": \"F33/1\", \"task\": \"insert remove usb\", \"phases\": 8, \"source_instructions\": [\"Remove the white USB from the port while sitting against a white background.\"], \"motion\": [\"130f r l:......../3cm/18deg/1g r:LL.UDLRR/64cm/47deg/1g\"]}, {\"id\": \"F33/2\", \"task\": \"insert remove usb\", \"phases\": 8, \"source_instructions\": [\"Insert own USB into white USB while sitting at a green tablecloth with a blue background.\"], \"motion\": [\"301f l+r l:R......B/34cm/66deg/2g r:FL.BR..B/80cm/92deg/1g\"]}, {\"id\": \"F33/3\", \"task\": \"insert remove usb\", \"phases\": 4, \"source_instructions\": [\"Remove the white USB from the port while sitting at a table with a white background.\", \"Insert white USB into USB bank.\"], \"motion\": [\"170f l+r l:RR....L./14cm/11deg/2g r:LL.UD.B./40cm/48deg/1g\", \"175f l+r l:R......L/22cm/81deg/1g r:LUL....R/56cm/86deg/1g\"]}, {\"id\": \"F47/1\", \"task\": \"insert remove furniture bench cabinet\", \"phases\": 8, \"source_instructions\": [\"Remove a block from a cabinet while sitting against a white background.\", \"Insert a block into a cabinet with both doors open in a sitting position against a white background.\"], \"motion\": [\"323f r l:......../1cm/1deg/1g r:L.BRR.../47cm/55deg/3g\", \"300f r l:......../1cm/1deg/1g r:LL..R.R./52cm/63deg/5g\"]}, {\"id\": \"F47/2\", \"task\": \"insert remove furniture bench cabinet\", \"phases\": 8, \"source_instructions\": [\"Remove dice from the cabinet on a blue tablecloth with a pink background.\"], \"motion\": [\"91f l l:DR..UDLL/43cm/122deg/2g r:......../1cm/6deg/0g\"]}, {\"id\": \"F47/3\", \"task\": \"insert remove furniture bench cabinet\", \"phases\": 4, \"source_instructions\": [\"Remove dice from the cabinet on a blue tablecloth with a pink background.\"], \"motion\": [\"49f l l:.R.LL.../26cm/80deg/2g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F40/1\",\"object\":0}\n```",
+  "pick": "F40/1",
+  "object": "utensils",
+  "task": "insert_remove_utensils",
+  "support": "A",
+  "phases": 8,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": true,
+        "active": true,
+        "coverage": 0.889,
+        "robot_cm": 21.448,
+        "hold_cm": 0.723,
+        "command_cm": 5.208,
+        "angle_deg": 42.93,
+        "aperture_frames": 65,
+        "aperture_agreement": 1.0
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 19.769,
+        "hold_cm": 33.189,
+        "command_cm": 19.632,
+        "angle_deg": 51.89,
+        "aperture_frames": 311,
+        "aperture_agreement": 0.299
+      }
+    },
+    "robot_cm": 20.626,
+    "hold_cm": 23.474,
+    "command_cm": 14.362,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 532,
+    "frames": 504,
+    "same_hands": true
+  },
+  "events": [
+    {
+      "frame": 0,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 8,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 19,
+      "hand": "left",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 49,
+      "hand": "left",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 294,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 375,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 411,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 435,
+      "hand": "right",
+      "api": "open_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    6,
+    13,
+    19,
+    25,
+    32,
+    38,
+    45,
+    51,
+    57,
+    64,
+    70,
+    76,
+    83,
+    89,
+    96,
+    102,
+    108,
+    115,
+    121,
+    127,
+    134,
+    140,
+    146,
+    153,
+    159,
+    166,
+    172,
+    178,
+    185,
+    191,
+    197,
+    204,
+    210,
+    216,
+    223,
+    229,
+    236,
+    242,
+    248,
+    255,
+    261,
+    267,
+    274,
+    280,
+    287,
+    293,
+    299,
+    306,
+    312,
+    318,
+    325,
+    331,
+    337,
+    344,
+    350,
+    357,
+    363,
+    369,
+    376,
+    382,
+    388,
+    395,
+    401,
+    407,
+    414,
+    420,
+    427,
+    433,
+    439,
+    446,
+    452,
+    458,
+    465,
+    471,
+    478,
+    484,
+    490,
+    497,
+    503
+  ]
+}

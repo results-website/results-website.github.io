@@ -1,0 +1,98 @@
+{
+  "task": "insert_remove_utensils",
+  "author_request": {
+    "id": "F40",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"504f l+r l:LR..FBL./55cm/127deg/10g r:LLD.RLR./59cm/116deg/11g\", \"B\": \"150f l l:RURBLRDL/88cm/76deg/8g\", \"C\": \"81f r r:L..RDUFB/56cm/81deg/2g\", \"D\": \"102f r r:UU...RDR/40cm/116deg/1g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 4]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part3/insert_remove_utensils/1494",
+      "sha256": "1489c9c4386e42722a44a81ae11da4311c0653c26ee4c5e1440c0644a324c913",
+      "session": "2025-02-18_14-58-54.mov",
+      "shared_gallery_session": false,
+      "caption": "Remove utensils from a wooden table while sitting against a white background.",
+      "frames": 504,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "504f l+r l:LR..FBL./55cm/127deg/10g r:LLD.RLR./59cm/116deg/11g"
+    },
+    "B": {
+      "id": "part3/insert_remove_utensils/2801",
+      "sha256": "b38108bf7d60d80391c6e54605e3179cc5f6a01e1ba7035d08e6f5b32dab172e",
+      "session": "2025-02-20_10-41-46.mov",
+      "shared_gallery_session": false,
+      "caption": "Insert utensils into a container while sitting at a table with a green tablecloth and white background.",
+      "frames": 150,
+      "active": [
+        "left"
+      ],
+      "motion": "150f l l:RURBLRDL/88cm/76deg/8g"
+    },
+    "C": {
+      "id": "part3/insert_remove_utensils/963",
+      "sha256": "b8f238da1348a7468aa8d65a0a2d38cc22354ddfde7ffd10ee932774edf845f8",
+      "session": "2025-02-21_10-16-36.mov",
+      "shared_gallery_session": false,
+      "caption": "Insert utensils into a container while sitting at a table with a green tablecloth and white background.",
+      "frames": 81,
+      "active": [
+        "right"
+      ],
+      "motion": "81f r r:L..RDUFB/56cm/81deg/2g"
+    },
+    "D": {
+      "id": "part3/insert_remove_utensils/1187",
+      "sha256": "04a24daec60506e0946034381a6dd90b72e71a994cbb8822e44605ead29d5000",
+      "session": "2025-02-20_12-28-13.mov",
+      "shared_gallery_session": false,
+      "caption": "Remove utensils from the container on a green tablecloth while sitting against a white background.",
+      "frames": 102,
+      "active": [
+        "right"
+      ],
+      "motion": "102f r r:UU...RDR/40cm/116deg/1g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "A",
+        8
+      ],
+      [
+        "B",
+        8
+      ],
+      [
+        "C",
+        8
+      ],
+      [
+        "D",
+        4
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        4
+      ]
+    ]
+  }
+}

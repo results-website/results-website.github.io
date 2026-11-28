@@ -1,0 +1,89 @@
+{
+  "task": "insert_remove_bookshelf",
+  "author_request": {
+    "id": "F37",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"196f r l:......../1cm/1deg/0g r:FBRLBFFB/117cm/87deg/5g\", \"B\": \"183f r l:......../0cm/1deg/0g r:FBULBFFB/122cm/67deg/7g\", \"C\": \"147f r l:......../1cm/1deg/1g r:FBLRBFDB/137cm/64deg/3g\", \"D\": \"103f r l:......../0cm/1deg/0g r:LLRRF.RF/59cm/85deg/4g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 4]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part3/insert_remove_bookshelf/1458",
+      "sha256": "8c57706fb1babe45dcd2a02d3d634faf896b0ad4eadc155f97185663b1b895bc",
+      "session": "2025-02-20_15-54-12.mov",
+      "shared_gallery_session": false,
+      "caption": "Remove three books from a bookshelf while sitting at a table with a blue tablecloth and pink background.",
+      "frames": 196,
+      "active": [
+        "right"
+      ],
+      "motion": "196f r l:......../1cm/1deg/0g r:FBRLBFFB/117cm/87deg/5g"
+    },
+    "B": {
+      "id": "part3/insert_remove_bookshelf/1078",
+      "sha256": "8d598dc154a16fc5d352e6510cf535237cc1d0835201737fbaafd66e3784fa74",
+      "session": "2025-02-20_15-05-30.mov",
+      "shared_gallery_session": false,
+      "caption": "Description unavailable.",
+      "frames": 183,
+      "active": [
+        "right"
+      ],
+      "motion": "183f r l:......../0cm/1deg/0g r:FBULBFFB/122cm/67deg/7g"
+    },
+    "C": {
+      "id": "part3/insert_remove_bookshelf/1856",
+      "sha256": "4c6582c7d3e142bb2ad5dbc043dc8eef02a0a676b40cc0bd9d816b0e91464426",
+      "session": "2025-02-21_09-50-38.mov",
+      "shared_gallery_session": false,
+      "caption": "Remove a book from a bookshelf while sitting at a table with a blue tablecloth and pink background.",
+      "frames": 147,
+      "active": [
+        "right"
+      ],
+      "motion": "147f r l:......../1cm/1deg/1g r:FBLRBFDB/137cm/64deg/3g"
+    },
+    "D": {
+      "id": "part3/insert_remove_bookshelf/2665",
+      "sha256": "ab928d726d453d0d77896b3163889cbe78b06c9c788c1488e8e041b85f5bb834",
+      "session": "2025-02-20_14-22-08.mov",
+      "shared_gallery_session": false,
+      "caption": "Description unavailable.",
+      "frames": 103,
+      "active": [
+        "right"
+      ],
+      "motion": "103f r l:......../0cm/1deg/0g r:LLRRF.RF/59cm/85deg/4g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "ABC",
+        8
+      ],
+      [
+        "D",
+        8
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        4
+      ]
+    ]
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "author": "qwen",
+  "id": "test/staple_paper/0",
+  "request": {
+    "id": "qwen/test/staple_paper/0",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Pick up one piece of paper from a stack, pretend to staple it with a stapler located on the table, then place the paper into a new stack.\", \"inventory\": {\"0\": \"paper\", \"1\": \"stapler\", \"2\": \"table\"}, \"candidates\": [{\"id\": \"F45/1\", \"task\": \"staple paper\", \"phases\": 4, \"source_instructions\": [\"Pick up one piece of paper from a stack, staple it with a stapler located on the table, and place the stapled paper into a new stack.\", \"Pick up one piece of paper from a stack, staple it with a stapler, and place the stapled paper into a new stack.\"], \"motion\": [\"2194f l+r l:UURRLLBD/477cm/87deg/38g r:RLRF.LBR/215cm/63deg/38g\", \"2256f l+r l:URDFLRFB/451cm/73deg/35g r:LBDB.FRF/179cm/87deg/20g\"]}, {\"id\": \"F45/2\", \"task\": \"staple paper\", \"phases\": 8, \"source_instructions\": [\"Pick up one piece of paper from a stack, pretend to staple it with a stapler located on the table, then place the paper into a new stack.\", \"Pick up one piece of paper from a stack, staple it with a stapler held in hand, and place the stapled paper into a new stack.\"], \"motion\": [\"4393f l+r l:FRLRL.RB/406cm/84deg/23g r:LRRLR.LB/824cm/80deg/40g\", \"1422f l+r l:RFLLLRRF/463cm/61deg/26g r:U.LDDU.R/258cm/97deg/7g\"]}, {\"id\": \"F46/1\", \"task\": \"vertical pick place\", \"phases\": 4, \"source_instructions\": [\"Pick up the purell from the wooden table and place it vertically at a new location.\", \"Pick up the plush object from the brown table and place it vertically at a different location.\"], \"motion\": [\"85f r l:......../1cm/1deg/1g r:.UL.U.BD/80cm/82deg/2g\", \"72f r l:......../0cm/2deg/0g r:.ULUR.DD/63cm/65deg/1g\"]}, {\"id\": \"F46/2\", \"task\": \"vertical pick place\", \"phases\": 4, \"source_instructions\": [\"Pick up the plush object from the wooden table and place it vertically.\", \"Pick up the plush object from the wooden table and place it vertically at another location.\"], \"motion\": [\"60f r l:......../0cm/2deg/0g r:.LUF..BD/56cm/59deg/1g\", \"52f r l:......../0cm/0deg/1g r:LFF.UR.B/49cm/40deg/3g\"]}, {\"id\": \"F13/1\", \"task\": \"stack unstack tupperware\", \"phases\": 4, \"source_instructions\": [\"Unstack the clear tupperware from the shelf with the right hand and place it back onto the table.\", \"Stack the clear tupperware from the table onto the shelf using the left hand.\"], \"motion\": [\"363f r l:......../2cm/2deg/1g r:UUDFDUBR/347cm/85deg/4g\", \"609f l l:URRFBRL./304cm/87deg/8g r:......L./11cm/25deg/1g\"]}, {\"id\": \"F13/2\", \"task\": \"stack unstack tupperware\", \"phases\": 4, \"source_instructions\": [\"Pick up the clear tupperware from the wooden table with the right hand and place it on the shelf.\", \"Pick up the clear tupperware from the shelf with the right hand and place it back on the wooden table.\"], \"motion\": [\"137f r l:......../1cm/2deg/1g r:FLLRDULD/168cm/62deg/1g\", \"263f r l:......../3cm/17deg/2g r:UURLRBFR/275cm/76deg/5g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F45/1\",\"object\":0}\n```",
+  "pick": "F45/1",
+  "object": "paper",
+  "task": "staple_paper",
+  "support": "AB",
+  "phases": 4,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 12.651,
+        "hold_cm": 16.573,
+        "command_cm": 12.679,
+        "angle_deg": 31.95,
+        "aperture_frames": 788,
+        "aperture_agreement": 0.613
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 11.086,
+        "hold_cm": 9.285,
+        "command_cm": 11.09,
+        "angle_deg": 38.53,
+        "aperture_frames": 606,
+        "aperture_agreement": 0.295
+      }
+    },
+    "robot_cm": 11.894,
+    "hold_cm": 13.433,
+    "command_cm": 11.911,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 1092,
+    "frames": 2225,
+    "same_hands": true
+  },
+  "events": [
+    {
+      "frame": 0,
+      "hand": "left",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 6,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 23,
+      "hand": "left",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 57,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 91,
+      "hand": "left",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 165,
+      "hand": "left",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 248,
+      "hand": "left",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 397,
+      "hand": "left",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 585,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 698,
+      "hand": "left",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 882,
+      "hand": "left",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 946,
+      "hand": "left",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 1118,
+      "hand": "left",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 1168,
+      "hand": "left",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 1358,
+      "hand": "left",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 1409,
+      "hand": "left",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 1528,
+      "hand": "left",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 1608,
+      "hand": "left",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 1717,
+      "hand": "left",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 1784,
+      "hand": "left",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 1970,
+      "hand": "left",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 2043,
+      "hand": "left",
+      "api": "close_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    28,
+    56,
+    84,
+    113,
+    141,
+    169,
+    197,
+    225,
+    253,
+    282,
+    310,
+    338,
+    366,
+    394,
+    422,
+    450,
+    479,
+    507,
+    535,
+    563,
+    591,
+    619,
+    647,
+    676,
+    704,
+    732,
+    760,
+    788,
+    816,
+    845,
+    873,
+    901,
+    929,
+    957,
+    985,
+    1013,
+    1042,
+    1070,
+    1098,
+    1126,
+    1154,
+    1182,
+    1211,
+    1239,
+    1267,
+    1295,
+    1323,
+    1351,
+    1379,
+    1408,
+    1436,
+    1464,
+    1492,
+    1520,
+    1548,
+    1577,
+    1605,
+    1633,
+    1661,
+    1689,
+    1717,
+    1745,
+    1774,
+    1802,
+    1830,
+    1858,
+    1886,
+    1914,
+    1942,
+    1971,
+    1999,
+    2027,
+    2055,
+    2083,
+    2111,
+    2140,
+    2168,
+    2196,
+    2224
+  ]
+}

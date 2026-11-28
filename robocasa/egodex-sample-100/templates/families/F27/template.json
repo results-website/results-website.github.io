@@ -1,0 +1,89 @@
+{
+  "task": "stack_unstack_plates",
+  "author_request": {
+    "id": "F27",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"83f r l:......../0cm/8deg/1g r:L.R...../14cm/61deg/3g\", \"B\": \"113f r l:......../1cm/8deg/0g r:...LRR../22cm/50deg/1g\", \"C\": \"72f r r:RFL..LLR/55cm/65deg/4g\", \"D\": \"91f r r:...L..../14cm/80deg/3g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 4]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part5/stack_unstack_plates/1804",
+      "sha256": "d88723d017c23c6eb858c17e675c91c9c26c01b254b991ef4309636d577c92bb",
+      "session": "2025-02-21_10-59-42.mov",
+      "shared_gallery_session": false,
+      "caption": "Stack four plates on a green tablecloth while sitting against a brown background.",
+      "frames": 83,
+      "active": [
+        "right"
+      ],
+      "motion": "83f r l:......../0cm/8deg/1g r:L.R...../14cm/61deg/3g"
+    },
+    "B": {
+      "id": "part5/stack_unstack_plates/7247",
+      "sha256": "ba07502bbb54721c01165e9bce9a29fc510ff62f39a4ccddd42a7e29a0ec9943",
+      "session": "2025-02-20_10-52-48.mov",
+      "shared_gallery_session": false,
+      "caption": "Unstack four plates on a green tablecloth while sitting against a brown background.",
+      "frames": 113,
+      "active": [
+        "right"
+      ],
+      "motion": "113f r l:......../1cm/8deg/0g r:...LRR../22cm/50deg/1g"
+    },
+    "C": {
+      "id": "part5/stack_unstack_plates/530",
+      "sha256": "ea9b0eeb4420d02d16fdf54ba86be1f6a865bb79be52b9b646033aaa24678195",
+      "session": "2025-02-19_13-37-31.mov",
+      "shared_gallery_session": false,
+      "caption": "Stack four plates on a green tablecloth while sitting against a white background.",
+      "frames": 72,
+      "active": [
+        "right"
+      ],
+      "motion": "72f r r:RFL..LLR/55cm/65deg/4g"
+    },
+    "D": {
+      "id": "part5/stack_unstack_plates/4891",
+      "sha256": "387e16acf613c79c581e6eda5a420691b786a7dac95ecfb2e6bf169a5d142d0a",
+      "session": "2025-02-20_09-28-45.mov",
+      "shared_gallery_session": false,
+      "caption": "Stack four plates on a green tablecloth while sitting against a brown background.",
+      "frames": 91,
+      "active": [
+        "right"
+      ],
+      "motion": "91f r r:...L..../14cm/80deg/3g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "ABD",
+        4
+      ],
+      [
+        "C",
+        8
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        4
+      ]
+    ]
+  }
+}

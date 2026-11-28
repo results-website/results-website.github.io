@@ -1,0 +1,95 @@
+{
+  "task": "play_reset_connect_four",
+  "author_request": {
+    "id": "F29",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"94f l+r l:UF.....L/25cm/48deg/1g r:LL.....B/38cm/63deg/1g\", \"B\": \"300f r r:DULDBRLR/159cm/96deg/5g\", \"C\": \"126f l+r l:.F.....L/33cm/64deg/2g r:UFL....B/48cm/79deg/1g\", \"D\": \"300f r r:.....UDR/82cm/88deg/1g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 4]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part4/play_reset_connect_four/119",
+      "sha256": "b78d8986966a0437689351045a8349a3d6f2c199a17b487339cffc3856c31f11",
+      "session": "2025-03-25_13-19-14.mov",
+      "shared_gallery_session": false,
+      "caption": "Pick up coins and put them into the Connect Four game until the game is completed.",
+      "frames": 94,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "94f l+r l:UF.....L/25cm/48deg/1g r:LL.....B/38cm/63deg/1g"
+    },
+    "B": {
+      "id": "part4/play_reset_connect_four/1609",
+      "sha256": "fedfbedfd9de417bc2348ddb57435170ed125a47b4241213cd75241a4e522e82",
+      "session": "2025-03-26_11-29-18.mov",
+      "shared_gallery_session": false,
+      "caption": "Reset the connect four game on a green tablecloth while sitting.",
+      "frames": 300,
+      "active": [
+        "right"
+      ],
+      "motion": "300f r r:DULDBRLR/159cm/96deg/5g"
+    },
+    "C": {
+      "id": "part4/play_reset_connect_four/1889",
+      "sha256": "ed2e076a188de66df1cda9013330236403d7c86a1d3ab64d027a43ad88e9d9e3",
+      "session": "2025-03-25_09-50-57.mov",
+      "shared_gallery_session": false,
+      "caption": "Pick up coins and put them into the Connect Four game until the game is completed.",
+      "frames": 126,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "126f l+r l:.F.....L/33cm/64deg/2g r:UFL....B/48cm/79deg/1g"
+    },
+    "D": {
+      "id": "part4/play_reset_connect_four/80",
+      "sha256": "6a6153312eac9aaad262cf4a4feb879d1745f6247e4f24ef871eaa3bde13848d",
+      "session": "2025-03-27_11-22-19.mov",
+      "shared_gallery_session": false,
+      "caption": "Reset the connect four game on a green tablecloth while sitting.",
+      "frames": 300,
+      "active": [
+        "right"
+      ],
+      "motion": "300f r r:.....UDR/82cm/88deg/1g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "AC",
+        4
+      ],
+      [
+        "B",
+        8
+      ],
+      [
+        "D",
+        4
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        4
+      ]
+    ]
+  }
+}

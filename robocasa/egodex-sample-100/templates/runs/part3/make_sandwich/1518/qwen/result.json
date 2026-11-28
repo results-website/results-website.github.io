@@ -1,0 +1,157 @@
+{
+  "author": "qwen",
+  "id": "part3/make_sandwich/1518",
+  "request": {
+    "id": "qwen/part3/make_sandwich/1518",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Make a sandwich using breads, cheese, petty, pickles, egg, lettuce, ketchup, and mayo on a blue tablecloth with a pink background.\", \"inventory\": {\"0\": \"breads\", \"1\": \"cheese\", \"2\": \"petty\", \"3\": \"pickles\", \"4\": \"egg\", \"5\": \"lettuce\", \"6\": \"ketchup\", \"7\": \"mayo\"}, \"candidates\": [{\"id\": \"F34/1\", \"task\": \"make sandwich\", \"phases\": 4, \"source_instructions\": [\"Make a sandwich using bread, egg, cheese, lettuce, and ketchup while sitting at a table with a white background.\", \"Make a sandwich using breads, onion, tomato, lettuce, mustard, baloney, and turkey while sitting at a table with a blue background.\"], \"motion\": [\"237f r l:......../3cm/4deg/1g r:LUDLUDLR/169cm/98deg/5g\", \"540f l+r l:RRFB.LLB/133cm/73deg/9g r:LUFL.FBB/178cm/86deg/8g\"]}, {\"id\": \"F34/2\", \"task\": \"make sandwich\", \"phases\": 4, \"source_instructions\": [\"Sit at a white background and make a sandwich using toasted bread, ham, lettuce, onion, and mustard.\", \"Make a sandwich using breads, cheese, bacons, tomato, onion, lettuce, ham, ketchup, and mustard on a blue tablecloth with a pink background while sitting.\"], \"motion\": [\"326f r l:......../1cm/5deg/0g r:ULDRBLRR/197cm/97deg/5g\", \"542f l+r l:R......U/54cm/95deg/3g r:LRLRLFBD/264cm/72deg/7g\"]}, {\"id\": \"F43/1\", \"task\": \"makeup\", \"phases\": 4, \"source_instructions\": [\"Apply makeup to the doll using three makeup brushes, perfume, shadow, and lipstick on a blue tablecloth while sitting at a table with a pink background.\", \"Apply makeup to the doll using three makeup brushes, perfume, shadow, and lipstick on a blue tablecloth.\"], \"motion\": [\"401f l l:RLR..R../67cm/94deg/4g\", \"305f r r:LLD....B/50cm/77deg/3g\"]}, {\"id\": \"F43/2\", \"task\": \"makeup\", \"phases\": 4, \"source_instructions\": [\"Apply makeup to the doll using the three makeup brushes, perfume, shadow, and lipstick on a blue tablecloth while sitting at a table with a pink background.\", \"Apply makeup to the doll using three makeup brushes, perfume, shadow, and lipstick on a blue tablecloth while sitting at a table with a pink background.\"], \"motion\": [\"324f r r:LRU.DLRB/98cm/77deg/2g\", \"341f r r:DRF..LBU/82cm/86deg/5g\"]}, {\"id\": \"F21/1\", \"task\": \"clean cups\", \"phases\": 4, \"source_instructions\": [\"Clean two cups using a sponge and soap bottle on a pink tablecloth with a lavender background.\", \"Clean four cups using a sponge and soap bottle on a pink tablecloth with a lavender background.\"], \"motion\": [\"300f l+r l:LBD...../49cm/110deg/4g r:.RURBL../108cm/88deg/7g\", \"300f l+r l:......../2cm/50deg/1g r:.RLL..../40cm/94deg/4g\"]}, {\"id\": \"F21/2\", \"task\": \"clean cups\", \"phases\": 4, \"source_instructions\": [\"Clean four cups using a sponge and soap bottle on a pink tablecloth with a lavender background.\"], \"motion\": [\"300f l+r l:......../2cm/44deg/1g r:LLD...../37cm/108deg/3g\", \"176f l+r l:......FB/14cm/47deg/1g r:.......R/19cm/25deg/1g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F34/1\",\"object\":null}\n```",
+  "pick": "F34/1",
+  "object": null,
+  "task": "make_sandwich",
+  "support": "AB",
+  "phases": 4,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": false,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 8.937,
+        "hold_cm": 8.937,
+        "command_cm": 8.937,
+        "angle_deg": 43.26
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 15.571,
+        "hold_cm": 5.623,
+        "command_cm": 15.64,
+        "angle_deg": 62.09,
+        "aperture_frames": 457,
+        "aperture_agreement": 0.232
+      }
+    },
+    "robot_cm": 12.695,
+    "hold_cm": 7.466,
+    "command_cm": 12.737,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 633,
+    "frames": 388,
+    "same_hands": false
+  },
+  "events": [
+    {
+      "frame": 79,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 222,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 259,
+      "hand": "right",
+      "api": "open_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    24,
+    29,
+    34,
+    39,
+    44,
+    49,
+    54,
+    59,
+    64,
+    69,
+    73,
+    78,
+    83,
+    88,
+    93,
+    98,
+    103,
+    108,
+    113,
+    118,
+    122,
+    127,
+    132,
+    137,
+    142,
+    147,
+    152,
+    157,
+    162,
+    167,
+    171,
+    176,
+    181,
+    186,
+    191,
+    196,
+    201,
+    206,
+    211,
+    216,
+    220,
+    225,
+    230,
+    235,
+    240,
+    245,
+    250,
+    255,
+    260,
+    265,
+    269,
+    274,
+    279,
+    284,
+    289,
+    294,
+    299,
+    304,
+    309,
+    314,
+    318,
+    323,
+    328,
+    333,
+    338,
+    343,
+    348,
+    353,
+    358,
+    363,
+    367,
+    372,
+    377,
+    382,
+    387
+  ]
+}

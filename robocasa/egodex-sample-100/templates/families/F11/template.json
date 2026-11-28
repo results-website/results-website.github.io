@@ -1,0 +1,93 @@
+{
+  "task": "insert_remove_plug_socket",
+  "author_request": {
+    "id": "F11",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"172f l+r l:FD.....B/31cm/48deg/2g r:F.F..UFB/83cm/73deg/5g\", \"B\": \"206f l+r l:.F.....B/39cm/39deg/2g r:UFB..R.B/76cm/84deg/3g\", \"C\": \"193f l+r l:FD....LB/40cm/36deg/2g r:FDLL.URB/105cm/70deg/3g\", \"D\": \"165f l+r l:FD.....B/34cm/42deg/2g r:FFB..RRB/80cm/75deg/3g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 4]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part3/insert_remove_plug_socket/3198",
+      "sha256": "9e0a1b71fa822d00f2001ec0753f4c282e2cfbb41f521046b2c2992e08c6eadb",
+      "session": "2025-02-14_11-41-53.mov",
+      "shared_gallery_session": false,
+      "caption": "Remove the black plug from the socket.",
+      "frames": 172,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "172f l+r l:FD.....B/31cm/48deg/2g r:F.F..UFB/83cm/73deg/5g"
+    },
+    "B": {
+      "id": "part3/insert_remove_plug_socket/1635",
+      "sha256": "79c2da4cd0b5b6448b2980d687f57f563cd82867c49524170bb8fbd270f1e9df",
+      "session": "2025-02-14_10-49-02.mov",
+      "shared_gallery_session": false,
+      "caption": "Insert the black plug into the socket.",
+      "frames": 206,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "206f l+r l:.F.....B/39cm/39deg/2g r:UFB..R.B/76cm/84deg/3g"
+    },
+    "C": {
+      "id": "part3/insert_remove_plug_socket/2052",
+      "sha256": "9b19dab474893543ebe932cb823b0c72fecce47f656ae80edf16553f245b2b3c",
+      "session": "2025-02-14_14-04-28.mov",
+      "shared_gallery_session": false,
+      "caption": "Remove the black plug from the socket.",
+      "frames": 193,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "193f l+r l:FD....LB/40cm/36deg/2g r:FDLL.URB/105cm/70deg/3g"
+    },
+    "D": {
+      "id": "part3/insert_remove_plug_socket/1986",
+      "sha256": "91c4693c202bf4d7e8b338ef80e142cdc2bf63c235e9a5b820aa99ae8d052e1b",
+      "session": "2025-02-14_15-13-50.mov",
+      "shared_gallery_session": false,
+      "caption": "Insert the white plug into the socket on the green tablecloth.",
+      "frames": 165,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "165f l+r l:FD.....B/34cm/42deg/2g r:FFB..RRB/80cm/75deg/3g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "ABD",
+        4
+      ],
+      [
+        "C",
+        8
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        4
+      ]
+    ]
+  }
+}

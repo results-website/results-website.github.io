@@ -1,0 +1,99 @@
+{
+  "task": "arrange_topple_dominoes",
+  "author_request": {
+    "id": "F18",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"2822f l+r l:R.RFBULL/99cm/55deg/12g r:UDBF..BR/129cm/51deg/11g\", \"B\": \"45f l l:......../10cm/56deg/1g r:......../1cm/6deg/1g\", \"C\": \"726f l+r l:FDBRL..B/128cm/57deg/4g r:UFBFBFRB/151cm/61deg/5g\", \"D\": \"3149f r l:B......./43cm/57deg/6g r:LRLRLRFB/205cm/74deg/8g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 8]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part1/arrange_topple_dominoes/289",
+      "sha256": "6fa92527117878da4609cb57fe2381bc6f398b9821c09ba8bad27fbd34b6dfa0",
+      "session": "2025-03-04_11-14-36.mov",
+      "shared_gallery_session": false,
+      "caption": "Reset dominoes upright on a green table with a white background after toppling.",
+      "frames": 2822,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "2822f l+r l:R.RFBULL/99cm/55deg/12g r:UDBF..BR/129cm/51deg/11g"
+    },
+    "B": {
+      "id": "part1/arrange_topple_dominoes/335",
+      "sha256": "3b7a0e54f13b02dd72062d27abd584e8117f71e6d953cbb2263b4a83b94c5faf",
+      "session": "2025-03-05_15-26-37.mov",
+      "shared_gallery_session": false,
+      "caption": "Topple the arranged dominoes on the green table.",
+      "frames": 45,
+      "active": [
+        "left"
+      ],
+      "motion": "45f l l:......../10cm/56deg/1g r:......../1cm/6deg/1g"
+    },
+    "C": {
+      "id": "part1/arrange_topple_dominoes/93",
+      "sha256": "58477e82750078ce2a71c56a2023fc8873aac92b2754a312dfc5cdc23f5b5b88",
+      "session": "2025-03-04_14-13-51.mov",
+      "shared_gallery_session": false,
+      "caption": "Reset dominoes upright on the metal table after toppling.",
+      "frames": 726,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "726f l+r l:FDBRL..B/128cm/57deg/4g r:UFBFBFRB/151cm/61deg/5g"
+    },
+    "D": {
+      "id": "part1/arrange_topple_dominoes/113",
+      "sha256": "c6660dfab54c72205277bf2a3cdd6bf79ca359dce157a53aaed54c681b45e309",
+      "session": "2025-03-06_10-00-43.mov",
+      "shared_gallery_session": false,
+      "caption": "Arrange dominoes upright in a pattern on a table with a lavender background.",
+      "frames": 3149,
+      "active": [
+        "right"
+      ],
+      "motion": "3149f r l:B......./43cm/57deg/6g r:LRLRLRFB/205cm/74deg/8g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "A",
+        8
+      ],
+      [
+        "B",
+        2
+      ],
+      [
+        "C",
+        8
+      ],
+      [
+        "D",
+        8
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        8
+      ]
+    ]
+  }
+}

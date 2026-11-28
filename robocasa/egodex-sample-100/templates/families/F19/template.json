@@ -1,0 +1,93 @@
+{
+  "task": "point_and_click_remote",
+  "author_request": {
+    "id": "F19",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"300f r l:......../1cm/2deg/1g r:LL...UDU/65cm/56deg/5g\", \"B\": \"300f r l:......../0cm/1deg/1g r:RLU...DR/78cm/88deg/2g\", \"C\": \"300f r l:......../8cm/4deg/0g r:LRU.LUFU/84cm/83deg/5g\", \"D\": \"173f r l:......../1cm/4deg/1g r:LU....DR/38cm/78deg/2g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 4]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part4/point_and_click_remote/353",
+      "sha256": "a64973d4dcbefae63efede8e935b09d2b1cf81a37c842e427adcc84a0770cca1",
+      "session": "2025-02-13_14-17-52.mov",
+      "shared_gallery_session": false,
+      "caption": "Point the white remote at the monitor and click.",
+      "frames": 300,
+      "active": [
+        "right"
+      ],
+      "motion": "300f r l:......../1cm/2deg/1g r:LL...UDU/65cm/56deg/5g"
+    },
+    "B": {
+      "id": "part4/point_and_click_remote/30",
+      "sha256": "938c77ac733731cf1100073e8a25d7e9daf15b21281719f5bf390582d7784de8",
+      "session": "2025-02-13_09-26-36.mov",
+      "shared_gallery_session": false,
+      "caption": "Point the white remote at the monitor and click the button.",
+      "frames": 300,
+      "active": [
+        "right"
+      ],
+      "motion": "300f r l:......../0cm/1deg/1g r:RLU...DR/78cm/88deg/2g"
+    },
+    "C": {
+      "id": "part4/point_and_click_remote/1527",
+      "sha256": "4c0bc42714cac4ed80b912a8e8f360828ff018c98e0dfefa991a1f689a5f0f29",
+      "session": "2025-02-13_12-20-15.mov",
+      "shared_gallery_session": false,
+      "caption": "Point at the monitor and click the gray remote while sitting at a wooden table.",
+      "frames": 300,
+      "active": [
+        "right"
+      ],
+      "motion": "300f r l:......../8cm/4deg/0g r:LRU.LUFU/84cm/83deg/5g"
+    },
+    "D": {
+      "id": "part4/point_and_click_remote/1717",
+      "sha256": "c1cdefcf1001ef8d4f3cc9e7d4df8e7f74e8c0acd694bf0af8f5669fb5269000",
+      "session": "2025-02-13_12-15-59.mov",
+      "shared_gallery_session": false,
+      "caption": "Point the gray remote at the monitor and click it while sitting at a wooden table.",
+      "frames": 173,
+      "active": [
+        "right"
+      ],
+      "motion": "173f r l:......../1cm/4deg/1g r:LU....DR/38cm/78deg/2g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "A",
+        8
+      ],
+      [
+        "BD",
+        4
+      ],
+      [
+        "C",
+        8
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        4
+      ]
+    ]
+  }
+}

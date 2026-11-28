@@ -1,0 +1,101 @@
+{
+  "task": "zip_unzip_bag",
+  "author_request": {
+    "id": "F32",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"73f l+r l:UFUB..../41cm/60deg/1g r:...FULFB/36cm/62deg/2g\", \"B\": \"205f l+r l:.ULUR..L/107cm/58deg/4g r:FUD.UR.R/64cm/61deg/4g\", \"C\": \"109f l+r l:URB.FL.L/51cm/78deg/2g r:......LR/15cm/55deg/1g\", \"D\": \"158f l+r l:UU..RBFB/67cm/58deg/1g r:.U.FLRRB/87cm/66deg/3g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 4]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part5/zip_unzip_bag/909",
+      "sha256": "593432102d6b1663e993dc79073be7783d671993cc1c78a2849b0ea29bc2d574",
+      "session": "2025-02-07_09-25-56.mov",
+      "shared_gallery_session": false,
+      "caption": "Unzip a big plastic bag placed on a box on a blue tablecloth with a pink background while sitting.",
+      "frames": 73,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "73f l+r l:UFUB..../41cm/60deg/1g r:...FULFB/36cm/62deg/2g"
+    },
+    "B": {
+      "id": "part5/zip_unzip_bag/2123",
+      "sha256": "8508eff2cca03c107089f8bf28d08f116991ad9e1fe0c96bbb743747709b42b0",
+      "session": "2025-02-07_13-23-23.mov",
+      "shared_gallery_session": false,
+      "caption": "Zip a big plastic bag containing a block and a duck on a blue tablecloth with a pink background.",
+      "frames": 205,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "205f l+r l:.ULUR..L/107cm/58deg/4g r:FUD.UR.R/64cm/61deg/4g"
+    },
+    "C": {
+      "id": "part5/zip_unzip_bag/2594",
+      "sha256": "c83cb312dae493c24b7b53ed0433abe9ca7193a4b45ef13e7e4e7730e43d6bb6",
+      "session": "2025-02-11_09-35-16.mov",
+      "shared_gallery_session": false,
+      "caption": "Zip a big plastic bag containing a block and a donut on a green tablecloth.",
+      "frames": 109,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "109f l+r l:URB.FL.L/51cm/78deg/2g r:......LR/15cm/55deg/1g"
+    },
+    "D": {
+      "id": "part5/zip_unzip_bag/2405",
+      "sha256": "baf71dc5819ed84fb23464cfb37a31795d95403f57e468f44075c19ab500f6ef",
+      "session": "2025-02-07_13-44-30.mov",
+      "shared_gallery_session": false,
+      "caption": "Unzip a small plastic bag containing a plush toy on a blue tablecloth.",
+      "frames": 158,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "158f l+r l:UU..RBFB/67cm/58deg/1g r:.U.FLRRB/87cm/66deg/3g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "A",
+        8
+      ],
+      [
+        "B",
+        8
+      ],
+      [
+        "C",
+        8
+      ],
+      [
+        "D",
+        8
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        4
+      ]
+    ]
+  }
+}

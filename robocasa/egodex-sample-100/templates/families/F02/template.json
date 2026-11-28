@@ -1,0 +1,99 @@
+{
+  "task": "clean_tableware",
+  "author_request": {
+    "id": "F02",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"300f l+r l:......../2cm/37deg/0g r:......FR/71cm/58deg/3g\", \"B\": \"300f r l:......../1cm/24deg/1g r:.LFB.UDB/77cm/61deg/3g\", \"C\": \"300f l+r l:......../2cm/42deg/1g r:......../4cm/79deg/4g\", \"D\": \"300f r l:......../1cm/19deg/7g r:......../2cm/24deg/2g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 4]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part1/clean_tableware/2284",
+      "sha256": "2e1d8f8d8310378e46d26781f900d3291a95fb2164f46ad8cdd3fe83c3299e9a",
+      "session": "2025-02-24_10-11-21.mov",
+      "shared_gallery_session": false,
+      "caption": "Clean plates, forks, spoons, and knives using sponge and dish soap while sitting at a wooden table with a white background.",
+      "frames": 300,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "300f l+r l:......../2cm/37deg/0g r:......FR/71cm/58deg/3g"
+    },
+    "B": {
+      "id": "part1/clean_tableware/754",
+      "sha256": "76372001800c283ac79c3e0cb2df6b67103cbab64b4546029634c903af43ef83",
+      "session": "2025-02-24_14-42-24.mov",
+      "shared_gallery_session": false,
+      "caption": "Clean plates, forks, spoons, and knives using sponge and dish soap while sitting at a wooden table with a white background.",
+      "frames": 300,
+      "active": [
+        "right"
+      ],
+      "motion": "300f r l:......../1cm/24deg/1g r:.LFB.UDB/77cm/61deg/3g"
+    },
+    "C": {
+      "id": "part1/clean_tableware/2001",
+      "sha256": "a6ddaea10e128d4ffd06feed32343c150ed3e64b9e37cee5fa734ad2134dd90e",
+      "session": "2025-02-21_15-09-20.mov",
+      "shared_gallery_session": false,
+      "caption": "Clean plates, forks, spoons, and knives placed on a wooden table while sitting against a white background.",
+      "frames": 300,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "300f l+r l:......../2cm/42deg/1g r:......../4cm/79deg/4g"
+    },
+    "D": {
+      "id": "part1/clean_tableware/1955",
+      "sha256": "8e93d0f94854404c1608db5fd1922fd5b8bd8b31b5dcc2320f8624a5c690ddf4",
+      "session": "2025-02-24_12-05-49.mov",
+      "shared_gallery_session": false,
+      "caption": "Clean plates, forks, spoons, and knives using sponge and dish soap while sitting at a wooden table with a white background.",
+      "frames": 300,
+      "active": [
+        "right"
+      ],
+      "motion": "300f r l:......../1cm/19deg/7g r:......../2cm/24deg/2g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "A",
+        4
+      ],
+      [
+        "B",
+        8
+      ],
+      [
+        "C",
+        2
+      ],
+      [
+        "D",
+        2
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        4
+      ]
+    ]
+  }
+}

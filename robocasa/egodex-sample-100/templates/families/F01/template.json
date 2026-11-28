@@ -1,0 +1,97 @@
+{
+  "task": "knead_slime",
+  "author_request": {
+    "id": "F01",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"300f l+r l:......../4cm/37deg/8g r:....R..D/17cm/59deg/6g\", \"B\": \"434f l+r l:F.L.RBFR/73cm/142deg/6g r:..RLL..R/48cm/46deg/3g\", \"C\": \"300f l+r l:......../2cm/44deg/1g r:......../7cm/73deg/6g\", \"D\": \"300f l+r l:...RL.L./32cm/41deg/4g r:L.....R./47cm/66deg/6g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 4]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part3/knead_slime/741",
+      "sha256": "39288271fe9b16844ad7e405fa2ad5de6819abf569de4b7a283ea897ec7d85dc",
+      "session": "2025-03-20_13-21-28.mov",
+      "shared_gallery_session": false,
+      "caption": "Knead cloud slime, poke it, tear it, insert the tree or any included accessories, and place it back into its container.",
+      "frames": 300,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "300f l+r l:......../4cm/37deg/8g r:....R..D/17cm/59deg/6g"
+    },
+    "B": {
+      "id": "part3/knead_slime/356",
+      "sha256": "1e2c8bb6a5bdf0e48692469e59d8a1c0ebb33457e204669e86238ca55d42fead",
+      "session": "2025-03-19_15-27-15.mov",
+      "shared_gallery_session": false,
+      "caption": "Knead, poke, tear the crystal slime, insert the tree or accessories provided into it.",
+      "frames": 434,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "434f l+r l:F.L.RBFR/73cm/142deg/6g r:..RLL..R/48cm/46deg/3g"
+    },
+    "C": {
+      "id": "part3/knead_slime/387",
+      "sha256": "5480c1fdb292449da3ef1f7fbf24682f3d9a076ba844393172e5f47a97d50563",
+      "session": "2025-03-17_11-48-13.mov",
+      "shared_gallery_session": false,
+      "caption": "Knead, poke, tear the crystal slime, insert the glacier or any accessories provided, and place it into its container.",
+      "frames": 300,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "300f l+r l:......../2cm/44deg/1g r:......../7cm/73deg/6g"
+    },
+    "D": {
+      "id": "part3/knead_slime/1544",
+      "sha256": "c9f2cd30350288244f681dc89c92ea69f3fd707712668879369ae38fc0c4293d",
+      "session": "2025-03-18_09-53-12.mov",
+      "shared_gallery_session": false,
+      "caption": "Knead, poke, tear the crystal slime, insert the polar bear or any accessories into it, and place it back into its container.",
+      "frames": 300,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "300f l+r l:...RL.L./32cm/41deg/4g r:L.....R./47cm/66deg/6g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "AC",
+        4
+      ],
+      [
+        "B",
+        8
+      ],
+      [
+        "D",
+        4
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        4
+      ]
+    ]
+  }
+}

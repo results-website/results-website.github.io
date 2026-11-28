@@ -1,0 +1,96 @@
+{
+  "task": "insert_remove_usb",
+  "author_request": {
+    "id": "F33",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"130f r l:......../3cm/18deg/1g r:LL.UDLRR/64cm/47deg/1g\", \"B\": \"301f l+r l:R......B/34cm/66deg/2g r:FL.BR..B/80cm/92deg/1g\", \"C\": \"170f l+r l:RR....L./14cm/11deg/2g r:LL.UD.B./40cm/48deg/1g\", \"D\": \"175f l+r l:R......L/22cm/81deg/1g r:LUL....R/56cm/86deg/1g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 4]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part3/insert_remove_usb/2361",
+      "sha256": "356d6bc1c34249270bc3448cc6627b2adf4dc6adc8729b9d42d89521d3b6e581",
+      "session": "2025-02-20_18-16-40.mov",
+      "shared_gallery_session": false,
+      "caption": "Remove the white USB from the port while sitting against a white background.",
+      "frames": 130,
+      "active": [
+        "right"
+      ],
+      "motion": "130f r l:......../3cm/18deg/1g r:LL.UDLRR/64cm/47deg/1g"
+    },
+    "B": {
+      "id": "part3/insert_remove_usb/850",
+      "sha256": "209dfc3f2f029a5857b1c36f3291fcd7116767979573f7f0dac4c395157cf4fb",
+      "session": "2025-02-19_09-26-49.mov",
+      "shared_gallery_session": false,
+      "caption": "Insert own USB into white USB while sitting at a green tablecloth with a blue background.",
+      "frames": 301,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "301f l+r l:R......B/34cm/66deg/2g r:FL.BR..B/80cm/92deg/1g"
+    },
+    "C": {
+      "id": "part3/insert_remove_usb/4901",
+      "sha256": "3ac4c5e43de128ed0361e6e97a90fa7fbe150af13b4a29b5b5bdeeaae36a8990",
+      "session": "2025-02-20_16-29-49.mov",
+      "shared_gallery_session": false,
+      "caption": "Remove the white USB from the port while sitting at a table with a white background.",
+      "frames": 170,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "170f l+r l:RR....L./14cm/11deg/2g r:LL.UD.B./40cm/48deg/1g"
+    },
+    "D": {
+      "id": "part3/insert_remove_usb/2873",
+      "sha256": "fa7d5f2a15d3b4d2fa4dfd4a5897a798c2f0aa1e1ee92d7f58360eab2cd4a258",
+      "session": "2025-04-08_11-06-41.mov",
+      "shared_gallery_session": false,
+      "caption": "Insert white USB into USB bank.",
+      "frames": 175,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "175f l+r l:R......L/22cm/81deg/1g r:LUL....R/56cm/86deg/1g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "A",
+        8
+      ],
+      [
+        "B",
+        8
+      ],
+      [
+        "CD",
+        4
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        4
+      ]
+    ]
+  }
+}

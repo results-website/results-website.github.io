@@ -1,0 +1,164 @@
+{
+  "author": "codex",
+  "id": "part1/clean_surface/3516",
+  "request": {
+    "id": "codex/part1/clean_surface/3516",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Scrub the surface while sitting with no tablecloth.\", \"inventory\": {\"0\": \"scrub\", \"1\": \"surface\"}, \"candidates\": [{\"id\": \"F42/1\", \"task\": \"clean surface\", \"phases\": 8, \"source_instructions\": [\"Scrub the surface while sitting with no tablecloth.\"], \"motion\": [\"300f l+r l:L..RBL../82cm/63deg/1g r:......../6cm/25deg/3g\"]}, {\"id\": \"F42/2\", \"task\": \"clean surface\", \"phases\": 8, \"source_instructions\": [\"Wipe the surface clean using a cloth while sitting.\"], \"motion\": [\"300f l+r l:DURLFRDB/169cm/74deg/3g r:F.RLR.../49cm/49deg/1g\"]}, {\"id\": \"F42/3\", \"task\": \"clean surface\", \"phases\": 8, \"source_instructions\": [\"Roll large shirt with roller while sitting.\"], \"motion\": [\"300f r l:......../1cm/3deg/1g r:RLFBFRBF/176cm/38deg/1g\"]}, {\"id\": \"F42/4\", \"task\": \"clean surface\", \"phases\": 8, \"source_instructions\": [\"Clean a large shirt surface using a roller while sitting.\"], \"motion\": [\"300f r l:......../1cm/1deg/1g r:RLRLRLRL/234cm/48deg/3g\"]}, {\"id\": \"F35/1\", \"task\": \"stack\", \"phases\": 8, \"source_instructions\": [\"Place the Creamer on top of the box on the red tablecloth.\", \"Place the lid on top of the box.\"], \"motion\": [\"81f r l:......../0cm/2deg/1g r:..ULUUD./58cm/61deg/1g\", \"59f r l:......../1cm/1deg/1g r:.UUDUUFB/56cm/69deg/2g\"]}, {\"id\": \"F35/2\", \"task\": \"stack\", \"phases\": 8, \"source_instructions\": [\"Stack the block on top of another block while sitting at a table with a blue tablecloth and pink background.\", \"Stack the duck onto another duck while sitting at a blue tablecloth with a pink background.\"], \"motion\": [\"56f r l:......../0cm/1deg/0g r:.UL.FDRB/53cm/55deg/3g\", \"57f r l:......../0cm/0deg/0g r:.ULDURDB/49cm/55deg/2g\"]}, {\"id\": \"F31/1\", \"task\": \"tie and untie shoelace\", \"phases\": 4, \"source_instructions\": [\"Untie the shoelace of a black shoe while sitting at a table with a green tablecloth.\"], \"motion\": [\"329f l+r l:.DD...../18cm/55deg/4g r:......R./14cm/51deg/1g\", \"266f l+r l:B......./9cm/63deg/1g r:.....R../16cm/55deg/1g\"]}, {\"id\": \"F31/2\", \"task\": \"tie and untie shoelace\", \"phases\": 8, \"source_instructions\": [\"Tie the shoelace of a black shoe while sitting at a table with a green tablecloth.\", \"Tie the shoelace of the black shoe while sitting at a table with a green tablecloth.\"], \"motion\": [\"356f l+r l:FF.LRRLL/58cm/110deg/3g r:LU.RD.R./72cm/104deg/3g\", \"347f l+r l:RU.L.RL./57cm/91deg/3g r:LU.R..RD/80cm/95deg/3g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F42/1\",\"object\":0}\n```",
+  "pick": "F42/1",
+  "object": "scrub",
+  "task": "clean_surface",
+  "support": "A",
+  "phases": 8,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 4.232,
+        "hold_cm": 1.975,
+        "command_cm": 4.409,
+        "angle_deg": 26.42,
+        "aperture_frames": 198,
+        "aperture_agreement": 0.0
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 0.751,
+        "hold_cm": 0.421,
+        "command_cm": 0.705,
+        "angle_deg": 9.51,
+        "aperture_frames": 90,
+        "aperture_agreement": 0.578
+      }
+    },
+    "robot_cm": 3.039,
+    "hold_cm": 1.428,
+    "command_cm": 3.157,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 300,
+    "frames": 300,
+    "same_hands": true
+  },
+  "events": [
+    {
+      "frame": 0,
+      "hand": "left",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 87,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 162,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 237,
+      "hand": "right",
+      "api": "open_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    4,
+    8,
+    11,
+    15,
+    19,
+    23,
+    26,
+    30,
+    34,
+    38,
+    42,
+    45,
+    49,
+    53,
+    57,
+    61,
+    64,
+    68,
+    72,
+    76,
+    79,
+    83,
+    87,
+    91,
+    95,
+    98,
+    102,
+    106,
+    110,
+    114,
+    117,
+    121,
+    125,
+    129,
+    132,
+    136,
+    140,
+    144,
+    148,
+    151,
+    155,
+    159,
+    163,
+    167,
+    170,
+    174,
+    178,
+    182,
+    185,
+    189,
+    193,
+    197,
+    201,
+    204,
+    208,
+    212,
+    216,
+    220,
+    223,
+    227,
+    231,
+    235,
+    238,
+    242,
+    246,
+    250,
+    254,
+    257,
+    261,
+    265,
+    269,
+    273,
+    276,
+    280,
+    284,
+    288,
+    291,
+    295,
+    299
+  ]
+}

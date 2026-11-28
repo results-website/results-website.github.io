@@ -1,0 +1,97 @@
+{
+  "task": "clean_cups",
+  "author_request": {
+    "id": "F21",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"300f l+r l:LBD...../49cm/110deg/4g r:.RURBL../108cm/88deg/7g\", \"B\": \"300f l+r l:......../2cm/50deg/1g r:.RLL..../40cm/94deg/4g\", \"C\": \"300f l+r l:......../2cm/44deg/1g r:LLD...../37cm/108deg/3g\", \"D\": \"176f l+r l:......FB/14cm/47deg/1g r:.......R/19cm/25deg/1g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 4]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part1/clean_cups/2589",
+      "sha256": "69787fa7aafccce3f26b452d4fe452f16f2a34841fdcb1a8d9dc23de6cc6a33b",
+      "session": "2025-02-18_13-30-21.mov",
+      "shared_gallery_session": false,
+      "caption": "Clean two cups using a sponge and soap bottle on a pink tablecloth with a lavender background.",
+      "frames": 300,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "300f l+r l:LBD...../49cm/110deg/4g r:.RURBL../108cm/88deg/7g"
+    },
+    "B": {
+      "id": "part1/clean_cups/222",
+      "sha256": "e3bba0b3d51f9c96bd881d4bbd627eb55f7623acfbd1b1642fe1c5b5d395b097",
+      "session": "2025-02-21_10-32-27",
+      "shared_gallery_session": false,
+      "caption": "Clean four cups using a sponge and soap bottle on a pink tablecloth with a lavender background.",
+      "frames": 300,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "300f l+r l:......../2cm/50deg/1g r:.RLL..../40cm/94deg/4g"
+    },
+    "C": {
+      "id": "part1/clean_cups/1774",
+      "sha256": "144dccf663644057d9b493f36914aad27aa71c4fa8b36f631c24de6c4c2329d6",
+      "session": "2025-02-21_11-00-21",
+      "shared_gallery_session": false,
+      "caption": "Clean four cups using a sponge and soap bottle on a pink tablecloth with a lavender background.",
+      "frames": 300,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "300f l+r l:......../2cm/44deg/1g r:LLD...../37cm/108deg/3g"
+    },
+    "D": {
+      "id": "part1/clean_cups/438",
+      "sha256": "a2ffa829eaf4ff37aade95c8155a97a76ff5dddbc0d9fdd03f8ee0c6f8627c80",
+      "session": "2025-02-20_11-24-20",
+      "shared_gallery_session": false,
+      "caption": "Clean four cups using a sponge and soap bottle on a pink tablecloth with a lavender background.",
+      "frames": 176,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "176f l+r l:......FB/14cm/47deg/1g r:.......R/19cm/25deg/1g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "A",
+        8
+      ],
+      [
+        "BC",
+        4
+      ],
+      [
+        "D",
+        2
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        4
+      ]
+    ]
+  }
+}

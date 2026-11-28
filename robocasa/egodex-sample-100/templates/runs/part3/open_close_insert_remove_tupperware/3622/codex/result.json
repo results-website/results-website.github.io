@@ -1,0 +1,140 @@
+{
+  "author": "codex",
+  "id": "part3/open_close_insert_remove_tupperware/3622",
+  "request": {
+    "id": "codex/part3/open_close_insert_remove_tupperware/3622",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Open the large tupperware, remove the 3ducks, and close the tupperware on the green tablecloth.\", \"inventory\": {\"0\": \"tupperware\", \"1\": \"3ducks\"}, \"candidates\": [{\"id\": \"F04/1\", \"task\": \"open close insert remove tupperware\", \"phases\": 8, \"source_instructions\": [\"Open the small tupperware, remove the plush toy, and close the tupperware on a green tablecloth with a white background while sitting.\", \"Open the medium-sized tupperware, insert bread, and close it while sitting at a table with a green tablecloth and brown background.\"], \"motion\": [\"131f l+r l:......../1cm/15deg/1g r:L.RL.R../27cm/68deg/1g\", \"152f l+r l:......../1cm/4deg/1g r:.FR..L../14cm/54deg/4g\"]}, {\"id\": \"F04/2\", \"task\": \"open close insert remove tupperware\", \"phases\": 4, \"source_instructions\": [\"Open the medium-sized tupperware, insert bread, and close the tupperware on a green tablecloth with a brown background while sitting.\"], \"motion\": [\"318f l+r l:......../1cm/18deg/1g r:......R./13cm/97deg/3g\"]}, {\"id\": \"F04/3\", \"task\": \"open close insert remove tupperware\", \"phases\": 4, \"source_instructions\": [\"Remove the plush object from the small tupperware container and close it while sitting at a table with a green tablecloth and white background.\"], \"motion\": [\"65f l+r l:....U.LD/28cm/42deg/2g r:UUB...../23cm/98deg/1g\"]}, {\"id\": \"F13/1\", \"task\": \"stack unstack tupperware\", \"phases\": 8, \"source_instructions\": [\"Unstack the clear tupperware from the shelf with the right hand and place it back onto the table.\", \"Pick up the clear tupperware from the shelf with the right hand and place it back on the wooden table.\"], \"motion\": [\"363f r l:......../2cm/2deg/1g r:UUDFDUBR/347cm/85deg/4g\", \"263f r l:......../3cm/17deg/2g r:UURLRBFR/275cm/76deg/5g\"]}, {\"id\": \"F13/2\", \"task\": \"stack unstack tupperware\", \"phases\": 8, \"source_instructions\": [\"Stack the clear tupperware from the table onto the shelf using the left hand.\"], \"motion\": [\"609f l l:URRFBRL./304cm/87deg/8g r:......L./11cm/25deg/1g\"]}, {\"id\": \"F13/3\", \"task\": \"stack unstack tupperware\", \"phases\": 8, \"source_instructions\": [\"Pick up the clear tupperware from the wooden table with the right hand and place it on the shelf.\"], \"motion\": [\"137f r l:......../1cm/2deg/1g r:FLLRDULD/168cm/62deg/1g\"]}, {\"id\": \"F40/1\", \"task\": \"insert remove utensils\", \"phases\": 8, \"source_instructions\": [\"Remove utensils from a wooden table while sitting against a white background.\"], \"motion\": [\"504f l+r l:LR..FBL./55cm/127deg/10g r:LLD.RLR./59cm/116deg/11g\"]}, {\"id\": \"F40/2\", \"task\": \"insert remove utensils\", \"phases\": 8, \"source_instructions\": [\"Insert utensils into a container while sitting at a table with a green tablecloth and white background.\"], \"motion\": [\"150f l l:RURBLRDL/88cm/76deg/8g\"]}, {\"id\": \"F40/3\", \"task\": \"insert remove utensils\", \"phases\": 8, \"source_instructions\": [\"Insert utensils into a container while sitting at a table with a green tablecloth and white background.\"], \"motion\": [\"81f r r:L..RDUFB/56cm/81deg/2g\"]}, {\"id\": \"F40/4\", \"task\": \"insert remove utensils\", \"phases\": 4, \"source_instructions\": [\"Remove utensils from the container on a green tablecloth while sitting against a white background.\"], \"motion\": [\"102f r r:UU...RDR/40cm/116deg/1g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F04/1\",\"object\":0}\n```",
+  "pick": "F04/1",
+  "object": "tupperware",
+  "task": "open_close_insert_remove_tupperware",
+  "support": "AD",
+  "phases": 8,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 7.29,
+        "hold_cm": 7.29,
+        "command_cm": 7.288,
+        "angle_deg": 38.63,
+        "aperture_frames": 147,
+        "aperture_agreement": 0.143
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 9.747,
+        "hold_cm": 10.304,
+        "command_cm": 9.683,
+        "angle_deg": 40.01,
+        "aperture_frames": 109,
+        "aperture_agreement": 0.908
+      }
+    },
+    "robot_cm": 8.607,
+    "hold_cm": 8.925,
+    "command_cm": 8.57,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 214,
+    "frames": 142,
+    "same_hands": true
+  },
+  "events": [
+    {
+      "frame": 35,
+      "hand": "right",
+      "api": "close_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    73,
+    75,
+    77,
+    79,
+    81,
+    83,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95,
+    97,
+    99,
+    101,
+    103,
+    105,
+    107,
+    109,
+    111,
+    113,
+    115,
+    117,
+    119,
+    121,
+    123,
+    125,
+    127,
+    129,
+    131,
+    133,
+    135,
+    137,
+    139,
+    141
+  ]
+}

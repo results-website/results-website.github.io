@@ -1,0 +1,99 @@
+{
+  "task": "sweep_dustpan",
+  "author_request": {
+    "id": "F10",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"300f r l:.L....../11cm/11deg/1g r:BFDLBRFL/192cm/72deg/2g\", \"B\": \"300f l+r l:LR..LR../27cm/11deg/0g r:FBLUFDB./83cm/48deg/1g\", \"C\": \"2171f l+r l:RFFR.LRL/158cm/112deg/10g r:FFBLRLUD/243cm/93deg/6g\", \"D\": \"1734f r r:FLBBFRFR/435cm/80deg/10g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 8]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part4/sweep_dustpan/389",
+      "sha256": "2a9350008ef63c203252bbb53c01e5f155a0033d15b4c227df62059e5e85b99d",
+      "session": "2025-03-18_12-17-01.mov",
+      "shared_gallery_session": false,
+      "caption": "Gather beads using a sweeper brush and push them into a dustpan on a wooden tablecloth.",
+      "frames": 300,
+      "active": [
+        "right"
+      ],
+      "motion": "300f r l:.L....../11cm/11deg/1g r:BFDLBRFL/192cm/72deg/2g"
+    },
+    "B": {
+      "id": "part4/sweep_dustpan/222",
+      "sha256": "0ec7ff1245d457815582d56f92ec18988bca95ca4aef08adf708725189d196d3",
+      "session": "2025-03-18_15-53-46.mov",
+      "shared_gallery_session": false,
+      "caption": "Gather beads using a sweeper brush and push them into a dustpan.",
+      "frames": 300,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "300f l+r l:LR..LR../27cm/11deg/0g r:FBLUFDB./83cm/48deg/1g"
+    },
+    "C": {
+      "id": "part4/sweep_dustpan/225",
+      "sha256": "0f517ee2f3fbcf53450126a575cb4e8c23a811c795da3b1b650f73a36b6d376d",
+      "session": "2025-03-17_15-14-42.mov",
+      "shared_gallery_session": false,
+      "caption": "Gather beads using the sweeper brush and push them into the dustpan.",
+      "frames": 2171,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "2171f l+r l:RFFR.LRL/158cm/112deg/10g r:FFBLRLUD/243cm/93deg/6g"
+    },
+    "D": {
+      "id": "part4/sweep_dustpan/213",
+      "sha256": "f5ed44a0f397378ed4ba48c4622d91f3ca932c89120de82ec0095ca22a54cb7f",
+      "session": "2025-03-17_12-50-40.mov",
+      "shared_gallery_session": false,
+      "caption": "Gather beads using a sweeper brush and push them into a dustpan on a wooden tablecloth.",
+      "frames": 1734,
+      "active": [
+        "right"
+      ],
+      "motion": "1734f r r:FLBBFRFR/435cm/80deg/10g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "A",
+        8
+      ],
+      [
+        "B",
+        8
+      ],
+      [
+        "C",
+        8
+      ],
+      [
+        "D",
+        8
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        8
+      ]
+    ]
+  }
+}

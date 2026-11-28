@@ -1,0 +1,131 @@
+{
+  "author": "codex",
+  "id": "part3/insert_remove_drawer/1103",
+  "request": {
+    "id": "codex/part3/insert_remove_drawer/1103",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Remove a plushie from a drawer while sitting in front of a lavender background.\", \"inventory\": {\"0\": \"drawer\", \"1\": \"plushie\"}, \"candidates\": [{\"id\": \"F48/1\", \"task\": \"insert remove drawer\", \"phases\": 8, \"source_instructions\": [\"Remove a plushie from a drawer while sitting against a lavender background.\", \"Insert a plushie into a drawer while sitting against a lavender background.\"], \"motion\": [\"124f r l:......../0cm/1deg/1g r:LLB..RLR/57cm/79deg/3g\", \"135f r l:......../2cm/8deg/4g r:LLB.R.../29cm/46deg/1g\"]}, {\"id\": \"F48/2\", \"task\": \"insert remove drawer\", \"phases\": 8, \"source_instructions\": [\"Remove a plushie from a drawer while sitting against a lavender background.\"], \"motion\": [\"138f r l:......../1cm/4deg/0g r:L.UFRLFR/94cm/77deg/1g\"]}, {\"id\": \"F48/3\", \"task\": \"insert remove drawer\", \"phases\": 4, \"source_instructions\": [\"Remove a plushie from a drawer while sitting in front of a lavender background without a tablecloth.\"], \"motion\": [\"102f r l:......../0cm/1deg/0g r:.FBB.BFR/34cm/33deg/3g\"]}, {\"id\": \"F22/1\", \"task\": \"assemble disassemble furniture bench drawer\", \"phases\": 8, \"source_instructions\": [\"Disassemble the drawer from furniture bench while sitting at a table with a red tablecloth and lavender background.\"], \"motion\": [\"59f l+r l:......../1cm/7deg/0g r:.LL.RRD./27cm/32deg/1g\", \"80f r l:......../0cm/1deg/1g r:.L..RRD./26cm/41deg/1g\"]}, {\"id\": \"F22/2\", \"task\": \"assemble disassemble furniture bench drawer\", \"phases\": 4, \"source_instructions\": [\"Disassemble the drawer from furniture bench on a blue tablecloth with a pink background while sitting.\"], \"motion\": [\"44f l+r l:......D./9cm/44deg/1g r:..UF.BBD/30cm/66deg/2g\"]}, {\"id\": \"F22/3\", \"task\": \"assemble disassemble furniture bench drawer\", \"phases\": 4, \"source_instructions\": [\"Assemble the drawer from stage 2 onto the furniture bench while sitting at a table with a blue tablecloth and pink background.\"], \"motion\": [\"71f l+r l:..UFD.../24cm/93deg/2g r:L....F../18cm/34deg/1g\"]}, {\"id\": \"F40/1\", \"task\": \"insert remove utensils\", \"phases\": 8, \"source_instructions\": [\"Remove utensils from a wooden table while sitting against a white background.\"], \"motion\": [\"504f l+r l:LR..FBL./55cm/127deg/10g r:LLD.RLR./59cm/116deg/11g\"]}, {\"id\": \"F40/2\", \"task\": \"insert remove utensils\", \"phases\": 8, \"source_instructions\": [\"Insert utensils into a container while sitting at a table with a green tablecloth and white background.\"], \"motion\": [\"150f l l:RURBLRDL/88cm/76deg/8g\"]}, {\"id\": \"F40/3\", \"task\": \"insert remove utensils\", \"phases\": 8, \"source_instructions\": [\"Insert utensils into a container while sitting at a table with a green tablecloth and white background.\"], \"motion\": [\"81f r r:L..RDUFB/56cm/81deg/2g\"]}, {\"id\": \"F40/4\", \"task\": \"insert remove utensils\", \"phases\": 4, \"source_instructions\": [\"Remove utensils from the container on a green tablecloth while sitting against a white background.\"], \"motion\": [\"102f r r:UU...RDR/40cm/116deg/1g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F48/1\",\"object\":1}\n```",
+  "pick": "F48/1",
+  "object": "plushie",
+  "task": "insert_remove_drawer",
+  "support": "AD",
+  "phases": 8,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": false,
+        "active": false,
+        "coverage": 1.0,
+        "robot_cm": 0.065,
+        "hold_cm": 0.065,
+        "command_cm": 0.065,
+        "angle_deg": 0.33
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 5.357,
+        "hold_cm": 6.378,
+        "command_cm": 5.499,
+        "angle_deg": 46.31,
+        "aperture_frames": 98,
+        "aperture_agreement": 0.684
+      }
+    },
+    "robot_cm": 5.357,
+    "hold_cm": 6.378,
+    "command_cm": 5.499,
+    "reference_active": [
+      "right"
+    ],
+    "reference_frames": 111,
+    "frames": 130,
+    "same_hands": true
+  },
+  "events": [
+    {
+      "frame": 4,
+      "hand": "right",
+      "api": "close_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77,
+    79,
+    81,
+    83,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95,
+    97,
+    99,
+    101,
+    103,
+    105,
+    107,
+    109,
+    111,
+    113,
+    115,
+    117,
+    119,
+    121,
+    123,
+    125,
+    127,
+    129
+  ]
+}

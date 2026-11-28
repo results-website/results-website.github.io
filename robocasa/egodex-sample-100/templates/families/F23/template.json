@@ -1,0 +1,93 @@
+{
+  "task": "setup_cleanup_table",
+  "author_request": {
+    "id": "F23",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"1605f l+r l:BL.....R/180cm/63deg/5g r:FRFDLRDB/797cm/85deg/12g\", \"B\": \"1593f l+r l:....BDFF/161cm/88deg/4g r:LRLLRBFB/526cm/64deg/15g\", \"C\": \"1349f l+r l:....LRFF/170cm/77deg/9g r:FBFLLRBF/674cm/85deg/17g\", \"D\": \"1682f l+r l:BR..L..R/175cm/69deg/3g r:BFBLUDBB/682cm/97deg/11g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 4]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "extra/setup_cleanup_table/420",
+      "sha256": "40a82c31c2ba040037e6c12970054ebd14518f9b88e7916e3bc113cf192ba999",
+      "session": "2025-04-09_16-53-56.mov",
+      "shared_gallery_session": false,
+      "caption": "Unfold the red tablecloth and set up the blue and yellow plates, forks, spoons, knives, and cups on it while sitting and using the right hand.",
+      "frames": 1605,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "1605f l+r l:BL.....R/180cm/63deg/5g r:FRFDLRDB/797cm/85deg/12g"
+    },
+    "B": {
+      "id": "extra/setup_cleanup_table/384",
+      "sha256": "67786788af829d001a4da072cd3696ce5c3dd5f19dcbe9fecbdafc04af5cd6d7",
+      "session": "2025-04-09_15-12-02.mov",
+      "shared_gallery_session": false,
+      "caption": "Remove the croissant from the blue plate, pack up the blue and yellow tableware, and fold the green tablecloth.",
+      "frames": 1593,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "1593f l+r l:....BDFF/161cm/88deg/4g r:LRLLRBFB/526cm/64deg/15g"
+    },
+    "C": {
+      "id": "extra/setup_cleanup_table/251",
+      "sha256": "ff3a7ac1b2e62661d1a78f87ac5dad51eeafe6d6aed04c23294e56fba9bcac36",
+      "session": "2025-04-10_11-23-22.mov",
+      "shared_gallery_session": false,
+      "caption": "Remove the blue and red plates, forks, spoons, knives, and cups from the green tablecloth and fold it.",
+      "frames": 1349,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "1349f l+r l:....LRFF/170cm/77deg/9g r:FBFLLRBF/674cm/85deg/17g"
+    },
+    "D": {
+      "id": "extra/setup_cleanup_table/416",
+      "sha256": "d5ab3991a5f6dc28bf95ca1fc6ddb223e75dd85e5fb1c5b5d385f2a0b66624ce",
+      "session": "2025-04-11_15-12-59.mov",
+      "shared_gallery_session": false,
+      "caption": "Unfold the green tablecloth and set up the blue and yellow plates, forks, spoons, knives, and cups on it while sitting and using the right hand.",
+      "frames": 1682,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "1682f l+r l:BR..L..R/175cm/69deg/3g r:BFBLUDBB/682cm/97deg/11g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "AD",
+        8
+      ],
+      [
+        "BC",
+        8
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        4
+      ]
+    ]
+  }
+}

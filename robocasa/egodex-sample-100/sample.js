@@ -71,6 +71,7 @@ function selectClip(r, replace=false) {
   measurements(r);
   if(active?.id===r.id)return;
   const ticket=++revision,base=folder(r);
+  el('template-comparison').href='templates/#'+r.id;
   active=r;poses=null;el('error').textContent='';
   el('original-command').textContent='python get_sample_video.py '+r.id+' --out original.mp4';
   el('record').textContent=r.id;el('title').textContent=r.title;el('caption').textContent=r.caption?'“'+r.caption+'”':'Source caption unavailable';

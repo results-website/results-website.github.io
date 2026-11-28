@@ -1,0 +1,153 @@
+{
+  "author": "qwen",
+  "id": "part1/fidget_magnetic_spinner_rings/948",
+  "request": {
+    "id": "qwen/part1/fidget_magnetic_spinner_rings/948",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Stack magnetic rings vertically and spin them around with the palm while sitting against a blue background.\", \"inventory\": {\"0\": \"magnetic rings\"}, \"candidates\": [{\"id\": \"F25/1\", \"task\": \"fidget magnetic spinner rings\", \"phases\": 4, \"source_instructions\": [\"Flick a free magnetic ring from one side to the other while two rings remain on the index and middle fingers, seated at a table with a blue tablecloth and pink background.\", \"Insert thumb and index fingers into the side magnetic rings and move the middle ring back and forth.\"], \"motion\": [\"2971f r r:R......F/32cm/96deg/47g\", \"1014f r r:D......./9cm/95deg/3g\"]}, {\"id\": \"F25/2\", \"task\": \"fidget magnetic spinner rings\", \"phases\": 8, \"source_instructions\": [\"Place magnetic rings on index and middle fingers and flick the free ring with thumb to the other side.\", \"Stack three magnetic rings while sitting against a blue background.\"], \"motion\": [\"2707f l+r l:......../12cm/100deg/25g r:L.B...../20cm/100deg/7g\", \"524f l+r l:RR.....L/53cm/58deg/4g r:L......R/36cm/37deg/2g\"]}, {\"id\": \"F35/1\", \"task\": \"stack\", \"phases\": 4, \"source_instructions\": [\"Place the Creamer on top of the box on the red tablecloth.\", \"Place the lid on top of the box.\"], \"motion\": [\"81f r l:......../0cm/2deg/1g r:..ULUUD./58cm/61deg/1g\", \"59f r l:......../1cm/1deg/1g r:.UUDUUFB/56cm/69deg/2g\"]}, {\"id\": \"F35/2\", \"task\": \"stack\", \"phases\": 4, \"source_instructions\": [\"Stack the block on top of another block while sitting at a table with a blue tablecloth and pink background.\", \"Stack the duck onto another duck while sitting at a blue tablecloth with a pink background.\"], \"motion\": [\"56f r l:......../0cm/1deg/0g r:.UL.FDRB/53cm/55deg/3g\", \"57f r l:......../0cm/0deg/0g r:.ULDURDB/49cm/55deg/2g\"]}, {\"id\": \"F27/1\", \"task\": \"stack unstack plates\", \"phases\": 4, \"source_instructions\": [\"Stack four plates on a green tablecloth while sitting against a brown background.\", \"Unstack four plates on a green tablecloth while sitting against a brown background.\"], \"motion\": [\"83f r l:......../0cm/8deg/1g r:L.R...../14cm/61deg/3g\", \"113f r l:......../1cm/8deg/0g r:...LRR../22cm/50deg/1g\"]}, {\"id\": \"F27/2\", \"task\": \"stack unstack plates\", \"phases\": 4, \"source_instructions\": [\"Stack four plates on a green tablecloth while sitting against a white background.\", \"Stack four plates on a green tablecloth while sitting against a brown background.\"], \"motion\": [\"72f r r:RFL..LLR/55cm/65deg/4g\", \"91f r r:...L..../14cm/80deg/3g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F25/2\",\"object\":0}\n```",
+  "pick": "F25/2",
+  "object": "magnetic rings",
+  "task": "fidget_magnetic_spinner_rings",
+  "support": "CD",
+  "phases": 8,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": true,
+        "active": false,
+        "coverage": 1.0,
+        "robot_cm": 7.865,
+        "hold_cm": 0.572,
+        "command_cm": 7.871,
+        "angle_deg": 38.33,
+        "aperture_frames": 444,
+        "aperture_agreement": 0.732
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 15.533,
+        "hold_cm": 17.655,
+        "command_cm": 15.537,
+        "angle_deg": 69.15,
+        "aperture_frames": 367,
+        "aperture_agreement": 0.057
+      }
+    },
+    "robot_cm": 15.533,
+    "hold_cm": 17.655,
+    "command_cm": 15.537,
+    "reference_active": [
+      "right"
+    ],
+    "reference_frames": 490,
+    "frames": 1616,
+    "same_hands": false
+  },
+  "events": [
+    {
+      "frame": 42,
+      "hand": "left",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 1235,
+      "hand": "left",
+      "api": "open_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    20,
+    41,
+    61,
+    82,
+    102,
+    123,
+    143,
+    164,
+    184,
+    204,
+    225,
+    245,
+    266,
+    286,
+    307,
+    327,
+    348,
+    368,
+    388,
+    409,
+    429,
+    450,
+    470,
+    491,
+    511,
+    532,
+    552,
+    572,
+    593,
+    613,
+    634,
+    654,
+    675,
+    695,
+    716,
+    736,
+    756,
+    777,
+    797,
+    818,
+    838,
+    859,
+    879,
+    899,
+    920,
+    940,
+    961,
+    981,
+    1002,
+    1022,
+    1043,
+    1063,
+    1083,
+    1104,
+    1124,
+    1145,
+    1165,
+    1186,
+    1206,
+    1227,
+    1247,
+    1267,
+    1288,
+    1308,
+    1329,
+    1349,
+    1370,
+    1390,
+    1411,
+    1431,
+    1451,
+    1472,
+    1492,
+    1513,
+    1533,
+    1554,
+    1574,
+    1595,
+    1615
+  ]
+}

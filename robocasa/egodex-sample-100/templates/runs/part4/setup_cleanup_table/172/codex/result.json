@@ -1,0 +1,174 @@
+{
+  "author": "codex",
+  "id": "part4/setup_cleanup_table/172",
+  "request": {
+    "id": "codex/part4/setup_cleanup_table/172",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Remove the blue plate, fork, spoon, knife, and cup from the red tablecloth, then fold the tablecloth.\", \"inventory\": {\"0\": \"tablecloth\", \"1\": \"plate\", \"2\": \"fork\", \"3\": \"spoon\", \"4\": \"knife\", \"5\": \"cup\"}, \"candidates\": [{\"id\": \"F23/1\", \"task\": \"setup cleanup table\", \"phases\": 8, \"source_instructions\": [\"Unfold the red tablecloth and set up the blue and yellow plates, forks, spoons, knives, and cups on it while sitting and using the right hand.\", \"Unfold the green tablecloth and set up the blue and yellow plates, forks, spoons, knives, and cups on it while sitting and using the right hand.\"], \"motion\": [\"1605f l+r l:BL.....R/180cm/63deg/5g r:FRFDLRDB/797cm/85deg/12g\", \"1682f l+r l:BR..L..R/175cm/69deg/3g r:BFBLUDBB/682cm/97deg/11g\"]}, {\"id\": \"F23/2\", \"task\": \"setup cleanup table\", \"phases\": 8, \"source_instructions\": [\"Remove the croissant from the blue plate, pack up the blue and yellow tableware, and fold the green tablecloth.\", \"Remove the blue and red plates, forks, spoons, knives, and cups from the green tablecloth and fold it.\"], \"motion\": [\"1593f l+r l:....BDFF/161cm/88deg/4g r:LRLLRBFB/526cm/64deg/15g\", \"1349f l+r l:....LRFF/170cm/77deg/9g r:FBFLLRBF/674cm/85deg/17g\"]}, {\"id\": \"F26/1\", \"task\": \"basic fold\", \"phases\": 8, \"source_instructions\": [\"Fold a small tshirt on a red tablecloth while standing.\"], \"motion\": [\"429f l+r l:UBUDBLUD/321cm/65deg/5g r:BUUDFLBF/416cm/104deg/9g\"]}, {\"id\": \"F26/2\", \"task\": \"basic fold\", \"phases\": 8, \"source_instructions\": [\"Fold a small tshirt on a green tablecloth while sitting.\", \"Fold a small tshirt on a blue tablecloth.\"], \"motion\": [\"318f l+r l:UFLBFRBF/314cm/129deg/9g r:UFBDLRUF/273cm/96deg/10g\", \"307f l+r l:UUDRFBFR/362cm/72deg/7g r:UUDRFBLR/350cm/62deg/5g\"]}, {\"id\": \"F26/3\", \"task\": \"basic fold\", \"phases\": 8, \"source_instructions\": [\"Fold a small tshirt on a green tablecloth while sitting.\"], \"motion\": [\"206f l+r l:ULDFRD../169cm/99deg/2g r:URDFBLR./202cm/98deg/4g\"]}, {\"id\": \"F12/1\", \"task\": \"basic pick place\", \"phases\": 8, \"source_instructions\": [\"Pick up an orange ball from the metal table and place it on a plate.\"], \"motion\": [\"83f l+r l:......../2cm/23deg/1g r:.ULLLRRR/112cm/84deg/2g\"]}, {\"id\": \"F12/2\", \"task\": \"basic pick place\", \"phases\": 8, \"source_instructions\": [\"Pick up the white plushie from the table with the right hand and place it on the blue plate.\", \"Pick up the bread from the orange bowl with the right hand and place it on the clear tupperwear.\"], \"motion\": [\"85f r r:UUDDULDR/54cm/46deg/1g\", \"118f r l:......../1cm/2deg/1g r:.UDUDDRD/108cm/75deg/4g\"]}, {\"id\": \"F12/3\", \"task\": \"basic pick place\", \"phases\": 8, \"source_instructions\": [\"Pick up the blue tongs from the table with the left hand and place them on the gray tray.\"], \"motion\": [\"91f l l:.RDUFDDB/86cm/84deg/1g r:......../1cm/1deg/0g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\n  \"pick\": \"F23/2\",\n  \"object\": 0\n}\n```",
+  "pick": "F23/2",
+  "object": "tablecloth",
+  "task": "setup_cleanup_table",
+  "support": "BC",
+  "phases": 8,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 9.52,
+        "hold_cm": 10.515,
+        "command_cm": 9.619,
+        "angle_deg": 12.15,
+        "aperture_frames": 80,
+        "aperture_agreement": 0.362
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 27.064,
+        "hold_cm": 30.807,
+        "command_cm": 27.047,
+        "angle_deg": 37.21,
+        "aperture_frames": 253,
+        "aperture_agreement": 0.47
+      }
+    },
+    "robot_cm": 20.287,
+    "hold_cm": 23.018,
+    "command_cm": 20.299,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 482,
+    "frames": 1471,
+    "same_hands": true
+  },
+  "events": [
+    {
+      "frame": 0,
+      "hand": "left",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 0,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 573,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 633,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 1216,
+      "hand": "right",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 1382,
+      "hand": "right",
+      "api": "close_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    19,
+    37,
+    56,
+    74,
+    93,
+    112,
+    130,
+    149,
+    167,
+    186,
+    205,
+    223,
+    242,
+    261,
+    279,
+    298,
+    316,
+    335,
+    354,
+    372,
+    391,
+    409,
+    428,
+    447,
+    465,
+    484,
+    502,
+    521,
+    540,
+    558,
+    577,
+    595,
+    614,
+    633,
+    651,
+    670,
+    688,
+    707,
+    726,
+    744,
+    763,
+    782,
+    800,
+    819,
+    837,
+    856,
+    875,
+    893,
+    912,
+    930,
+    949,
+    968,
+    986,
+    1005,
+    1023,
+    1042,
+    1061,
+    1079,
+    1098,
+    1116,
+    1135,
+    1154,
+    1172,
+    1191,
+    1209,
+    1228,
+    1247,
+    1265,
+    1284,
+    1303,
+    1321,
+    1340,
+    1358,
+    1377,
+    1396,
+    1414,
+    1433,
+    1451,
+    1470
+  ]
+}

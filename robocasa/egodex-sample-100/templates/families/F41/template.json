@@ -1,0 +1,93 @@
+{
+  "task": "lock_unlock_key",
+  "author_request": {
+    "id": "F41",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"209f l+r l:......../3cm/46deg/2g r:U......R/18cm/89deg/1g\", \"B\": \"152f l+r l:......../7cm/66deg/2g r:.L....../16cm/28deg/1g\", \"C\": \"233f l+r l:......../8cm/51deg/6g r:....D.UR/24cm/93deg/2g\", \"D\": \"292f l+r l:B......./32cm/73deg/2g r:RB...UD./30cm/73deg/3g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"AB\", 4],\n    [\"CD\", 8]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part3/lock_unlock_key/803",
+      "sha256": "5bbc3fb3714337dd78d61bc7c6be4244a0d5151d61692ce26168a01f59a59858",
+      "session": "2025-03-05_13-01-57.mov",
+      "shared_gallery_session": false,
+      "caption": "Unlock the pink lock using the key.",
+      "frames": 209,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "209f l+r l:......../3cm/46deg/2g r:U......R/18cm/89deg/1g"
+    },
+    "B": {
+      "id": "part3/lock_unlock_key/1512",
+      "sha256": "57b2a8dd16efadb7c3aa6f0597d5933adb76e4bd31c14e9809392966ebc04ae7",
+      "session": "2025-03-04_12-02-35.mov",
+      "shared_gallery_session": false,
+      "caption": "Pick up the pink lock and lock it using the key.",
+      "frames": 152,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "152f l+r l:......../7cm/66deg/2g r:.L....../16cm/28deg/1g"
+    },
+    "C": {
+      "id": "part3/lock_unlock_key/1747",
+      "sha256": "0ed3f30763cb870b0ab6870d6189bb8afec6d66f54cd227d5b7523e7e0aefa96",
+      "session": "2025-03-05_11-35-08.mov",
+      "shared_gallery_session": false,
+      "caption": "Pick up the silver lock and lock it using the key.",
+      "frames": 233,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "233f l+r l:......../8cm/51deg/6g r:....D.UR/24cm/93deg/2g"
+    },
+    "D": {
+      "id": "part3/lock_unlock_key/1811",
+      "sha256": "d63de564b021e0b0ed3c4cd32fd8238ac8a2f2aa0e51c7057654f8765784b1aa",
+      "session": "2025-03-05_14-24-09.mov",
+      "shared_gallery_session": false,
+      "caption": "Pick up the silver lock and lock it using the key.",
+      "frames": 292,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "292f l+r l:B......./32cm/73deg/2g r:RB...UD./30cm/73deg/3g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "ABC",
+        4
+      ],
+      [
+        "D",
+        4
+      ]
+    ],
+    "qwen": [
+      [
+        "AB",
+        4
+      ],
+      [
+        "CD",
+        8
+      ]
+    ]
+  }
+}

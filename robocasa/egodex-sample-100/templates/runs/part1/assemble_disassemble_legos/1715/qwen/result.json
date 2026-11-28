@@ -1,0 +1,164 @@
+{
+  "author": "qwen",
+  "id": "part1/assemble_disassemble_legos/1715",
+  "request": {
+    "id": "qwen/part1/assemble_disassemble_legos/1715",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Disassemble three legos on a green tablecloth while sitting against a blue background.\", \"inventory\": {\"0\": \"legos\"}, \"candidates\": [{\"id\": \"F50/1\", \"task\": \"assemble disassemble legos\", \"phases\": 4, \"source_instructions\": [\"Assemble five legos on a green tablecloth while sitting against a blue background.\", \"Disassemble three legos on a green tablecloth while sitting against a blue background.\"], \"motion\": [\"359f l+r l:FFB..LBL/80cm/55deg/7g r:FB...FBB/79cm/52deg/4g\", \"176f l+r l:UF..LU.B/73cm/96deg/4g r:FFL..D.B/69cm/58deg/3g\"]}, {\"id\": \"F50/2\", \"task\": \"assemble disassemble legos\", \"phases\": 4, \"source_instructions\": [\"Disassemble six legos while sitting at a table with a blue tablecloth and pink background.\", \"Assemble five legos on a green tablecloth while sitting against a blue background.\"], \"motion\": [\"186f l+r l:R......./11cm/40deg/1g r:LRL..RLF/116cm/45deg/3g\", \"343f l+r l:FD.....B/57cm/64deg/3g r:UD.RRL.B/84cm/65deg/1g\"]}, {\"id\": \"F25/1\", \"task\": \"fidget magnetic spinner rings\", \"phases\": 4, \"source_instructions\": [\"Flick a free magnetic ring from one side to the other while two rings remain on the index and middle fingers, seated at a table with a blue tablecloth and pink background.\", \"Insert thumb and index fingers into the side magnetic rings and move the middle ring back and forth.\"], \"motion\": [\"2971f r r:R......F/32cm/96deg/47g\", \"1014f r r:D......./9cm/95deg/3g\"]}, {\"id\": \"F25/2\", \"task\": \"fidget magnetic spinner rings\", \"phases\": 8, \"source_instructions\": [\"Place magnetic rings on index and middle fingers and flick the free ring with thumb to the other side.\", \"Stack three magnetic rings while sitting against a blue background.\"], \"motion\": [\"2707f l+r l:......../12cm/100deg/25g r:L.B...../20cm/100deg/7g\", \"524f l+r l:RR.....L/53cm/58deg/4g r:L......R/36cm/37deg/2g\"]}, {\"id\": \"F06/1\", \"task\": \"assemble disassemble furniture bench stool\", \"phases\": 4, \"source_instructions\": [\"Disassemble the leg from the stool while sitting at a table with a green tablecloth and blue background.\", \"Assemble the leg onto the furniture bench stool while sitting at a wooden table with a red background.\"], \"motion\": [\"152f l+r l:RF....BL/36cm/44deg/5g r:LF...RRB/43cm/40deg/3g\", \"105f r l:......B./5cm/16deg/1g r:UFLF...D/42cm/63deg/4g\"]}, {\"id\": \"F06/2\", \"task\": \"assemble disassemble furniture bench stool\", \"phases\": 4, \"source_instructions\": [\"Disassemble the lamp by removing the bulb while sitting at a table with a green tablecloth and blue background.\", \"Disassemble a furniture bench stool with a lamp shade while sitting at a green tablecloth with a blue background.\"], \"motion\": [\"201f l+r l:R.....L./38cm/55deg/2g r:LD..URR./63cm/69deg/2g\", \"99f l+r l:.FF...BL/40cm/76deg/1g r:.FFURDB./61cm/39deg/1g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F50/1\",\"object\":0}\n```",
+  "pick": "F50/1",
+  "object": "legos",
+  "task": "assemble_disassemble_legos",
+  "support": "AB",
+  "phases": 4,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 13.503,
+        "hold_cm": 17.963,
+        "command_cm": 9.535,
+        "angle_deg": 56.28,
+        "aperture_frames": 72,
+        "aperture_agreement": 0.653
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 9.34,
+        "hold_cm": 14.327,
+        "command_cm": 10.153,
+        "angle_deg": 23.77,
+        "aperture_frames": 24,
+        "aperture_agreement": 0.917
+      }
+    },
+    "robot_cm": 11.61,
+    "hold_cm": 16.247,
+    "command_cm": 9.849,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 116,
+    "frames": 268,
+    "same_hands": true
+  },
+  "events": [
+    {
+      "frame": 36,
+      "hand": "left",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 61,
+      "hand": "left",
+      "api": "open_gripper"
+    },
+    {
+      "frame": 188,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 255,
+      "hand": "right",
+      "api": "open_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    3,
+    7,
+    10,
+    14,
+    17,
+    20,
+    24,
+    27,
+    30,
+    34,
+    37,
+    41,
+    44,
+    47,
+    51,
+    54,
+    57,
+    61,
+    64,
+    68,
+    71,
+    74,
+    78,
+    81,
+    84,
+    88,
+    91,
+    95,
+    98,
+    101,
+    105,
+    108,
+    112,
+    115,
+    118,
+    122,
+    125,
+    128,
+    132,
+    135,
+    139,
+    142,
+    145,
+    149,
+    152,
+    155,
+    159,
+    162,
+    166,
+    169,
+    172,
+    176,
+    179,
+    183,
+    186,
+    189,
+    193,
+    196,
+    199,
+    203,
+    206,
+    210,
+    213,
+    216,
+    220,
+    223,
+    226,
+    230,
+    233,
+    237,
+    240,
+    243,
+    247,
+    250,
+    253,
+    257,
+    260,
+    264,
+    267
+  ]
+}

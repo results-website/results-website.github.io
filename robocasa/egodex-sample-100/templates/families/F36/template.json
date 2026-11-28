@@ -1,0 +1,89 @@
+{
+  "task": "use_rubiks_cube",
+  "author_request": {
+    "id": "F36",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Induce one reusable robot task template from four anonymous demonstrations. Return JSON only, of the form {\"variants\":[[\"AB\",4],[\"CD\",8]]}. Each letter A B C D must occur exactly once. Each group pools similar movements by fitting median motion parameters to its members. Split when hands or directional patterns disagree materially. Choose 2, 4 or 8 phases for each variant according to observed complexity. There is no penalty for singleton variants. Choose coarse phases for simple motion. The robot runs the pooled movements and evidenced gripper changes. Each example gives duration in frames, moving hand(s), then for each tracked hand eight successive dominant directions, total path in cm, largest rotation, and number of aperture events. F/B = forward/back, L/R = left/right, U/D = up/down, dot = small displacement. No task name, command or object information is available."
+      },
+      {
+        "role": "user",
+        "content": "{\"A\": \"103f l+r l:......../1cm/53deg/1g r:......../1cm/54deg/3g\", \"B\": \"52f l+r l:......../1cm/38deg/1g r:......../1cm/47deg/1g\", \"C\": \"75f l+r l:......../1cm/42deg/1g r:......../1cm/51deg/2g\", \"D\": \"67f l+r l:......../7cm/43deg/4g r:......../1cm/44deg/3g\"}"
+      }
+    ]
+  },
+  "qwen_raw": "```json\n{\n  \"variants\": [\n    [\"ABCD\", 8]\n  ]\n}\n```",
+  "examples": {
+    "A": {
+      "id": "part5/use_rubiks_cube/1631",
+      "sha256": "7c1ef038f76c8312e0a082b7f351ae4b7dc86db148f943f802ff594ef1834299",
+      "session": "2025-02-11_14-39-37.mov",
+      "shared_gallery_session": false,
+      "caption": "Twist a Rubik's cube three times while sitting at a wooden table with a white background.",
+      "frames": 103,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "103f l+r l:......../1cm/53deg/1g r:......../1cm/54deg/3g"
+    },
+    "B": {
+      "id": "part5/use_rubiks_cube/997",
+      "sha256": "b968e5b0f9432f01c2ddfed6181b84654f0fdaba9e714220735218401593dbe1",
+      "session": "2025-02-12_16-05-31.mov",
+      "shared_gallery_session": false,
+      "caption": "Twist the Rubik's cube three times while sitting at a wooden table with a white background.",
+      "frames": 52,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "52f l+r l:......../1cm/38deg/1g r:......../1cm/47deg/1g"
+    },
+    "C": {
+      "id": "part5/use_rubiks_cube/2582",
+      "sha256": "8345379053d16e2cecbb6bbb73b9816e6e1fdbede6359eb7fd602c9df5f39689",
+      "session": "2025-02-12_14-22-08.mov",
+      "shared_gallery_session": false,
+      "caption": "Twist the Rubik's cube three times while sitting at a wooden table with a white background.",
+      "frames": 75,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "75f l+r l:......../1cm/42deg/1g r:......../1cm/51deg/2g"
+    },
+    "D": {
+      "id": "part5/use_rubiks_cube/3955",
+      "sha256": "92c49107b5750624f0337e7fc3ed9d63c2e994cca32fb0b460968bd84a80d975",
+      "session": "2025-02-13_14-28-35.mov",
+      "shared_gallery_session": false,
+      "caption": "Twist the Rubik's cube four times while sitting at a table with a green tablecloth and white background.",
+      "frames": 67,
+      "active": [
+        "left",
+        "right"
+      ],
+      "motion": "67f l+r l:......../7cm/43deg/4g r:......../1cm/44deg/3g"
+    }
+  },
+  "templates": {
+    "codex": [
+      [
+        "ABC",
+        4
+      ],
+      [
+        "D",
+        4
+      ]
+    ],
+    "qwen": [
+      [
+        "ABCD",
+        8
+      ]
+    ]
+  }
+}

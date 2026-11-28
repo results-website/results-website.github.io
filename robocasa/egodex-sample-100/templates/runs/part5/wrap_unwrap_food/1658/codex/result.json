@@ -1,0 +1,101 @@
+{
+  "author": "codex",
+  "id": "part5/wrap_unwrap_food/1658",
+  "request": {
+    "id": "codex/part5/wrap_unwrap_food/1658",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Unwrap a chickenburger from foil on a pink tablecloth.\", \"inventory\": {\"0\": \"foil\", \"1\": \"chickenburger\"}, \"candidates\": [{\"id\": \"F53/1\", \"task\": \"wrap unwrap food\", \"phases\": 8, \"source_instructions\": [\"Unwrap a croissant from plastic wrap.\"], \"motion\": [\"527f l+r l:RRLRFBDB/109cm/64deg/3g r:L..FRBLR/121cm/40deg/5g\"]}, {\"id\": \"F53/2\", \"task\": \"wrap unwrap food\", \"phases\": 8, \"source_instructions\": [\"Sit at a table with a white background, grab a sandwich from a black plate, and wrap the sandwich with plastic wrap.\", \"Grab a croissant from a gray plate and wrap it with aluminum foil while sitting against a white background.\"], \"motion\": [\"1096f l+r l:.UFBRDL./150cm/68deg/11g r:LRFLRLDR/208cm/73deg/13g\", \"1123f l+r l:LRUDRF.B/121cm/57deg/7g r:FLBFLFRB/174cm/58deg/13g\"]}, {\"id\": \"F53/3\", \"task\": \"wrap unwrap food\", \"phases\": 4, \"source_instructions\": [\"Wrap a bread slice with plastic wrap on a pink tablecloth with a lavender background.\"], \"motion\": [\"67f r l:......../1cm/1deg/1g r:.FD.BD.U/40cm/41deg/1g\"]}, {\"id\": \"F47/1\", \"task\": \"insert remove furniture bench cabinet\", \"phases\": 8, \"source_instructions\": [\"Remove a block from a cabinet while sitting against a white background.\", \"Insert a block into a cabinet with both doors open in a sitting position against a white background.\"], \"motion\": [\"323f r l:......../1cm/1deg/1g r:L.BRR.../47cm/55deg/3g\", \"300f r l:......../1cm/1deg/1g r:LL..R.R./52cm/63deg/5g\"]}, {\"id\": \"F47/2\", \"task\": \"insert remove furniture bench cabinet\", \"phases\": 8, \"source_instructions\": [\"Remove dice from the cabinet on a blue tablecloth with a pink background.\"], \"motion\": [\"91f l l:DR..UDLL/43cm/122deg/2g r:......../1cm/6deg/0g\"]}, {\"id\": \"F47/3\", \"task\": \"insert remove furniture bench cabinet\", \"phases\": 4, \"source_instructions\": [\"Remove dice from the cabinet on a blue tablecloth with a pink background.\"], \"motion\": [\"49f l l:.R.LL.../26cm/80deg/2g\"]}, {\"id\": \"F22/1\", \"task\": \"assemble disassemble furniture bench drawer\", \"phases\": 8, \"source_instructions\": [\"Disassemble the drawer from furniture bench while sitting at a table with a red tablecloth and lavender background.\"], \"motion\": [\"59f l+r l:......../1cm/7deg/0g r:.LL.RRD./27cm/32deg/1g\", \"80f r l:......../0cm/1deg/1g r:.L..RRD./26cm/41deg/1g\"]}, {\"id\": \"F22/2\", \"task\": \"assemble disassemble furniture bench drawer\", \"phases\": 4, \"source_instructions\": [\"Disassemble the drawer from furniture bench on a blue tablecloth with a pink background while sitting.\"], \"motion\": [\"44f l+r l:......D./9cm/44deg/1g r:..UF.BBD/30cm/66deg/2g\"]}, {\"id\": \"F22/3\", \"task\": \"assemble disassemble furniture bench drawer\", \"phases\": 4, \"source_instructions\": [\"Assemble the drawer from stage 2 onto the furniture bench while sitting at a table with a blue tablecloth and pink background.\"], \"motion\": [\"71f l+r l:..UFD.../24cm/93deg/2g r:L....F../18cm/34deg/1g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F53/3\",\"object\":0}\n```",
+  "pick": "F53/3",
+  "object": "foil",
+  "task": "wrap_unwrap_food",
+  "support": "D",
+  "phases": 4,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": false,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 3.888,
+        "hold_cm": 3.888,
+        "command_cm": 3.888,
+        "angle_deg": 37.34
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 12.389,
+        "hold_cm": 6.44,
+        "command_cm": 13.482,
+        "angle_deg": 48.76,
+        "aperture_frames": 206,
+        "aperture_agreement": 0.811
+      }
+    },
+    "robot_cm": 9.182,
+    "hold_cm": 5.319,
+    "command_cm": 9.922,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 263,
+    "frames": 67,
+    "same_hands": false
+  },
+  "events": [
+    {
+      "frame": 5,
+      "hand": "right",
+      "api": "open_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66
+  ]
+}

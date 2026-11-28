@@ -1,0 +1,159 @@
+{
+  "author": "codex",
+  "id": "part2/basic_fold/884",
+  "request": {
+    "id": "codex/part2/basic_fold/884",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Choose the most compatible demonstrated robot motion variant for the user's instruction, using only the candidate library and object inventory. Candidates contain source instructions and movement summaries. When the action is unsupported or the instruction is empty, abstain. A task family can include opposite actions. Prefer source instructions matching the requested direction. Bind the main manipulated object by its exact provided inventory index, or null if unnamed, ambiguous, or unavailable. Return JSON only: {\"pick\":\"F01/1\",\"object\":0} with an exact candidate identifier, or {\"pick\":null,\"object\":null}. Do not invent motion or objects."
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\": \"Fold a small tshirt on a wooden table while sitting.\", \"inventory\": {\"0\": \"tshirt\", \"1\": \"table\"}, \"candidates\": [{\"id\": \"F26/1\", \"task\": \"basic fold\", \"phases\": 8, \"source_instructions\": [\"Fold a small tshirt on a red tablecloth while standing.\"], \"motion\": [\"429f l+r l:UBUDBLUD/321cm/65deg/5g r:BUUDFLBF/416cm/104deg/9g\"]}, {\"id\": \"F26/2\", \"task\": \"basic fold\", \"phases\": 8, \"source_instructions\": [\"Fold a small tshirt on a green tablecloth while sitting.\", \"Fold a small tshirt on a blue tablecloth.\"], \"motion\": [\"318f l+r l:UFLBFRBF/314cm/129deg/9g r:UFBDLRUF/273cm/96deg/10g\", \"307f l+r l:UUDRFBFR/362cm/72deg/7g r:UUDRFBLR/350cm/62deg/5g\"]}, {\"id\": \"F26/3\", \"task\": \"basic fold\", \"phases\": 8, \"source_instructions\": [\"Fold a small tshirt on a green tablecloth while sitting.\"], \"motion\": [\"206f l+r l:ULDFRD../169cm/99deg/2g r:URDFBLR./202cm/98deg/4g\"]}, {\"id\": \"F05/1\", \"task\": \"assemble disassemble furniture bench desk\", \"phases\": 4, \"source_instructions\": [\"Assemble the desk while sitting at a table with a green tablecloth and white background.\"], \"motion\": [\"137f l l:UR....../29cm/52deg/8g r:......../0cm/0deg/1g\"]}, {\"id\": \"F05/2\", \"task\": \"assemble disassemble furniture bench desk\", \"phases\": 4, \"source_instructions\": [\"Disassemble a square table while sitting at a wooden table with a brown background.\", \"Disassemble a square table on a wooden table while sitting with a brown background.\"], \"motion\": [\"149f l+r l:.R....LL/31cm/36deg/1g r:.UF...BD/70cm/87deg/6g\", \"135f l+r l:.FF...BL/18cm/28deg/1g r:.UUL..BD/77cm/82deg/5g\"]}, {\"id\": \"F05/3\", \"task\": \"assemble disassemble furniture bench desk\", \"phases\": 8, \"source_instructions\": [\"Assemble a square table while sitting at a wooden table with a brown background.\"], \"motion\": [\"141f l+r l:..RR...L/37cm/46deg/0g r:.LR.U..D/59cm/73deg/4g\"]}, {\"id\": \"F02/1\", \"task\": \"clean tableware\", \"phases\": 4, \"source_instructions\": [\"Clean plates, forks, spoons, and knives using sponge and dish soap while sitting at a wooden table with a white background.\"], \"motion\": [\"300f l+r l:......../2cm/37deg/0g r:......FR/71cm/58deg/3g\"]}, {\"id\": \"F02/2\", \"task\": \"clean tableware\", \"phases\": 8, \"source_instructions\": [\"Clean plates, forks, spoons, and knives using sponge and dish soap while sitting at a wooden table with a white background.\"], \"motion\": [\"300f r l:......../1cm/24deg/1g r:.LFB.UDB/77cm/61deg/3g\"]}, {\"id\": \"F02/3\", \"task\": \"clean tableware\", \"phases\": 2, \"source_instructions\": [\"Clean plates, forks, spoons, and knives placed on a wooden table while sitting against a white background.\"], \"motion\": [\"300f l+r l:......../2cm/42deg/1g r:......../4cm/79deg/4g\"]}, {\"id\": \"F02/4\", \"task\": \"clean tableware\", \"phases\": 2, \"source_instructions\": [\"Clean plates, forks, spoons, and knives using sponge and dish soap while sitting at a wooden table with a white background.\"], \"motion\": [\"300f r l:......../1cm/19deg/7g r:......../2cm/24deg/2g\"]}]}"
+      }
+    ]
+  },
+  "raw": "```json\n{\"pick\":\"F26/2\",\"object\":0}\n```",
+  "pick": "F26/2",
+  "object": "tshirt",
+  "task": "basic_fold",
+  "support": "BD",
+  "phases": 8,
+  "status": "executed",
+  "metrics": {
+    "hands": {
+      "left": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 19.628,
+        "hold_cm": 26.019,
+        "command_cm": 20.089,
+        "angle_deg": 92.42,
+        "aperture_frames": 218,
+        "aperture_agreement": 0.312
+      },
+      "right": {
+        "executed": true,
+        "active": true,
+        "coverage": 1.0,
+        "robot_cm": 27.254,
+        "hold_cm": 26.437,
+        "command_cm": 26.37,
+        "angle_deg": 49.04,
+        "aperture_frames": 223,
+        "aperture_agreement": 0.534
+      }
+    },
+    "robot_cm": 23.749,
+    "hold_cm": 26.229,
+    "command_cm": 23.441,
+    "reference_active": [
+      "left",
+      "right"
+    ],
+    "reference_frames": 339,
+    "frames": 312,
+    "same_hands": true
+  },
+  "events": [
+    {
+      "frame": 18,
+      "hand": "right",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 111,
+      "hand": "left",
+      "api": "close_gripper"
+    },
+    {
+      "frame": 262,
+      "hand": "left",
+      "api": "open_gripper"
+    }
+  ],
+  "movie_frames": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    31,
+    35,
+    39,
+    43,
+    47,
+    51,
+    55,
+    59,
+    63,
+    67,
+    71,
+    75,
+    79,
+    83,
+    87,
+    91,
+    94,
+    98,
+    102,
+    106,
+    110,
+    114,
+    118,
+    122,
+    126,
+    130,
+    134,
+    138,
+    142,
+    146,
+    150,
+    154,
+    157,
+    161,
+    165,
+    169,
+    173,
+    177,
+    181,
+    185,
+    189,
+    193,
+    197,
+    201,
+    205,
+    209,
+    213,
+    217,
+    220,
+    224,
+    228,
+    232,
+    236,
+    240,
+    244,
+    248,
+    252,
+    256,
+    260,
+    264,
+    268,
+    272,
+    276,
+    280,
+    283,
+    287,
+    291,
+    295,
+    299,
+    303,
+    307,
+    311
+  ]
+}
