@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f4f6f6"><meta name="description" content="Three EgoDex hand demonstrations retargeted to an SO-101 arm, with synchronized video, 3D poses and generated Python replay programs.">
-<title>EgoDex to SO-101 · Research results</title><link rel="stylesheet" href="gallery.css?v=scene-policy-1">
+<title>EgoDex to SO-101 · Research results</title><link rel="stylesheet" href="gallery.css?v=capx-franka-1">
 </head>
 <body><main>
 <nav class="crumb"><a href="../../">Research results</a><span aria-hidden="true">/</span> Manipulation</nav>
@@ -25,16 +25,16 @@
 <div id="error" role="alert" hidden></div>
 <p class="legend" id="legend"></p>
 <div class="details">
-<section class="codecard"><div class="sectionhead"><h2>Generated Python</h2><a id="codefile" download>Download .py</a></div>
+<section class="codecard"><div class="sectionhead"><h2>CaP-X Python</h2><a id="codefile" download>Download .py</a></div>
 <div class="switch code-switch" aria-label="Code representation"><button id="taskcode" aria-pressed="true">Task policy</button><button id="replaycode" aria-pressed="false">Waypoint replay</button></div>
 <p id="codehelp"></p>
 <div id="phases" aria-label="Jump to phase"></div><div class="statusline"><strong id="phase"></strong><span id="waypoint"></span></div>
 <pre id="code" tabindex="0" aria-label="Generated Python program"><code id="source"></code></pre>
-<label class="follow"><input id="follow" type="checkbox"> Follow highlighted line</label><div id="codeevidence"><h3>Where the policy comes from</h3><p id="demoevidence"></p><p id="auditevidence"></p><p><strong>Authored for the robot.</strong> The generator supplies the perception calls, half-lift check, 1 cm clearance and final geometry checks. The caller supplies a grasp offset relative to the measured object center. The fitted orientation assumes matching tool and base axes.</p><p><strong>Offline check.</strong> In a mock scene, shifting the destination by 5 cm shifted the carry target by 5 cm. A failed lift check stopped the program before transfer.</p></div></section>
+<label class="follow"><input id="follow" type="checkbox"> Follow highlighted line</label><div id="codeevidence"><h3>Where the policy comes from</h3><p id="demoevidence"></p><p id="auditevidence"></p><p><strong>Authored for the robot.</strong> CaP-X samples the grasp from RGB-D and estimates boxes for the held object and destination. The half-lift check, 1 cm clearance and 2 cm placement tolerances are policy choices. The support height comes from a separate visual query for the plate surface or container floor. The final check compares visible geometry.</p><p><strong>Offline check.</strong> In a mock scene, shifting the destination by 5 cm shifted the carry target by 5 cm. A failed lift check stopped the program before transfer.</p></div></section>
 <section class="fitcard"><h2>Fit accuracy</h2><p id="tested"></p><div class="tablewrap"><table><thead><tr><th>Mean error</th><th>Named tips</th><th>Chamfer</th></tr></thead><tbody id="metrics"></tbody></table></div>
 <p>Center error measures the distance from the robot’s jaw midpoint to the human pinch midpoint. Tip error compares each jaw with its assigned finger. Aperture error measures the difference in opening width.</p>
 <h3>Files for this clip</h3><ul id="downloads"></ul></section></div></section>
 <section class="method"><h2>How to read the replay</h2><p>The fit pairs the fixed jaw with the index fingertip and the moving jaw with the thumb. A second fit uses unordered nearest neighbors (Chamfer) on the same two points. Both use a weak forearm-direction cue. The robot view shows the named-tip fit in a virtual base frame chosen separately for each recording. The video camera follows the recorded head pose and field of view at every frame. The external camera stays fixed.</p>
-<p>The waypoint replay compresses the fitted path to waypoints with tolerances of 8&nbsp;mm and 8°. Opening and closing events are inferred from wrist motion. Playback follows the human recording’s clock. The program leaves motion timing to the controller. The robot animation shows this kinematic fit. The task policy is a separate candidate that requires a live, depth-enabled CaPtain backend. Its contact, retention and placement checks have no recorded outcomes in these human demonstrations. <a href="https://arxiv.org/html/2610.40799v1#A14">Compare CaPtain’s bowl-to-plate episode (Appendix N)</a>.</p></section>
+<p>The waypoint replay compresses the fitted path to waypoints with tolerances of 8&nbsp;mm and 8°. Opening and closing events are inferred from wrist motion. Playback follows the human recording’s clock. The program leaves motion timing to the controller. The robot animation shows this kinematic fit. The task policy uses the Franka control API from CaP-Gym. Its motions have been tested with mock measurements. The source clips supply human demonstrations. <a href="https://github.com/capgym/cap-x/blob/acac62fcb1b6f9e02975004a2c729a65e11bffed/capx/envs/tasks/franka/franka_pick_place.py">CaP-X pick-and-place oracle</a> · <a href="https://github.com/capgym/cap-x/blob/acac62fcb1b6f9e02975004a2c729a65e11bffed/capx/integrations/franka/control.py">Franka API implementation</a>.</p></section>
 <footer>Original demonstrations and annotations from Ryan Hoque, Peide Huang, David J. Yoon, Mouli Sivapurapu and Jian Zhang (2025). <a href="https://arxiv.org/abs/2505.11709">EgoDex paper</a> · <a href="https://github.com/apple-aiml-research/ml-egodex#license">Dataset and CC BY-NC-ND terms</a></footer>
-</main><script src="gallery.js?v=scene-policy-1" defer></script></body></html>
+</main><script src="gallery.js?v=capx-franka-1" defer></script></body></html>

@@ -1,6 +1,9 @@
-"""Offline pose replay for this virtual base and TCP. Jaw events are inferred.
-Frame numbers refer to the human demo. The controller determines execution time.
+"""CaP-X waypoint replay of the SO-101 fit. Jaw events are inferred.
+Load in a CaP-Gym cell, then call replay(world_from_fit_base, fit_tool_from_capx_tcp).
+Frame comments refer to the human demo. The controller determines execution time.
 """
+import numpy as np
+from scipy.spatial.transform import Rotation
 
 APPROACH = [
     ([0.054999, -0.104, 0.187104], [-0.0229405, 0.7460788, -0.602766, -0.281981]),  # frame 0
@@ -44,13 +47,14 @@ WITHDRAW = [
 ]
 
 
-def replay(robot):
-    for jaw, path in (("open", APPROACH), ("close", CARRY), ("open", WITHDRAW)):
-        result = robot.move_to(gripper=jaw)
-        if not result["success"]:
-            return result
-        for position, orientation in path:
-            result = robot.move_to(position=position, quaternion=orientation)
-            if not result["success"] or result["value"].get("endpoint_reached") is False:
-                return result
-    return robot.observe()
+def replay(world_from_fit_base, fit_tool_from_capx_tcp):
+    """Call in CaP-X with two calibrated 4×4 rigid transforms, translations in metres."""
+    for set_jaw, path in ((open_gripper, APPROACH), (close_gripper, CARRY), (open_gripper, WITHDRAW)):
+        set_jaw()
+        for position, q_wxyz in path:
+            base_from_tool = np.eye(4)
+            base_from_tool[:3, :3] = Rotation.from_quat(np.roll(q_wxyz, -1)).as_matrix()
+            base_from_tool[:3, 3] = position
+            world_from_tcp = world_from_fit_base @ base_from_tool @ fit_tool_from_capx_tcp
+            orientation = Rotation.from_matrix(world_from_tcp[:3, :3]).as_quat()
+            goto_pose(world_from_tcp[:3, 3], np.roll(orientation, 1))

@@ -166,10 +166,10 @@ function setButton() {
 function populateCode() {
   const policy=codeMode==='policy';
   by('taskcode').setAttribute('aria-pressed',String(policy));by('replaycode').setAttribute('aria-pressed',String(!policy));
-  by('codefile').href='assets/'+clip.id+'/'+(policy?'policy_':'clip_')+clip.id+'.py';
+  by('codefile').href='assets/'+clip.id+'/'+(policy?'policy_':'clip_')+clip.id+'.py?v=capx-franka-1';
   by('codehelp').textContent=policy
-    ? 'Candidate policy for a live robot. Scrubbing highlights a related action by phase. The animation plays the recorded fit.'
-    : 'Fitted tool poses in the virtual base frame. Each highlighted waypoint corresponds to a frame of the original recording.';
+    ? 'CaP-Gym runs this task policy with its FrankaControlApi functions in scope. Scrubbing highlights the corresponding human phase. The animation shows the SO-101 fit.'
+    : 'The replay calls CaP-X goto_pose for each fitted waypoint. Supply the calibrated base and tool transforms to replay() to express these poses in the target robot’s frame.';
   by('codeevidence').hidden=!policy;
   const src=by('source');src.replaceChildren();
   rows=(policy?clip.policy.source:clip.source).trimEnd().split('\n').map(line=>{
@@ -195,7 +195,7 @@ function populate() {
   const dir='assets/'+clip.id+'/';
   populateCode();
   const policy=clip.policy, audit=policy.audit;
-  by('demoevidence').textContent='EgoDex names the item, source and destination. The estimated wrist rise is '+(100*policy.rise).toFixed(1)+' cm. The SO-101 fit supplies the orientation at inferred lift-off.';
+  by('demoevidence').textContent='EgoDex names the item, source and destination. The estimated wrist rise is '+(100*policy.rise).toFixed(1)+' cm. CaP-X supplies the grasp position and orientation from the target scene.';
   by('auditevidence').textContent='The automatic lift and release estimates are frames '+policy.lift+' and '+policy.release+'.'+(audit ? ' Independent video review marked lift-off at '+audit.lift_lo+'–'+audit.lift_hi+' and release at '+audit.release_lo+'–'+audit.release_hi+'.' : '');
   const named=clip.metrics.named, chamfer=clip.metrics.chamfer;
   by('tested').textContent=named.scored_odd_frames+' reliable odd frames scored against human landmarks. The fit uses even frames. The waypoint replay contains '+clip.tags.length+' Cartesian targets.';
@@ -220,7 +220,7 @@ async function loadClip() {
     if(link.dataset.id===id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
   }
   try {
-    const response=await fetch('assets/'+id+'/viewer.json?v=scene-policy-1');
+    const response=await fetch('assets/'+id+'/viewer.json?v=capx-franka-1');
     if(!response.ok) throw Error('Pose file unavailable');
     const result=await response.json();
     if(request!==loadNumber) return;
