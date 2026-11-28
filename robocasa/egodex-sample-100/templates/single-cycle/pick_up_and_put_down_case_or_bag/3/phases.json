@@ -1,0 +1,170 @@
+{
+  "caption": "Pick up the black case from the wooden table using the right hand while sitting.",
+  "item": "black case",
+  "target": null,
+  "episodes": [
+    {
+      "first_near": 0,
+      "last_near": 76,
+      "close_frame": null,
+      "open_frame": 76,
+      "sharp_close": false,
+      "sharp_open": true,
+      "fall_cm": 0.0,
+      "rise_cm": 6.02,
+      "hand": "right",
+      "middle": {
+        "hand_delta_m": [
+          0.0546,
+          -0.0082,
+          -0.2934
+        ],
+        "object_delta_m": [
+          0.1976,
+          -0.0536,
+          -0.2771
+        ],
+        "interior_pose": {
+          "frame": 69,
+          "offset_m": [
+            0.0847,
+            0.0075,
+            -0.3001
+          ],
+          "rotation_deg": [
+            -7.11,
+            71.7,
+            -8.5
+          ]
+        },
+        "orientation_known": true,
+        "release_rotation_deg": [
+          -6.13,
+          69.68,
+          -4.64
+        ],
+        "peak_turn_deg": 72.6,
+        "lift_m": 0.0001,
+        "joint_rise_m": 0.0,
+        "lower_from_peak_m": 0.2935,
+        "post_release_delta_m": [
+          -0.081,
+          -0.0279,
+          -0.0026
+        ]
+      }
+    },
+    {
+      "first_near": 125,
+      "last_near": 264,
+      "close_frame": 125,
+      "open_frame": 264,
+      "sharp_close": true,
+      "sharp_open": true,
+      "fall_cm": 7.52,
+      "rise_cm": 2.12,
+      "hand": "right",
+      "middle": {
+        "hand_delta_m": [
+          -0.0116,
+          -0.0336,
+          -0.0061
+        ],
+        "object_delta_m": [
+          -0.0207,
+          -0.0996,
+          -0.0036
+        ],
+        "interior_pose": {
+          "frame": 187,
+          "offset_m": [
+            -0.0348,
+            -0.0181,
+            0.2901
+          ],
+          "rotation_deg": [
+            -1.16,
+            -73.91,
+            1.13
+          ]
+        },
+        "orientation_known": true,
+        "release_rotation_deg": [
+          1.78,
+          -5.96,
+          -1.51
+        ],
+        "peak_turn_deg": 73.9,
+        "lift_m": 0.2912,
+        "joint_rise_m": 0.288,
+        "lower_from_peak_m": 0.2973,
+        "post_release_delta_m": [
+          -0.0397,
+          0.0053,
+          -0.0017
+        ]
+      }
+    }
+  ],
+  "status": "compiled",
+  "pattern": "one cycle",
+  "mode": "placement",
+  "hand": "right",
+  "close_frame": 125,
+  "open_frame": 264,
+  "motion": {
+    "hand_delta_m": [
+      -0.0116,
+      -0.0336,
+      -0.0061
+    ],
+    "object_delta_m": [
+      -0.0207,
+      -0.0996,
+      -0.0036
+    ],
+    "interior_pose": {
+      "frame": 187,
+      "offset_m": [
+        -0.0348,
+        -0.0181,
+        0.2901
+      ],
+      "rotation_deg": [
+        -1.16,
+        -73.91,
+        1.13
+      ]
+    },
+    "orientation_known": true,
+    "release_rotation_deg": [
+      1.78,
+      -5.96,
+      -1.51
+    ],
+    "peak_turn_deg": 73.9,
+    "lift_m": 0.2912,
+    "joint_rise_m": 0.288,
+    "lower_from_peak_m": 0.2973,
+    "post_release_delta_m": [
+      -0.0397,
+      0.0053,
+      -0.0017
+    ]
+  },
+  "phases": [
+    "reach with open gripper",
+    "close gripper",
+    "act while held",
+    "open gripper",
+    "withdraw"
+  ],
+  "id": "pick_up_and_put_down_case_or_bag/3",
+  "group": "plotted clips",
+  "fps": 30.0,
+  "frames": 300,
+  "tracked_hands": [
+    "right"
+  ],
+  "query_source": "caption and object inventory"
+}

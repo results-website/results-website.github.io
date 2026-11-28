@@ -1,0 +1,500 @@
+{
+  "policy_sha256": "3d846e7cfbc1c2c613461ee7b923e84b1afc3d2d6546ccdda243b90763884a45",
+  "trials": [
+    {
+      "seed": 11,
+      "result": {
+        "policy_error": null,
+        "completed": true,
+        "grasp_contact": true,
+        "final_hand_contact": false,
+        "lift_m": 0.0491,
+        "released": true,
+        "inside": true,
+        "support_contact": true,
+        "final_xy_error_m": 0.0012,
+        "support_gap_m": -0.0001,
+        "settle_drift_m": 0.0,
+        "placed": true,
+        "success": true,
+        "duration_s": 12.78,
+        "program_result": null
+      },
+      "commands": [
+        {
+          "api": "sample_grasp_pose",
+          "t": 0.44,
+          "line": 3,
+          "label": "blue lego brick"
+        },
+        {
+          "api": "open_gripper",
+          "t": 0.44,
+          "line": 4
+        },
+        {
+          "api": "goto_pose",
+          "t": 0.92,
+          "line": 5,
+          "target": [
+            0.411429,
+            -0.130036,
+            0.145781
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.06,
+          "measured_endpoint_error_m": 0.00198
+        },
+        {
+          "api": "close_gripper",
+          "t": 4.19,
+          "line": 6
+        },
+        {
+          "api": "get_object_pose",
+          "t": 4.67,
+          "line": 8,
+          "label": "blue lego brick",
+          "center_xyz": [
+            0.4114083,
+            -0.1300487,
+            0.1455978
+          ],
+          "quaternion_wxyz": [
+            0.9986703,
+            3.51e-05,
+            4.92e-05,
+            -0.0515516
+          ],
+          "extent_xyz": [
+            0.052,
+            0.036,
+            0.032
+          ]
+        },
+        {
+          "api": "get_object_pose",
+          "t": 4.67,
+          "line": 12,
+          "label": "flat upper surface of the lid",
+          "center_xyz": [
+            0.4971049,
+            0.1070082,
+            0.136
+          ],
+          "quaternion_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "extent_xyz": [
+            0.1512,
+            0.1512,
+            0.0
+          ]
+        },
+        {
+          "api": "get_object_pose",
+          "t": 4.67,
+          "line": 13,
+          "label": "lid",
+          "center_xyz": [
+            0.4971049,
+            0.1070082,
+            0.133
+          ],
+          "quaternion_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "extent_xyz": [
+            0.168,
+            0.168,
+            0.006
+          ]
+        },
+        {
+          "api": "goto_pose",
+          "t": 4.67,
+          "line": 17,
+          "target": [
+            0.411429,
+            -0.130036,
+            0.197681
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00194
+        },
+        {
+          "api": "get_object_pose",
+          "t": 5.68,
+          "line": 18,
+          "label": "blue lego brick",
+          "center_xyz": [
+            0.4114811,
+            -0.1300114,
+            0.1935336
+          ],
+          "quaternion_wxyz": [
+            0.9998672,
+            0.0001794,
+            0.000681,
+            -0.0162793
+          ],
+          "extent_xyz": [
+            0.052,
+            0.036,
+            0.032
+          ]
+        },
+        {
+          "api": "goto_pose",
+          "t": 5.68,
+          "line": 21,
+          "target": [
+            0.497105,
+            0.107008,
+            0.197681
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00188
+        },
+        {
+          "api": "goto_pose",
+          "t": 7.79,
+          "line": 22,
+          "target": [
+            0.497105,
+            0.107008,
+            0.156184
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.002
+        },
+        {
+          "api": "open_gripper",
+          "t": 8.68,
+          "line": 23
+        },
+        {
+          "api": "goto_pose",
+          "t": 9.16,
+          "line": 25,
+          "target": [
+            0.497105,
+            0.107008,
+            0.197681
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00199
+        },
+        {
+          "api": "goto_pose",
+          "t": 10.05,
+          "line": 27,
+          "target": [
+            0.502105,
+            -0.076192,
+            0.197681
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00197
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "result": {
+        "policy_error": null,
+        "completed": true,
+        "grasp_contact": true,
+        "final_hand_contact": false,
+        "lift_m": 0.0491,
+        "released": true,
+        "inside": true,
+        "support_contact": true,
+        "final_xy_error_m": 0.0013,
+        "support_gap_m": -0.0001,
+        "settle_drift_m": 0.0,
+        "placed": true,
+        "success": true,
+        "duration_s": 12.86,
+        "program_result": null
+      },
+      "commands": [
+        {
+          "api": "sample_grasp_pose",
+          "t": 0.44,
+          "line": 3,
+          "label": "blue lego brick"
+        },
+        {
+          "api": "open_gripper",
+          "t": 0.44,
+          "line": 4
+        },
+        {
+          "api": "goto_pose",
+          "t": 0.92,
+          "line": 5,
+          "target": [
+            0.407502,
+            -0.129684,
+            0.145781
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.06,
+          "measured_endpoint_error_m": 0.00198
+        },
+        {
+          "api": "close_gripper",
+          "t": 4.19,
+          "line": 6
+        },
+        {
+          "api": "get_object_pose",
+          "t": 4.67,
+          "line": 8,
+          "label": "blue lego brick",
+          "center_xyz": [
+            0.4074811,
+            -0.1296973,
+            0.1455984
+          ],
+          "quaternion_wxyz": [
+            0.998524,
+            3.5e-05,
+            5.16e-05,
+            -0.0543114
+          ],
+          "extent_xyz": [
+            0.052,
+            0.036,
+            0.032
+          ]
+        },
+        {
+          "api": "get_object_pose",
+          "t": 4.67,
+          "line": 12,
+          "label": "flat upper surface of the lid",
+          "center_xyz": [
+            0.4913464,
+            0.1235642,
+            0.136
+          ],
+          "quaternion_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "extent_xyz": [
+            0.1512,
+            0.1512,
+            0.0
+          ]
+        },
+        {
+          "api": "get_object_pose",
+          "t": 4.67,
+          "line": 13,
+          "label": "lid",
+          "center_xyz": [
+            0.4913464,
+            0.1235642,
+            0.133
+          ],
+          "quaternion_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "extent_xyz": [
+            0.168,
+            0.168,
+            0.006
+          ]
+        },
+        {
+          "api": "goto_pose",
+          "t": 4.67,
+          "line": 17,
+          "target": [
+            0.407502,
+            -0.129684,
+            0.197681
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00194
+        },
+        {
+          "api": "get_object_pose",
+          "t": 5.68,
+          "line": 18,
+          "label": "blue lego brick",
+          "center_xyz": [
+            0.4075583,
+            -0.1296568,
+            0.1935275
+          ],
+          "quaternion_wxyz": [
+            0.9998546,
+            0.0001852,
+            0.0006857,
+            -0.0170355
+          ],
+          "extent_xyz": [
+            0.052,
+            0.036,
+            0.032
+          ]
+        },
+        {
+          "api": "goto_pose",
+          "t": 5.68,
+          "line": 21,
+          "target": [
+            0.491346,
+            0.123564,
+            0.197681
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00191
+        },
+        {
+          "api": "goto_pose",
+          "t": 7.85,
+          "line": 22,
+          "target": [
+            0.491346,
+            0.123564,
+            0.156183
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.0019
+        },
+        {
+          "api": "open_gripper",
+          "t": 8.76,
+          "line": 23
+        },
+        {
+          "api": "goto_pose",
+          "t": 9.24,
+          "line": 25,
+          "target": [
+            0.491346,
+            0.123564,
+            0.197681
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00199
+        },
+        {
+          "api": "goto_pose",
+          "t": 10.13,
+          "line": 27,
+          "target": [
+            0.496346,
+            -0.059636,
+            0.197681
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.00197
+        }
+      ]
+    }
+  ],
+  "disabled_close": {
+    "policy_error": "The object did not lift with the gripper",
+    "completed": false,
+    "grasp_contact": false,
+    "final_hand_contact": false,
+    "lift_m": 0.0,
+    "released": false,
+    "inside": false,
+    "support_contact": false,
+    "final_xy_error_m": 0.2521,
+    "support_gap_m": -0.0062,
+    "settle_drift_m": 0.0,
+    "placed": false,
+    "success": false,
+    "duration_s": 6.66,
+    "program_result": null
+  }
+}

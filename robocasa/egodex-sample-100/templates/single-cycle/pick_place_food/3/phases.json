@@ -1,0 +1,173 @@
+{
+  "caption": "Pick a food item from the food basket and place it onto the plate next to it.",
+  "item": "hamburger",
+  "target": {
+    "relation": "on",
+    "name": "plate"
+  },
+  "episodes": [
+    {
+      "first_near": 23,
+      "last_near": 28,
+      "close_frame": 23,
+      "open_frame": 28,
+      "sharp_close": true,
+      "sharp_open": true,
+      "fall_cm": 18.53,
+      "rise_cm": 3.82,
+      "hand": "right",
+      "middle": {
+        "hand_delta_m": [
+          0.0096,
+          0.0226,
+          -0.0175
+        ],
+        "object_delta_m": [
+          -0.0152,
+          0.0177,
+          0.0105
+        ],
+        "interior_pose": {
+          "frame": 28,
+          "offset_m": [
+            0.0114,
+            0.024,
+            -0.021
+          ],
+          "rotation_deg": [
+            -43.0,
+            2.96,
+            -1.16
+          ]
+        },
+        "orientation_known": true,
+        "release_rotation_deg": [
+          -43.0,
+          2.96,
+          -1.16
+        ],
+        "peak_turn_deg": 43.1,
+        "lift_m": 0.0014,
+        "joint_rise_m": 0.0,
+        "lower_from_peak_m": 0.0189,
+        "post_release_delta_m": [
+          0.0009,
+          -0.0249,
+          -0.0215
+        ]
+      }
+    },
+    {
+      "first_near": 33,
+      "last_near": 79,
+      "close_frame": 33,
+      "open_frame": 79,
+      "sharp_close": true,
+      "sharp_open": true,
+      "fall_cm": 3.87,
+      "rise_cm": 11.32,
+      "hand": "right",
+      "middle": {
+        "hand_delta_m": [
+          -0.0138,
+          -0.2726,
+          -0.0596
+        ],
+        "object_delta_m": [
+          -0.0206,
+          -0.3381,
+          -0.054
+        ],
+        "interior_pose": {
+          "frame": 47,
+          "offset_m": [
+            0.0304,
+            0.0137,
+            0.0484
+          ],
+          "rotation_deg": [
+            -68.73,
+            -33.42,
+            17.31
+          ]
+        },
+        "orientation_known": true,
+        "release_rotation_deg": [
+          -43.66,
+          -9.33,
+          -10.89
+        ],
+        "peak_turn_deg": 78.4,
+        "lift_m": 0.0545,
+        "joint_rise_m": 0.0545,
+        "lower_from_peak_m": 0.1141,
+        "post_release_delta_m": [
+          -0.0051,
+          -0.092,
+          -0.0417
+        ]
+      }
+    }
+  ],
+  "status": "compiled",
+  "pattern": "one cycle",
+  "mode": "placement",
+  "hand": "right",
+  "close_frame": 33,
+  "open_frame": 79,
+  "motion": {
+    "hand_delta_m": [
+      -0.0138,
+      -0.2726,
+      -0.0596
+    ],
+    "object_delta_m": [
+      -0.0206,
+      -0.3381,
+      -0.054
+    ],
+    "interior_pose": {
+      "frame": 47,
+      "offset_m": [
+        0.0304,
+        0.0137,
+        0.0484
+      ],
+      "rotation_deg": [
+        -68.73,
+        -33.42,
+        17.31
+      ]
+    },
+    "orientation_known": true,
+    "release_rotation_deg": [
+      -43.66,
+      -9.33,
+      -10.89
+    ],
+    "peak_turn_deg": 78.4,
+    "lift_m": 0.0545,
+    "joint_rise_m": 0.0545,
+    "lower_from_peak_m": 0.1141,
+    "post_release_delta_m": [
+      -0.0051,
+      -0.092,
+      -0.0417
+    ]
+  },
+  "phases": [
+    "reach with open gripper",
+    "close gripper",
+    "act while held",
+    "open gripper",
+    "withdraw"
+  ],
+  "id": "pick_place_food/3",
+  "group": "plotted clips",
+  "fps": 30.0,
+  "frames": 93,
+  "tracked_hands": [
+    "right"
+  ],
+  "query_source": "supplied segmentation query"
+}

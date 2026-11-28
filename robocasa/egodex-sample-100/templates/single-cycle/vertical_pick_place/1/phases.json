@@ -1,0 +1,166 @@
+{
+  "caption": "Pick up the lid vertically from the pink tablecloth.",
+  "item": "white circular lid",
+  "target": null,
+  "episodes": [
+    {
+      "first_near": 19,
+      "last_near": 48,
+      "close_frame": 19,
+      "open_frame": 48,
+      "sharp_close": true,
+      "sharp_open": true,
+      "fall_cm": 4.04,
+      "rise_cm": 18.63,
+      "hand": "right",
+      "middle": {
+        "hand_delta_m": [
+          0.0589,
+          -0.1324,
+          0.1344
+        ],
+        "object_delta_m": [
+          0.0128,
+          -0.1228,
+          0.2021
+        ],
+        "interior_pose": {
+          "frame": 46,
+          "offset_m": [
+            0.0582,
+            -0.1288,
+            0.136
+          ],
+          "rotation_deg": [
+            -1.89,
+            -12.35,
+            -36.04
+          ]
+        },
+        "orientation_known": true,
+        "release_rotation_deg": [
+          -2.65,
+          -10.15,
+          -36.26
+        ],
+        "peak_turn_deg": 38.1,
+        "lift_m": 0.1412,
+        "joint_rise_m": 0.1412,
+        "lower_from_peak_m": 0.0069,
+        "post_release_delta_m": [
+          -0.0406,
+          0.0266,
+          -0.0807
+        ]
+      }
+    },
+    {
+      "first_near": 60,
+      "last_near": 62,
+      "close_frame": 60,
+      "open_frame": null,
+      "sharp_close": true,
+      "sharp_open": false,
+      "fall_cm": 18.8,
+      "rise_cm": 0.0,
+      "hand": "right",
+      "middle": {
+        "hand_delta_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "object_delta_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "interior_pose": {
+          "frame": 60,
+          "offset_m": [
+            0.0114,
+            -0.0017,
+            0.0225
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "orientation_known": true,
+        "release_rotation_deg": [
+          1.93,
+          -0.39,
+          -0.11
+        ],
+        "peak_turn_deg": 2.0,
+        "lift_m": 0.0225,
+        "joint_rise_m": 0.0041,
+        "lower_from_peak_m": 0.0225,
+        "post_release_delta_m": null
+      }
+    }
+  ],
+  "status": "compiled",
+  "pattern": "one cycle",
+  "mode": "placement",
+  "hand": "right",
+  "close_frame": 19,
+  "open_frame": 48,
+  "motion": {
+    "hand_delta_m": [
+      0.0589,
+      -0.1324,
+      0.1344
+    ],
+    "object_delta_m": [
+      0.0128,
+      -0.1228,
+      0.2021
+    ],
+    "interior_pose": {
+      "frame": 46,
+      "offset_m": [
+        0.0582,
+        -0.1288,
+        0.136
+      ],
+      "rotation_deg": [
+        -1.89,
+        -12.35,
+        -36.04
+      ]
+    },
+    "orientation_known": true,
+    "release_rotation_deg": [
+      -2.65,
+      -10.15,
+      -36.26
+    ],
+    "peak_turn_deg": 38.1,
+    "lift_m": 0.1412,
+    "joint_rise_m": 0.1412,
+    "lower_from_peak_m": 0.0069,
+    "post_release_delta_m": [
+      -0.0406,
+      0.0266,
+      -0.0807
+    ]
+  },
+  "phases": [
+    "reach with open gripper",
+    "close gripper",
+    "act while held",
+    "open gripper",
+    "withdraw"
+  ],
+  "id": "vertical_pick_place/1",
+  "group": "plotted clips",
+  "fps": 30.0,
+  "frames": 63,
+  "tracked_hands": [
+    "right"
+  ],
+  "query_source": "supplied segmentation query"
+}

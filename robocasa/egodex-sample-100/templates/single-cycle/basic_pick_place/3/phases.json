@@ -1,0 +1,72 @@
+{
+  "caption": "Pick up a pink macaron from the table and place it onto the yellow plate.",
+  "item": "pink macaron",
+  "target": {
+    "relation": "on",
+    "name": "yellow plate"
+  },
+  "episodes": [
+    {
+      "first_near": 22,
+      "last_near": 93,
+      "close_frame": 22,
+      "open_frame": null,
+      "sharp_close": true,
+      "sharp_open": false,
+      "fall_cm": 7.71,
+      "rise_cm": 0.0,
+      "hand": "right",
+      "middle": {
+        "hand_delta_m": [
+          0.1602,
+          0.2994,
+          -0.0223
+        ],
+        "object_delta_m": [
+          0.1009,
+          0.3365,
+          0.0642
+        ],
+        "interior_pose": {
+          "frame": 79,
+          "offset_m": [
+            0.102,
+            0.1982,
+            0.0955
+          ],
+          "rotation_deg": [
+            9.65,
+            -13.96,
+            9.12
+          ]
+        },
+        "orientation_known": true,
+        "release_rotation_deg": [
+          4.94,
+          -2.05,
+          9.42
+        ],
+        "peak_turn_deg": 19.3,
+        "lift_m": 0.107,
+        "joint_rise_m": 0.107,
+        "lower_from_peak_m": 0.1293,
+        "post_release_delta_m": null
+      },
+      "open_range": [
+        93,
+        115
+      ]
+    }
+  ],
+  "status": "partial",
+  "pattern": "cycle compatible across a gap",
+  "reason": "The hand was separated, near, then separated again. A tracking gap bounds the possible event time. Additional motion during the gap is unknown.",
+  "id": "basic_pick_place/3",
+  "group": "plotted clips",
+  "fps": 30.0,
+  "frames": 144,
+  "tracked_hands": [
+    "right"
+  ],
+  "query_source": "caption and object inventory"
+}

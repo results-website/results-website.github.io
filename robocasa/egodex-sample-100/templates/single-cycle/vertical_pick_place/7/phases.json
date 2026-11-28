@@ -1,0 +1,170 @@
+{
+  "caption": "Pick up the plush object from the wooden table and place it vertically.",
+  "item": "small green toy",
+  "target": null,
+  "episodes": [
+    {
+      "first_near": 25,
+      "last_near": 59,
+      "close_frame": 25,
+      "open_frame": 59,
+      "sharp_close": true,
+      "sharp_open": true,
+      "fall_cm": 6.53,
+      "rise_cm": 18.36,
+      "hand": "right",
+      "middle": {
+        "hand_delta_m": [
+          0.0772,
+          -0.1429,
+          0.1174
+        ],
+        "object_delta_m": [
+          -0.0149,
+          -0.1241,
+          0.201
+        ],
+        "interior_pose": {
+          "frame": 59,
+          "offset_m": [
+            0.0781,
+            -0.1422,
+            0.1164
+          ],
+          "rotation_deg": [
+            -3.6,
+            -5.44,
+            -48.2
+          ]
+        },
+        "orientation_known": true,
+        "release_rotation_deg": [
+          -3.6,
+          -5.44,
+          -48.2
+        ],
+        "peak_turn_deg": 48.6,
+        "lift_m": 0.1257,
+        "joint_rise_m": 0.1257,
+        "lower_from_peak_m": 0.0083,
+        "post_release_delta_m": [
+          -0.0127,
+          0.0159,
+          -0.0031
+        ]
+      }
+    },
+    {
+      "first_near": 76,
+      "last_near": 78,
+      "close_frame": 76,
+      "open_frame": 78,
+      "sharp_close": true,
+      "sharp_open": true,
+      "fall_cm": 13.16,
+      "rise_cm": 11.68,
+      "hand": "right",
+      "middle": {
+        "hand_delta_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "object_delta_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "interior_pose": {
+          "frame": 78,
+          "offset_m": [
+            -0.0011,
+            0.0042,
+            -0.022
+          ],
+          "rotation_deg": [
+            8.64,
+            -0.25,
+            5.95
+          ]
+        },
+        "orientation_known": true,
+        "release_rotation_deg": [
+          8.64,
+          -0.25,
+          5.95
+        ],
+        "peak_turn_deg": 10.5,
+        "lift_m": 0.0212,
+        "joint_rise_m": 0.0,
+        "lower_from_peak_m": 0.0212,
+        "post_release_delta_m": [
+          0.0004,
+          0.0099,
+          -0.1063
+        ]
+      }
+    }
+  ],
+  "status": "compiled",
+  "pattern": "one cycle",
+  "mode": "placement",
+  "hand": "right",
+  "close_frame": 25,
+  "open_frame": 59,
+  "motion": {
+    "hand_delta_m": [
+      0.0772,
+      -0.1429,
+      0.1174
+    ],
+    "object_delta_m": [
+      -0.0149,
+      -0.1241,
+      0.201
+    ],
+    "interior_pose": {
+      "frame": 59,
+      "offset_m": [
+        0.0781,
+        -0.1422,
+        0.1164
+      ],
+      "rotation_deg": [
+        -3.6,
+        -5.44,
+        -48.2
+      ]
+    },
+    "orientation_known": true,
+    "release_rotation_deg": [
+      -3.6,
+      -5.44,
+      -48.2
+    ],
+    "peak_turn_deg": 48.6,
+    "lift_m": 0.1257,
+    "joint_rise_m": 0.1257,
+    "lower_from_peak_m": 0.0083,
+    "post_release_delta_m": [
+      -0.0127,
+      0.0159,
+      -0.0031
+    ]
+  },
+  "phases": [
+    "reach with open gripper",
+    "close gripper",
+    "act while held",
+    "open gripper",
+    "withdraw"
+  ],
+  "id": "vertical_pick_place/7",
+  "group": "plotted clips",
+  "fps": 30.0,
+  "frames": 85,
+  "tracked_hands": [
+    "right"
+  ],
+  "query_source": "supplied segmentation query"
+}

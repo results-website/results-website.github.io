@@ -1,0 +1,122 @@
+{
+  "caption": "Pick up a black stapler from the metal table and place it in the box lid.",
+  "item": "black stapler",
+  "target": {
+    "relation": "in",
+    "name": "box lid"
+  },
+  "episodes": [
+    {
+      "first_near": 35,
+      "last_near": 82,
+      "close_frame": 35,
+      "open_frame": 82,
+      "sharp_close": true,
+      "sharp_open": true,
+      "fall_cm": 10.12,
+      "rise_cm": 13.99,
+      "hand": "right",
+      "middle": {
+        "hand_delta_m": [
+          0.1958,
+          0.1511,
+          -0.0314
+        ],
+        "object_delta_m": [
+          0.2279,
+          0.1926,
+          0.005
+        ],
+        "interior_pose": {
+          "frame": 45,
+          "offset_m": [
+            0.0185,
+            0.0236,
+            -0.0408
+          ],
+          "rotation_deg": [
+            -17.2,
+            4.17,
+            1.82
+          ]
+        },
+        "orientation_known": true,
+        "release_rotation_deg": [
+          -5.85,
+          -6.72,
+          1.74
+        ],
+        "peak_turn_deg": 17.8,
+        "lift_m": 0.0413,
+        "joint_rise_m": 0.0413,
+        "lower_from_peak_m": 0.0726,
+        "post_release_delta_m": [
+          -0.1061,
+          -0.2028,
+          0.0192
+        ]
+      }
+    }
+  ],
+  "status": "compiled",
+  "pattern": "one cycle",
+  "mode": "placement",
+  "hand": "right",
+  "close_frame": 35,
+  "open_frame": 82,
+  "motion": {
+    "hand_delta_m": [
+      0.1958,
+      0.1511,
+      -0.0314
+    ],
+    "object_delta_m": [
+      0.2279,
+      0.1926,
+      0.005
+    ],
+    "interior_pose": {
+      "frame": 45,
+      "offset_m": [
+        0.0185,
+        0.0236,
+        -0.0408
+      ],
+      "rotation_deg": [
+        -17.2,
+        4.17,
+        1.82
+      ]
+    },
+    "orientation_known": true,
+    "release_rotation_deg": [
+      -5.85,
+      -6.72,
+      1.74
+    ],
+    "peak_turn_deg": 17.8,
+    "lift_m": 0.0413,
+    "joint_rise_m": 0.0413,
+    "lower_from_peak_m": 0.0726,
+    "post_release_delta_m": [
+      -0.1061,
+      -0.2028,
+      0.0192
+    ]
+  },
+  "phases": [
+    "reach with open gripper",
+    "close gripper",
+    "act while held",
+    "open gripper",
+    "withdraw"
+  ],
+  "id": "basic_pick_place/0",
+  "group": "plotted clips",
+  "fps": 30.0,
+  "frames": 126,
+  "tracked_hands": [
+    "right"
+  ],
+  "query_source": "caption and object inventory"
+}
