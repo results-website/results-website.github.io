@@ -7,7 +7,8 @@ const title = s => s[0].toUpperCase() + s.slice(1);
 const defaultOrbit = {yaw: 68*Math.PI/180, pitch: 19*Math.PI/180};
 let orbit = {...defaultOrbit}, drag, viewpoint = 'head';
 let clip, frame = 0, mode = 'mesh', activeLine, loadNumber = 0;
-let sheets = new Map(), rows = [], pendingFrame = null;
+let sheets = new Map(), rows = [], pendingFrame = null, codeMode = 'policy';
+const phaseNames = ['approach','carry','withdraw'];
 function showError(message) {
   by('error').textContent = message;
   by('error').hidden = !message;
@@ -117,13 +118,17 @@ function updateFrame(value, force=false) {
   by('counter').value=frame+' / '+(clip.human.length-1);
   by('scrub').setAttribute('aria-valuetext','Frame '+frame);
   const waypoint = clip.tags.find(t=>t.frame>=fitFrame()) || clip.tags[clip.tags.length-1];
-  by('phase').textContent=title(waypoint.phase)+' · jaw '+(waypoint.phase==='carry'?'closed':'open');
-  by('waypoint').textContent=frame>fitFrame() ? 'Final fitted pose held' : (frame===waypoint.frame?'Waypoint at frame ':'Next waypoint at frame ')+waypoint.frame;
-  if (activeLine!==waypoint.line || force) {
+  const policy = codeMode==='policy';
+  const phaseIndex=frame<=clip.policy.lift ? 0 : frame<=clip.policy.release ? 1 : 2;
+  const phase=policy ? phaseNames[phaseIndex] : waypoint.phase;
+  const line=policy ? clip.policy.lines[phaseIndex] : waypoint.line;
+  by('phase').textContent=policy ? title(phase)+' reference' : title(phase)+' · jaw '+(phase==='carry'?'closed':'open');
+  by('waypoint').textContent=policy ? 'Estimated human phase' : frame>fitFrame() ? 'Final fitted pose held' : (frame===waypoint.frame?'Waypoint at frame ':'Next waypoint at frame ')+waypoint.frame;
+  if (activeLine!==line || force) {
     if (rows[activeLine]) rows[activeLine].classList.remove('active');
-    activeLine=waypoint.line;rows[activeLine].classList.add('active');
+    activeLine=line;rows[activeLine].classList.add('active');
     for (const btn of by('phases').children) {
-      if(btn.dataset.phase===waypoint.phase) btn.setAttribute('aria-current','step');
+      if(btn.dataset.phase===phase) btn.setAttribute('aria-current','step');
       else btn.removeAttribute('aria-current');
     }
     if (by('follow').checked) {
@@ -158,31 +163,48 @@ function setButton() {
   const label=video.paused?'Play':'Pause';
   by('play').textContent=label;by('play').setAttribute('aria-label',label);
 }
+function populateCode() {
+  const policy=codeMode==='policy';
+  by('taskcode').setAttribute('aria-pressed',String(policy));by('replaycode').setAttribute('aria-pressed',String(!policy));
+  by('codefile').href='assets/'+clip.id+'/'+(policy?'policy_':'clip_')+clip.id+'.py';
+  by('codehelp').textContent=policy
+    ? 'Candidate policy for a live robot. Scrubbing highlights a related action by phase. The animation plays the recorded fit.'
+    : 'Fitted tool poses in the virtual base frame. Each highlighted waypoint corresponds to a frame of the original recording.';
+  by('codeevidence').hidden=!policy;
+  const src=by('source');src.replaceChildren();
+  rows=(policy?clip.policy.source:clip.source).trimEnd().split('\n').map(line=>{
+    const el=document.createElement('span');el.textContent=line||' ';src.append(el);return el;
+  });
+  by('code').scrollTop=0;by('code').scrollLeft=0;activeLine=undefined;
+  by('phases').replaceChildren();
+  for (const [index,phase] of phaseNames.entries()) {
+    const tag=clip.tags.find(t=>t.phase===phase);
+    if(!tag) continue;
+    const btn=document.createElement('button');btn.dataset.phase=phase;btn.textContent=title(phase);
+    btn.onclick=()=>seekTo(policy ? [0,clip.policy.lift+1,clip.policy.release+1][index] : tag.frame);by('phases').append(btn);
+  }
+ }
+function chooseCodeMode(which) {
+  codeMode=which;
+  if(clip) {populateCode();updateFrame(frame,true);}
+}
 function populate() {
   by('meta').textContent='EgoDex test set · basic_pick_place/'+clip.id+' · '+title(clip.side)+' hand · '+clip.human.length+' frames at '+clip.fps+' Hz';
   by('task').textContent=clip.description;
   by('scrub').max=String(clip.human.length-1);
   const dir='assets/'+clip.id+'/';
-  const src=by('source');src.replaceChildren();
-  rows=clip.source.trimEnd().split('\n').map(line=>{
-    const el=document.createElement('span');el.textContent=line||' ';src.append(el);return el;
-  });
-  by('code').scrollTop=0;by('code').scrollLeft=0;activeLine=undefined;
-  by('phases').replaceChildren();
-  for (const phase of ['approach','carry','withdraw']) {
-    const tag=clip.tags.find(t=>t.phase===phase);
-    if(!tag) continue;
-    const btn=document.createElement('button');btn.dataset.phase=phase;btn.textContent=title(phase);
-    btn.onclick=()=>seekTo(tag.frame);by('phases').append(btn);
-  }
+  populateCode();
+  const policy=clip.policy, audit=policy.audit;
+  by('demoevidence').textContent='EgoDex names the item, source and destination. The estimated wrist rise is '+(100*policy.rise).toFixed(1)+' cm. The SO-101 fit supplies the orientation at inferred lift-off.';
+  by('auditevidence').textContent='The automatic lift and release estimates are frames '+policy.lift+' and '+policy.release+'.'+(audit ? ' Independent video review marked lift-off at '+audit.lift_lo+'–'+audit.lift_hi+' and release at '+audit.release_lo+'–'+audit.release_hi+'.' : '');
   const named=clip.metrics.named, chamfer=clip.metrics.chamfer;
-  by('tested').textContent=named.scored_odd_frames+' reliable odd frames scored against human landmarks. The fit uses even frames. The program contains '+clip.tags.length+' Cartesian waypoints.';
+  by('tested').textContent=named.scored_odd_frames+' reliable odd frames scored against human landmarks. The fit uses even frames. The waypoint replay contains '+clip.tags.length+' Cartesian targets.';
   by('metrics').replaceChildren();
   for (const [label,key] of [['Pinch center','center_mean_mm'],['Paired tips','named_tip_mean_mm'],['Opening width','aperture_mean_abs_mm']]) {
     const row=by('metrics').insertRow();
     for(const txt of [label,named[key].toFixed(2)+' mm',chamfer[key].toFixed(2)+' mm'])row.insertCell().textContent=txt;
   }
-  by('codefile').href=dir+'clip_'+clip.id+'.py';by('downloads').replaceChildren();
+  by('downloads').replaceChildren();
   const files=[['Original video · MP4',dir+clip.id+'.mp4'],['Original poses · HDF5',dir+clip.id+'.hdf5'],['Fitted joints & tool poses · NPZ',dir+'clip_'+clip.id+'.npz'],['Fit metrics · JSON','assets/fit_metrics.json']];
   for(const [name,url] of files) {
     const a=document.createElement('a'),li=document.createElement('li');
@@ -198,7 +220,7 @@ async function loadClip() {
     if(link.dataset.id===id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
   }
   try {
-    const response=await fetch('assets/'+id+'/viewer.json?v=two-cameras');
+    const response=await fetch('assets/'+id+'/viewer.json?v=scene-policy-1');
     if(!response.ok) throw Error('Pose file unavailable');
     const result=await response.json();
     if(request!==loadNumber) return;
@@ -210,6 +232,8 @@ async function loadClip() {
     if(request===loadNumber) showError('Could not load this example. Reload the page to try again.');
   }
 }
+by('taskcode').onclick=()=>chooseCodeMode('policy');
+by('replaycode').onclick=()=>chooseCodeMode('replay');
 by('play').onclick=async()=>{
   if (!clip) return;
   if(!video.paused) {video.pause();return;}
