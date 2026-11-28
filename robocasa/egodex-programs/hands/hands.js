@@ -1,7 +1,7 @@
 'use strict';
 const el=s=>document.getElementById(s),task=el('task'),filter=el('filter'),human=el('human'),robot=el('robot');
 const names={single:'One hand',bimanual:'Two hands',unresolved:'Unresolved'};
-let rows=[],active,roles,packet,code='',detail=null,tracks=null,baseline=null,rev=0,tab='plan';
+let rows=[],active,roles,packet,code='',detail=null,tracks=null,baseline=null,benchmark=null,rev=0,tab='plan';
 const find=(url,type='json')=>fetch(url).then(r=>{if(!r.ok)throw Error(url+' '+r.status);return type==='json'?r.json():r.text()});
 function tag(k,text){const e=document.createElement(k);e.textContent=text;return e}
 function href(label,url){const a=tag('a',label);a.href=url;return a}
@@ -12,6 +12,23 @@ function route(id){if(location.hash.slice(1)!==id){location.hash=id}else load(id
 function src(v,url){v.src=url;v.load()}
 function pathVideo(){return active.execution==='simulated'?active.task+'/':'../'+active.task+'/'}
 function arm(s){return s==='left'?'Arm 0 · left':'Arm 1 · right'}
+function renderMotion(){
+ if(!roles?.motion_only)return;
+ const m=roles.motion_only,threshold=Number(el('activity').value);
+ const moving=[],stats=[];let unknown=false;
+ for(const side of ['left','right']){
+  const s=m.sides[side];if(!s||s.valid_windows<5||s.total_windows<5){unknown=true;stats.push(side+' · insufficient tracking');continue}
+  const lo=s.active_windows/s.total_windows,hi=(s.active_windows+s.total_windows-s.valid_windows)/s.total_windows;
+  if(lo>=threshold)moving.push(side);else if(hi>=threshold)unknown=true;
+  const pct=v=>(100*v).toFixed(1)+'%';stats.push(side+' · '+pct(lo)+(lo===hi?'':' to '+pct(hi)));
+ }
+ const predicted=unknown||!moving.length?'unresolved':moving.length===1?'single':'bimanual';
+ el('motion-verdict').textContent=(predicted==='single'?'One moving hand · '+moving[0]:predicted==='bimanual'?'Two moving hands':'Motion count unresolved')+'   /   Contact-based assignment · '+names[roles.mode];
+ el('motion-sides').textContent='Active half-second windows: '+stats.join('  |  ')+'.';
+ const g=benchmark?.gallery,p=benchmark?.other_test_piano;
+ if(g&&p)el('motion-score').textContent='At the default 15% cutoff, motion agreed with '+g.agreement+' of '+g.labeled+' resolved gallery assignments. On '+p.labeled+' additional piano test clips it matched the annotated playing hands in '+p.agreement+', disagreed in '+(p.labeled-p.agreement-p.abstained)+' and left '+p.abstained+' unresolved.';
+}
+el('activity').onchange=renderMotion;
 function renderTab(){
  const has=packet.status==='generated';if(!has)tab='plan';
  el('code-tab').disabled=!has;el('plan-tab').setAttribute('aria-pressed',tab==='plan');el('code-tab').setAttribute('aria-pressed',tab==='code');
@@ -58,7 +75,8 @@ async function load(id){
  el('mode').textContent=names[row.mode]+(roles.coordination?' · '+roles.coordination:'');el('prompt-kind').textContent=packet.status==='generated'?'Robot prompt':'Observed hand roles';el('prompt').textContent=roles.prompt;el('role-note').textContent=roles.note;
  el('provenance').textContent=roles.source+'.';
  el('coverage').textContent=roles.annotation_hand?'Source hand attribute: '+roles.annotation_hand+'.':'The source has no explicit hand attribute.';
- el('without-review').textContent='Assignment with the added visual-review labels removed: '+names[roles.without_review.mode]+'.';
+ renderMotion();
+ el('without-review').textContent='Object or dataset evidence without visual-review labels: '+names[roles.without_review.mode]+'.';
  if(roles.coverage)el('coverage').textContent+=' Video review: '+roles.coverage+'.';
  human.poster='../'+id+'/poster.jpg';src(human,'../'+id+'/human.mp4');
  const hasVideo=row.execution!=='none';el('robot-film').hidden=!hasVideo;el('camera').hidden=!hasVideo;
@@ -82,4 +100,4 @@ function nav(){
  const mode=new URLSearchParams(location.search).get('hand');filter.value=Object.hasOwn(names,mode)?mode:'';populate();
  const id=location.hash.slice(1);load(rows.some(r=>r.task===id)?id:filter.value?task.value:'screw_unscrew_bottle_cap').catch(error)
 }
-find('summary.json').then(summary=>{rows=summary.clips;const counts=summary.modes_without_review;el('without-review-count').textContent='Running the same assignment rules without the added visual-review labels resolved '+(rows.length-(counts.unresolved||0))+' of '+rows.length+' clips. A playing-hand annotation identifies the piano clip and the RGB ball track identifies the pushing hands in the rolling clip.';window.addEventListener('hashchange',nav);nav()}).catch(error);
+Promise.all([find('summary.json'),find('motion_benchmark.json')]).then(([summary,scores])=>{benchmark=scores;rows=summary.clips;const counts=summary.modes_without_review;el('without-review-count').textContent='Using only object or dataset evidence, removing the visual-review labels resolved '+(rows.length-(counts.unresolved||0))+' of '+rows.length+' clips. A playing-hand annotation identifies the piano clip and the RGB ball track identifies the pushing hands in the rolling clip.';window.addEventListener('hashchange',nav);nav()}).catch(error);
