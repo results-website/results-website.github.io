@@ -17,6 +17,8 @@ import mujoco as mj
 import numpy as np
 from scipy.spatial.transform import Rotation
 
+from support_depth import support_from_depth
+
 DT = 0.002
 TABLE = 0.13
 HOME = np.array([0.0, -0.40, 0.0, -2.2, 0.0, 1.85, 0.7854])
@@ -43,7 +45,7 @@ def ring(parent, radius, height, color, count=16, density=350):
         )
 
 
-def scene(model_path, ir, seed):
+def scene(model_path, ir, seed, multicontact=True):
     rng = np.random.default_rng(seed)
     pos = np.array([0.43, -0.13]) + rng.uniform(-0.025, 0.025, 2)
     goal = np.array([0.49, 0.14]) + rng.uniform(-0.035, 0.035, 2)
@@ -175,6 +177,8 @@ def scene(model_path, ir, seed):
     )
     model = mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
     model.opt.timestep = DT
+    if multicontact:
+        model.opt.enableflags |= int(mj.mjtEnableBit.mjENBL_MULTICCD)
     return model, dict(
         shape=shape, half=half, goal=goal, width=width, rim=rim, plate=plate
     )
@@ -333,6 +337,11 @@ class Trial:
             ext = np.r_[1.8 * width, 0.0]
         else:
             raise ValueError(f"Unresolved scene object: {object_name}")
+        self.commands[-1].update(
+            center_xyz=np.asarray(p).round(7).tolist(),
+            quaternion_wxyz=np.asarray(q).round(7).tolist(),
+            extent_xyz=np.asarray(ext).round(7).tolist(),
+        )
         return p, np.array(q), np.asarray(ext) if return_bbox_extent else None
 
     def sample_grasp_pose(self, object_name):
@@ -340,6 +349,82 @@ class Trial:
         if object_name != self.ir["item"] + " at the " + self.ir["source"]:
             raise ValueError(object_name)
         return self.item_pose()[0], DOWN.copy()
+
+    def capture_depth(self, center, half_extent, pitch, eye_offset_xy=(0.0, 0.0)):
+        """Return optical depth, first-hit geometry ID, intrinsics and camera pose."""
+        offset = np.array([*eye_offset_xy, 0.65])
+        distance_to_center = np.linalg.norm(offset)
+        forward = -offset / distance_to_center
+        right = np.cross(forward, [0.0, 1.0, 0.0])
+        right /= np.linalg.norm(right)
+        # A fresh top-down camera crop, padded around the queried destination.
+        nx, ny = 2 * np.ceil(half_extent / pitch).astype(int) + 3
+        intrinsics = np.array(
+            [
+                [distance_to_center / pitch, 0, (nx - 1) / 2],
+                [0, distance_to_center / pitch, (ny - 1) / 2],
+                [0, 0, 1.0],
+            ]
+        )
+        pose = np.eye(4)
+        pose[:3, :3] = np.column_stack([right, np.cross(forward, right), forward])
+        pose[:3, 3] = center + offset
+        v, u = np.indices((ny, nx))
+        rays = (
+            np.stack([u, v, np.ones_like(u)], axis=-1).reshape(-1, 3)
+            @ np.linalg.inv(intrinsics).T
+        )
+        rays /= np.linalg.norm(rays, axis=1, keepdims=True)
+        world_rays = np.ascontiguousarray(rays @ pose[:3, :3].T)
+        hit = np.empty(len(rays), dtype=np.int32)
+        distance = np.empty(len(rays))
+        mj.mj_multiRay(
+            self.m,
+            self.d,
+            pose[:3, 3].copy(),
+            world_rays.ravel(),
+            np.array([1, 1, 1, 0, 0, 0], dtype=np.uint8),
+            1,
+            -1,
+            hit,
+            distance,
+            len(rays),
+            distance_to_center + 0.25,
+        )
+        depth = (distance * rays[:, 2]).reshape(ny, nx)
+        return depth, hit.reshape(ny, nx), intrinsics, pose
+
+    def get_support_region(self, destination, relation):
+        """Acquire metric depth with a simulated pinhole camera and oracle pixel labels."""
+        label = (
+            "inside floor of the " if relation == "in" else "flat upper surface of the "
+        ) + destination
+        patch, _, _ = self.get_object_pose(label, True)
+        _, _, destination_extent = self.get_object_pose(destination, True)
+        half_extent = destination_extent[:2] / 2 + 0.012
+        pitch = 0.0025
+        depth, hit, intrinsics, pose = self.capture_depth(patch, half_extent, pitch)
+        origin, pitch, mask = support_from_depth(
+            depth,
+            hit == self.support,
+            intrinsics,
+            pose,
+            patch[:2],
+            half_extent,
+            patch[2],
+            pitch,
+        )
+        self.record(
+            "get_support_region",
+            label=destination,
+            relation=relation,
+            pitch_m=pitch,
+            origin_xy=origin.tolist(),
+            mask_shape=list(mask.shape),
+            mask_packbits_hex=np.packbits(mask).tobytes().hex(),
+            visible_cells=int(mask.sum()),
+        )
+        return origin, pitch, mask
 
     def solve(self, p, rotation):
         k = self.kin
@@ -431,6 +516,7 @@ class Trial:
             name: getattr(self, name)
             for name in [
                 "get_object_pose",
+                "get_support_region",
                 "sample_grasp_pose",
                 "goto_pose",
                 "open_gripper",
@@ -554,6 +640,11 @@ def main():
     parser.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     parser.add_argument("--clips", nargs="*")
     parser.add_argument("--video", action="store_true")
+    parser.add_argument(
+        "--legacy-contacts",
+        action="store_true",
+        help="Reproduce the original single-contact solver for comparison",
+    )
     parser.add_argument("--ffmpeg", default="ffmpeg")
     args = parser.parse_args()
     dirs = sorted(
@@ -570,7 +661,9 @@ def main():
         out = args.output / clip
         out.mkdir(parents=True, exist_ok=True)
         for seed in args.seeds:
-            model, layout = scene(args.model, ir, seed)
+            model, layout = scene(
+                args.model, ir, seed, multicontact=not args.legacy_contacts
+            )
             trial = Trial(model, layout, ir, code.decode())
             result = trial.run()
             result.update(
@@ -578,7 +671,8 @@ def main():
                 clip=clip,
                 policy_sha256=hashlib.sha256(code).hexdigest(),
                 model="CaP-X Panda",
-                perception="oracle proxy geometry",
+                perception="oracle object bounds and grasp; raycast depth with oracle support segmentation",
+                multicontact=not args.legacy_contacts,
                 shape=layout["shape"],
                 destination_xy=layout["goal"].round(5).tolist(),
                 initial_object_xyz=trial.baseline.round(5).tolist(),

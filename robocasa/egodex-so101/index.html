@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f4f6f6"><meta name="description" content="Watch a simulated Franka execute policies compiled from three EgoDex demonstrations. Inspect object outcomes, source code, human video and fitted poses.">
-<title>EgoDex to Franka · Research results</title><link rel="stylesheet" href="gallery.css?v=executed-ir-1">
+<title>EgoDex to Franka · Research results</title><link rel="stylesheet" href="gallery.css?v=support-depth-1">
 </head>
 <body><main>
 <nav class="crumb"><a href="../../">Research results</a><span aria-hidden="true">/</span> Manipulation</nav>
@@ -15,15 +15,21 @@
 </nav>
 <section aria-labelledby="task"><div class="intro"><span id="meta"></span><h2 id="task">Loading clip…</h2></div>
 <section class="execution" aria-labelledby="executionTitle"><div class="sectionhead"><h2 id="executionTitle">Franka program execution</h2><span id="execCount"></span></div>
-<p>Each video shows the compiled policy running in MuJoCo. All three layouts use simplified objects, exact scene geometry, and the same top-down grasp method.</p>
+<p>Each video shows the compiled policy running in MuJoCo. The robot uses simulator object poses, a shared top-down grasp and a segmented depth image of the destination. Pick a trial to inspect what the program measured.</p>
 <div id="execBody" class="execgrid" hidden>
 <div class="panel"><video id="frankaVideo" controls playsinline preload="auto" aria-label="Physics rollout of the generated program on a Franka Panda"></video>
 <div class="execsource"><span id="execLine"></span><code id="execCode"></code></div></div>
 <div class="trialcard"><label for="frankaTrial">Trial</label> <select id="frankaTrial"></select>
 <h3 id="execOutcome"></h3><dl id="execMetrics"></dl><p id="execStop"></p>
+<details id="measuredView"><summary>View the measured support area</summary>
+<canvas id="supportMap" width="320" height="210" aria-label="Visible destination surface and final object bounding rectangle"></canvas>
+<p>Teal cells show the visible supporting surface before transport. The gold rectangle encloses the final object. Each cell spans <span id="sensorPitch"></span>.</p></details>
 <div class="trialfiles"><a id="execTrace" download>Execution trace · JSON</a><a id="execVideoFile" download>Video · MP4</a><a id="execProgram" download>Executed Python</a></div></div></div>
+<details><summary>What caused the earlier failures?</summary><p>With the arm parked, the triangle drifted 3.4–3.8 cm in two seconds in the original simulator. Enabling multi-contact collision detection stabilized it. The original program then placed the triangle in eight of eight layouts. The cup had a different issue. Its two original off-center placements were stable inside the case, but the 2 cm center check rejected them.</p>
+<p>Across eight layouts per clip, the updated setup produced 24 physical placements. The depth-based check verified 23. In the remaining layout the triangle cleared the edge by 0.23 mm in the simulator, while its enclosing box crossed the edge. The support grid has 2.5 mm cells.</p>
+<p><a href="assets/franka-ablation.json">All 96 trial outcomes and parked-arm controls</a> · <a href="diagnose_franka.py" download>Diagnosis script</a> · <a href="https://github.com/results-website/results-website.github.io/tree/0b4e197/robocasa/egodex-so101">Original programs and recordings</a></p></details>
 <details><summary>Scoring and reproduction</summary><p>Success requires contact with both fingers, at least 2 cm of lift while grasped, and a release. After a one-second settle, the whole object footprint must be inside the goal, touching its support and clear of the hand, with a support gap within 1 cm and less than 5 mm net drift. The program’s own return or error is recorded separately. Each of the three policies uses the same three layout seeds. The object geometry and contact properties approximate the source scenes.</p>
-<p><a href="assets/franka-results.json">All trial scores</a> · <a href="evaluate_franka.py" download>Physics evaluator</a> · <a href="FRANKA_EVALUATION.md">Reproduction instructions</a></p></details></section>
+<p><a href="assets/franka-results.json">All trial scores</a> · <a href="evaluate_franka.py" download>Physics evaluator</a> · <a href="support_depth.py" download>Depth reconstruction</a> · <a href="FRANKA_EVALUATION.md">Reproduction instructions</a></p></details></section>
 <h2 class="referencehead">Human demonstration and SO-101 fit</h2>
 <div class="viewer">
 <div class="panel"><div class="panelhead"><h3>Original rollout</h3><span>EgoDex video</span></div>
@@ -48,4 +54,4 @@
 <section class="method"><h2>How to read the replay</h2><p>The fit pairs the fixed jaw with the index fingertip and the moving jaw with the thumb. A second fit uses unordered nearest neighbors (Chamfer) on the same two points. Both use a weak forearm-direction cue. The robot view shows the named-tip fit in a virtual base frame chosen separately for each recording. The video camera follows the recorded head pose and field of view at every frame. The external camera stays fixed.</p>
 <p>The waypoint replay compresses the fitted path to waypoints with tolerances of 8&nbsp;mm and 8°. Opening and closing events are inferred from wrist motion. Playback follows the human recording’s clock. The program leaves motion timing to the controller. The robot animation shows this kinematic fit. The task policy uses the Franka control API from CaP-Gym. The Franka video above runs on the simulator’s own clock. The executed API calls and measured object trajectory are available in the trial trace. The source clips supply human demonstrations. The video-review intervals are comparison labels and are excluded from generation. <a href="https://github.com/capgym/cap-x/blob/acac62fcb1b6f9e02975004a2c729a65e11bffed/capx/envs/tasks/franka/franka_pick_place.py">CaP-X pick-and-place oracle</a> · <a href="https://github.com/capgym/cap-x/blob/acac62fcb1b6f9e02975004a2c729a65e11bffed/capx/integrations/franka/control.py">Franka API implementation</a>.</p></section>
 <footer>Original demonstrations and annotations from Ryan Hoque, Peide Huang, David J. Yoon, Mouli Sivapurapu and Jian Zhang (2025). <a href="https://arxiv.org/abs/2505.11709">EgoDex paper</a> · <a href="https://github.com/apple-aiml-research/ml-egodex#license">Dataset and CC BY-NC-ND terms</a></footer>
-</main><script src="gallery.js?v=executed-ir-1" defer></script></body></html>
+</main><script src="gallery.js?v=support-depth-1" defer></script></body></html>

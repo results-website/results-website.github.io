@@ -171,7 +171,7 @@ function populateCode() {
   for (const [id,mode] of [['taskcode','policy'],['ircode','ir'],['replaycode','replay']])
     by(id).setAttribute('aria-pressed',String(codeMode===mode));
   const file=replay ? 'clip_'+clip.id+'.py' : 'policy_'+clip.id+(isIR?'.ir.json':'.py');
-  by('codefile').href='assets/'+clip.id+'/'+file+'?v=executed-ir-1';
+  by('codefile').href='assets/'+clip.id+'/'+file+'?v=support-depth-1';
   by('codefile').textContent=isIR?'Download JSON':'Download .py';
   by('codehelp').textContent=isIR
     ? 'The extractor writes these ordered actions from the wrist track and labels. Distances are in metres. Advance and backtrack are fractions along the grasp-to-release direction.'
@@ -217,9 +217,31 @@ function updateExecutedLine() {
   by('execLine').textContent = action + ' · line ' + last.line + ' · ' + last.api;
   by('execCode').textContent = lines[last.line - 1].trim();
 }
+function drawSupportMap(support) {
+  by('measuredView').hidden = !support;
+  if (!support) return;
+  by('sensorPitch').textContent = (support.pitch * 1000).toFixed(1) + ' mm';
+  const canvas = by('supportMap'), ctx = canvas.getContext('2d');
+  const [h, w] = support.shape;
+  const scale = Math.min((canvas.width - 8) / w, (canvas.height - 8) / h);
+  const x0 = (canvas.width - w * scale) / 2, y0 = (canvas.height - h * scale) / 2;
+  ctx.fillStyle = '#142b38'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const bits = Uint8Array.from(support.mask.match(/../g), b => parseInt(b, 16));
+  ctx.fillStyle = '#418b83';
+  for (let index = 0; index < h * w; index++) {
+    if (bits[index >> 3] & (128 >> (index % 8))) {
+      ctx.fillRect(x0 + (index % w) * scale, y0 + (h - 1 - Math.floor(index / w)) * scale, scale + .3, scale + .3);
+    }
+  }
+  ctx.strokeStyle = '#ffcc79'; ctx.lineWidth = 2.5;
+  const pixels = scale / support.pitch;
+  ctx.strokeRect(x0 + (support.lo[0] - support.origin[0]) * pixels,
+    y0 + h * scale - (support.hi[1] - support.origin[1]) * pixels,
+    (support.hi[0] - support.lo[0]) * pixels, (support.hi[1] - support.lo[1]) * pixels);
+}
 function selectTrial() {
   const trial = clip.franka.trials[by('frankaTrial').selectedIndex];
-  selectedTrial = trial;
+  selectedTrial = trial; drawSupportMap(trial.support);
   const r = trial.result, base = 'assets/' + clip.id + '/franka/trial-' + r.seed;
   frankaVideo.pause(); frankaVideo.src = base + '.mp4'; frankaVideo.load();
   by('execTrace').href = base + '.json';
@@ -288,7 +310,7 @@ async function loadClip() {
     if(link.dataset.id===id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
   }
   try {
-    const response=await fetch('assets/'+id+'/viewer.json?v=executed-ir-1');
+    const response=await fetch('assets/'+id+'/viewer.json?v=support-depth-1');
     if(!response.ok) throw Error('Pose file unavailable');
     const result=await response.json();
     if(request!==loadNumber) return;
