@@ -58,6 +58,7 @@ async function load(id){
  el('mode').textContent=names[row.mode]+(roles.coordination?' · '+roles.coordination:'');el('prompt-kind').textContent=packet.status==='generated'?'Robot prompt':'Observed hand roles';el('prompt').textContent=roles.prompt;el('role-note').textContent=roles.note;
  el('provenance').textContent=roles.source+'.';
  el('coverage').textContent=roles.annotation_hand?'Source hand attribute: '+roles.annotation_hand+'.':'The source has no explicit hand attribute.';
+ el('without-review').textContent='Assignment with the added visual-review labels removed: '+names[roles.without_review.mode]+'.';
  if(roles.coverage)el('coverage').textContent+=' Video review: '+roles.coverage+'.';
  human.poster='../'+id+'/poster.jpg';src(human,'../'+id+'/human.mp4');
  const hasVideo=row.execution!=='none';el('robot-film').hidden=!hasVideo;el('camera').hidden=!hasVideo;
@@ -81,4 +82,4 @@ function nav(){
  const mode=new URLSearchParams(location.search).get('hand');filter.value=Object.hasOwn(names,mode)?mode:'';populate();
  const id=location.hash.slice(1);load(rows.some(r=>r.task===id)?id:filter.value?task.value:'screw_unscrew_bottle_cap').catch(error)
 }
-find('summary.json').then(summary=>{rows=summary.clips;window.addEventListener('hashchange',nav);nav()}).catch(error);
+find('summary.json').then(summary=>{rows=summary.clips;const counts=summary.modes_without_review;el('without-review-count').textContent='Running the same assignment rules without the added visual-review labels resolved '+(rows.length-(counts.unresolved||0))+' of '+rows.length+' clips. A playing-hand annotation identifies the piano clip and the RGB ball track identifies the pushing hands in the rolling clip.';window.addEventListener('hashchange',nav);nav()}).catch(error);
