@@ -3,8 +3,9 @@ const by = id => document.getElementById(id);
 const video = by('video'), canvas = by('pose'), ctx = canvas.getContext('2d');
 const cap = (x, a, b) => Math.max(a, Math.min(x, b));
 const title = s => s[0].toUpperCase() + s.slice(1);
-const defaultOrbit = {yaw: 1.1, pitch: .37};
-let orbit = {...defaultOrbit}, bounds, drag;
+// Same azimuth, elevation, and look-at point as the original external MuJoCo render.
+const defaultOrbit = {yaw: 68*Math.PI/180, pitch: 19*Math.PI/180};
+let orbit = {...defaultOrbit}, drag, viewpoint = 'head';
 let clip, frame = 0, mode = 'mesh', activeLine, loadNumber = 0;
 let sheets = new Map(), rows = [], pendingFrame = null;
 function showError(message) {
@@ -12,60 +13,70 @@ function showError(message) {
   by('error').hidden = !message;
 }
 function legend() {
+  const cameraLabel = viewpoint === 'head' ? 'Recorded video camera.' : 'Fixed external camera.';
+  const skeletonLabel = viewpoint === 'head' ? cameraLabel : 'External camera. Drag to orbit.';
   by('legend').innerHTML = mode === 'mesh'
-    ? '<span class="dot"></span> Tracked index fingertip and thumb, shown when confident. Gold shows the SO-101 at its fitted joint angles.'
-    : '<span class="dot"></span> Recorded human arm and hand &nbsp; <span class="dot robot"></span> SO-101 links and jaws. Drag to rotate. The grid is spaced 10 cm apart.';
+    ? cameraLabel + ' Gold shows the fitted SO-101. <span class="dot"></span> Tracked thumb and index fingertip when confident.'
+    : skeletonLabel + ' <span class="dot"></span> Recorded human arm and hand &nbsp; <span class="dot robot"></span> SO-101 links and jaws. Grid spacing is 10 cm.';
 }
 function switchMode(which) {
   mode = which;
   by('mesh').setAttribute('aria-pressed', String(mode === 'mesh'));
   by('skeleton').setAttribute('aria-pressed', String(mode === 'skeleton'));
-  by('viewtools').hidden = mode === 'mesh';
-  canvas.style.cursor = mode === 'mesh' ? 'default' : 'grab';
-  canvas.style.touchAction = mode === 'mesh' ? 'pan-y' : 'none';
+  const canOrbit = mode === 'skeleton' && viewpoint === 'external';
+  by('viewtools').hidden = !canOrbit;
+  canvas.style.cursor = canOrbit ? 'grab' : 'default';
+  canvas.style.touchAction = canOrbit ? 'none' : 'pan-y';
   legend(); draw();
 }
+const fitFrame = () => Math.min(frame, clip.robot.length - 1);
+const renderFrame = () => viewpoint === 'head' ? frame : fitFrame();
+const sheetIndex = () => Math.floor(renderFrame() / 12);
 function loadSheet(index) {
   if (sheets.has(index)) return sheets.get(index);
-  const img = new Image(), id = clip.id;
-  img.onload = () => { if (clip?.id === id && mode === 'mesh' && sheetIndex() === index) draw(); };
-  img.onerror = () => { if (clip?.id === id && mode === 'mesh') switchMode('skeleton'); };
+  const img = new Image(), id = clip.id, view = viewpoint;
+  const isCurrent = () => clip?.id===id && mode==='mesh' && viewpoint===view && sheetIndex()===index;
+  img.onload = () => { if (isCurrent()) draw(); };
+  img.onerror = () => { if (isCurrent()) switchMode('skeleton'); };
   sheets.set(index, img);
-  img.src = 'assets/' + id + '/render/' + index + '.webp';
+  const folder = view === 'head' ? 'render-head' : 'render';
+  img.src = 'assets/' + id + '/' + folder + '/' + index + '.webp';
   return img;
 }
-const fitFrame = () => Math.min(frame, clip.robot.length - 1);
-const sheetIndex = () => Math.floor(fitFrame() / 12);
-function project(p) {
-  const [x,y,z] = p, c = Math.cos(orbit.yaw), s = Math.sin(orbit.yaw);
-  return [x*s-y*c, (x*c+y*s)*Math.sin(orbit.pitch)-z*Math.cos(orbit.pitch)];
-}
-function resetBounds() {
-  if (!clip) return;
-  let xmin=Infinity, xmax=-Infinity, ymin=Infinity, ymax=-Infinity;
-  for (let i=0; i<clip.human.length; i+=3) {
-    for (const p of [...clip.human[i], ...clip.robot[Math.min(i,clip.robot.length-1)]]) {
-      if (!p) continue;
-      const [x,y]=project(p);
-      xmin=Math.min(xmin,x); xmax=Math.max(xmax,x); ymin=Math.min(ymin,y); ymax=Math.max(ymax,y);
-    }
-  }
-  bounds = {cx:(xmin+xmax)/2, cy:(ymin+ymax)/2, w:xmax-xmin, h:ymax-ymin};
-}
 function drawSkeleton(w,h) {
-  const scale = Math.min(w*.9/bounds.w, h*.84/bounds.h);
-  function xy(p) {
-    const [x,y]=project(p);
-    return [(x-bounds.cx)*scale+w/2,(y-bounds.cy)*scale+h/2];
+  const external = viewpoint === 'external';
+  const matrix = clip.camera.baseToCameraMm[frame];
+  const cyaw = Math.cos(orbit.yaw), syaw = Math.sin(orbit.yaw);
+  const cp = Math.cos(orbit.pitch), sp = Math.sin(orbit.pitch);
+  const externalFy = 0.5/Math.tan(Math.PI/8); // The external view has a 45° vertical field of view.
+  const [fx,fy,cx,cy] = external ? [externalFy*360/640,externalFy,0.5,0.5] : clip.camera.intrinsics;
+  function cameraPoint(p) {
+    const [x,y,z] = p;
+    if (external) {
+      const dx=x-165, dz=z-160, along=dx*cyaw+y*syaw;
+      return [dx*syaw-y*cyaw, -along*sp-dz*cp, 750+along*cp-dz*sp];
+    }
+    return [0,4,8].map(k=>matrix[k]*x+matrix[k+1]*y+matrix[k+2]*z+matrix[k+3]);
   }
+  const xy = ([x,y,z]) => [w*(fx*x/z+cx),h*(fy*y/z+cy)];
+  const near = 6; // millimetres
   function line(a,b,color,width) {
     if (!a || !b) return;
-    ctx.beginPath(); ctx.moveTo(...xy(a)); ctx.lineTo(...xy(b));
+    let start=cameraPoint(a), end=cameraPoint(b);
+    if (start[2]<near && end[2]<near) return;
+    if (start[2]<near || end[2]<near) {
+      const t=(near-start[2])/(end[2]-start[2]);
+      const intersection=start.map((v,i)=>v+t*(end[i]-v));
+      if (start[2]<near) start=intersection; else end=intersection;
+    }
+    ctx.beginPath(); ctx.moveTo(...xy(start)); ctx.lineTo(...xy(end));
     ctx.lineWidth=width; ctx.strokeStyle=color; ctx.stroke();
   }
   function dot(p,color,r) {
     if (!p) return;
-    const [x,y]=xy(p);
+    const point=cameraPoint(p);
+    if (point[2]<near) return;
+    const [x,y]=xy(point);
     ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fillStyle=color; ctx.fill();
   }
   ctx.fillStyle='#172c39';ctx.fillRect(0,0,w,h);ctx.lineCap='round';
@@ -88,14 +99,14 @@ function draw() {
   if (canvas.width!==pw || canvas.height!==ph) {canvas.width=pw;canvas.height=ph;}
   ctx.setTransform(dpr,0,0,dpr,0,0);
   if (mode==='skeleton') {drawSkeleton(w,h);return;}
-  const index=sheetIndex(), image=loadSheet(index), cell=fitFrame()%12;
+  const index=sheetIndex(), image=loadSheet(index), cell=renderFrame()%12;
   if (image.complete && image.naturalWidth) {
     ctx.drawImage(image,cell%4*640,Math.floor(cell/4)*360,640,360,0,0,w,h);
   } else {
     ctx.fillStyle='#203541';ctx.fillRect(0,0,w,h);
     ctx.fillStyle='white';ctx.font='14px system-ui';ctx.fillText('Loading robot pose…',16,h/2);
   }
-  if ((index+1)*12<clip.robot.length) loadSheet(index+1);
+  if ((index+1)*12<(viewpoint==='head' ? clip.human.length : clip.robot.length)) loadSheet(index+1);
 }
 function updateFrame(value, force=false) {
   if (!clip) return;
@@ -187,11 +198,11 @@ async function loadClip() {
     if(link.dataset.id===id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
   }
   try {
-    const response=await fetch('assets/'+id+'/viewer.json');
+    const response=await fetch('assets/'+id+'/viewer.json?v=two-cameras');
     if(!response.ok) throw Error('Pose file unavailable');
     const result=await response.json();
     if(request!==loadNumber) return;
-    clip=result;frame=0;orbit={...defaultOrbit};resetBounds();populate();
+    clip=result;frame=0;orbit={...defaultOrbit};populate();
     updateFrame(0,true);
     video.src='assets/'+id+'/playback.mp4';video.load();
     video.playbackRate=Number(by('speed').value);
@@ -217,15 +228,18 @@ by('back').onclick=()=>seekTo(frame-1);by('forward').onclick=()=>seekTo(frame+1)
 by('speed').onchange=e=>{video.playbackRate=Number(e.target.value);};
 by('follow').onchange=()=>updateFrame(frame,true);
 by('mesh').onclick=()=>switchMode('mesh');by('skeleton').onclick=()=>switchMode('skeleton');
-by('reset').onclick=()=>{orbit={...defaultOrbit};resetBounds();draw();};
+by('viewpoint').onchange=e=>{
+  viewpoint=e.target.value;drag=null;orbit={...defaultOrbit};sheets=new Map();switchMode(mode);
+};
+by('reset').onclick=()=>{orbit={...defaultOrbit};draw();};
 canvas.onpointerdown=e=>{
-  if (mode!=='skeleton' || !clip)return;
+  if (mode!=='skeleton' || viewpoint!=='external' || !clip)return;
   drag={x:e.clientX,y:e.clientY,...orbit};canvas.setPointerCapture(e.pointerId);
 };
 canvas.onpointermove=e=>{
   if(!drag)return;
   orbit.yaw=drag.yaw+(e.clientX-drag.x)*.009;orbit.pitch=cap(drag.pitch-(e.clientY-drag.y)*.009,-1.3,1.3);
-  resetBounds();draw();
+  draw();
 };
 canvas.onpointerup=canvas.onpointercancel=()=>{drag=null;};
 new ResizeObserver(draw).observe(canvas);

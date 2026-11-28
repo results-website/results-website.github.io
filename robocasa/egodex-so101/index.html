@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f4f6f6"><meta name="description" content="Three EgoDex hand demonstrations retargeted to an SO-101 arm, with synchronized video, 3D poses and generated Python replay programs.">
-<title>EgoDex to SO-101 · Research results</title><link rel="stylesheet" href="gallery.css">
+<title>EgoDex to SO-101 · Research results</title><link rel="stylesheet" href="gallery.css?v=two-cameras">
 </head>
 <body><main>
 <nav class="crumb"><a href="../../">Research results</a><span aria-hidden="true">/</span> Manipulation</nav>
@@ -17,7 +17,7 @@
 <div class="viewer">
 <div class="panel"><div class="panelhead"><h3>Original rollout</h3><span>EgoDex video</span></div>
 <video id="video" playsinline preload="auto" aria-label="Original egocentric human demonstration"></video></div>
-<div class="panel"><div class="panelhead"><h3>Fitted pose</h3><div class="switch" aria-label="Pose view"><button id="mesh" aria-pressed="true">Robot</button><button id="skeleton" aria-pressed="false">Skeleton</button></div></div>
+<div class="panel"><div class="panelhead"><h3>Fitted pose</h3><div class="pose-options"><select id="viewpoint" aria-label="Camera viewpoint"><option value="head">Video camera</option><option value="external">External camera</option></select><div class="switch" aria-label="Pose view"><button id="mesh" aria-pressed="true">Robot</button><button id="skeleton" aria-pressed="false">Skeleton</button></div></div></div>
 <div class="stage"><canvas id="pose" aria-label="SO-101 pose with tracked human fingertips"></canvas><div id="viewtools" hidden><button id="reset">Reset view</button></div></div></div></div>
 <div class="controlbar"><button class="play" id="play" aria-label="Play" disabled>Play</button><button id="back" aria-label="Previous frame">−1</button><button id="forward" aria-label="Next frame">+1</button>
 <label class="sr" for="scrub">Source frame</label><input type="range" id="scrub" min="0" max="1" value="0" step="1"><output id="counter" for="scrub"></output>
@@ -33,7 +33,7 @@
 <section class="fitcard"><h2>Fit accuracy</h2><p id="tested"></p><div class="tablewrap"><table><thead><tr><th>Mean error</th><th>Named tips</th><th>Chamfer</th></tr></thead><tbody id="metrics"></tbody></table></div>
 <p>Center error measures the distance from the robot’s jaw midpoint to the human pinch midpoint. Tip error compares each jaw with its assigned finger. Aperture error measures the difference in opening width.</p>
 <h3>Files for this clip</h3><ul id="downloads"></ul></section></div></section>
-<section class="method"><h2>How to read the replay</h2><p>The fit pairs the fixed jaw with the index fingertip and the moving jaw with the thumb. A second fit uses unordered nearest neighbors (Chamfer) on the same two points. Both use a weak forearm-direction cue. The robot view shows the named-tip fit in a virtual base frame chosen separately for each recording.</p>
+<section class="method"><h2>How to read the replay</h2><p>The fit pairs the fixed jaw with the index fingertip and the moving jaw with the thumb. A second fit uses unordered nearest neighbors (Chamfer) on the same two points. Both use a weak forearm-direction cue. The robot view shows the named-tip fit in a virtual base frame chosen separately for each recording. The video camera follows the recorded head pose and field of view at every frame. The external camera stays fixed.</p>
 <p>The Python program compresses the fitted path to waypoints with tolerances of 8&nbsp;mm and 8°. Opening and closing events are inferred from wrist motion. Playback follows the human recording’s clock. The program leaves motion timing to the controller. Hardware execution, contact forces and object retention were untested.</p></section>
 <footer>Original demonstrations and annotations from Ryan Hoque, Peide Huang, David J. Yoon, Mouli Sivapurapu and Jian Zhang (2025). <a href="https://arxiv.org/abs/2505.11709">EgoDex paper</a> · <a href="https://github.com/apple-aiml-research/ml-egodex#license">Dataset and CC BY-NC-ND terms</a></footer>
-</main><script src="gallery.js" defer></script></body></html>
+</main><script src="gallery.js?v=two-cameras" defer></script></body></html>
