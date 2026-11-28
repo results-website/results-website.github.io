@@ -6,7 +6,7 @@ const get=async(url,json=true)=>{const r=await fetch(url);if(!r.ok)throw Error(u
 const media=(v,url)=>{v.pause();v.src=url;v.load();};
 const label=a=>a==='codex'?'Codex':'Local Qwen';
 const title=s=>s.replaceAll('_',' ');
-let data,current,poses,revision=0;
+let data,current,poses,objectReport,revision=0;
 function tr(body,values){const row=mk('tr');for(const v of values)row.append(mk('td',String(v)));body.append(row);}
 function draw(){const c=el('pose'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);if(poses&&el('toggle').checked)drawHandPoses(ctx,poses,Math.min(current.frames-1,Math.floor(el('human').currentTime*30)));}
 function details(name,text){const d=mk('details');d.append(mk('summary',name),mk('pre',text));return d;}
@@ -49,7 +49,7 @@ async function method(row,au,rev){
   box.append(details('Raw local model decision',audit.raw));
 }
 async function select(id){
-  const row=data.clips.find(r=>r.id===id)||data.clips[0];current=row;const rev=++revision;poses=null;draw();el('error').textContent='';
+  const row=data.clips.find(r=>r.id===id)||data.clips.find(r=>r.id==='part2/basic_pick_place/6896')||data.clips[0];current=row;const rev=++revision;poses=null;draw();el('error').textContent='';
   const n=data.clips.indexOf(row);el('clip').value=row.id;el('prev').disabled=!n;el('next').disabled=n===data.clips.length-1;
   if(location.hash.slice(1)!==row.id)history.replaceState(null,'','#'+row.id);
   const base='../clips/'+row.id+'/';el('original-page').href='../#'+row.id;el('selected-task').textContent=title(row.task);el('prompt').textContent=row.prompt;
@@ -58,7 +58,7 @@ async function select(id){
   el('human-links').replaceChildren(link('2D hand tracks',base+'poses.json'),link('Source poses and labels',base+'original.hdf5.gz'));
   el('ref-links').replaceChildren(link('Reference code',base+'observed/policy.py'),link('Reference motion parameters',base+'observed/program.json'));
   el('methods').replaceChildren();el('support').replaceChildren();
-  try{await Promise.all([method(row,'codex',rev),method(row,'qwen',rev),get(base+'poses.json').then(v=>{if(rev===revision){poses=v;draw();}}),get('families/'+row.family+'/template.json').then(v=>{if(rev===revision)renderSupport(v);})]);}
+  try{await Promise.all([showObjects(row,rev),showContact(row,rev),method(row,'codex',rev),method(row,'qwen',rev),get(base+'poses.json').then(v=>{if(rev===revision){poses=v;draw();}}),get('families/'+row.family+'/template.json').then(v=>{if(rev===revision)renderSupport(v);})]);}
   catch(e){if(rev===revision)el('error').textContent=e.message;}
 }
 el('view').onchange=()=>{if(!current)return;media(el('reference'),'../clips/'+current.id+'/observed/'+el('view').value+'.mp4');for(const v of document.querySelectorAll('video[data-base]'))media(v,v.dataset.base+el('view').value+'.mp4');};
@@ -66,4 +66,4 @@ el('clip').onchange=()=>{location.hash=el('clip').value;};
 for(const [key,delta] of [['prev',-1],['next',1]])el(key).onclick=()=>{location.hash=data.clips[data.clips.indexOf(current)+delta].id;};
 el('human').ontimeupdate=el('human').onseeked=el('toggle').onchange=draw;
 window.onhashchange=()=>{if(data)select(decodeURIComponent(location.hash.slice(1)));};
-(async()=>{data=await get('comparison.json');overview();data.clips.forEach((r,i)=>{const o=mk('option',(i+1)+' · '+title(r.task)+' · '+r.id.split('/').at(-1));o.value=r.id;el('clip').append(o);});await select(decodeURIComponent(location.hash.slice(1)));for(const p of await get('probes.json'))tr(el('probes'),[p.prompt,...['codex','qwen'].map(au=>{const m=p.methods[au];return m.error||(!m.pick?'Abstained':title(m.task)+' · '+(m.object||'unbound'));})]);})().catch(e=>el('error').textContent=e.message);
+(async()=>{[data,objectReport]=await Promise.all([get('comparison.json'),get('objects.json')]);overview();objectOverview();data.clips.forEach((r,i)=>{const o=mk('option',(i+1)+' · '+title(r.task)+' · '+r.id.split('/').at(-1));o.value=r.id;el('clip').append(o);});await select(decodeURIComponent(location.hash.slice(1)));for(const p of await get('probes.json'))tr(el('probes'),[p.prompt,...['codex','qwen'].map(au=>{const m=p.methods[au];return m.error||(!m.pick?'Abstained':title(m.task)+' · '+(m.object||'unbound'));})]);})().catch(e=>el('error').textContent=e.message);

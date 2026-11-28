@@ -1,0 +1,768 @@
+[
+  {
+    "seed": 11,
+    "result": {
+      "success": true,
+      "policy_error": null,
+      "bilateral_grasp": true,
+      "cloth_lift_cm": 6.4,
+      "set_down_while_held": true,
+      "requested_strokes": 14,
+      "loaded_strokes_passed": 14,
+      "directed_cloth_travel_cm": [
+        4.68,
+        4.48,
+        4.53,
+        4.5,
+        4.53,
+        4.5,
+        4.52,
+        4.5,
+        4.52,
+        4.48,
+        4.52,
+        4.5,
+        4.52,
+        4.49
+      ],
+      "peak_load_N": 2.35
+    },
+    "commands": [
+      {
+        "api": "sample_grasp_pose",
+        "t": 0.44,
+        "line": 8,
+        "label": "fixture wiping cloth"
+      },
+      {
+        "api": "open_gripper",
+        "t": 0.44,
+        "line": 9
+      },
+      {
+        "api": "goto_pose",
+        "t": 0.92,
+        "line": 10,
+        "target": [
+          0.454533,
+          -0.196146,
+          0.148957
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.06,
+        "measured_endpoint_error_m": 0.00196
+      },
+      {
+        "api": "close_gripper",
+        "t": 4.39,
+        "line": 11
+      },
+      {
+        "api": "goto_pose",
+        "t": 4.87,
+        "line": 13,
+        "target": [
+          0.454533,
+          -0.196146,
+          0.208957
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00196
+      },
+      {
+        "api": "get_object_pose",
+        "t": 5.93,
+        "line": 14,
+        "label": "fixture wiping cloth"
+      },
+      {
+        "api": "get_object_pose",
+        "t": 5.93,
+        "line": 21,
+        "label": "surface"
+      },
+      {
+        "api": "goto_pose",
+        "t": 5.93,
+        "line": 22,
+        "target": [
+          0.425229,
+          -0.022041,
+          0.218504
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00189
+      },
+      {
+        "api": "goto_pose",
+        "t": 7.63,
+        "line": 22,
+        "target": [
+          0.425229,
+          -0.022041,
+          0.157504
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00195
+      },
+      {
+        "api": "goto_pose",
+        "t": 8.72,
+        "line": 25,
+        "target": [
+          0.447914,
+          0.021911,
+          0.157504
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00193
+      },
+      {
+        "api": "goto_pose",
+        "t": 9.69,
+        "line": 25,
+        "target": [
+          0.425229,
+          -0.022041,
+          0.157504
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00186
+      },
+      {
+        "api": "goto_pose",
+        "t": 10.63,
+        "line": 25,
+        "target": [
+          0.447914,
+          0.021911,
+          0.157504
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00191
+      },
+      {
+        "api": "goto_pose",
+        "t": 11.57,
+        "line": 25,
+        "target": [
+          0.425229,
+          -0.022041,
+          0.157504
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00185
+      },
+      {
+        "api": "goto_pose",
+        "t": 12.51,
+        "line": 25,
+        "target": [
+          0.447914,
+          0.021911,
+          0.157504
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00191
+      },
+      {
+        "api": "goto_pose",
+        "t": 13.45,
+        "line": 25,
+        "target": [
+          0.425229,
+          -0.022041,
+          0.157504
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00185
+      },
+      {
+        "api": "goto_pose",
+        "t": 14.39,
+        "line": 25,
+        "target": [
+          0.447914,
+          0.021911,
+          0.157504
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00191
+      },
+      {
+        "api": "goto_pose",
+        "t": 15.33,
+        "line": 25,
+        "target": [
+          0.425229,
+          -0.022041,
+          0.157504
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00185
+      },
+      {
+        "api": "goto_pose",
+        "t": 16.27,
+        "line": 25,
+        "target": [
+          0.447914,
+          0.021911,
+          0.157504
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00191
+      },
+      {
+        "api": "goto_pose",
+        "t": 17.21,
+        "line": 25,
+        "target": [
+          0.425229,
+          -0.022041,
+          0.157504
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00185
+      },
+      {
+        "api": "goto_pose",
+        "t": 18.15,
+        "line": 25,
+        "target": [
+          0.447914,
+          0.021911,
+          0.157504
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00191
+      },
+      {
+        "api": "goto_pose",
+        "t": 19.09,
+        "line": 25,
+        "target": [
+          0.425229,
+          -0.022041,
+          0.157504
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00185
+      },
+      {
+        "api": "goto_pose",
+        "t": 20.03,
+        "line": 25,
+        "target": [
+          0.447914,
+          0.021911,
+          0.157504
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00191
+      },
+      {
+        "api": "goto_pose",
+        "t": 20.97,
+        "line": 25,
+        "target": [
+          0.425229,
+          -0.022041,
+          0.157504
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.002
+      }
+    ]
+  },
+  {
+    "seed": 29,
+    "result": {
+      "success": true,
+      "policy_error": null,
+      "bilateral_grasp": true,
+      "cloth_lift_cm": 6.43,
+      "set_down_while_held": true,
+      "requested_strokes": 14,
+      "loaded_strokes_passed": 14,
+      "directed_cloth_travel_cm": [
+        4.66,
+        4.46,
+        4.51,
+        4.49,
+        4.52,
+        4.46,
+        4.51,
+        4.47,
+        4.51,
+        4.47,
+        4.51,
+        4.46,
+        4.51,
+        4.48
+      ],
+      "peak_load_N": 2.88
+    },
+    "commands": [
+      {
+        "api": "sample_grasp_pose",
+        "t": 0.44,
+        "line": 8,
+        "label": "fixture wiping cloth"
+      },
+      {
+        "api": "open_gripper",
+        "t": 0.44,
+        "line": 9
+      },
+      {
+        "api": "goto_pose",
+        "t": 0.92,
+        "line": 10,
+        "target": [
+          0.43307,
+          -0.205384,
+          0.148957
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.06,
+        "measured_endpoint_error_m": 0.00196
+      },
+      {
+        "api": "close_gripper",
+        "t": 4.42,
+        "line": 11
+      },
+      {
+        "api": "goto_pose",
+        "t": 4.9,
+        "line": 13,
+        "target": [
+          0.43307,
+          -0.205384,
+          0.208957
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00196
+      },
+      {
+        "api": "get_object_pose",
+        "t": 5.96,
+        "line": 14,
+        "label": "fixture wiping cloth"
+      },
+      {
+        "api": "get_object_pose",
+        "t": 5.96,
+        "line": 21,
+        "label": "surface"
+      },
+      {
+        "api": "goto_pose",
+        "t": 5.96,
+        "line": 22,
+        "target": [
+          0.416567,
+          -0.020508,
+          0.218853
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00194
+      },
+      {
+        "api": "goto_pose",
+        "t": 7.69,
+        "line": 22,
+        "target": [
+          0.416567,
+          -0.020508,
+          0.157853
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00196
+      },
+      {
+        "api": "goto_pose",
+        "t": 8.78,
+        "line": 25,
+        "target": [
+          0.442441,
+          0.021646,
+          0.157853
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00191
+      },
+      {
+        "api": "goto_pose",
+        "t": 9.75,
+        "line": 25,
+        "target": [
+          0.416567,
+          -0.020508,
+          0.157853
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00198
+      },
+      {
+        "api": "goto_pose",
+        "t": 10.67,
+        "line": 25,
+        "target": [
+          0.442441,
+          0.021646,
+          0.157853
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00189
+      },
+      {
+        "api": "goto_pose",
+        "t": 11.61,
+        "line": 25,
+        "target": [
+          0.416567,
+          -0.020508,
+          0.157853
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00198
+      },
+      {
+        "api": "goto_pose",
+        "t": 12.53,
+        "line": 25,
+        "target": [
+          0.442441,
+          0.021646,
+          0.157853
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00189
+      },
+      {
+        "api": "goto_pose",
+        "t": 13.47,
+        "line": 25,
+        "target": [
+          0.416567,
+          -0.020508,
+          0.157853
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00198
+      },
+      {
+        "api": "goto_pose",
+        "t": 14.39,
+        "line": 25,
+        "target": [
+          0.442441,
+          0.021646,
+          0.157853
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00189
+      },
+      {
+        "api": "goto_pose",
+        "t": 15.33,
+        "line": 25,
+        "target": [
+          0.416567,
+          -0.020508,
+          0.157853
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00198
+      },
+      {
+        "api": "goto_pose",
+        "t": 16.25,
+        "line": 25,
+        "target": [
+          0.442441,
+          0.021646,
+          0.157853
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00189
+      },
+      {
+        "api": "goto_pose",
+        "t": 17.19,
+        "line": 25,
+        "target": [
+          0.416567,
+          -0.020508,
+          0.157853
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00198
+      },
+      {
+        "api": "goto_pose",
+        "t": 18.11,
+        "line": 25,
+        "target": [
+          0.442441,
+          0.021646,
+          0.157853
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00189
+      },
+      {
+        "api": "goto_pose",
+        "t": 19.05,
+        "line": 25,
+        "target": [
+          0.416567,
+          -0.020508,
+          0.157853
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00198
+      },
+      {
+        "api": "goto_pose",
+        "t": 19.97,
+        "line": 25,
+        "target": [
+          0.442441,
+          0.021646,
+          0.157853
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00189
+      },
+      {
+        "api": "goto_pose",
+        "t": 20.91,
+        "line": 25,
+        "target": [
+          0.416567,
+          -0.020508,
+          0.157853
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00198
+      }
+    ]
+  }
+]

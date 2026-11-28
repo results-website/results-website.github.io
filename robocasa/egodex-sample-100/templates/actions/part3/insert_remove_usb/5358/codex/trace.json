@@ -1,0 +1,184 @@
+[
+  {
+    "seed": 11,
+    "result": {
+      "success": true,
+      "policy_error": null,
+      "physics_seconds": 6.5,
+      "guide_travel_cm": 6.4,
+      "guide_length_cm": 6.5,
+      "bilateral_grasp": true
+    },
+    "commands": [
+      {
+        "api": "sample_grasp_pose",
+        "t": 0.44,
+        "line": 8,
+        "label": "USB",
+        "position": [
+          0.42155712324430716,
+          -1.155420095816026e-05,
+          0.186
+        ]
+      },
+      {
+        "api": "open_gripper",
+        "t": 0.44,
+        "line": 9
+      },
+      {
+        "api": "goto_pose",
+        "t": 0.92,
+        "line": 10,
+        "target": [
+          0.421557,
+          -1.2e-05,
+          0.186
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.06,
+        "measured_endpoint_error_m": 0.00191
+      },
+      {
+        "api": "close_gripper",
+        "t": 3.81,
+        "line": 11
+      },
+      {
+        "api": "get_object_pose",
+        "t": 4.29,
+        "line": 13,
+        "label": "inner end of port",
+        "position": [
+          0.48655712324430717,
+          -1.155420095816026e-05,
+          0.186
+        ],
+        "extent_xyz": [
+          0.08,
+          0.08,
+          0.01
+        ]
+      },
+      {
+        "api": "goto_pose",
+        "t": 4.29,
+        "line": 14,
+        "target": [
+          0.486557,
+          -1.2e-05,
+          0.186
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00191
+      },
+      {
+        "api": "open_gripper",
+        "t": 5.32,
+        "line": 15
+      }
+    ]
+  },
+  {
+    "seed": 29,
+    "result": {
+      "success": true,
+      "policy_error": null,
+      "physics_seconds": 6.5,
+      "guide_travel_cm": 6.4,
+      "guide_length_cm": 6.5,
+      "bilateral_grasp": true
+    },
+    "commands": [
+      {
+        "api": "sample_grasp_pose",
+        "t": 0.44,
+        "line": 8,
+        "label": "USB",
+        "position": [
+          0.42030075152566515,
+          0.0001011567771431899,
+          0.186
+        ]
+      },
+      {
+        "api": "open_gripper",
+        "t": 0.44,
+        "line": 9
+      },
+      {
+        "api": "goto_pose",
+        "t": 0.92,
+        "line": 10,
+        "target": [
+          0.420301,
+          0.000101,
+          0.186
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.06,
+        "measured_endpoint_error_m": 0.00191
+      },
+      {
+        "api": "close_gripper",
+        "t": 3.81,
+        "line": 11
+      },
+      {
+        "api": "get_object_pose",
+        "t": 4.29,
+        "line": 13,
+        "label": "inner end of port",
+        "position": [
+          0.48530075152566515,
+          0.0001011567771431899,
+          0.186
+        ],
+        "extent_xyz": [
+          0.08,
+          0.08,
+          0.01
+        ]
+      },
+      {
+        "api": "goto_pose",
+        "t": 4.29,
+        "line": 14,
+        "target": [
+          0.485301,
+          0.000101,
+          0.186
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.00191
+      },
+      {
+        "api": "open_gripper",
+        "t": 5.32,
+        "line": 15
+      }
+    ]
+  }
+]

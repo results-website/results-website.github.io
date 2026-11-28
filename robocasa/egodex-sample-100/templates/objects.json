@@ -1,0 +1,2120 @@
+{
+  "clips": {
+    "part4/scoop_dump_ice/1855": {
+      "codex": {
+        "id": "part4/scoop_dump_ice/1855",
+        "author": "codex",
+        "prompt": "Dump ice cubes from the cup back into the tray using the scooper.",
+        "status": "unresolved",
+        "reason": "The two readings disagreed about the requested interaction"
+      },
+      "qwen": {
+        "id": "part4/scoop_dump_ice/1855",
+        "author": "qwen",
+        "prompt": "Dump ice cubes from the cup back into the tray using the scooper.",
+        "status": "unresolved",
+        "reason": "The two readings disagreed about the requested interaction"
+      }
+    },
+    "part1/dry_hands/1222": {
+      "codex": {
+        "id": "part1/dry_hands/1222",
+        "author": "codex",
+        "prompt": "Dry hands using the yellow cloth while sitting at a green tablecloth with a blue background.",
+        "status": "unresolved",
+        "reason": "The named target has no supported flat wiping surface"
+      },
+      "qwen": {
+        "id": "part1/dry_hands/1222",
+        "author": "qwen",
+        "prompt": "Dry hands using the yellow cloth while sitting at a green tablecloth with a blue background.",
+        "status": "unresolved",
+        "reason": "The named target has no supported flat wiping surface"
+      }
+    },
+    "part1/clean_surface/3516": {
+      "codex": {
+        "id": "part1/clean_surface/3516",
+        "author": "codex",
+        "prompt": "Scrub the surface while sitting with no tablecloth.",
+        "status": "executed",
+        "op": "wipe",
+        "item": "",
+        "target": "surface",
+        "support": [
+          "part1/clean_surface/3846"
+        ],
+        "parameters": {
+          "span_m": 0.0495,
+          "strokes": 14,
+          "axis_x": 0.5378,
+          "axis_y": 0.8431
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "2cdde179046b4a956f6e8931ce6f3416a554b74502ce551e0800137d34e0a6b6",
+        "passed": [
+          true,
+          true
+        ]
+      },
+      "qwen": {
+        "id": "part1/clean_surface/3516",
+        "author": "qwen",
+        "prompt": "Scrub the surface while sitting with no tablecloth.",
+        "status": "executed",
+        "op": "wipe",
+        "item": "",
+        "target": "surface",
+        "support": [
+          "part1/clean_surface/3846",
+          "part1/clean_surface/249"
+        ],
+        "parameters": {
+          "span_m": 0.0699,
+          "strokes": 10,
+          "axis_x": -0.5057,
+          "axis_y": 0.8627
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "a11f2c176f2f39964818d12ab357e00d50bdb376275b6ac3d6d5b6fef8e41928",
+        "passed": [
+          true,
+          true
+        ]
+      }
+    },
+    "extra/makeup/621": {
+      "codex": {
+        "id": "extra/makeup/621",
+        "author": "codex",
+        "prompt": "Apply makeup to the doll using three makeup brushes, perfume, shadow, and lipstick while sitting at a table with a blue tablecloth and a pink background.",
+        "status": "unresolved",
+        "reason": "Involves multiple tools and steps not supported by the given operators."
+      },
+      "qwen": {
+        "id": "extra/makeup/621",
+        "author": "qwen",
+        "prompt": "Apply makeup to the doll using three makeup brushes, perfume, shadow, and lipstick while sitting at a table with a blue tablecloth and a pink background.",
+        "status": "unresolved",
+        "reason": "Involves multiple tools and steps not supported by the given operators."
+      }
+    },
+    "test/assemble_disassemble_furniture_bench_stool/51": {
+      "codex": {
+        "id": "test/assemble_disassemble_furniture_bench_stool/51",
+        "author": "codex",
+        "prompt": "Assemble a stool from furniture bench while sitting at a table with a green tablecloth and a blue background.",
+        "status": "unresolved",
+        "reason": "Involves second-hand coordination and assembly."
+      },
+      "qwen": {
+        "id": "test/assemble_disassemble_furniture_bench_stool/51",
+        "author": "qwen",
+        "prompt": "Assemble a stool from furniture bench while sitting at a table with a green tablecloth and a blue background.",
+        "status": "unresolved",
+        "reason": "Involves second-hand coordination and assembly."
+      }
+    },
+    "part3/open_close_insert_remove_tupperware/3622": {
+      "codex": {
+        "id": "part3/open_close_insert_remove_tupperware/3622",
+        "author": "codex",
+        "prompt": "Open the large tupperware, remove the 3ducks, and close the tupperware on the green tablecloth.",
+        "status": "unresolved",
+        "reason": "Requires opening, removing, and closing actions."
+      },
+      "qwen": {
+        "id": "part3/open_close_insert_remove_tupperware/3622",
+        "author": "qwen",
+        "prompt": "Open the large tupperware, remove the 3ducks, and close the tupperware on the green tablecloth.",
+        "status": "unresolved",
+        "reason": "Requires opening, removing, and closing actions."
+      }
+    },
+    "part3/open_close_insert_remove_tupperware/1930": {
+      "codex": {
+        "id": "part3/open_close_insert_remove_tupperware/1930",
+        "author": "codex",
+        "prompt": "Remove the bread from the medium-sized tupperware container and close it while sitting at a table with a green tablecloth and white background.",
+        "status": "unresolved",
+        "reason": "Requires opening and closing the container."
+      },
+      "qwen": {
+        "id": "part3/open_close_insert_remove_tupperware/1930",
+        "author": "qwen",
+        "prompt": "Remove the bread from the medium-sized tupperware container and close it while sitting at a table with a green tablecloth and white background.",
+        "status": "unresolved",
+        "reason": "Requires opening and closing the container."
+      }
+    },
+    "part3/insert_remove_usb/5358": {
+      "codex": {
+        "id": "part3/insert_remove_usb/5358",
+        "author": "codex",
+        "prompt": "Insert own USB into a port while sitting at a table with a green tablecloth and blue background.",
+        "status": "executed",
+        "op": "insert",
+        "item": "USB",
+        "target": "port",
+        "support": [
+          "part3/insert_remove_usb/2361"
+        ],
+        "parameters": {
+          "travel_m": 0.1947
+        },
+        "selected_variant": 2,
+        "fitted_variant": 1,
+        "policy_sha256": "fa68ec1c03c190a0f4b6addca35681c1c14a642ba388e3d7b9f0d0952e9884f4",
+        "passed": [
+          true,
+          true
+        ]
+      },
+      "qwen": {
+        "id": "part3/insert_remove_usb/5358",
+        "author": "qwen",
+        "prompt": "Insert own USB into a port while sitting at a table with a green tablecloth and blue background.",
+        "status": "executed",
+        "op": "insert",
+        "item": "USB",
+        "target": "port",
+        "support": [
+          "part3/insert_remove_usb/2361"
+        ],
+        "parameters": {
+          "travel_m": 0.1947
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "fa68ec1c03c190a0f4b6addca35681c1c14a642ba388e3d7b9f0d0952e9884f4",
+        "passed": [
+          true,
+          true
+        ]
+      }
+    },
+    "part5/thread_unthread_bead_necklace/4361": {
+      "codex": {
+        "id": "part5/thread_unthread_bead_necklace/4361",
+        "author": "codex",
+        "prompt": "Unthread beads from the thread while sitting at a table with a green tablecloth.",
+        "status": "unresolved",
+        "reason": "Involves threading and requires a separate action."
+      },
+      "qwen": {
+        "id": "part5/thread_unthread_bead_necklace/4361",
+        "author": "qwen",
+        "prompt": "Unthread beads from the thread while sitting at a table with a green tablecloth.",
+        "status": "unresolved",
+        "reason": "Involves threading and requires a separate action."
+      }
+    },
+    "part1/boil_serve_egg/283": {
+      "codex": {
+        "id": "part1/boil_serve_egg/283",
+        "author": "codex",
+        "prompt": "Boil water in a pot, take an egg from the egg carton, boil the egg, serve it in a gray bowl placed on the round table, and place the pot and ladle in the sink.",
+        "status": "unresolved",
+        "reason": "Requires boiling water, handling an egg, and placing multiple items."
+      },
+      "qwen": {
+        "id": "part1/boil_serve_egg/283",
+        "author": "qwen",
+        "prompt": "Boil water in a pot, take an egg from the egg carton, boil the egg, serve it in a gray bowl placed on the round table, and place the pot and ladle in the sink.",
+        "status": "unresolved",
+        "reason": "Requires boiling water, handling an egg, and placing multiple items."
+      }
+    },
+    "part2/basic_pick_place/14873": {
+      "codex": {
+        "id": "part2/basic_pick_place/14873",
+        "author": "codex",
+        "prompt": "Pick up the black tube from the wood table with the right hand and place it in the gray bowl.",
+        "status": "executed",
+        "op": "place_in",
+        "item": "black tube",
+        "target": "gray bowl",
+        "support": [
+          "part2/basic_pick_place/16498"
+        ],
+        "parameters": {
+          "lift_m": 0.1631
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "32a00511cb3a49288724ef3d1e2ee548ba1b470a48a2bf30252df7ff378af93f",
+        "passed": [
+          true,
+          true
+        ]
+      },
+      "qwen": {
+        "id": "part2/basic_pick_place/14873",
+        "author": "qwen",
+        "prompt": "Pick up the black tube from the wood table with the right hand and place it in the gray bowl.",
+        "status": "executed",
+        "op": "place_in",
+        "item": "black tube",
+        "target": "gray bowl",
+        "support": [
+          "part2/basic_pick_place/16498",
+          "part2/basic_pick_place/7157"
+        ],
+        "parameters": {
+          "lift_m": 0.1304
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "584c20ec5cdedbdc463fe4a5a9b609d7483d6e4797aa9f16afcb10241ab49bf5",
+        "passed": [
+          true,
+          true
+        ]
+      }
+    },
+    "part3/insert_remove_usb/4769": {
+      "codex": {
+        "id": "part3/insert_remove_usb/4769",
+        "author": "codex",
+        "prompt": "Insert the white USB into a port while sitting at a table with a green tablecloth and blue background.",
+        "status": "executed",
+        "op": "insert",
+        "item": "white USB",
+        "target": "port",
+        "support": [
+          "part3/insert_remove_usb/2361"
+        ],
+        "parameters": {
+          "travel_m": 0.1947
+        },
+        "selected_variant": 2,
+        "fitted_variant": 1,
+        "policy_sha256": "2f6a91f98d17b9e175122424fa6dbae7611ae34118f51a90473f72fd10417813",
+        "passed": [
+          true,
+          true
+        ]
+      },
+      "qwen": {
+        "id": "part3/insert_remove_usb/4769",
+        "author": "qwen",
+        "prompt": "Insert the white USB into a port while sitting at a table with a green tablecloth and blue background.",
+        "status": "executed",
+        "op": "insert",
+        "item": "white USB",
+        "target": "port",
+        "support": [
+          "part3/insert_remove_usb/2361"
+        ],
+        "parameters": {
+          "travel_m": 0.1947
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "2f6a91f98d17b9e175122424fa6dbae7611ae34118f51a90473f72fd10417813",
+        "passed": [
+          true,
+          true
+        ]
+      }
+    },
+    "part1/clean_surface/3722": {
+      "codex": {
+        "id": "part1/clean_surface/3722",
+        "author": "codex",
+        "prompt": "Scrub the surface while sitting.",
+        "status": "executed",
+        "op": "wipe",
+        "item": "",
+        "target": "surface",
+        "support": [
+          "part1/clean_surface/3846"
+        ],
+        "parameters": {
+          "span_m": 0.0495,
+          "strokes": 14,
+          "axis_x": 0.5378,
+          "axis_y": 0.8431
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "2cdde179046b4a956f6e8931ce6f3416a554b74502ce551e0800137d34e0a6b6",
+        "passed": [
+          true,
+          true
+        ]
+      },
+      "qwen": {
+        "id": "part1/clean_surface/3722",
+        "author": "qwen",
+        "prompt": "Scrub the surface while sitting.",
+        "status": "executed",
+        "op": "wipe",
+        "item": "",
+        "target": "surface",
+        "support": [
+          "part1/clean_surface/3846",
+          "part1/clean_surface/249"
+        ],
+        "parameters": {
+          "span_m": 0.0699,
+          "strokes": 10,
+          "axis_x": -0.5057,
+          "axis_y": 0.8627
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "a11f2c176f2f39964818d12ab357e00d50bdb376275b6ac3d6d5b6fef8e41928",
+        "passed": [
+          true,
+          true
+        ]
+      }
+    },
+    "test/staple_paper/0": {
+      "codex": {
+        "id": "test/staple_paper/0",
+        "author": "codex",
+        "prompt": "Pick up one piece of paper from a stack, pretend to staple it with a stapler located on the table, then place the paper into a new stack.",
+        "status": "unresolved",
+        "reason": "Requires stapling, which is not supported."
+      },
+      "qwen": {
+        "id": "test/staple_paper/0",
+        "author": "qwen",
+        "prompt": "Pick up one piece of paper from a stack, pretend to staple it with a stapler located on the table, then place the paper into a new stack.",
+        "status": "unresolved",
+        "reason": "Requires stapling, which is not supported."
+      }
+    },
+    "part4/sweep_dustpan/548": {
+      "codex": {
+        "id": "part4/sweep_dustpan/548",
+        "author": "codex",
+        "prompt": "Sweep beads into a cleaning pan using a sweeper on a green tablecloth while sitting.",
+        "status": "unresolved",
+        "reason": "Involves sweeping which is not supported."
+      },
+      "qwen": {
+        "id": "part4/sweep_dustpan/548",
+        "author": "qwen",
+        "prompt": "Sweep beads into a cleaning pan using a sweeper on a green tablecloth while sitting.",
+        "status": "unresolved",
+        "reason": "Involves sweeping which is not supported."
+      }
+    },
+    "part2/assemble_disassemble_furniture_bench_square_table/779": {
+      "codex": {
+        "id": "part2/assemble_disassemble_furniture_bench_square_table/779",
+        "author": "codex",
+        "prompt": "Assemble the square table while sitting at a green tablecloth-covered table with a white background.",
+        "status": "unresolved",
+        "reason": "Requires second-hand coordination and handling of multiple parts."
+      },
+      "qwen": {
+        "id": "part2/assemble_disassemble_furniture_bench_square_table/779",
+        "author": "qwen",
+        "prompt": "Assemble the square table while sitting at a green tablecloth-covered table with a white background.",
+        "status": "unresolved",
+        "reason": "Requires second-hand coordination and handling of multiple parts."
+      }
+    },
+    "part4/setup_cleanup_table/172": {
+      "codex": {
+        "id": "part4/setup_cleanup_table/172",
+        "author": "codex",
+        "prompt": "Remove the blue plate, fork, spoon, knife, and cup from the red tablecloth, then fold the tablecloth.",
+        "status": "unresolved",
+        "reason": "Requires multiple items and a separate folding action."
+      },
+      "qwen": {
+        "id": "part4/setup_cleanup_table/172",
+        "author": "qwen",
+        "prompt": "Remove the blue plate, fork, spoon, knife, and cup from the red tablecloth, then fold the tablecloth.",
+        "status": "unresolved",
+        "reason": "Requires multiple items and a separate folding action."
+      }
+    },
+    "part2/basic_pick_place/6896": {
+      "codex": {
+        "id": "part2/basic_pick_place/6896",
+        "author": "codex",
+        "prompt": "Pick up the yellow duck from the table with the right hand and place it in the white dustpan.",
+        "status": "executed",
+        "op": "place_in",
+        "item": "yellow duck",
+        "target": "white dustpan",
+        "support": [
+          "part2/basic_pick_place/16498"
+        ],
+        "parameters": {
+          "lift_m": 0.1631
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "d2c8c93ebb659c350eb3ea165a9aa098063eeb2f4823032d6efd95bd4c73c776",
+        "passed": [
+          true,
+          true
+        ]
+      },
+      "qwen": {
+        "id": "part2/basic_pick_place/6896",
+        "author": "qwen",
+        "prompt": "Pick up the yellow duck from the table with the right hand and place it in the white dustpan.",
+        "status": "executed",
+        "op": "place_in",
+        "item": "yellow duck",
+        "target": "white dustpan",
+        "support": [
+          "part2/basic_pick_place/16498",
+          "part2/basic_pick_place/7157"
+        ],
+        "parameters": {
+          "lift_m": 0.1304
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "7bfc5ff7b7251e8561de2c53d81e423765b69e7ce29b1943970ba03a0fddfad0",
+        "passed": [
+          true,
+          true
+        ]
+      }
+    },
+    "part3/insert_remove_usb/696": {
+      "codex": {
+        "id": "part3/insert_remove_usb/696",
+        "author": "codex",
+        "prompt": "Insert own USB into white USB while sitting at a green tablecloth with a blue background.",
+        "status": "unresolved",
+        "reason": "A mating guide or socket could not be identified"
+      },
+      "qwen": {
+        "id": "part3/insert_remove_usb/696",
+        "author": "qwen",
+        "prompt": "Insert own USB into white USB while sitting at a green tablecloth with a blue background.",
+        "status": "unresolved",
+        "reason": "A mating guide or socket could not be identified"
+      }
+    },
+    "part5/vertical_pick_place/3778": {
+      "codex": {
+        "id": "part5/vertical_pick_place/3778",
+        "author": "codex",
+        "prompt": "Pick up the lid from the wooden table and place it vertically.",
+        "status": "unresolved",
+        "reason": "The instruction does not establish the requested destination relation"
+      },
+      "qwen": {
+        "id": "part5/vertical_pick_place/3778",
+        "author": "qwen",
+        "prompt": "Pick up the lid from the wooden table and place it vertically.",
+        "status": "unresolved",
+        "reason": "The instruction does not establish the requested destination relation"
+      }
+    },
+    "part1/assemble_disassemble_legos/1715": {
+      "codex": {
+        "id": "part1/assemble_disassemble_legos/1715",
+        "author": "codex",
+        "prompt": "Disassemble three legos on a green tablecloth while sitting against a blue background.",
+        "status": "unresolved",
+        "reason": "Multiple items and explicit second-hand coordination."
+      },
+      "qwen": {
+        "id": "part1/assemble_disassemble_legos/1715",
+        "author": "qwen",
+        "prompt": "Disassemble three legos on a green tablecloth while sitting against a blue background.",
+        "status": "unresolved",
+        "reason": "Multiple items and explicit second-hand coordination."
+      }
+    },
+    "part5/stack_unstack_plates/3222": {
+      "codex": {
+        "id": "part5/stack_unstack_plates/3222",
+        "author": "codex",
+        "prompt": "Unstack four plates on a green tablecloth while sitting against a brown background.",
+        "status": "unresolved",
+        "reason": "Involves stacking and requires a second-hand coordination."
+      },
+      "qwen": {
+        "id": "part5/stack_unstack_plates/3222",
+        "author": "qwen",
+        "prompt": "Unstack four plates on a green tablecloth while sitting against a brown background.",
+        "status": "unresolved",
+        "reason": "Involves stacking and requires a second-hand coordination."
+      }
+    },
+    "part1/fidget_magnetic_spinner_rings/948": {
+      "codex": {
+        "id": "part1/fidget_magnetic_spinner_rings/948",
+        "author": "codex",
+        "prompt": "Stack magnetic rings vertically and spin them around with the palm while sitting against a blue background.",
+        "status": "unresolved",
+        "reason": "The two readings disagreed about the requested interaction"
+      },
+      "qwen": {
+        "id": "part1/fidget_magnetic_spinner_rings/948",
+        "author": "qwen",
+        "prompt": "Stack magnetic rings vertically and spin them around with the palm while sitting against a blue background.",
+        "status": "unresolved",
+        "reason": "The two readings disagreed about the requested interaction"
+      }
+    },
+    "part2/basic_pick_place/11968": {
+      "codex": {
+        "id": "part2/basic_pick_place/11968",
+        "author": "codex",
+        "prompt": "Pick up the tan baguette from the wood table with the right hand and place it into the yellow bowl.",
+        "status": "executed",
+        "op": "place_in",
+        "item": "tan baguette",
+        "target": "yellow bowl",
+        "support": [
+          "part2/basic_pick_place/7157",
+          "part2/basic_pick_place/10307"
+        ],
+        "parameters": {
+          "lift_m": 0.1586
+        },
+        "selected_variant": 2,
+        "fitted_variant": 2,
+        "policy_sha256": "0cc69dfc5bedfc530a9c5e1f29e20460ceada5dafd9ea99091e8cc6b6156fa37",
+        "passed": [
+          true,
+          true
+        ]
+      },
+      "qwen": {
+        "id": "part2/basic_pick_place/11968",
+        "author": "qwen",
+        "prompt": "Pick up the tan baguette from the wood table with the right hand and place it into the yellow bowl.",
+        "status": "executed",
+        "op": "place_in",
+        "item": "tan baguette",
+        "target": "yellow bowl",
+        "support": [
+          "part3/pick_up_and_put_down_case_or_bag/726"
+        ],
+        "parameters": {
+          "lift_m": 0.2814
+        },
+        "selected_variant": 2,
+        "fitted_variant": 1,
+        "policy_sha256": "242da122835a41c9d7963dd848d6b7e573f13e9557847a01cb63553680aa9a9c",
+        "passed": [
+          true,
+          true
+        ]
+      }
+    },
+    "part4/pick_place_food/1265": {
+      "codex": {
+        "id": "part4/pick_place_food/1265",
+        "author": "codex",
+        "prompt": "Pick the food item from the plate and place it back into the food basket.",
+        "status": "executed",
+        "op": "place_in",
+        "item": "food item",
+        "target": "food basket",
+        "support": [
+          "part4/pick_place_food/3940",
+          "part4/pick_place_food/4272"
+        ],
+        "parameters": {
+          "lift_m": 0.1214
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "3085355ef98bffab950b5f22253e03cf9624bbdd723c1b56da4d51e1fa63725c",
+        "passed": [
+          true,
+          true
+        ]
+      },
+      "qwen": {
+        "id": "part4/pick_place_food/1265",
+        "author": "qwen",
+        "prompt": "Pick the food item from the plate and place it back into the food basket.",
+        "status": "executed",
+        "op": "place_in",
+        "item": "food item",
+        "target": "food basket",
+        "support": [
+          "part4/pick_place_food/3940",
+          "part4/pick_place_food/1954"
+        ],
+        "parameters": {
+          "lift_m": 0.1458
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "d6fd074b4d79d1478a28630c945dd7ba55c2985824182da0f90500b2877e2627",
+        "passed": [
+          true,
+          true
+        ]
+      }
+    },
+    "part4/pick_place_food/81": {
+      "codex": {
+        "id": "part4/pick_place_food/81",
+        "author": "codex",
+        "prompt": "Pick the food item from the plate and place it back into the food basket.",
+        "status": "executed",
+        "op": "place_in",
+        "item": "food item",
+        "target": "food basket",
+        "support": [
+          "part4/pick_place_food/3940",
+          "part4/pick_place_food/4272"
+        ],
+        "parameters": {
+          "lift_m": 0.1214
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "3085355ef98bffab950b5f22253e03cf9624bbdd723c1b56da4d51e1fa63725c",
+        "passed": [
+          true,
+          true
+        ]
+      },
+      "qwen": {
+        "id": "part4/pick_place_food/81",
+        "author": "qwen",
+        "prompt": "Pick the food item from the plate and place it back into the food basket.",
+        "status": "executed",
+        "op": "place_in",
+        "item": "food item",
+        "target": "food basket",
+        "support": [
+          "part4/pick_place_food/3940",
+          "part4/pick_place_food/1954"
+        ],
+        "parameters": {
+          "lift_m": 0.1458
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "d6fd074b4d79d1478a28630c945dd7ba55c2985824182da0f90500b2877e2627",
+        "passed": [
+          true,
+          true
+        ]
+      }
+    },
+    "part4/play_mancala/1134": {
+      "codex": {
+        "id": "part4/play_mancala/1134",
+        "author": "codex",
+        "prompt": "Distribute pebbles from each circle on a mancala board placed on a wooden tablecloth.",
+        "status": "unresolved",
+        "reason": "Requires distributing multiple items from different sources."
+      },
+      "qwen": {
+        "id": "part4/play_mancala/1134",
+        "author": "qwen",
+        "prompt": "Distribute pebbles from each circle on a mancala board placed on a wooden tablecloth.",
+        "status": "unresolved",
+        "reason": "Requires distributing multiple items from different sources."
+      }
+    },
+    "part5/wash_fruit/44": {
+      "codex": {
+        "id": "part5/wash_fruit/44",
+        "author": "codex",
+        "prompt": "Take fruit from fruit basket, turn on faucet and wash fruit, then place fruit in white bowl, and finally put fruit back in fruit basket.",
+        "status": "unresolved",
+        "reason": "Requires washing and a separate placement."
+      },
+      "qwen": {
+        "id": "part5/wash_fruit/44",
+        "author": "qwen",
+        "prompt": "Take fruit from fruit basket, turn on faucet and wash fruit, then place fruit in white bowl, and finally put fruit back in fruit basket.",
+        "status": "unresolved",
+        "reason": "Requires washing and a separate placement."
+      }
+    },
+    "part3/insert_remove_plug_socket/2950": {
+      "codex": {
+        "id": "part3/insert_remove_plug_socket/2950",
+        "author": "codex",
+        "prompt": "Remove the white plug from the socket on the blue tablecloth.",
+        "status": "unresolved",
+        "reason": "Plug removal requires handling a cord, which is not supported."
+      },
+      "qwen": {
+        "id": "part3/insert_remove_plug_socket/2950",
+        "author": "qwen",
+        "prompt": "Remove the white plug from the socket on the blue tablecloth.",
+        "status": "unresolved",
+        "reason": "Plug removal requires handling a cord, which is not supported."
+      }
+    },
+    "part2/assemble_disassemble_furniture_bench_drawer/607": {
+      "codex": {
+        "id": "part2/assemble_disassemble_furniture_bench_drawer/607",
+        "author": "codex",
+        "prompt": "Disassemble the drawer from furniture bench while sitting at a table with a blue tablecloth and pink background.",
+        "status": "unresolved",
+        "reason": "Requires disassembly and second-hand coordination."
+      },
+      "qwen": {
+        "id": "part2/assemble_disassemble_furniture_bench_drawer/607",
+        "author": "qwen",
+        "prompt": "Disassemble the drawer from furniture bench while sitting at a table with a blue tablecloth and pink background.",
+        "status": "unresolved",
+        "reason": "Requires disassembly and second-hand coordination."
+      }
+    },
+    "part1/clean_cups/1920": {
+      "codex": {
+        "id": "part1/clean_cups/1920",
+        "author": "codex",
+        "prompt": "Clean cups using a sponge and soapbottle while sitting at a pink tablecloth with a lavender background.",
+        "status": "unresolved",
+        "reason": "The named target has no supported flat wiping surface"
+      },
+      "qwen": {
+        "id": "part1/clean_cups/1920",
+        "author": "qwen",
+        "prompt": "Clean cups using a sponge and soapbottle while sitting at a pink tablecloth with a lavender background.",
+        "status": "unresolved",
+        "reason": "The named target has no supported flat wiping surface"
+      }
+    },
+    "part3/insert_remove_drawer/1103": {
+      "codex": {
+        "id": "part3/insert_remove_drawer/1103",
+        "author": "codex",
+        "prompt": "Remove a plushie from a drawer while sitting in front of a lavender background.",
+        "status": "unresolved",
+        "reason": "Explicit second-hand coordination."
+      },
+      "qwen": {
+        "id": "part3/insert_remove_drawer/1103",
+        "author": "qwen",
+        "prompt": "Remove a plushie from a drawer while sitting in front of a lavender background.",
+        "status": "unresolved",
+        "reason": "Explicit second-hand coordination."
+      }
+    },
+    "part5/wrap_unwrap_food/1658": {
+      "codex": {
+        "id": "part5/wrap_unwrap_food/1658",
+        "author": "codex",
+        "prompt": "Unwrap a chickenburger from foil on a pink tablecloth.",
+        "status": "unresolved",
+        "reason": "Involves unwrapping and handling a tablecloth."
+      },
+      "qwen": {
+        "id": "part5/wrap_unwrap_food/1658",
+        "author": "qwen",
+        "prompt": "Unwrap a chickenburger from foil on a pink tablecloth.",
+        "status": "unresolved",
+        "reason": "Involves unwrapping and handling a tablecloth."
+      }
+    },
+    "part2/basic_pick_place/10436": {
+      "codex": {
+        "id": "part2/basic_pick_place/10436",
+        "author": "codex",
+        "prompt": "Pick up the wooden bolt from the gray tray with the right hand and place it into the pink bowl.",
+        "status": "executed",
+        "op": "place_in",
+        "item": "wooden bolt",
+        "target": "pink bowl",
+        "support": [
+          "part2/basic_pick_place/16498"
+        ],
+        "parameters": {
+          "lift_m": 0.1631
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "fcec9850f6930f6ce08f5bfb549c8e26dedf839868cf5bf49ef2adcff867f779",
+        "passed": [
+          true,
+          true
+        ]
+      },
+      "qwen": {
+        "id": "part2/basic_pick_place/10436",
+        "author": "qwen",
+        "prompt": "Pick up the wooden bolt from the gray tray with the right hand and place it into the pink bowl.",
+        "status": "executed",
+        "op": "place_in",
+        "item": "wooden bolt",
+        "target": "pink bowl",
+        "support": [
+          "part2/basic_pick_place/16498",
+          "part2/basic_pick_place/7157"
+        ],
+        "parameters": {
+          "lift_m": 0.1304
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "bd7d2aaa5e9d46acb74f13f22538d47c2b09443ce45f31bbde8883680b130c4b",
+        "passed": [
+          true,
+          true
+        ]
+      }
+    },
+    "part2/assemble_disassemble_furniture_bench_stool/1797": {
+      "codex": {
+        "id": "part2/assemble_disassemble_furniture_bench_stool/1797",
+        "author": "codex",
+        "prompt": "Disassemble the leg from the stool while sitting at a table with a green tablecloth and blue background.",
+        "status": "unresolved",
+        "reason": "Involves disassembly and requires second-hand coordination."
+      },
+      "qwen": {
+        "id": "part2/assemble_disassemble_furniture_bench_stool/1797",
+        "author": "qwen",
+        "prompt": "Disassemble the leg from the stool while sitting at a table with a green tablecloth and blue background.",
+        "status": "unresolved",
+        "reason": "Involves disassembly and requires second-hand coordination."
+      }
+    },
+    "part4/play_reset_connect_four/1624": {
+      "codex": {
+        "id": "part4/play_reset_connect_four/1624",
+        "author": "codex",
+        "prompt": "Pick up coins and put them into the Connect Four game until the game is completed.",
+        "status": "unresolved",
+        "reason": "Requires multiple distinct goals."
+      },
+      "qwen": {
+        "id": "part4/play_reset_connect_four/1624",
+        "author": "qwen",
+        "prompt": "Pick up coins and put them into the Connect Four game until the game is completed.",
+        "status": "unresolved",
+        "reason": "Requires multiple distinct goals."
+      }
+    },
+    "extra/stack_unstack_tupperware/188": {
+      "codex": {
+        "id": "extra/stack_unstack_tupperware/188",
+        "author": "codex",
+        "prompt": "Pick up two clear tupperware from a wooden table with the right hand and place them on a shelf.",
+        "status": "unresolved",
+        "reason": "Multiple items require separate pick and place instructions."
+      },
+      "qwen": {
+        "id": "extra/stack_unstack_tupperware/188",
+        "author": "qwen",
+        "prompt": "Pick up two clear tupperware from a wooden table with the right hand and place them on a shelf.",
+        "status": "unresolved",
+        "reason": "Multiple items require separate pick and place instructions."
+      }
+    },
+    "part2/assemble_disassemble_furniture_bench_desk/1258": {
+      "codex": {
+        "id": "part2/assemble_disassemble_furniture_bench_desk/1258",
+        "author": "codex",
+        "prompt": "Disassemble the desk while sitting at a table with a green tablecloth and white background.",
+        "status": "unresolved",
+        "reason": "Requires disassembly, which involves multiple parts and steps."
+      },
+      "qwen": {
+        "id": "part2/assemble_disassemble_furniture_bench_desk/1258",
+        "author": "qwen",
+        "prompt": "Disassemble the desk while sitting at a table with a green tablecloth and white background.",
+        "status": "unresolved",
+        "reason": "Requires disassembly, which involves multiple parts and steps."
+      }
+    },
+    "part2/assemble_disassemble_furniture_bench_square_table/4128": {
+      "codex": {
+        "id": "part2/assemble_disassemble_furniture_bench_square_table/4128",
+        "author": "codex",
+        "prompt": "Assemble a square table while sitting at a green tablecloth-covered table with a white background.",
+        "status": "unresolved",
+        "reason": "Requires second-hand coordination and handling of multiple parts."
+      },
+      "qwen": {
+        "id": "part2/assemble_disassemble_furniture_bench_square_table/4128",
+        "author": "qwen",
+        "prompt": "Assemble a square table while sitting at a green tablecloth-covered table with a white background.",
+        "status": "unresolved",
+        "reason": "Requires second-hand coordination and handling of multiple parts."
+      }
+    },
+    "part3/lock_unlock_key/835": {
+      "codex": {
+        "id": "part3/lock_unlock_key/835",
+        "author": "codex",
+        "prompt": "Unlock the pink lock using the key.",
+        "status": "unresolved",
+        "reason": "The instruction involves unlocking, which is not supported by the given robot skills."
+      },
+      "qwen": {
+        "id": "part3/lock_unlock_key/835",
+        "author": "qwen",
+        "prompt": "Unlock the pink lock using the key.",
+        "status": "unresolved",
+        "reason": "The instruction involves unlocking, which is not supported by the given robot skills."
+      }
+    },
+    "part3/make_sandwich/1518": {
+      "codex": {
+        "id": "part3/make_sandwich/1518",
+        "author": "codex",
+        "prompt": "Make a sandwich using breads, cheese, petty, pickles, egg, lettuce, ketchup, and mayo on a blue tablecloth with a pink background.",
+        "status": "unresolved",
+        "reason": "Requires multiple items and steps beyond basic pick-and-place."
+      },
+      "qwen": {
+        "id": "part3/make_sandwich/1518",
+        "author": "qwen",
+        "prompt": "Make a sandwich using breads, cheese, petty, pickles, egg, lettuce, ketchup, and mayo on a blue tablecloth with a pink background.",
+        "status": "unresolved",
+        "reason": "Requires multiple items and steps beyond basic pick-and-place."
+      }
+    },
+    "part2/basic_pick_place/26940": {
+      "codex": {
+        "id": "part2/basic_pick_place/26940",
+        "author": "codex",
+        "prompt": "Pick up the yellow block from the table with the right hand and place it onto the blue plate.",
+        "status": "executed",
+        "op": "place_on",
+        "item": "yellow block",
+        "target": "blue plate",
+        "support": [
+          "part2/basic_pick_place/7157",
+          "part2/basic_pick_place/10307"
+        ],
+        "parameters": {
+          "lift_m": 0.1586
+        },
+        "selected_variant": 2,
+        "fitted_variant": 2,
+        "policy_sha256": "2bfbf79264a902d33b52e15f0508574ba147d1733ced425c76075d65cd81e79f",
+        "passed": [
+          true,
+          true
+        ]
+      },
+      "qwen": {
+        "id": "part2/basic_pick_place/26940",
+        "author": "qwen",
+        "prompt": "Pick up the yellow block from the table with the right hand and place it onto the blue plate.",
+        "status": "executed",
+        "op": "place_on",
+        "item": "yellow block",
+        "target": "blue plate",
+        "support": [
+          "part2/basic_pick_place/16498",
+          "part2/basic_pick_place/7157"
+        ],
+        "parameters": {
+          "lift_m": 0.1304
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "ed7b6db7bce376db7ff103a856077e75710bc260c0fc5f2439ec5aea87a04365",
+        "passed": [
+          true,
+          true
+        ]
+      }
+    },
+    "part3/gather_roll_dice/783": {
+      "codex": {
+        "id": "part3/gather_roll_dice/783",
+        "author": "codex",
+        "prompt": "Collect the dice back into one hand from the surface.",
+        "status": "unresolved",
+        "reason": "Requires multiple items and a second-hand coordination."
+      },
+      "qwen": {
+        "id": "part3/gather_roll_dice/783",
+        "author": "qwen",
+        "prompt": "Collect the dice back into one hand from the surface.",
+        "status": "unresolved",
+        "reason": "Requires multiple items and a second-hand coordination."
+      }
+    },
+    "part5/zip_unzip_bag/102": {
+      "codex": {
+        "id": "part5/zip_unzip_bag/102",
+        "author": "codex",
+        "prompt": "Zip a big plastic bag containing a block and a duck on a blue tablecloth with a pink background.",
+        "status": "unresolved",
+        "reason": "Requires handling multiple items and explicit second-hand coordination."
+      },
+      "qwen": {
+        "id": "part5/zip_unzip_bag/102",
+        "author": "qwen",
+        "prompt": "Zip a big plastic bag containing a block and a duck on a blue tablecloth with a pink background.",
+        "status": "unresolved",
+        "reason": "Requires handling multiple items and explicit second-hand coordination."
+      }
+    },
+    "part2/basic_fold/884": {
+      "codex": {
+        "id": "part2/basic_fold/884",
+        "author": "codex",
+        "prompt": "Fold a small tshirt on a wooden table while sitting.",
+        "status": "unresolved",
+        "reason": "Involves folding and sitting, which are not supported actions."
+      },
+      "qwen": {
+        "id": "part2/basic_fold/884",
+        "author": "qwen",
+        "prompt": "Fold a small tshirt on a wooden table while sitting.",
+        "status": "unresolved",
+        "reason": "Involves folding and sitting, which are not supported actions."
+      }
+    },
+    "part2/basic_pick_place/1147": {
+      "codex": {
+        "id": "part2/basic_pick_place/1147",
+        "author": "codex",
+        "prompt": "Pick up the brown chess piece from the wood table with the right hand and place it into the yellow bowl.",
+        "status": "executed",
+        "op": "place_in",
+        "item": "brown chess piece",
+        "target": "yellow bowl",
+        "support": [
+          "part2/basic_pick_place/7157",
+          "part2/basic_pick_place/10307"
+        ],
+        "parameters": {
+          "lift_m": 0.1586
+        },
+        "selected_variant": 2,
+        "fitted_variant": 2,
+        "policy_sha256": "1eb5fb4aacf43f2bf1555417e88c7128eccaaa5eb4f03b3ce0c0d2a0df6cb590",
+        "passed": [
+          true,
+          true
+        ]
+      },
+      "qwen": {
+        "id": "part2/basic_pick_place/1147",
+        "author": "qwen",
+        "prompt": "Pick up the brown chess piece from the wood table with the right hand and place it into the yellow bowl.",
+        "status": "executed",
+        "op": "place_in",
+        "item": "brown chess piece",
+        "target": "yellow bowl",
+        "support": [
+          "part2/basic_pick_place/16498",
+          "part2/basic_pick_place/7157"
+        ],
+        "parameters": {
+          "lift_m": 0.1304
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "defecc1e072f4ac82ad7fe1c6cf0abc7c179d00892a9e94be11c6da2bcd3ea10",
+        "passed": [
+          true,
+          true
+        ]
+      }
+    },
+    "part5/thread_unthread_bead_necklace/4225": {
+      "codex": {
+        "id": "part5/thread_unthread_bead_necklace/4225",
+        "author": "codex",
+        "prompt": "Pick up beads and thread them onto the thread.",
+        "status": "unresolved",
+        "reason": "Requires threading and a separate placement."
+      },
+      "qwen": {
+        "id": "part5/thread_unthread_bead_necklace/4225",
+        "author": "qwen",
+        "prompt": "Pick up beads and thread them onto the thread.",
+        "status": "unresolved",
+        "reason": "Requires threading and a separate placement."
+      }
+    },
+    "part5/stack/6261": {
+      "codex": {
+        "id": "part5/stack/6261",
+        "author": "codex",
+        "prompt": "Stack the plush object while sitting at a blue tablecloth with a pink background.",
+        "status": "unresolved",
+        "reason": "Involves sitting and handling a tablecloth, which are not supported actions."
+      },
+      "qwen": {
+        "id": "part5/stack/6261",
+        "author": "qwen",
+        "prompt": "Stack the plush object while sitting at a blue tablecloth with a pink background.",
+        "status": "unresolved",
+        "reason": "Involves sitting and handling a tablecloth, which are not supported actions."
+      }
+    },
+    "part2/basic_pick_place/6777": {
+      "codex": {
+        "id": "part2/basic_pick_place/6777",
+        "author": "codex",
+        "prompt": "Pick up the green wooden piece from the metal table with the right hand and place it in the white dustpan.",
+        "status": "executed",
+        "op": "place_in",
+        "item": "green wooden piece",
+        "target": "white dustpan",
+        "support": [
+          "part2/basic_pick_place/16498"
+        ],
+        "parameters": {
+          "lift_m": 0.1631
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "07b2cad32fa797f70fb8d3d8530c17abb89c7e180878d1cf43127dcfa7ed4202",
+        "passed": [
+          true,
+          true
+        ]
+      },
+      "qwen": {
+        "id": "part2/basic_pick_place/6777",
+        "author": "qwen",
+        "prompt": "Pick up the green wooden piece from the metal table with the right hand and place it in the white dustpan.",
+        "status": "executed",
+        "op": "place_in",
+        "item": "green wooden piece",
+        "target": "white dustpan",
+        "support": [
+          "part2/basic_pick_place/16498",
+          "part2/basic_pick_place/7157"
+        ],
+        "parameters": {
+          "lift_m": 0.1304
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "a9cf64b1b5a1ddb32c32f5568cd024175c1865b603d03797e4b632800e3f2e48",
+        "passed": [
+          true,
+          true
+        ]
+      }
+    },
+    "part4/screw_unscrew_allen_fixture/508": {
+      "codex": {
+        "id": "part4/screw_unscrew_allen_fixture/508",
+        "author": "codex",
+        "prompt": "Unscrew the screw from the fixture using an allen key on a pink tablecloth with a lavender background while sitting.",
+        "status": "unresolved",
+        "reason": "The spindle fixture cannot certify the specified tool engagement"
+      },
+      "qwen": {
+        "id": "part4/screw_unscrew_allen_fixture/508",
+        "author": "qwen",
+        "prompt": "Unscrew the screw from the fixture using an allen key on a pink tablecloth with a lavender background while sitting.",
+        "status": "unresolved",
+        "reason": "The spindle fixture cannot certify the specified tool engagement"
+      }
+    },
+    "part3/lock_unlock_key/1259": {
+      "codex": {
+        "id": "part3/lock_unlock_key/1259",
+        "author": "codex",
+        "prompt": "Unlock the pink lock using the key.",
+        "status": "unresolved",
+        "reason": "The instruction involves unlocking, which is not supported by the given robot skills."
+      },
+      "qwen": {
+        "id": "part3/lock_unlock_key/1259",
+        "author": "qwen",
+        "prompt": "Unlock the pink lock using the key.",
+        "status": "unresolved",
+        "reason": "The instruction involves unlocking, which is not supported by the given robot skills."
+      }
+    },
+    "part2/basic_fold/1607": {
+      "codex": {
+        "id": "part2/basic_fold/1607",
+        "author": "codex",
+        "prompt": "Fold a small tshirt on a wooden table while sitting against a white background.",
+        "status": "unresolved",
+        "reason": "Folding requires manipulation not covered by listed operators."
+      },
+      "qwen": {
+        "id": "part2/basic_fold/1607",
+        "author": "qwen",
+        "prompt": "Fold a small tshirt on a wooden table while sitting against a white background.",
+        "status": "unresolved",
+        "reason": "Folding requires manipulation not covered by listed operators."
+      }
+    },
+    "part1/charge_uncharge_airpods/1068": {
+      "codex": {
+        "id": "part1/charge_uncharge_airpods/1068",
+        "author": "codex",
+        "prompt": "Uncharge the AirPods by disconnecting the lightning connector while sitting at a table with a pink tablecloth and lavender background.",
+        "status": "unresolved",
+        "reason": "Requires disconnection and a separate placement."
+      },
+      "qwen": {
+        "id": "part1/charge_uncharge_airpods/1068",
+        "author": "qwen",
+        "prompt": "Uncharge the AirPods by disconnecting the lightning connector while sitting at a table with a pink tablecloth and lavender background.",
+        "status": "unresolved",
+        "reason": "Requires disconnection and a separate placement."
+      }
+    },
+    "part2/assemble_disassemble_furniture_bench_square_table/7801": {
+      "codex": {
+        "id": "part2/assemble_disassemble_furniture_bench_square_table/7801",
+        "author": "codex",
+        "prompt": "Assemble a square table on a wooden table surface while sitting with a brown background.",
+        "status": "unresolved",
+        "reason": "Requires assembly and seating, which involve multiple steps and cannot be performed by the given robot skills."
+      },
+      "qwen": {
+        "id": "part2/assemble_disassemble_furniture_bench_square_table/7801",
+        "author": "qwen",
+        "prompt": "Assemble a square table on a wooden table surface while sitting with a brown background.",
+        "status": "unresolved",
+        "reason": "Requires assembly and seating, which involve multiple steps and cannot be performed by the given robot skills."
+      }
+    },
+    "part2/basic_pick_place/13253": {
+      "codex": {
+        "id": "part2/basic_pick_place/13253",
+        "author": "codex",
+        "prompt": "Pick up a black screwdriver from the metal table and place it in a tub.",
+        "status": "executed",
+        "op": "place_in",
+        "item": "black screwdriver",
+        "target": "tub",
+        "support": [
+          "part2/basic_pick_place/16498"
+        ],
+        "parameters": {
+          "lift_m": 0.1631
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "a1afcae56d78e532cb1e70683e453f3e44f6c0e62ba063bd50fcbf995991b437",
+        "passed": [
+          true,
+          true
+        ]
+      },
+      "qwen": {
+        "id": "part2/basic_pick_place/13253",
+        "author": "qwen",
+        "prompt": "Pick up a black screwdriver from the metal table and place it in a tub.",
+        "status": "executed",
+        "op": "place_in",
+        "item": "black screwdriver",
+        "target": "tub",
+        "support": [
+          "part2/basic_pick_place/16498",
+          "part2/basic_pick_place/7157"
+        ],
+        "parameters": {
+          "lift_m": 0.1304
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "1c86cabbaa6e8b5dadc2e3e418e0a4bf609c92a4027d3382972ba2cd6c2237e2",
+        "passed": [
+          true,
+          true
+        ]
+      }
+    },
+    "part1/clean_cups/1268": {
+      "codex": {
+        "id": "part1/clean_cups/1268",
+        "author": "codex",
+        "prompt": "Clean cups using sponge and soapbottle on a pink tablecloth with a lavender background.",
+        "status": "unresolved",
+        "reason": "The named target has no supported flat wiping surface"
+      },
+      "qwen": {
+        "id": "part1/clean_cups/1268",
+        "author": "qwen",
+        "prompt": "Clean cups using sponge and soapbottle on a pink tablecloth with a lavender background.",
+        "status": "unresolved",
+        "reason": "The named target has no supported flat wiping surface"
+      }
+    },
+    "part1/charge_uncharge_airpods/529": {
+      "codex": {
+        "id": "part1/charge_uncharge_airpods/529",
+        "author": "codex",
+        "prompt": "Charge the AirPods using the lightning connector with the left hand while sitting at a pink tablecloth against a lavender background.",
+        "status": "unresolved",
+        "reason": "Requires second-hand coordination and handling of a small electronic device."
+      },
+      "qwen": {
+        "id": "part1/charge_uncharge_airpods/529",
+        "author": "qwen",
+        "prompt": "Charge the AirPods using the lightning connector with the left hand while sitting at a pink tablecloth against a lavender background.",
+        "status": "unresolved",
+        "reason": "Requires second-hand coordination and handling of a small electronic device."
+      }
+    },
+    "part1/clean_cups/1730": {
+      "codex": {
+        "id": "part1/clean_cups/1730",
+        "author": "codex",
+        "prompt": "Clean four cups using a sponge and soapbottle on a pink tablecloth with a lavender background.",
+        "status": "unresolved",
+        "reason": "The named target has no supported flat wiping surface"
+      },
+      "qwen": {
+        "id": "part1/clean_cups/1730",
+        "author": "qwen",
+        "prompt": "Clean four cups using a sponge and soapbottle on a pink tablecloth with a lavender background.",
+        "status": "unresolved",
+        "reason": "The named target has no supported flat wiping surface"
+      }
+    },
+    "part1/clean_surface/3425": {
+      "codex": {
+        "id": "part1/clean_surface/3425",
+        "author": "codex",
+        "prompt": "Roll roller over medium shirt while sitting to clean surface.",
+        "status": "unresolved",
+        "reason": "The named target has no supported flat wiping surface"
+      },
+      "qwen": {
+        "id": "part1/clean_surface/3425",
+        "author": "qwen",
+        "prompt": "Roll roller over medium shirt while sitting to clean surface.",
+        "status": "unresolved",
+        "reason": "The named target has no supported flat wiping surface"
+      }
+    },
+    "part5/vertical_pick_place/14543": {
+      "codex": {
+        "id": "part5/vertical_pick_place/14543",
+        "author": "codex",
+        "prompt": "Pick up the plush object from the wooden table and place it vertically.",
+        "status": "unresolved",
+        "reason": "Requires vertical placement which is not supported."
+      },
+      "qwen": {
+        "id": "part5/vertical_pick_place/14543",
+        "author": "qwen",
+        "prompt": "Pick up the plush object from the wooden table and place it vertically.",
+        "status": "unresolved",
+        "reason": "Requires vertical placement which is not supported."
+      }
+    },
+    "part3/insert_remove_utensils/2066": {
+      "codex": {
+        "id": "part3/insert_remove_utensils/2066",
+        "author": "codex",
+        "prompt": "Remove utensils from a wooden table while sitting against a white background.",
+        "status": "unresolved",
+        "reason": "Explicit second-hand coordination."
+      },
+      "qwen": {
+        "id": "part3/insert_remove_utensils/2066",
+        "author": "qwen",
+        "prompt": "Remove utensils from a wooden table while sitting against a white background.",
+        "status": "unresolved",
+        "reason": "Explicit second-hand coordination."
+      }
+    },
+    "part1/dry_hands/1447": {
+      "codex": {
+        "id": "part1/dry_hands/1447",
+        "author": "codex",
+        "prompt": "Dry hands using a towel while sitting at a green tablecloth with a blue background.",
+        "status": "unresolved",
+        "reason": "The named target has no supported flat wiping surface"
+      },
+      "qwen": {
+        "id": "part1/dry_hands/1447",
+        "author": "qwen",
+        "prompt": "Dry hands using a towel while sitting at a green tablecloth with a blue background.",
+        "status": "unresolved",
+        "reason": "The named target has no supported flat wiping surface"
+      }
+    },
+    "extra/build_unstack_lego/2230": {
+      "codex": {
+        "id": "extra/build_unstack_lego/2230",
+        "author": "codex",
+        "prompt": "Unstake the lego bricks to disassemble the structure.",
+        "status": "unresolved",
+        "reason": "Requires manual manipulation beyond basic pick and place."
+      },
+      "qwen": {
+        "id": "extra/build_unstack_lego/2230",
+        "author": "qwen",
+        "prompt": "Unstake the lego bricks to disassemble the structure.",
+        "status": "unresolved",
+        "reason": "Requires manual manipulation beyond basic pick and place."
+      }
+    },
+    "part3/open_close_insert_remove_tupperware/3582": {
+      "codex": {
+        "id": "part3/open_close_insert_remove_tupperware/3582",
+        "author": "codex",
+        "prompt": "Remove the plush toy from the small tupperware container and close it while sitting at a green tablecloth with a white background.",
+        "status": "unresolved",
+        "reason": "Requires second-hand coordination."
+      },
+      "qwen": {
+        "id": "part3/open_close_insert_remove_tupperware/3582",
+        "author": "qwen",
+        "prompt": "Remove the plush toy from the small tupperware container and close it while sitting at a green tablecloth with a white background.",
+        "status": "unresolved",
+        "reason": "Requires second-hand coordination."
+      }
+    },
+    "extra/build_unstack_lego/2217": {
+      "codex": {
+        "id": "extra/build_unstack_lego/2217",
+        "author": "codex",
+        "prompt": "Unstake the lego bricks to disassemble the structure.",
+        "status": "unresolved",
+        "reason": "Requires manual manipulation beyond basic pick and place."
+      },
+      "qwen": {
+        "id": "extra/build_unstack_lego/2217",
+        "author": "qwen",
+        "prompt": "Unstake the lego bricks to disassemble the structure.",
+        "status": "unresolved",
+        "reason": "Requires manual manipulation beyond basic pick and place."
+      }
+    },
+    "part2/insert_remove_furniture_bench_cabinet/7015": {
+      "codex": {
+        "id": "part2/insert_remove_furniture_bench_cabinet/7015",
+        "author": "codex",
+        "prompt": "Remove the dice from the cabinet on the furniture bench.",
+        "status": "unresolved",
+        "reason": "A mating guide or socket could not be identified"
+      },
+      "qwen": {
+        "id": "part2/insert_remove_furniture_bench_cabinet/7015",
+        "author": "qwen",
+        "prompt": "Remove the dice from the cabinet on the furniture bench.",
+        "status": "unresolved",
+        "reason": "A mating guide or socket could not be identified"
+      }
+    },
+    "part5/vertical_pick_place/6084": {
+      "codex": {
+        "id": "part5/vertical_pick_place/6084",
+        "author": "codex",
+        "prompt": "Pick up the plush object from the wooden table and place it vertically.",
+        "status": "unresolved",
+        "reason": "Requires vertical placement which is not supported."
+      },
+      "qwen": {
+        "id": "part5/vertical_pick_place/6084",
+        "author": "qwen",
+        "prompt": "Pick up the plush object from the wooden table and place it vertically.",
+        "status": "unresolved",
+        "reason": "Requires vertical placement which is not supported."
+      }
+    },
+    "part3/pick_up_and_put_down_case_or_bag/798": {
+      "codex": {
+        "id": "part3/pick_up_and_put_down_case_or_bag/798",
+        "author": "codex",
+        "prompt": "Pick up the orange bag from the wooden table using the right hand while sitting.",
+        "status": "unresolved",
+        "reason": "The two readings disagreed about the requested interaction"
+      },
+      "qwen": {
+        "id": "part3/pick_up_and_put_down_case_or_bag/798",
+        "author": "qwen",
+        "prompt": "Pick up the orange bag from the wooden table using the right hand while sitting.",
+        "status": "unresolved",
+        "reason": "The two readings disagreed about the requested interaction"
+      }
+    },
+    "part5/vertical_pick_place/6481": {
+      "codex": {
+        "id": "part5/vertical_pick_place/6481",
+        "author": "codex",
+        "prompt": "Pick up the duck from the wooden table and place it vertically at a new location.",
+        "status": "unresolved",
+        "reason": "Requires vertical placement which is not supported."
+      },
+      "qwen": {
+        "id": "part5/vertical_pick_place/6481",
+        "author": "qwen",
+        "prompt": "Pick up the duck from the wooden table and place it vertically at a new location.",
+        "status": "unresolved",
+        "reason": "Requires vertical placement which is not supported."
+      }
+    },
+    "part5/throw_collect_objects/520": {
+      "codex": {
+        "id": "part5/throw_collect_objects/520",
+        "author": "codex",
+        "prompt": "Collect knickknacks and toys scattered across the metal tablecloth and throw them into a box.",
+        "status": "unresolved",
+        "reason": "Requires collecting multiple items and placing them into a container."
+      },
+      "qwen": {
+        "id": "part5/throw_collect_objects/520",
+        "author": "qwen",
+        "prompt": "Collect knickknacks and toys scattered across the metal tablecloth and throw them into a box.",
+        "status": "unresolved",
+        "reason": "Requires collecting multiple items and placing them into a container."
+      }
+    },
+    "part3/knead_slime/217": {
+      "codex": {
+        "id": "part3/knead_slime/217",
+        "author": "codex",
+        "prompt": "Knead slime, poke it, tear it, insert the tree or accessories provided, and place it back into its container.",
+        "status": "unresolved",
+        "reason": "Requires multiple distinct goals."
+      },
+      "qwen": {
+        "id": "part3/knead_slime/217",
+        "author": "qwen",
+        "prompt": "Knead slime, poke it, tear it, insert the tree or accessories provided, and place it back into its container.",
+        "status": "unresolved",
+        "reason": "Requires multiple distinct goals."
+      }
+    },
+    "part3/insert_remove_bookshelf/1237": {
+      "codex": {
+        "id": "part3/insert_remove_bookshelf/1237",
+        "author": "codex",
+        "prompt": "Description unavailable.",
+        "status": "unresolved",
+        "reason": "No specific action provided."
+      },
+      "qwen": {
+        "id": "part3/insert_remove_bookshelf/1237",
+        "author": "qwen",
+        "prompt": "Description unavailable.",
+        "status": "unresolved",
+        "reason": "No specific action provided."
+      }
+    },
+    "part2/assemble_disassemble_furniture_bench_drawer/5806": {
+      "codex": {
+        "id": "part2/assemble_disassemble_furniture_bench_drawer/5806",
+        "author": "codex",
+        "prompt": "Description unavailable.",
+        "status": "unresolved",
+        "reason": "No specific action provided."
+      },
+      "qwen": {
+        "id": "part2/assemble_disassemble_furniture_bench_drawer/5806",
+        "author": "qwen",
+        "prompt": "Description unavailable.",
+        "status": "unresolved",
+        "reason": "No specific action provided."
+      }
+    },
+    "part1/arrange_topple_dominoes/7": {
+      "codex": {
+        "id": "part1/arrange_topple_dominoes/7",
+        "author": "codex",
+        "prompt": "Arrange dominoes upright in a pattern on a green table.",
+        "status": "unresolved",
+        "reason": "Requires arranging multiple items in a specific pattern."
+      },
+      "qwen": {
+        "id": "part1/arrange_topple_dominoes/7",
+        "author": "qwen",
+        "prompt": "Arrange dominoes upright in a pattern on a green table.",
+        "status": "unresolved",
+        "reason": "Requires arranging multiple items in a specific pattern."
+      }
+    },
+    "part2/basic_fold/6657": {
+      "codex": {
+        "id": "part2/basic_fold/6657",
+        "author": "codex",
+        "prompt": "Fold a small tshirt on a wooden table while sitting against a white background.",
+        "status": "unresolved",
+        "reason": "Folding requires manipulation not covered by listed operators."
+      },
+      "qwen": {
+        "id": "part2/basic_fold/6657",
+        "author": "qwen",
+        "prompt": "Fold a small tshirt on a wooden table while sitting against a white background.",
+        "status": "unresolved",
+        "reason": "Folding requires manipulation not covered by listed operators."
+      }
+    },
+    "part1/clean_tableware/826": {
+      "codex": {
+        "id": "part1/clean_tableware/826",
+        "author": "codex",
+        "prompt": "Clean plates, forks, spoons, and knives using sponge and dish soap while sitting at a wooden table with a white background.",
+        "status": "unresolved",
+        "reason": "The named target has no supported flat wiping surface"
+      },
+      "qwen": {
+        "id": "part1/clean_tableware/826",
+        "author": "qwen",
+        "prompt": "Clean plates, forks, spoons, and knives using sponge and dish soap while sitting at a wooden table with a white background.",
+        "status": "unresolved",
+        "reason": "The named target has no supported flat wiping surface"
+      }
+    },
+    "part5/thread_unthread_bead_necklace/2810": {
+      "codex": {
+        "id": "part5/thread_unthread_bead_necklace/2810",
+        "author": "codex",
+        "prompt": "Pick up beads and thread them onto the thread.",
+        "status": "unresolved",
+        "reason": "Requires threading and a separate placement."
+      },
+      "qwen": {
+        "id": "part5/thread_unthread_bead_necklace/2810",
+        "author": "qwen",
+        "prompt": "Pick up beads and thread them onto the thread.",
+        "status": "unresolved",
+        "reason": "Requires threading and a separate placement."
+      }
+    },
+    "part2/basic_fold/1234": {
+      "codex": {
+        "id": "part2/basic_fold/1234",
+        "author": "codex",
+        "prompt": "Fold a small tshirt on a wooden table while sitting.",
+        "status": "unresolved",
+        "reason": "Involves folding and sitting, which are not supported actions."
+      },
+      "qwen": {
+        "id": "part2/basic_fold/1234",
+        "author": "qwen",
+        "prompt": "Fold a small tshirt on a wooden table while sitting.",
+        "status": "unresolved",
+        "reason": "Involves folding and sitting, which are not supported actions."
+      }
+    },
+    "part5/throw_collect_objects/391": {
+      "codex": {
+        "id": "part5/throw_collect_objects/391",
+        "author": "codex",
+        "prompt": "Take the towel, knickknack, and toys out of the box and scatter them back onto the metal tablecloth.",
+        "status": "unresolved",
+        "reason": "Requires multiple items and a separate scattering action."
+      },
+      "qwen": {
+        "id": "part5/throw_collect_objects/391",
+        "author": "qwen",
+        "prompt": "Take the towel, knickknack, and toys out of the box and scatter them back onto the metal tablecloth.",
+        "status": "unresolved",
+        "reason": "Requires multiple items and a separate scattering action."
+      }
+    },
+    "part5/vertical_pick_place/6355": {
+      "codex": {
+        "id": "part5/vertical_pick_place/6355",
+        "author": "codex",
+        "prompt": "Pick up the vertically placed lid and place it back onto the wooden table.",
+        "status": "unresolved",
+        "reason": "No support example in this family supplied the required object interaction"
+      },
+      "qwen": {
+        "id": "part5/vertical_pick_place/6355",
+        "author": "qwen",
+        "prompt": "Pick up the vertically placed lid and place it back onto the wooden table.",
+        "status": "unresolved",
+        "reason": "No support example in this family supplied the required object interaction"
+      }
+    },
+    "part2/basic_fold/5882": {
+      "codex": {
+        "id": "part2/basic_fold/5882",
+        "author": "codex",
+        "prompt": "Fold a small tshirt on a blue tablecloth while sitting against a pink background.",
+        "status": "unresolved",
+        "reason": "Involves folding and requires a person's assistance."
+      },
+      "qwen": {
+        "id": "part2/basic_fold/5882",
+        "author": "qwen",
+        "prompt": "Fold a small tshirt on a blue tablecloth while sitting against a pink background.",
+        "status": "unresolved",
+        "reason": "Involves folding and requires a person's assistance."
+      }
+    },
+    "part3/make_sandwich/1617": {
+      "codex": {
+        "id": "part3/make_sandwich/1617",
+        "author": "codex",
+        "prompt": "Pick up the crayon from the blue tablecloth, stop coloring, and put the crayon back into the box.",
+        "status": "unresolved",
+        "reason": "Requires stopping coloring, which is not supported."
+      },
+      "qwen": {
+        "id": "part3/make_sandwich/1617",
+        "author": "qwen",
+        "prompt": "Pick up the crayon from the blue tablecloth, stop coloring, and put the crayon back into the box.",
+        "status": "unresolved",
+        "reason": "Requires stopping coloring, which is not supported."
+      }
+    },
+    "part5/stack_unstack_plates/8230": {
+      "codex": {
+        "id": "part5/stack_unstack_plates/8230",
+        "author": "codex",
+        "prompt": "Stack four plates on a green tablecloth while sitting against a white background.",
+        "status": "unresolved",
+        "reason": "Involves stacking multiple items and requires explicit second-hand coordination."
+      },
+      "qwen": {
+        "id": "part5/stack_unstack_plates/8230",
+        "author": "qwen",
+        "prompt": "Stack four plates on a green tablecloth while sitting against a white background.",
+        "status": "unresolved",
+        "reason": "Involves stacking multiple items and requires explicit second-hand coordination."
+      }
+    },
+    "part5/use_rubiks_cube/3787": {
+      "codex": {
+        "id": "part5/use_rubiks_cube/3787",
+        "author": "codex",
+        "prompt": "Twist the Rubik's cube three times while sitting at a table with a green tablecloth and white background.",
+        "status": "unresolved",
+        "reason": "The spindle fixture cannot certify the specified tool engagement"
+      },
+      "qwen": {
+        "id": "part5/use_rubiks_cube/3787",
+        "author": "qwen",
+        "prompt": "Twist the Rubik's cube three times while sitting at a table with a green tablecloth and white background.",
+        "status": "unresolved",
+        "reason": "The spindle fixture cannot certify the specified tool engagement"
+      }
+    },
+    "part4/pick_place_food/425": {
+      "codex": {
+        "id": "part4/pick_place_food/425",
+        "author": "codex",
+        "prompt": "Pick a food item from the food basket and place it onto the plate next to it.",
+        "status": "executed",
+        "op": "place_on",
+        "item": "food item",
+        "target": "plate",
+        "support": [
+          "part4/pick_place_food/1954"
+        ],
+        "parameters": {
+          "lift_m": 0.1336
+        },
+        "selected_variant": 2,
+        "fitted_variant": 2,
+        "policy_sha256": "e3e407db9cd7544e0c50b1643421b6a5cc43bc66925cd230595b3ec9003b1ab9",
+        "passed": [
+          true,
+          true
+        ]
+      },
+      "qwen": {
+        "id": "part4/pick_place_food/425",
+        "author": "qwen",
+        "prompt": "Pick a food item from the food basket and place it onto the plate next to it.",
+        "status": "executed",
+        "op": "place_on",
+        "item": "food item",
+        "target": "plate",
+        "support": [
+          "part4/pick_place_food/3940",
+          "part4/pick_place_food/1954"
+        ],
+        "parameters": {
+          "lift_m": 0.1458
+        },
+        "selected_variant": 1,
+        "fitted_variant": 1,
+        "policy_sha256": "157c43ee66334322b932b838b86e0d37f28eee36f43e0fc2f545de63b52232c9",
+        "passed": [
+          true,
+          true
+        ]
+      }
+    },
+    "part5/vertical_pick_place/7295": {
+      "codex": {
+        "id": "part5/vertical_pick_place/7295",
+        "author": "codex",
+        "prompt": "Pick up the plush object from the wooden table and place it vertically at a new location.",
+        "status": "unresolved",
+        "reason": "Requires placing the item vertically at a new location."
+      },
+      "qwen": {
+        "id": "part5/vertical_pick_place/7295",
+        "author": "qwen",
+        "prompt": "Pick up the plush object from the wooden table and place it vertically at a new location.",
+        "status": "unresolved",
+        "reason": "Requires placing the item vertically at a new location."
+      }
+    },
+    "part3/paint_clean_brush/528": {
+      "codex": {
+        "id": "part3/paint_clean_brush/528",
+        "author": "codex",
+        "prompt": "Dip the paintbrush or wet brush into paint and paint on the printer paper.",
+        "status": "unresolved",
+        "reason": "Requires dipping and painting, which are not supported actions."
+      },
+      "qwen": {
+        "id": "part3/paint_clean_brush/528",
+        "author": "qwen",
+        "prompt": "Dip the paintbrush or wet brush into paint and paint on the printer paper.",
+        "status": "unresolved",
+        "reason": "Requires dipping and painting, which are not supported actions."
+      }
+    },
+    "part4/setup_cleanup_table/289": {
+      "codex": {
+        "id": "part4/setup_cleanup_table/289",
+        "author": "codex",
+        "prompt": "Remove the blue plate, blue cup, blue fork, and banana from the red tablecloth and fold it back up.",
+        "status": "unresolved",
+        "reason": "Requires multiple items and a separate action."
+      },
+      "qwen": {
+        "id": "part4/setup_cleanup_table/289",
+        "author": "qwen",
+        "prompt": "Remove the blue plate, blue cup, blue fork, and banana from the red tablecloth and fold it back up.",
+        "status": "unresolved",
+        "reason": "Requires multiple items and a separate action."
+      }
+    },
+    "part1/assemble_disassemble_legos/246": {
+      "codex": {
+        "id": "part1/assemble_disassemble_legos/246",
+        "author": "codex",
+        "prompt": "Assemble four legos while sitting at a green tablecloth with a blue background.",
+        "status": "unresolved",
+        "reason": "Multiple distinct goals and explicit second-hand coordination."
+      },
+      "qwen": {
+        "id": "part1/assemble_disassemble_legos/246",
+        "author": "qwen",
+        "prompt": "Assemble four legos while sitting at a green tablecloth with a blue background.",
+        "status": "unresolved",
+        "reason": "Multiple distinct goals and explicit second-hand coordination."
+      }
+    },
+    "part3/knead_slime/28": {
+      "codex": {
+        "id": "part3/knead_slime/28",
+        "author": "codex",
+        "prompt": "Knead, poke, tear the cloud slime, and insert the christmas tree or accessories into it.",
+        "status": "unresolved",
+        "reason": "Involves multiple actions and explicit second-hand coordination."
+      },
+      "qwen": {
+        "id": "part3/knead_slime/28",
+        "author": "qwen",
+        "prompt": "Knead, poke, tear the cloud slime, and insert the christmas tree or accessories into it.",
+        "status": "unresolved",
+        "reason": "Involves multiple actions and explicit second-hand coordination."
+      }
+    },
+    "part3/insert_remove_bookshelf/1247": {
+      "codex": {
+        "id": "part3/insert_remove_bookshelf/1247",
+        "author": "codex",
+        "prompt": "Insert three books into a bookshelf while sitting at a table with a blue tablecloth and pink background.",
+        "status": "unresolved",
+        "reason": "Multiple items and explicit second-hand coordination."
+      },
+      "qwen": {
+        "id": "part3/insert_remove_bookshelf/1247",
+        "author": "qwen",
+        "prompt": "Insert three books into a bookshelf while sitting at a table with a blue tablecloth and pink background.",
+        "status": "unresolved",
+        "reason": "Multiple items and explicit second-hand coordination."
+      }
+    },
+    "part1/assemble_disassemble_legos/2412": {
+      "codex": {
+        "id": "part1/assemble_disassemble_legos/2412",
+        "author": "codex",
+        "prompt": "Disassemble six legos on a blue tablecloth while sitting against a pink background.",
+        "status": "unresolved",
+        "reason": "Multiple items and explicit second-hand coordination."
+      },
+      "qwen": {
+        "id": "part1/assemble_disassemble_legos/2412",
+        "author": "qwen",
+        "prompt": "Disassemble six legos on a blue tablecloth while sitting against a pink background.",
+        "status": "unresolved",
+        "reason": "Multiple items and explicit second-hand coordination."
+      }
+    },
+    "part5/tie_and_untie_shoelace/784": {
+      "codex": {
+        "id": "part5/tie_and_untie_shoelace/784",
+        "author": "codex",
+        "prompt": "Tie the brown shoe's shoelace while sitting at a wooden table.",
+        "status": "unresolved",
+        "reason": "Involves second-hand coordination and manipulation not supported."
+      },
+      "qwen": {
+        "id": "part5/tie_and_untie_shoelace/784",
+        "author": "qwen",
+        "prompt": "Tie the brown shoe's shoelace while sitting at a wooden table.",
+        "status": "unresolved",
+        "reason": "Involves second-hand coordination and manipulation not supported."
+      }
+    },
+    "part3/pick_up_and_put_down_case_or_bag/1104": {
+      "codex": {
+        "id": "part3/pick_up_and_put_down_case_or_bag/1104",
+        "author": "codex",
+        "prompt": "Pick up the black case from the wooden table using the right hand while sitting.",
+        "status": "unresolved",
+        "reason": "The two readings disagreed about the requested interaction"
+      },
+      "qwen": {
+        "id": "part3/pick_up_and_put_down_case_or_bag/1104",
+        "author": "qwen",
+        "prompt": "Pick up the black case from the wooden table using the right hand while sitting.",
+        "status": "unresolved",
+        "reason": "The two readings disagreed about the requested interaction"
+      }
+    },
+    "part4/point_and_click_remote/516": {
+      "codex": {
+        "id": "part4/point_and_click_remote/516",
+        "author": "codex",
+        "prompt": "Point at the monitor and click the gray remote while sitting at a wooden table with a red background.",
+        "status": "unresolved",
+        "reason": "Involves pointing and clicking, which are not supported actions."
+      },
+      "qwen": {
+        "id": "part4/point_and_click_remote/516",
+        "author": "qwen",
+        "prompt": "Point at the monitor and click the gray remote while sitting at a wooden table with a red background.",
+        "status": "unresolved",
+        "reason": "Involves pointing and clicking, which are not supported actions."
+      }
+    },
+    "part4/roll_ball/651": {
+      "codex": {
+        "id": "part4/roll_ball/651",
+        "author": "codex",
+        "prompt": "Roll the red ball across the green tablecloth while sitting against a white background.",
+        "status": "unresolved",
+        "reason": "Involves rolling and requires a separate action for placing."
+      },
+      "qwen": {
+        "id": "part4/roll_ball/651",
+        "author": "qwen",
+        "prompt": "Roll the red ball across the green tablecloth while sitting against a white background.",
+        "status": "unresolved",
+        "reason": "Involves rolling and requires a separate action for placing."
+      }
+    },
+    "part1/braid_unbraid/773": {
+      "codex": {
+        "id": "part1/braid_unbraid/773",
+        "author": "codex",
+        "prompt": "Unbraid the strands of the fishtail yarn while sitting against a brown background.",
+        "status": "unresolved",
+        "reason": "Requires manual manipulation not supported by listed operators."
+      },
+      "qwen": {
+        "id": "part1/braid_unbraid/773",
+        "author": "qwen",
+        "prompt": "Unbraid the strands of the fishtail yarn while sitting against a brown background.",
+        "status": "unresolved",
+        "reason": "Requires manual manipulation not supported by listed operators."
+      }
+    },
+    "extra/stamp_paper/470": {
+      "codex": {
+        "id": "extra/stamp_paper/470",
+        "author": "codex",
+        "prompt": "Pick up the stamp, press it onto the purple or red ink pad, stamp it onto the paper, and place it back in its original spot on the blue tablecloth.",
+        "status": "unresolved",
+        "reason": "Requires pressing and placing steps."
+      },
+      "qwen": {
+        "id": "extra/stamp_paper/470",
+        "author": "qwen",
+        "prompt": "Pick up the stamp, press it onto the purple or red ink pad, stamp it onto the paper, and place it back in its original spot on the blue tablecloth.",
+        "status": "unresolved",
+        "reason": "Requires pressing and placing steps."
+      }
+    },
+    "part4/point_and_click_remote/522": {
+      "codex": {
+        "id": "part4/point_and_click_remote/522",
+        "author": "codex",
+        "prompt": "Point at the monitor and click the gray remote while sitting at a wooden table with a red background.",
+        "status": "unresolved",
+        "reason": "Involves pointing and clicking, which are not supported actions."
+      },
+      "qwen": {
+        "id": "part4/point_and_click_remote/522",
+        "author": "qwen",
+        "prompt": "Point at the monitor and click the gray remote while sitting at a wooden table with a red background.",
+        "status": "unresolved",
+        "reason": "Involves pointing and clicking, which are not supported actions."
+      }
+    },
+    "part4/scoop_dump_ice/6242": {
+      "codex": {
+        "id": "part4/scoop_dump_ice/6242",
+        "author": "codex",
+        "prompt": "Dump ice cubes from the cup back into the tray using the scooper.",
+        "status": "unresolved",
+        "reason": "The two readings disagreed about the requested interaction"
+      },
+      "qwen": {
+        "id": "part4/scoop_dump_ice/6242",
+        "author": "qwen",
+        "prompt": "Dump ice cubes from the cup back into the tray using the scooper.",
+        "status": "unresolved",
+        "reason": "The two readings disagreed about the requested interaction"
+      }
+    }
+  },
+  "counts": {
+    "codex": {
+      "executed": 15,
+      "both": 15,
+      "passed": 30,
+      "layouts": 30,
+      "ops": {
+        "wipe": 2,
+        "insert": 2,
+        "place_in": 9,
+        "place_on": 2
+      }
+    },
+    "qwen": {
+      "executed": 15,
+      "both": 15,
+      "passed": 30,
+      "layouts": 30,
+      "ops": {
+        "wipe": 2,
+        "insert": 2,
+        "place_in": 9,
+        "place_on": 2
+      }
+    }
+  },
+  "covered": 15,
+  "uses_support_window": 1,
+  "contact": {
+    "queried": 94,
+    "visible": 75,
+    "events": {
+      "co-motion observed": 26,
+      "likely grasp": 2,
+      "likely release": 3
+    }
+  }
+}
