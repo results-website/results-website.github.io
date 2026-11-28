@@ -2,18 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4f6f6"><meta name="description" content="Three EgoDex hand demonstrations retargeted to an SO-101 arm, with synchronized video, 3D poses and generated Python replay programs.">
-<title>EgoDex to SO-101 · Research results</title><link rel="stylesheet" href="gallery.css?v=capx-franka-1">
+<meta name="theme-color" content="#f4f6f6"><meta name="description" content="Watch a simulated Franka execute policies compiled from three EgoDex demonstrations. Inspect object outcomes, source code, human video and fitted poses.">
+<title>EgoDex to Franka · Research results</title><link rel="stylesheet" href="gallery.css?v=executed-ir-1">
 </head>
 <body><main>
 <nav class="crumb"><a href="../../">Research results</a><span aria-hidden="true">/</span> Manipulation</nav>
-<header><h1>EgoDex to SO-101</h1><p>Follow a human pick-and-place demonstration from fingertip tracks to a fitted robot trajectory and a program that acts on measured objects.</p></header>
+<header><h1>EgoDex to Franka</h1><p>Watch a Franka execute Python generated from human pick-and-place demonstrations. Compare what the program commands, what the object does, and what the person did.</p></header>
 <nav aria-label="Examples" class="clips">
 <a href="#clip-122" data-id="122"><span>Clip 122</span>Triangle block</a>
 <a href="#clip-96" data-id="96"><span>Clip 96</span>Dice box</a>
 <a href="#clip-154" data-id="154"><span>Clip 154</span>Blue cup</a>
 </nav>
 <section aria-labelledby="task"><div class="intro"><span id="meta"></span><h2 id="task">Loading clip…</h2></div>
+<section class="execution" aria-labelledby="executionTitle"><div class="sectionhead"><h2 id="executionTitle">Franka program execution</h2><span id="execCount"></span></div>
+<p>Each video shows the compiled policy running in MuJoCo. All three layouts use simplified objects, exact scene geometry, and the same top-down grasp method.</p>
+<div id="execBody" class="execgrid" hidden>
+<div class="panel"><video id="frankaVideo" controls playsinline preload="auto" aria-label="Physics rollout of the generated program on a Franka Panda"></video>
+<div class="execsource"><span id="execLine"></span><code id="execCode"></code></div></div>
+<div class="trialcard"><label for="frankaTrial">Trial</label> <select id="frankaTrial"></select>
+<h3 id="execOutcome"></h3><dl id="execMetrics"></dl><p id="execStop"></p>
+<div class="trialfiles"><a id="execTrace" download>Execution trace · JSON</a><a id="execVideoFile" download>Video · MP4</a><a id="execProgram" download>Executed Python</a></div></div></div>
+<details><summary>Scoring and reproduction</summary><p>Success requires contact with both fingers, at least 2 cm of lift while grasped, and a release. After a one-second settle, the whole object footprint must be inside the goal, touching its support and clear of the hand, with a support gap within 1 cm and less than 5 mm net drift. The program’s own return or error is recorded separately. Each of the three policies uses the same three layout seeds. The object geometry and contact properties approximate the source scenes.</p>
+<p><a href="assets/franka-results.json">All trial scores</a> · <a href="evaluate_franka.py" download>Physics evaluator</a> · <a href="FRANKA_EVALUATION.md">Reproduction instructions</a></p></details></section>
+<h2 class="referencehead">Human demonstration and SO-101 fit</h2>
 <div class="viewer">
 <div class="panel"><div class="panelhead"><h3>Original rollout</h3><span>EgoDex video</span></div>
 <video id="video" playsinline preload="auto" aria-label="Original egocentric human demonstration"></video></div>
@@ -26,15 +37,15 @@
 <p class="legend" id="legend"></p>
 <div class="details">
 <section class="codecard"><div class="sectionhead"><h2>CaP-X Python</h2><a id="codefile" download>Download .py</a></div>
-<div class="switch code-switch" aria-label="Code representation"><button id="taskcode" aria-pressed="true">Task policy</button><button id="replaycode" aria-pressed="false">Waypoint replay</button></div>
+<div class="switch code-switch" aria-label="Code representation"><button id="taskcode" aria-pressed="true">Compiled policy</button><button id="ircode" aria-pressed="false">Action IR</button><button id="replaycode" aria-pressed="false">Waypoint replay</button></div>
 <p id="codehelp"></p>
-<div id="phases" aria-label="Jump to phase"></div><div class="statusline"><strong id="phase"></strong><span id="waypoint"></span></div>
-<pre id="code" tabindex="0" aria-label="Generated Python program"><code id="source"></code></pre>
-<label class="follow"><input id="follow" type="checkbox"> Follow highlighted line</label><div id="codeevidence"><h3>Where the policy comes from</h3><p id="demoevidence"></p><p id="auditevidence"></p><p><strong>Authored for the robot.</strong> CaP-X samples the grasp from RGB-D and estimates boxes for the held object and destination. The half-lift check, 1 cm clearance and 2 cm placement tolerances are policy choices. The support height comes from a separate visual query for the plate surface or container floor. The final check compares visible geometry.</p><p><strong>Offline check.</strong> In a mock scene, shifting the destination by 5 cm shifted the carry target by 5 cm. A failed lift check stopped the program before transfer.</p></div></section>
-<section class="fitcard"><h2>Fit accuracy</h2><p id="tested"></p><div class="tablewrap"><table><thead><tr><th>Mean error</th><th>Named tips</th><th>Chamfer</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<div id="phases" aria-label="Jump to source frames"></div><div class="statusline"><strong id="phase"></strong><span id="waypoint"></span></div>
+<pre id="code" tabindex="0" aria-label="Selected code or action representation"><code id="source"></code></pre>
+<label class="follow"><input id="follow" type="checkbox"> Follow highlighted line</label><div id="codeevidence"><h3>Where the policy comes from</h3><p id="demoevidence"></p><p id="auditevidence"></p><p><strong>Runtime measurements.</strong> The policy requests a grasp and the geometry of the object and supporting surface through the CaP-X API. The simulation above supplies exact geometry. The recognition thresholds, lift check, rim clearance and final geometry tests are shared compiler rules. The hand track supplies motion evidence. Object contact and retention are inferred.</p><p><a href="generator.zip">Download the extractor and compiler</a> to regenerate the JSON and Python from the original HDF5 file. <a href="assets/procedural-transfers.jsonl.gz">Download the test-split predictions (JSONL.gz)</a>. Each row contains the inferred actions and their compiled program.</p></div></section>
+<section class="fitcard"><h2>SO-101 fit diagnostics</h2><p id="tested"></p><div class="tablewrap"><table><thead><tr><th>Mean error</th><th>Named tips</th><th>Chamfer</th></tr></thead><tbody id="metrics"></tbody></table></div>
 <p>Center error measures the distance from the robot’s jaw midpoint to the human pinch midpoint. Tip error compares each jaw with its assigned finger. Aperture error measures the difference in opening width.</p>
 <h3>Files for this clip</h3><ul id="downloads"></ul></section></div></section>
 <section class="method"><h2>How to read the replay</h2><p>The fit pairs the fixed jaw with the index fingertip and the moving jaw with the thumb. A second fit uses unordered nearest neighbors (Chamfer) on the same two points. Both use a weak forearm-direction cue. The robot view shows the named-tip fit in a virtual base frame chosen separately for each recording. The video camera follows the recorded head pose and field of view at every frame. The external camera stays fixed.</p>
-<p>The waypoint replay compresses the fitted path to waypoints with tolerances of 8&nbsp;mm and 8°. Opening and closing events are inferred from wrist motion. Playback follows the human recording’s clock. The program leaves motion timing to the controller. The robot animation shows this kinematic fit. The task policy uses the Franka control API from CaP-Gym. Its motions have been tested with mock measurements. The source clips supply human demonstrations. <a href="https://github.com/capgym/cap-x/blob/acac62fcb1b6f9e02975004a2c729a65e11bffed/capx/envs/tasks/franka/franka_pick_place.py">CaP-X pick-and-place oracle</a> · <a href="https://github.com/capgym/cap-x/blob/acac62fcb1b6f9e02975004a2c729a65e11bffed/capx/integrations/franka/control.py">Franka API implementation</a>.</p></section>
+<p>The waypoint replay compresses the fitted path to waypoints with tolerances of 8&nbsp;mm and 8°. Opening and closing events are inferred from wrist motion. Playback follows the human recording’s clock. The program leaves motion timing to the controller. The robot animation shows this kinematic fit. The task policy uses the Franka control API from CaP-Gym. The Franka video above runs on the simulator’s own clock. The executed API calls and measured object trajectory are available in the trial trace. The source clips supply human demonstrations. The video-review intervals are comparison labels and are excluded from generation. <a href="https://github.com/capgym/cap-x/blob/acac62fcb1b6f9e02975004a2c729a65e11bffed/capx/envs/tasks/franka/franka_pick_place.py">CaP-X pick-and-place oracle</a> · <a href="https://github.com/capgym/cap-x/blob/acac62fcb1b6f9e02975004a2c729a65e11bffed/capx/integrations/franka/control.py">Franka API implementation</a>.</p></section>
 <footer>Original demonstrations and annotations from Ryan Hoque, Peide Huang, David J. Yoon, Mouli Sivapurapu and Jian Zhang (2025). <a href="https://arxiv.org/abs/2505.11709">EgoDex paper</a> · <a href="https://github.com/apple-aiml-research/ml-egodex#license">Dataset and CC BY-NC-ND terms</a></footer>
-</main><script src="gallery.js?v=capx-franka-1" defer></script></body></html>
+</main><script src="gallery.js?v=executed-ir-1" defer></script></body></html>

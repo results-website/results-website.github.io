@@ -1,0 +1,102 @@
+{
+  "schema": "egodex.transfer.v1",
+  "hand": "right",
+  "item": "blue cup",
+  "source": "table",
+  "destination": "speaker case",
+  "observations": {
+    "source": "EgoDex labels and confidence-filtered wrist translations",
+    "grasp_release": "wrist timing heuristic",
+    "frames": 97
+  },
+  "runtime_inputs": {
+    "grasp": "CaP-X sample_grasp_pose on target RGB-D",
+    "object_box": "CaP-X get_object_pose with oriented box extents",
+    "support": "target RGB-D surface and destination bounds; fail if unresolved"
+  },
+  "actions": [
+    {
+      "op": "reach",
+      "frames": [
+        0,
+        33
+      ],
+      "approach_m": 0.0
+    },
+    {
+      "op": "grasp",
+      "frames": [
+        34,
+        34
+      ]
+    },
+    {
+      "op": "transport",
+      "frames": [
+        34,
+        46
+      ],
+      "components": {
+        "advance": 0.373,
+        "sidestep": 0.1218,
+        "raise": 0.1463
+      },
+      "check_rise": true
+    },
+    {
+      "op": "transport",
+      "frames": [
+        46,
+        53
+      ],
+      "components": {
+        "advance": 0.4669,
+        "sidestep": 0.1452,
+        "lower": 0.117
+      },
+      "check_rise": false
+    },
+    {
+      "op": "transport",
+      "frames": [
+        53,
+        65
+      ],
+      "components": {
+        "advance": 0.74,
+        "sidestep": 0.0659,
+        "raise": 0.1881
+      },
+      "check_rise": false
+    },
+    {
+      "op": "transport",
+      "frames": [
+        65,
+        78
+      ],
+      "components": {
+        "advance": 1.0,
+        "sidestep": 0.0,
+        "lower": 0.109
+      },
+      "check_rise": false
+    },
+    {
+      "op": "release",
+      "frames": [
+        78,
+        78
+      ],
+      "relation": "in"
+    },
+    {
+      "op": "withdraw",
+      "frames": [
+        79,
+        84
+      ],
+      "rise_m": 0.0365
+    }
+  ]
+}

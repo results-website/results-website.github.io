@@ -1,0 +1,76 @@
+{
+  "schema": "egodex.transfer.v1",
+  "hand": "right",
+  "item": "orange triangle block",
+  "source": "dark blue bowl",
+  "destination": "container lid",
+  "observations": {
+    "source": "EgoDex labels and confidence-filtered wrist translations",
+    "grasp_release": "wrist timing heuristic",
+    "frames": 230
+  },
+  "runtime_inputs": {
+    "grasp": "CaP-X sample_grasp_pose on target RGB-D",
+    "object_box": "CaP-X get_object_pose with oriented box extents",
+    "support": "target RGB-D surface and destination bounds; fail if unresolved"
+  },
+  "actions": [
+    {
+      "op": "reach",
+      "frames": [
+        0,
+        123
+      ],
+      "approach_m": 0.0
+    },
+    {
+      "op": "grasp",
+      "frames": [
+        124,
+        124
+      ]
+    },
+    {
+      "op": "transport",
+      "frames": [
+        124,
+        136
+      ],
+      "components": {
+        "advance": 0.5507,
+        "sidestep": -0.0768,
+        "raise": 0.0748
+      },
+      "check_rise": true
+    },
+    {
+      "op": "transport",
+      "frames": [
+        136,
+        177
+      ],
+      "components": {
+        "advance": 1.0,
+        "sidestep": 0.0,
+        "lower": -0.0184
+      },
+      "check_rise": false
+    },
+    {
+      "op": "release",
+      "frames": [
+        177,
+        177
+      ],
+      "relation": "in"
+    },
+    {
+      "op": "withdraw",
+      "frames": [
+        178,
+        202
+      ],
+      "rise_m": 0.0992
+    }
+  ]
+}

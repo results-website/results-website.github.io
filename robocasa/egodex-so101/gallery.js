@@ -7,7 +7,7 @@ const title = s => s[0].toUpperCase() + s.slice(1);
 const defaultOrbit = {yaw: 68*Math.PI/180, pitch: 19*Math.PI/180};
 let orbit = {...defaultOrbit}, drag, viewpoint = 'head';
 let clip, frame = 0, mode = 'mesh', activeLine, loadNumber = 0;
-let sheets = new Map(), rows = [], pendingFrame = null, codeMode = 'policy';
+let sheets = new Map(), rows = [], pendingFrame = null, codeMode = 'policy', irLines = [];
 const phaseNames = ['approach','carry','withdraw'];
 function showError(message) {
   by('error').textContent = message;
@@ -118,17 +118,20 @@ function updateFrame(value, force=false) {
   by('counter').value=frame+' / '+(clip.human.length-1);
   by('scrub').setAttribute('aria-valuetext','Frame '+frame);
   const waypoint = clip.tags.find(t=>t.frame>=fitFrame()) || clip.tags[clip.tags.length-1];
-  const policy = codeMode==='policy';
-  const phaseIndex=frame<=clip.policy.lift ? 0 : frame<=clip.policy.release ? 1 : 2;
-  const phase=policy ? phaseNames[phaseIndex] : waypoint.phase;
-  const line=policy ? clip.policy.lines[phaseIndex] : waypoint.line;
-  by('phase').textContent=policy ? title(phase)+' reference' : title(phase)+' · jaw '+(phase==='carry'?'closed':'open');
-  by('waypoint').textContent=policy ? 'Estimated human phase' : frame>fitFrame() ? 'Final fitted pose held' : (frame===waypoint.frame?'Waypoint at frame ':'Next waypoint at frame ')+waypoint.frame;
+  const compiled = codeMode!=='replay';
+  const map=clip.policy.mapping;
+  let index=map.findIndex(action=>action.frames[0]===frame && ['grasp','release'].includes(action.op));
+  if(index<0) index=map.findIndex(action=>action.frames[0]<=frame && frame<=action.frames[1]);
+  if(index<0) index=map.length-1;
+  const action=map[index], key=compiled ? String(index) : waypoint.phase;
+  const line=compiled ? (codeMode==='ir' ? irLines[index] : action.line) : waypoint.line;
+  by('phase').textContent=compiled ? title(action.label) : title(waypoint.phase)+' · jaw '+(waypoint.phase==='carry'?'closed':'open');
+  by('waypoint').textContent=compiled ? (frame>action.frames[1]?'Last inferred action ended at frame '+action.frames[1]:'Evidence at frames '+action.frames.join('–')) : frame>fitFrame() ? 'Final fitted pose held' : (frame===waypoint.frame?'Waypoint at frame ':'Next waypoint at frame ')+waypoint.frame;
   if (activeLine!==line || force) {
     if (rows[activeLine]) rows[activeLine].classList.remove('active');
     activeLine=line;rows[activeLine].classList.add('active');
     for (const btn of by('phases').children) {
-      if(btn.dataset.phase===phase) btn.setAttribute('aria-current','step');
+      if(btn.dataset.phase===key) btn.setAttribute('aria-current','step');
       else btn.removeAttribute('aria-current');
     }
     if (by('follow').checked) {
@@ -164,38 +167,101 @@ function setButton() {
   by('play').textContent=label;by('play').setAttribute('aria-label',label);
 }
 function populateCode() {
-  const policy=codeMode==='policy';
-  by('taskcode').setAttribute('aria-pressed',String(policy));by('replaycode').setAttribute('aria-pressed',String(!policy));
-  by('codefile').href='assets/'+clip.id+'/'+(policy?'policy_':'clip_')+clip.id+'.py?v=capx-franka-1';
-  by('codehelp').textContent=policy
-    ? 'CaP-Gym runs this task policy with its FrankaControlApi functions in scope. Scrubbing highlights the corresponding human phase. The animation shows the SO-101 fit.'
-    : 'The replay calls CaP-X goto_pose for each fitted waypoint. Supply the calibrated base and tool transforms to replay() to express these poses in the target robot’s frame.';
-  by('codeevidence').hidden=!policy;
+  const isIR=codeMode==='ir', replay=codeMode==='replay';
+  for (const [id,mode] of [['taskcode','policy'],['ircode','ir'],['replaycode','replay']])
+    by(id).setAttribute('aria-pressed',String(codeMode===mode));
+  const file=replay ? 'clip_'+clip.id+'.py' : 'policy_'+clip.id+(isIR?'.ir.json':'.py');
+  by('codefile').href='assets/'+clip.id+'/'+file+'?v=executed-ir-1';
+  by('codefile').textContent=isIR?'Download JSON':'Download .py';
+  by('codehelp').textContent=isIR
+    ? 'The extractor writes these ordered actions from the wrist track and labels. Distances are in metres. Advance and backtrack are fractions along the grasp-to-release direction.'
+    : replay ? 'The calibrated CaP-X replay follows the fitted SO-101 waypoints.'
+    : 'Every action below is compiled from this clip’s Action IR. Select an action to inspect its source frames. The animation shows the SO-101 fit.';
+  by('codeevidence').hidden=replay;
   const src=by('source');src.replaceChildren();
-  rows=(policy?clip.policy.source:clip.source).trimEnd().split('\n').map(line=>{
+  const text=isIR?JSON.stringify(clip.policy.ir,null,2):replay?clip.source:clip.policy.source;
+  irLines=[];
+  rows=text.trimEnd().split('\n').map((line,i)=>{
+    if(isIR && line.trimStart().startsWith('"op":')) irLines.push(i);
     const el=document.createElement('span');el.textContent=line||' ';src.append(el);return el;
   });
   by('code').scrollTop=0;by('code').scrollLeft=0;activeLine=undefined;
   by('phases').replaceChildren();
-  for (const [index,phase] of phaseNames.entries()) {
-    const tag=clip.tags.find(t=>t.phase===phase);
-    if(!tag) continue;
-    const btn=document.createElement('button');btn.dataset.phase=phase;btn.textContent=title(phase);
-    btn.onclick=()=>seekTo(policy ? [0,clip.policy.lift+1,clip.policy.release+1][index] : tag.frame);by('phases').append(btn);
+  const links=replay
+    ? phaseNames.map(phase=>({label:phase, key:phase, jump:clip.tags.find(t=>t.phase===phase)?.frame}))
+    : clip.policy.mapping.map((a,i)=>({label:a.label, key:String(i), jump:a.frames[0]+(a.op==='transport'?1:0)}));
+  for(const entry of links) {
+    if(entry.jump===undefined)continue;
+    const btn=document.createElement('button');btn.dataset.phase=entry.key;btn.textContent=title(entry.label);
+    btn.onclick=()=>seekTo(entry.jump);by('phases').append(btn);
   }
- }
+}
 function chooseCodeMode(which) {
   codeMode=which;
   if(clip) {populateCode();updateFrame(frame,true);}
 }
+const frankaVideo = by('frankaVideo');
+let selectedTrial = null;
+function updateExecutedLine() {
+  if (!clip || !selectedTrial) return;
+  const t = frankaVideo.currentTime + selectedTrial.first_frame_s;
+  const last = selectedTrial.timeline.filter(entry => entry.t <= t + .00001).pop();
+  if (!last || t >= selectedTrial.result.duration_s - 1) {
+    by('execLine').textContent = last ? 'After program exit' : 'Before the first API call';
+    by('execCode').textContent = last ? 'Measuring the settled object.' : 'Settling the initial scene.';
+    return;
+  }
+  const lines = clip.policy.source.split('\n');
+  const comment = lines.slice(0, last.line).reverse().find(line => line.startsWith('    # '));
+  const action = comment?.includes(' · ') ? title(comment.split(' · ')[1]) : 'Placement check';
+  by('execLine').textContent = action + ' · line ' + last.line + ' · ' + last.api;
+  by('execCode').textContent = lines[last.line - 1].trim();
+}
+function selectTrial() {
+  const trial = clip.franka.trials[by('frankaTrial').selectedIndex];
+  selectedTrial = trial;
+  const r = trial.result, base = 'assets/' + clip.id + '/franka/trial-' + r.seed;
+  frankaVideo.pause(); frankaVideo.src = base + '.mp4'; frankaVideo.load();
+  by('execTrace').href = base + '.json';
+  by('execVideoFile').href = base + '.mp4';
+  by('execProgram').href = 'assets/' + clip.id + '/policy_' + clip.id + '.py';
+  by('execOutcome').textContent = r.success ? 'Successful transfer' : 'Transfer failed';
+  const cm = m => (m * 100).toFixed(1) + ' cm';
+  const metrics = [
+    ['Both fingers contacted object', r.grasp_contact ? 'Yes' : 'No'],
+    ['Maximum lift while grasped', cm(r.lift_m)],
+    ['Gripper released', r.released ? 'Yes' : 'No'],
+    ['Settled on goal support', r.placed ? 'Yes' : 'No'],
+    ['Final distance from goal center', cm(r.final_xy_error_m)]
+  ];
+  by('execMetrics').replaceChildren(...metrics.map(([label, value]) => {
+    const group = document.createElement('div'), term = document.createElement('dt'), data = document.createElement('dd');
+    term.textContent = label; data.textContent = value; group.append(term, data); return group;
+  }));
+  by('execStop').textContent = r.completed ? 'Program returned normally.' : 'Program stopped. ' + r.policy_error;
+  updateExecutedLine();
+}
+function populateExecutions() {
+  const trials = clip.franka?.trials || [];
+  by('execBody').hidden = !trials.length;
+  by('execCount').textContent = trials.length
+    ? trials.filter(t => t.result.success).length + ' / ' + trials.length + ' successful transfers'
+    : 'No recorded execution for this program version';
+  if (!trials.length) return;
+  const choices = trials.map(({result:r}) => new Option('Seed ' + r.seed + ' · ' + (r.success ? 'success' : 'failed'), r.seed));
+  by('frankaTrial').replaceChildren(...choices); selectTrial();
+}
+by('frankaTrial').onchange = selectTrial;
+for (const event of ['timeupdate','seeked','loadeddata']) frankaVideo.addEventListener(event, updateExecutedLine);
 function populate() {
+  populateExecutions();
   by('meta').textContent='EgoDex test set · basic_pick_place/'+clip.id+' · '+title(clip.side)+' hand · '+clip.human.length+' frames at '+clip.fps+' Hz';
   by('task').textContent=clip.description;
   by('scrub').max=String(clip.human.length-1);
   const dir='assets/'+clip.id+'/';
   populateCode();
   const policy=clip.policy, audit=policy.audit;
-  by('demoevidence').textContent='EgoDex names the item, source and destination. The estimated wrist rise is '+(100*policy.rise).toFixed(1)+' cm. CaP-X supplies the grasp position and orientation from the target scene.';
+  by('demoevidence').textContent='The extractor found '+policy.ir.actions.filter(a=>a.op==='transport').length+' transport segments. The labels name the item and goal. Changes in wrist height and horizontal direction determine which movements appear in the program.';
   by('auditevidence').textContent='The automatic lift and release estimates are frames '+policy.lift+' and '+policy.release+'.'+(audit ? ' Independent video review marked lift-off at '+audit.lift_lo+'–'+audit.lift_hi+' and release at '+audit.release_lo+'–'+audit.release_hi+'.' : '');
   const named=clip.metrics.named, chamfer=clip.metrics.chamfer;
   by('tested').textContent=named.scored_odd_frames+' reliable odd frames scored against human landmarks. The fit uses even frames. The waypoint replay contains '+clip.tags.length+' Cartesian targets.';
@@ -205,7 +271,7 @@ function populate() {
     for(const txt of [label,named[key].toFixed(2)+' mm',chamfer[key].toFixed(2)+' mm'])row.insertCell().textContent=txt;
   }
   by('downloads').replaceChildren();
-  const files=[['Original video · MP4',dir+clip.id+'.mp4'],['Original poses · HDF5',dir+clip.id+'.hdf5'],['Fitted joints & tool poses · NPZ',dir+'clip_'+clip.id+'.npz'],['Fit metrics · JSON','assets/fit_metrics.json']];
+  const files=[['Action IR · JSON',dir+'policy_'+clip.id+'.ir.json'],['Original video · MP4',dir+clip.id+'.mp4'],['Original poses · HDF5',dir+clip.id+'.hdf5'],['Fitted joints & tool poses · NPZ',dir+'clip_'+clip.id+'.npz'],['Fit metrics · JSON','assets/fit_metrics.json']];
   for(const [name,url] of files) {
     const a=document.createElement('a'),li=document.createElement('li');
     a.textContent=name;a.href=url;a.download='';li.append(a);by('downloads').append(li);
@@ -214,13 +280,15 @@ function populate() {
 async function loadClip() {
   const id=location.hash.match(/^#clip-(122|96|154)$/)?.[1] || '122';
   const request=++loadNumber;
+  frankaVideo.pause(); selectedTrial=null; frankaVideo.removeAttribute('src'); frankaVideo.load();
+  by('execBody').hidden=true; by('execCount').textContent='';
   video.pause();clip=null;sheets=new Map();pendingFrame=null;by('play').disabled=true;showError('');
   video.removeAttribute('src');video.load();
   for (const link of document.querySelectorAll('.clips a')) {
     if(link.dataset.id===id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
   }
   try {
-    const response=await fetch('assets/'+id+'/viewer.json?v=capx-franka-1');
+    const response=await fetch('assets/'+id+'/viewer.json?v=executed-ir-1');
     if(!response.ok) throw Error('Pose file unavailable');
     const result=await response.json();
     if(request!==loadNumber) return;
@@ -232,6 +300,7 @@ async function loadClip() {
     if(request===loadNumber) showError('Could not load this example. Reload the page to try again.');
   }
 }
+by('ircode').onclick=()=>chooseCodeMode('ir');
 by('taskcode').onclick=()=>chooseCodeMode('policy');
 by('replaycode').onclick=()=>chooseCodeMode('replay');
 by('play').onclick=async()=>{
