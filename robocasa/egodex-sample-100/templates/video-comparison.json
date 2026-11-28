@@ -1,0 +1,679 @@
+{
+  "summary": {
+    "depth-pro": {
+      "measured": 75,
+      "frames": 2013,
+      "near": 50,
+      "complete": 25,
+      "events": {
+        "contact end": 102,
+        "contact onset": 94
+      },
+      "step_cm": 1.26,
+      "step_cm_clips": 69,
+      "absolute_cm": 3.51,
+      "absolute_cm_clips": 75
+    }
+  },
+  "spot_checks": [
+    {
+      "id": "part2/basic_pick_place/6896",
+      "frame": 39,
+      "hand": "right",
+      "observation": "separate",
+      "depth-pro": {
+        "distances_cm": [
+          14.889,
+          13.548
+        ],
+        "state": "separate",
+        "agrees": true
+      },
+      "da3": {
+        "distances_cm": [
+          7.535,
+          7.511
+        ],
+        "state": "separate",
+        "agrees": true
+      }
+    },
+    {
+      "id": "part2/basic_pick_place/6896",
+      "frame": 88,
+      "hand": "right",
+      "observation": "separate",
+      "depth-pro": {
+        "distances_cm": [
+          14.325,
+          13.264
+        ],
+        "state": "separate",
+        "agrees": true
+      },
+      "da3": {
+        "distances_cm": [
+          4.992,
+          5.414
+        ],
+        "state": "separate",
+        "agrees": true
+      }
+    },
+    {
+      "id": "part2/basic_pick_place/6896",
+      "frame": 61,
+      "hand": "right",
+      "observation": "visibly carrying",
+      "depth-pro": {
+        "distances_cm": [
+          0.279,
+          1.252
+        ],
+        "state": "two fingertips near",
+        "agrees": true
+      },
+      "da3": {
+        "distances_cm": [
+          1.531,
+          1.025
+        ],
+        "state": "two fingertips near",
+        "agrees": true
+      }
+    },
+    {
+      "id": "part2/basic_pick_place/6896",
+      "frame": 67,
+      "hand": "right",
+      "observation": "visibly carrying",
+      "depth-pro": {
+        "distances_cm": [
+          1.042,
+          2.548
+        ],
+        "state": "two fingertips near",
+        "agrees": true
+      },
+      "da3": {
+        "distances_cm": [
+          1.273,
+          2.764
+        ],
+        "state": "two fingertips near",
+        "agrees": true
+      }
+    },
+    {
+      "id": "part2/basic_pick_place/26940",
+      "frame": 18,
+      "hand": "right",
+      "observation": "separate",
+      "depth-pro": {
+        "distances_cm": [
+          15.758,
+          13.848
+        ],
+        "state": "separate",
+        "agrees": true
+      },
+      "da3": {
+        "distances_cm": [
+          5.218,
+          3.834
+        ],
+        "state": "separate",
+        "agrees": true
+      }
+    },
+    {
+      "id": "part2/basic_pick_place/26940",
+      "frame": 79,
+      "hand": "right",
+      "observation": "separate",
+      "depth-pro": {
+        "distances_cm": [
+          15.187,
+          13.374
+        ],
+        "state": "separate",
+        "agrees": true
+      },
+      "da3": {
+        "distances_cm": [
+          6.382,
+          5.638
+        ],
+        "state": "separate",
+        "agrees": true
+      }
+    },
+    {
+      "id": "part2/basic_pick_place/26940",
+      "frame": 49,
+      "hand": "right",
+      "observation": "visibly carrying",
+      "depth-pro": {
+        "distances_cm": [
+          1.439,
+          1.057
+        ],
+        "state": "two fingertips near",
+        "agrees": true
+      },
+      "da3": {
+        "distances_cm": [
+          3.015,
+          1.966
+        ],
+        "state": "two fingertips near",
+        "agrees": true
+      }
+    },
+    {
+      "id": "part2/basic_pick_place/26940",
+      "frame": 55,
+      "hand": "right",
+      "observation": "visibly carrying",
+      "depth-pro": {
+        "distances_cm": [
+          4.15,
+          0.305
+        ],
+        "state": "two fingertips near",
+        "agrees": true
+      },
+      "da3": {
+        "distances_cm": [
+          5.696,
+          0.908
+        ],
+        "state": "separate",
+        "agrees": false
+      }
+    }
+  ],
+  "da3_clips": [
+    "part2/basic_pick_place/6896",
+    "part2/basic_pick_place/26940",
+    "part4/roll_ball/651"
+  ],
+  "pilot": {
+    "part2/basic_pick_place/6896": {
+      "da3": {
+        "id": "part2/basic_pick_place/6896",
+        "model": "da3",
+        "reference_samples": 90,
+        "check_samples": 60,
+        "check_median_error_cm": 2.86,
+        "check_step_error_cm": 1.33,
+        "check_steps": 58,
+        "depth_frames": 30,
+        "near_frames": {
+          "left": 0,
+          "right": 11
+        },
+        "events": [
+          {
+            "kind": "contact onset",
+            "hand": "right",
+            "lo": 42,
+            "hi": 46
+          },
+          {
+            "kind": "contact end",
+            "hand": "right",
+            "lo": 67,
+            "hi": 70
+          },
+          {
+            "kind": "contact onset",
+            "hand": "right",
+            "lo": 76,
+            "hi": 79
+          },
+          {
+            "kind": "contact end",
+            "hand": "right",
+            "lo": 85,
+            "hi": 88
+          }
+        ],
+        "complete_windows": {
+          "right": [
+            [
+              46,
+              67
+            ],
+            [
+              79,
+              85
+            ]
+          ]
+        }
+      },
+      "depth-pro": {
+        "id": "part2/basic_pick_place/6896",
+        "model": "depth-pro",
+        "reference_samples": 90,
+        "check_samples": 60,
+        "check_median_error_cm": 2.93,
+        "check_step_error_cm": 1.33,
+        "check_steps": 58,
+        "depth_frames": 30,
+        "near_frames": {
+          "left": 0,
+          "right": 8
+        },
+        "events": [
+          {
+            "kind": "contact onset",
+            "hand": "right",
+            "lo": 52,
+            "hi": 55
+          },
+          {
+            "kind": "contact end",
+            "hand": "right",
+            "lo": 73,
+            "hi": 76
+          },
+          {
+            "kind": "contact onset",
+            "hand": "right",
+            "lo": 76,
+            "hi": 79
+          },
+          {
+            "kind": "contact end",
+            "hand": "right",
+            "lo": 79,
+            "hi": 82
+          }
+        ],
+        "complete_windows": {
+          "right": [
+            [
+              55,
+              73
+            ]
+          ]
+        }
+      }
+    },
+    "part2/basic_pick_place/26940": {
+      "da3": {
+        "id": "part2/basic_pick_place/26940",
+        "model": "da3",
+        "reference_samples": 84,
+        "check_samples": 56,
+        "check_median_error_cm": 2.53,
+        "check_step_error_cm": 1.02,
+        "check_steps": 54,
+        "depth_frames": 28,
+        "near_frames": {
+          "left": 0,
+          "right": 12
+        },
+        "events": [
+          {
+            "kind": "contact onset",
+            "hand": "right",
+            "lo": 30,
+            "hi": 33
+          },
+          {
+            "kind": "contact end",
+            "hand": "right",
+            "lo": 52,
+            "hi": 55
+          },
+          {
+            "kind": "contact onset",
+            "hand": "right",
+            "lo": 58,
+            "hi": 61
+          },
+          {
+            "kind": "contact end",
+            "hand": "right",
+            "lo": 73,
+            "hi": 76
+          }
+        ],
+        "complete_windows": {
+          "right": [
+            [
+              33,
+              52
+            ],
+            [
+              61,
+              73
+            ]
+          ]
+        }
+      },
+      "depth-pro": {
+        "id": "part2/basic_pick_place/26940",
+        "model": "depth-pro",
+        "reference_samples": 84,
+        "check_samples": 56,
+        "check_median_error_cm": 4.94,
+        "check_step_error_cm": 1.37,
+        "check_steps": 54,
+        "depth_frames": 28,
+        "near_frames": {
+          "left": 0,
+          "right": 7
+        },
+        "events": [
+          {
+            "kind": "contact onset",
+            "hand": "right",
+            "lo": 46,
+            "hi": 49
+          },
+          {
+            "kind": "contact end",
+            "hand": "right",
+            "lo": 67,
+            "hi": 70
+          }
+        ],
+        "complete_windows": {
+          "right": [
+            [
+              49,
+              67
+            ]
+          ]
+        }
+      }
+    },
+    "part4/roll_ball/651": {
+      "da3": {
+        "id": "part4/roll_ball/651",
+        "model": "da3",
+        "reference_samples": 354,
+        "check_samples": 236,
+        "check_median_error_cm": 3.64,
+        "check_step_error_cm": 0.51,
+        "check_steps": 228,
+        "depth_frames": 59,
+        "near_frames": {
+          "left": 10,
+          "right": 17
+        },
+        "events": [
+          {
+            "kind": "contact end",
+            "hand": "left",
+            "lo": 10,
+            "hi": 15
+          },
+          {
+            "kind": "contact onset",
+            "hand": "right",
+            "lo": 20,
+            "hi": 25
+          },
+          {
+            "kind": "contact end",
+            "hand": "right",
+            "lo": 35,
+            "hi": 41
+          },
+          {
+            "kind": "contact onset",
+            "hand": "left",
+            "lo": 56,
+            "hi": 61
+          },
+          {
+            "kind": "contact end",
+            "hand": "left",
+            "lo": 71,
+            "hi": 76
+          },
+          {
+            "kind": "contact onset",
+            "hand": "right",
+            "lo": 86,
+            "hi": 91
+          },
+          {
+            "kind": "contact end",
+            "hand": "right",
+            "lo": 96,
+            "hi": 101
+          },
+          {
+            "kind": "contact onset",
+            "hand": "right",
+            "lo": 142,
+            "hi": 147
+          },
+          {
+            "kind": "contact end",
+            "hand": "right",
+            "lo": 162,
+            "hi": 167
+          },
+          {
+            "kind": "contact onset",
+            "hand": "left",
+            "lo": 177,
+            "hi": 182
+          },
+          {
+            "kind": "contact end",
+            "hand": "left",
+            "lo": 198,
+            "hi": 203
+          },
+          {
+            "kind": "contact onset",
+            "hand": "right",
+            "lo": 208,
+            "hi": 213
+          },
+          {
+            "kind": "contact end",
+            "hand": "right",
+            "lo": 228,
+            "hi": 233
+          },
+          {
+            "kind": "contact onset",
+            "hand": "right",
+            "lo": 269,
+            "hi": 274
+          },
+          {
+            "kind": "contact end",
+            "hand": "right",
+            "lo": 289,
+            "hi": 294
+          }
+        ],
+        "complete_windows": {
+          "left": [
+            [
+              61,
+              71
+            ],
+            [
+              182,
+              198
+            ]
+          ],
+          "right": [
+            [
+              25,
+              35
+            ],
+            [
+              91,
+              96
+            ],
+            [
+              147,
+              162
+            ],
+            [
+              213,
+              228
+            ],
+            [
+              274,
+              289
+            ]
+          ]
+        }
+      },
+      "depth-pro": {
+        "id": "part4/roll_ball/651",
+        "model": "depth-pro",
+        "reference_samples": 354,
+        "check_samples": 236,
+        "check_median_error_cm": 4.93,
+        "check_step_error_cm": 1.74,
+        "check_steps": 228,
+        "depth_frames": 59,
+        "near_frames": {
+          "left": 9,
+          "right": 15
+        },
+        "events": [
+          {
+            "kind": "contact end",
+            "hand": "left",
+            "lo": 10,
+            "hi": 15
+          },
+          {
+            "kind": "contact onset",
+            "hand": "right",
+            "lo": 20,
+            "hi": 25
+          },
+          {
+            "kind": "contact end",
+            "hand": "right",
+            "lo": 35,
+            "hi": 41
+          },
+          {
+            "kind": "contact onset",
+            "hand": "left",
+            "lo": 56,
+            "hi": 61
+          },
+          {
+            "kind": "contact end",
+            "hand": "left",
+            "lo": 71,
+            "hi": 76
+          },
+          {
+            "kind": "contact onset",
+            "hand": "right",
+            "lo": 86,
+            "hi": 91
+          },
+          {
+            "kind": "contact end",
+            "hand": "right",
+            "lo": 96,
+            "hi": 101
+          },
+          {
+            "kind": "contact end",
+            "hand": "left",
+            "lo": 132,
+            "hi": 137
+          },
+          {
+            "kind": "contact onset",
+            "hand": "right",
+            "lo": 142,
+            "hi": 147
+          },
+          {
+            "kind": "contact end",
+            "hand": "right",
+            "lo": 162,
+            "hi": 167
+          },
+          {
+            "kind": "contact onset",
+            "hand": "left",
+            "lo": 188,
+            "hi": 193
+          },
+          {
+            "kind": "contact end",
+            "hand": "left",
+            "lo": 193,
+            "hi": 198
+          },
+          {
+            "kind": "contact onset",
+            "hand": "right",
+            "lo": 213,
+            "hi": 218
+          },
+          {
+            "kind": "contact end",
+            "hand": "right",
+            "lo": 228,
+            "hi": 233
+          },
+          {
+            "kind": "contact onset",
+            "hand": "right",
+            "lo": 269,
+            "hi": 274
+          },
+          {
+            "kind": "contact end",
+            "hand": "right",
+            "lo": 284,
+            "hi": 289
+          }
+        ],
+        "complete_windows": {
+          "left": [
+            [
+              61,
+              71
+            ]
+          ],
+          "right": [
+            [
+              25,
+              35
+            ],
+            [
+              91,
+              96
+            ],
+            [
+              147,
+              162
+            ],
+            [
+              218,
+              228
+            ],
+            [
+              274,
+              284
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
