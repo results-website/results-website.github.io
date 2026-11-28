@@ -8,7 +8,7 @@ function objectOverview(){
   el('visual-counts').textContent=model+' produced fingertip-to-object distances in '+primary.measured+' of 100 clips. '+primary.near+' had at least one two-finger contact candidate.'+calib;
   const option=el('contact-model').querySelector('option[value="omega"]');
   option.disabled=!omega;el('contact-model').value=omega?'omega':'depth-pro';
-  el('object-counts').textContent=objectReport.covered+' of the 100 recordings have an executable object-relative program in at least one library. Codex variants passed both fixture layouts on '+c.codex.both+' of '+c.codex.executed+' executable clips. Qwen variants passed both on '+c.qwen.both+' of '+c.qwen.executed+'. '+objectReport.uses_support_window+' of the '+(c.codex.executed+c.qwen.executed)+' executed programs used a complete '+(objectReport.support_window_file==='omega-distance-windows.json'?'VGGT-Ω':'Depth Pro')+' contact interval from a separate support demonstration when fitting movement.';
+  el('object-counts').textContent=objectReport.covered+' of the 100 recordings have an executable object-relative program in at least one library. Codex variants passed both fixture layouts on '+c.codex.both+' of '+c.codex.executed+' executable clips. Qwen variants passed both on '+c.qwen.both+' of '+c.qwen.executed+'. '+objectReport.uses_support_window+' of the '+(c.codex.executed+c.qwen.executed)+' executed programs used a complete '+(objectReport.support_window_file==='omega-distance-windows.json'?'VGGT-Ω':'Depth Pro')+' contact interval from a separate support demonstration when fitting movement. The frame inspector uses the selected human recording.';
 }
 async function showObjects(row,rev){
   const area=el('object-methods');area.replaceChildren();

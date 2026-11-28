@@ -14,7 +14,7 @@ def perform():
     tool_to_bottom = grasp[2] - (center[2] - size[2] / 2)
     landing, _, _ = get_object_pose('flat upper surface of the ' + destination, return_bbox_extent=True)
     receiver, _, extent = get_object_pose(destination, return_bbox_extent=True)
-    demonstrated_lift = 0.158
+    demonstrated_lift = 0.146
     travel_height = max(grasp[2] + demonstrated_lift, receiver[2] + extent[2] / 2 + tool_to_bottom + 0.02)
     goto_pose([grasp[0], grasp[1], travel_height], wrist)
     lifted, _, _ = get_object_pose(item, return_bbox_extent=True)

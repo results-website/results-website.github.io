@@ -629,14 +629,15 @@
         "item": "food item",
         "target": "food basket",
         "support": [
-          "part4/pick_place_food/3940"
+          "part4/pick_place_food/3940",
+          "part4/pick_place_food/1954"
         ],
         "parameters": {
-          "lift_m": 0.1579
+          "lift_m": 0.1458
         },
         "selected_variant": 1,
         "fitted_variant": 1,
-        "policy_sha256": "a4329569477bf500fa193b6a11cd1d31d6156aa2df4132999e48ce26ddf85b65",
+        "policy_sha256": "d6fd074b4d79d1478a28630c945dd7ba55c2985824182da0f90500b2877e2627",
         "passed": [
           true,
           true
@@ -676,14 +677,15 @@
         "item": "food item",
         "target": "food basket",
         "support": [
-          "part4/pick_place_food/3940"
+          "part4/pick_place_food/3940",
+          "part4/pick_place_food/1954"
         ],
         "parameters": {
-          "lift_m": 0.1579
+          "lift_m": 0.1458
         },
         "selected_variant": 1,
         "fitted_variant": 1,
-        "policy_sha256": "a4329569477bf500fa193b6a11cd1d31d6156aa2df4132999e48ce26ddf85b65",
+        "policy_sha256": "d6fd074b4d79d1478a28630c945dd7ba55c2985824182da0f90500b2877e2627",
         "passed": [
           true,
           true
@@ -1783,15 +1785,14 @@
         "item": "food item",
         "target": "plate",
         "support": [
-          "part4/pick_place_food/3940",
-          "part4/pick_place_food/4272"
+          "part4/pick_place_food/1954"
         ],
         "parameters": {
-          "lift_m": 0.1214
+          "lift_m": 0.1336
         },
         "selected_variant": 2,
-        "fitted_variant": 1,
-        "policy_sha256": "238f245eb16bf15ef68970b383bef3a7f015cf537382bf9361ff47c03c329a7c",
+        "fitted_variant": 2,
+        "policy_sha256": "e3e407db9cd7544e0c50b1643421b6a5cc43bc66925cd230595b3ec9003b1ab9",
         "passed": [
           true,
           true
@@ -1806,14 +1807,15 @@
         "item": "food item",
         "target": "plate",
         "support": [
-          "part4/pick_place_food/3940"
+          "part4/pick_place_food/3940",
+          "part4/pick_place_food/1954"
         ],
         "parameters": {
-          "lift_m": 0.1579
+          "lift_m": 0.1458
         },
         "selected_variant": 1,
         "fitted_variant": 1,
-        "policy_sha256": "d8dcb9a6f22414004c8e5a3be979cd74dcad6e1e9974cd42fc7854dfe36c509e",
+        "policy_sha256": "157c43ee66334322b932b838b86e0d37f28eee36f43e0fc2f545de63b52232c9",
         "passed": [
           true,
           true
@@ -2089,7 +2091,7 @@
   },
   "covered": 15,
   "uses_support_window": 0,
-  "support_window_file": "distance-windows.json",
+  "support_window_file": "omega-distance-windows.json",
   "contact": {
     "depth": {
       "depth-pro": {
@@ -2101,9 +2103,27 @@
           "contact end": 102,
           "contact onset": 94
         },
+        "single_sample_separations": 9,
+        "observed_triplets": 2477,
         "step_cm": 1.26,
         "step_cm_clips": 69,
         "absolute_cm": 3.51,
+        "absolute_cm_clips": 75
+      },
+      "omega": {
+        "measured": 75,
+        "frames": 2013,
+        "near": 55,
+        "complete": 18,
+        "events": {
+          "contact end": 91,
+          "contact onset": 71
+        },
+        "single_sample_separations": 6,
+        "observed_triplets": 2470,
+        "step_cm": 0.52,
+        "step_cm_clips": 69,
+        "absolute_cm": 3.33,
         "absolute_cm_clips": 75
       }
     },
