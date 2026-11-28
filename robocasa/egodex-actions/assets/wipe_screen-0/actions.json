@@ -1,0 +1,92 @@
+{
+  "schema": "egodex.contact.v1",
+  "intent": "wipe",
+  "target": "phone screen",
+  "hand": "right",
+  "evidence": {
+    "method": "confidence-filtered wrist reversals",
+    "confidence_available": true,
+    "stroke_frame_pairs": [
+      [
+        19,
+        32
+      ],
+      [
+        32,
+        43
+      ],
+      [
+        43,
+        54
+      ],
+      [
+        54,
+        66
+      ],
+      [
+        66,
+        76
+      ],
+      [
+        88,
+        98
+      ],
+      [
+        98,
+        113
+      ],
+      [
+        113,
+        138
+      ],
+      [
+        258,
+        275
+      ],
+      [
+        275,
+        290
+      ]
+    ]
+  },
+  "precondition": "cleaning pad attached; rigid surface held stationary",
+  "predicate": "repeated pad contact and swept surface area",
+  "actions": [
+    {
+      "op": "wipe_back_and_forth",
+      "frames": [
+        19,
+        76
+      ],
+      "strokes": 5,
+      "first_sign": 1,
+      "start_lane_m": -0.0057,
+      "end_lane_m": -0.0017,
+      "span_m": 0.0288
+    },
+    {
+      "op": "wipe_back_and_forth",
+      "frames": [
+        88,
+        138
+      ],
+      "strokes": 3,
+      "first_sign": 1,
+      "start_lane_m": 0.0068,
+      "end_lane_m": 0.0017,
+      "span_m": 0.0407
+    },
+    {
+      "op": "wipe_back_and_forth",
+      "frames": [
+        258,
+        290
+      ],
+      "strokes": 2,
+      "first_sign": -1,
+      "start_lane_m": 0.0104,
+      "end_lane_m": 0.0141,
+      "span_m": 0.0499
+    }
+  ]
+}
