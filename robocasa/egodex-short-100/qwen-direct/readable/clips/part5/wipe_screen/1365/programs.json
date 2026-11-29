@@ -31,6 +31,7 @@
           "orientation": "KEEP"
         }
       ],
+      "api_profile": "two_arm",
       "evidence": {},
       "error": "The operator would have to choose the release location.",
       "sha256": null
@@ -120,18 +121,41 @@
           }
         }
       ],
+      "api_profile": "single",
       "evidence": {},
       "error": null,
-      "sha256": "470fdf23d3f4f8f1492ffd752e07e8b89d38ce02e566a6fa4fbef57af8c98872",
+      "sha256": "0c06c3c5cd587ec09e52b438f47b24c7e8e76313a983fd38ebe9de78e7ac2304",
       "layouts": [
         {
           "seed": 11,
-          "ok": false,
-          "error": "Stroke would exceed the localized surface",
-          "checks": [],
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "in-contact passes",
+              true
+            ],
+            [
+              "stayed inside surface bounds",
+              true
+            ],
+            [
+              "returned to original resting spot",
+              true
+            ],
+            [
+              "final ownership of cloth",
+              true
+            ]
+          ],
           "grippers": [
             [
               "close",
+              "left",
+              "cloth"
+            ],
+            [
+              "open",
               "left",
               "cloth"
             ]
@@ -139,12 +163,34 @@
         },
         {
           "seed": 29,
-          "ok": false,
-          "error": "Stroke would exceed the localized surface",
-          "checks": [],
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "in-contact passes",
+              true
+            ],
+            [
+              "stayed inside surface bounds",
+              true
+            ],
+            [
+              "returned to original resting spot",
+              true
+            ],
+            [
+              "final ownership of cloth",
+              true
+            ]
+          ],
           "grippers": [
             [
               "close",
+              "left",
+              "cloth"
+            ],
+            [
+              "open",
               "left",
               "cloth"
             ]
@@ -168,9 +214,9 @@
                 1.0
               ],
               "phone": [
-                0.3086,
-                -0.1549,
-                0.155,
+                0.42,
+                -0.05,
+                0.144,
                 0.0,
                 0.0,
                 1.0
@@ -191,9 +237,38 @@
                 1.0
               ],
               "phone": [
-                0.3086,
-                -0.1549,
-                0.155,
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.218
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
                 0.0,
                 0.0,
                 1.0
@@ -220,9 +295,9 @@
                 1.0
               ],
               "phone": [
-                0.3086,
-                -0.1549,
-                0.155,
+                0.42,
+                -0.05,
+                0.144,
                 0.0,
                 0.0,
                 1.0
@@ -243,15 +318,15 @@
               "cloth": [
                 0.3386,
                 -0.0003,
-                0.22,
+                0.215,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3086,
-                -0.1549,
-                0.155,
+                0.42,
+                -0.05,
+                0.144,
                 0.0,
                 0.0,
                 1.0
@@ -261,7 +336,7 @@
               "left": [
                 0.3515,
                 -0.0038,
-                0.223
+                0.218
               ]
             }
           },
@@ -270,17 +345,17 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.4025,
-                -0.2138,
-                0.22,
+                0.42,
+                -0.0713,
+                0.23,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3086,
-                -0.1549,
-                0.155,
+                0.42,
+                -0.05,
+                0.144,
                 0.0,
                 0.0,
                 1.0
@@ -288,9 +363,9 @@
             },
             "hands": {
               "left": [
-                0.4155,
-                -0.2172,
-                0.223
+                0.433,
+                -0.0747,
+                0.233
               ]
             }
           },
@@ -299,17 +374,17 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.4025,
-                -0.2138,
-                0.155,
+                0.42,
+                -0.0713,
+                0.165,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3086,
-                -0.1549,
-                0.155,
+                0.42,
+                -0.05,
+                0.144,
                 0.0,
                 0.0,
                 1.0
@@ -317,35 +392,296 @@
             },
             "hands": {
               "left": [
-                0.4155,
-                -0.2172,
-                0.158
+                0.433,
+                -0.0747,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.423,
+                -0.0895,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.436,
+                -0.0929,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3957,
+                -0.0834,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4087,
+                -0.0869,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.423,
+                -0.0925,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.436,
+                -0.096,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3927,
+                -0.0682,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4056,
+                -0.0717,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3927,
+                -0.0682,
+                0.23,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4056,
+                -0.0717,
+                0.233
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.23,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.233
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release cloth",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.218
               ]
             }
           }
         ],
-        "error": "Stroke would exceed the localized surface",
+        "error": null,
         "surfaces": {
           "phone": [
             [
-              0.32,
-              -0.15,
-              0.14
+              0.3375,
+              -0.0075,
+              0.15
             ],
             [
-              0.32,
-              -0.235,
-              0.14
+              0.3375,
+              -0.0925,
+              0.15
             ],
             [
-              0.485,
-              -0.235,
-              0.14
+              0.5025,
+              -0.0925,
+              0.15
             ],
             [
-              0.485,
-              -0.15,
-              0.14
+              0.5025,
+              -0.0075,
+              0.15
             ]
           ]
         },
@@ -356,9 +692,9 @@
             0.03
           ],
           "phone": [
-            0.032,
-            0.024,
-            0.03
+            0.165,
+            0.085,
+            0.012
           ]
         }
       },
@@ -377,11 +713,11 @@
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
@@ -400,11 +736,40 @@
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.218
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.315,
+                0.0028,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
                 1.0
               ]
             },
@@ -429,11 +794,11 @@
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
@@ -452,17 +817,17 @@
               "cloth": [
                 0.315,
                 0.0028,
-                0.24,
+                0.215,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
@@ -470,7 +835,7 @@
               "left": [
                 0.3272,
                 -0.0028,
-                0.243
+                0.218
               ]
             }
           },
@@ -479,27 +844,27 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.575,
-                -0.0775,
-                0.24,
+                0.519,
+                0.0288,
+                0.25,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
             "hands": {
               "left": [
-                0.5872,
-                -0.083,
-                0.243
+                0.5312,
+                0.0232,
+                0.253
               ]
             }
           },
@@ -508,53 +873,314 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.575,
-                -0.0775,
-                0.175,
+                0.519,
+                0.0288,
+                0.185,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
             "hands": {
               "left": [
-                0.5872,
-                -0.083,
-                0.178
+                0.5312,
+                0.0232,
+                0.188
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.5311,
+                0.0033,
+                0.185,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.5434,
+                -0.0023,
+                0.188
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.4884,
+                0.0007,
+                0.185,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.5006,
+                -0.0049,
+                0.188
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.5324,
+                -0.0012,
+                0.185,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.5446,
+                -0.0067,
+                0.188
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.4775,
+                0.0217,
+                0.185,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4898,
+                0.0161,
+                0.188
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.4775,
+                0.0217,
+                0.25,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4898,
+                0.0161,
+                0.253
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.315,
+                0.0028,
+                0.25,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.253
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.315,
+                0.0028,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release cloth",
+            "objects": {
+              "cloth": [
+                0.315,
+                0.0028,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.315,
+                0.0028,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.218
               ]
             }
           }
         ],
-        "error": "Stroke would exceed the localized surface",
+        "error": null,
         "surfaces": {
           "phone": [
             [
-              0.46,
-              0.02,
-              0.16
+              0.3815,
+              0.0907,
+              0.17
             ],
             [
-              0.46,
-              -0.11,
-              0.16
+              0.4174,
+              -0.0342,
+              0.17
             ],
             [
-              0.69,
-              -0.11,
-              0.16
+              0.6385,
+              0.0293,
+              0.17
             ],
             [
-              0.69,
-              0.02,
-              0.16
+              0.6026,
+              0.1542,
+              0.17
             ]
           ]
         },
@@ -565,14 +1191,14 @@
             0.03
           ],
           "phone": [
-            0.032,
-            0.024,
-            0.03
+            0.23,
+            0.13,
+            0.012
           ]
         }
       }
     ],
-    "source": "from readable_api import Hands, Surface\n\n\ndef perform(robot):\n    hands = Hands(robot, ('left',))\n    left = hands['left']\n\n    left.grasp('cloth')\n    surface = Surface(robot, 'phone')\n    start = surface.region('middle right')\n    left.touch_surface(surface, start)\n    passes = [\n        ('right edge', 6),\n        ('near edge', 9),\n        ('far edge', 9),\n        ('near left corner', 13),\n    ]\n    for edge, distance_cm in passes:\n        left.wipe_toward(surface, edge, distance_cm=distance_cm)\n    left.return_to_pickup_spot()\n    left.release()\n"
+    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_center, item_quat, item_size = get_object_pose('cloth', return_bbox_extent=True)\nitem_axes = Rotation.from_quat(np.roll(item_quat, -1)).as_matrix()\nitem_span = np.abs(item_axes) @ item_size\n\ngrip_xyz, grip_quat = sample_grasp_pose('cloth')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_center\n\nsurface_center, surface_quat, surface_size = get_object_pose('phone', return_bbox_extent=True)\nsurface_axes = Rotation.from_quat(np.roll(surface_quat, -1)).as_matrix()\nsurface_span = np.abs(surface_axes) @ surface_size\n# Bind right and far to the observed face in the robot workspace.\nnormal_index = np.argmin(surface_size)\nplane_a = (normal_index + 1) % 3\nplane_b = (normal_index + 2) % 3\nif abs(surface_axes[1, plane_a]) < abs(surface_axes[1, plane_b]):\n    plane_a, plane_b = plane_b, plane_a\nwidth = surface_axes[:, plane_a] * surface_size[plane_a]\ndepth = surface_axes[:, plane_b] * surface_size[plane_b]\nwidth = -width if width[1] > 0 else width\ndepth = -depth if depth[0] < 0 else depth\nnormal = surface_axes[:, normal_index]\nnormal = -normal if normal[2] < 0 else normal\nnear_left = surface_center + normal * surface_size[normal_index] / 2 - (width + depth) / 2\n# Put the underside of the tool on the face.\ncontact_offset = grip_offset + normal * (np.dot(np.abs(item_axes.T @ normal), item_size) / 2)\nstart = near_left + 0.75 * width + 0.5 * depth\ngoto_pose(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose(start + contact_offset, grip_quat, z_approach=0.065)\n# Measured stroke turns in metres, along the width and depth from the starting region.\nstroke_turns = [(0.06, 0.01), (0.04, -0.08), (0.07, 0.01), (-0.01, -0.09)]\nscale = 1.0\nfor right_m, away_m in stroke_turns:\n    for offset, length, fraction in [(right_m, np.linalg.norm(width), 0.75), (away_m, np.linalg.norm(depth), 0.5)]:\n        if offset > 0:\n            scale = min(scale, (1 - fraction) * length / offset)\n        if offset < 0:\n            scale = min(scale, fraction * length / -offset)\nfor right_m, away_m in stroke_turns:\n    stroke_offset = right_m * width / np.linalg.norm(width) + away_m * depth / np.linalg.norm(depth)\n    grip_xyz = start + scale * stroke_offset + contact_offset\n    goto_pose(grip_xyz, grip_quat)\n\nrelease_xyz = item_center + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n"
   },
   "verified": {
     "result": {
@@ -658,18 +1284,41 @@
           }
         }
       ],
+      "api_profile": "single",
       "evidence": {},
       "error": null,
-      "sha256": "0be9216e62db50075270a9fa43b2d04a26277c6be218a158df38712dab48ce3c",
+      "sha256": "0c06c3c5cd587ec09e52b438f47b24c7e8e76313a983fd38ebe9de78e7ac2304",
       "layouts": [
         {
           "seed": 11,
-          "ok": false,
-          "error": "Observed passes cannot fit this surface at a comparable scale.",
-          "checks": [],
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "in-contact passes",
+              true
+            ],
+            [
+              "stayed inside surface bounds",
+              true
+            ],
+            [
+              "returned to original resting spot",
+              true
+            ],
+            [
+              "final ownership of cloth",
+              true
+            ]
+          ],
           "grippers": [
             [
               "close",
+              "left",
+              "cloth"
+            ],
+            [
+              "open",
               "left",
               "cloth"
             ]
@@ -728,9 +1377,9 @@
                 1.0
               ],
               "phone": [
-                0.3086,
-                -0.1549,
-                0.155,
+                0.42,
+                -0.05,
+                0.144,
                 0.0,
                 0.0,
                 1.0
@@ -751,9 +1400,38 @@
                 1.0
               ],
               "phone": [
-                0.3086,
-                -0.1549,
-                0.155,
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.218
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
                 0.0,
                 0.0,
                 1.0
@@ -780,9 +1458,9 @@
                 1.0
               ],
               "phone": [
-                0.3086,
-                -0.1549,
-                0.155,
+                0.42,
+                -0.05,
+                0.144,
                 0.0,
                 0.0,
                 1.0
@@ -803,15 +1481,15 @@
               "cloth": [
                 0.3386,
                 -0.0003,
-                0.22,
+                0.215,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3086,
-                -0.1549,
-                0.155,
+                0.42,
+                -0.05,
+                0.144,
                 0.0,
                 0.0,
                 1.0
@@ -821,7 +1499,7 @@
               "left": [
                 0.3515,
                 -0.0038,
-                0.223
+                0.218
               ]
             }
           },
@@ -830,17 +1508,17 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.4025,
-                -0.2138,
-                0.22,
+                0.42,
+                -0.0713,
+                0.23,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3086,
-                -0.1549,
-                0.155,
+                0.42,
+                -0.05,
+                0.144,
                 0.0,
                 0.0,
                 1.0
@@ -848,9 +1526,9 @@
             },
             "hands": {
               "left": [
-                0.4155,
-                -0.2172,
-                0.223
+                0.433,
+                -0.0747,
+                0.233
               ]
             }
           },
@@ -859,17 +1537,17 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.4025,
-                -0.2138,
-                0.155,
+                0.42,
+                -0.0713,
+                0.165,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3086,
-                -0.1549,
-                0.155,
+                0.42,
+                -0.05,
+                0.144,
                 0.0,
                 0.0,
                 1.0
@@ -877,35 +1555,296 @@
             },
             "hands": {
               "left": [
-                0.4155,
-                -0.2172,
-                0.158
+                0.433,
+                -0.0747,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.423,
+                -0.0895,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.436,
+                -0.0929,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3957,
+                -0.0834,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4087,
+                -0.0869,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.423,
+                -0.0925,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.436,
+                -0.096,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3927,
+                -0.0682,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4056,
+                -0.0717,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3927,
+                -0.0682,
+                0.23,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4056,
+                -0.0717,
+                0.233
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.23,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.233
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release cloth",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.218
               ]
             }
           }
         ],
-        "error": "Observed passes cannot fit this surface at a comparable scale.",
+        "error": null,
         "surfaces": {
           "phone": [
             [
-              0.32,
-              -0.15,
-              0.14
+              0.3375,
+              -0.0075,
+              0.15
             ],
             [
-              0.32,
-              -0.235,
-              0.14
+              0.3375,
+              -0.0925,
+              0.15
             ],
             [
-              0.485,
-              -0.235,
-              0.14
+              0.5025,
+              -0.0925,
+              0.15
             ],
             [
-              0.485,
-              -0.15,
-              0.14
+              0.5025,
+              -0.0075,
+              0.15
             ]
           ]
         },
@@ -916,9 +1855,9 @@
             0.03
           ],
           "phone": [
-            0.032,
-            0.024,
-            0.03
+            0.165,
+            0.085,
+            0.012
           ]
         }
       },
@@ -937,11 +1876,11 @@
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
@@ -960,11 +1899,40 @@
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.218
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.315,
+                0.0028,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
                 1.0
               ]
             },
@@ -989,11 +1957,11 @@
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
@@ -1012,17 +1980,17 @@
               "cloth": [
                 0.315,
                 0.0028,
-                0.24,
+                0.215,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
@@ -1030,7 +1998,7 @@
               "left": [
                 0.3272,
                 -0.0028,
-                0.243
+                0.218
               ]
             }
           },
@@ -1039,27 +2007,27 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.575,
-                -0.0775,
-                0.24,
+                0.519,
+                0.0288,
+                0.25,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
             "hands": {
               "left": [
-                0.5872,
-                -0.083,
-                0.243
+                0.5312,
+                0.0232,
+                0.253
               ]
             }
           },
@@ -1068,27 +2036,27 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.575,
-                -0.0775,
-                0.175,
+                0.519,
+                0.0288,
+                0.185,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
             "hands": {
               "left": [
-                0.5872,
-                -0.083,
-                0.178
+                0.5312,
+                0.0232,
+                0.188
               ]
             }
           },
@@ -1097,27 +2065,27 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.575,
-                -0.11,
-                0.175,
+                0.5311,
+                0.0033,
+                0.185,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
             "hands": {
               "left": [
-                0.5872,
-                -0.1155,
-                0.178
+                0.5434,
+                -0.0023,
+                0.188
               ]
             }
           },
@@ -1126,27 +2094,27 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.5263,
-                -0.11,
-                0.175,
+                0.4884,
+                0.0007,
+                0.185,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
             "hands": {
               "left": [
-                0.5385,
-                -0.1155,
-                0.178
+                0.5006,
+                -0.0049,
+                0.188
               ]
             }
           },
@@ -1155,27 +2123,27 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.575,
-                -0.11,
-                0.175,
+                0.5324,
+                -0.0012,
+                0.185,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
             "hands": {
               "left": [
-                0.5872,
-                -0.1155,
-                0.178
+                0.5446,
+                -0.0067,
+                0.188
               ]
             }
           },
@@ -1184,27 +2152,27 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.5252,
-                -0.0602,
-                0.175,
+                0.4775,
+                0.0217,
+                0.185,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
             "hands": {
               "left": [
-                0.5374,
-                -0.0657,
-                0.178
+                0.4898,
+                0.0161,
+                0.188
               ]
             }
           },
@@ -1213,27 +2181,27 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.5252,
-                -0.0602,
-                0.24,
+                0.4775,
+                0.0217,
+                0.25,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
             "hands": {
               "left": [
-                0.5374,
-                -0.0657,
-                0.243
+                0.4898,
+                0.0161,
+                0.253
               ]
             }
           },
@@ -1244,17 +2212,17 @@
               "cloth": [
                 0.315,
                 0.0028,
-                0.24,
+                0.25,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
@@ -1262,7 +2230,7 @@
               "left": [
                 0.3272,
                 -0.0028,
-                0.243
+                0.253
               ]
             }
           },
@@ -1279,11 +2247,11 @@
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
@@ -1308,11 +2276,11 @@
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
@@ -1323,30 +2291,59 @@
                 0.153
               ]
             }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.315,
+                0.0028,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.218
+              ]
+            }
           }
         ],
         "error": null,
         "surfaces": {
           "phone": [
             [
-              0.46,
-              0.02,
-              0.16
+              0.3815,
+              0.0907,
+              0.17
             ],
             [
-              0.46,
-              -0.11,
-              0.16
+              0.4174,
+              -0.0342,
+              0.17
             ],
             [
-              0.69,
-              -0.11,
-              0.16
+              0.6385,
+              0.0293,
+              0.17
             ],
             [
-              0.69,
-              0.02,
-              0.16
+              0.6026,
+              0.1542,
+              0.17
             ]
           ]
         },
@@ -1357,14 +2354,14 @@
             0.03
           ],
           "phone": [
-            0.032,
-            0.024,
-            0.03
+            0.23,
+            0.13,
+            0.012
           ]
         }
       }
     ],
-    "source": "from readable_api import Hands, Surface\n\n\ndef perform(robot):\n    hands = Hands(robot, ('left',))\n    left = hands['left']\n\n    left.grasp('cloth')\n    surface = Surface(robot, 'phone')\n    start = surface.region('middle right')\n    left.touch_surface(surface, start)\n    passes = [\n        ('right edge', 6),\n        ('near edge', 9),\n        ('far edge', 9),\n        ('near left corner', 13),\n    ]\n    scale = surface.fit_passes(start, passes)\n    for edge, distance_cm in passes:\n        left.wipe_toward(surface, edge, distance_cm=distance_cm * scale)\n    left.return_to_pickup_spot()\n    left.release()\n"
+    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_center, item_quat, item_size = get_object_pose('cloth', return_bbox_extent=True)\nitem_axes = Rotation.from_quat(np.roll(item_quat, -1)).as_matrix()\nitem_span = np.abs(item_axes) @ item_size\n\ngrip_xyz, grip_quat = sample_grasp_pose('cloth')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_center\n\nsurface_center, surface_quat, surface_size = get_object_pose('phone', return_bbox_extent=True)\nsurface_axes = Rotation.from_quat(np.roll(surface_quat, -1)).as_matrix()\nsurface_span = np.abs(surface_axes) @ surface_size\n# Bind right and far to the observed face in the robot workspace.\nnormal_index = np.argmin(surface_size)\nplane_a = (normal_index + 1) % 3\nplane_b = (normal_index + 2) % 3\nif abs(surface_axes[1, plane_a]) < abs(surface_axes[1, plane_b]):\n    plane_a, plane_b = plane_b, plane_a\nwidth = surface_axes[:, plane_a] * surface_size[plane_a]\ndepth = surface_axes[:, plane_b] * surface_size[plane_b]\nwidth = -width if width[1] > 0 else width\ndepth = -depth if depth[0] < 0 else depth\nnormal = surface_axes[:, normal_index]\nnormal = -normal if normal[2] < 0 else normal\nnear_left = surface_center + normal * surface_size[normal_index] / 2 - (width + depth) / 2\n# Put the underside of the tool on the face.\ncontact_offset = grip_offset + normal * (np.dot(np.abs(item_axes.T @ normal), item_size) / 2)\nstart = near_left + 0.75 * width + 0.5 * depth\ngoto_pose(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose(start + contact_offset, grip_quat, z_approach=0.065)\n# Measured stroke turns in metres, along the width and depth from the starting region.\nstroke_turns = [(0.06, 0.01), (0.04, -0.08), (0.07, 0.01), (-0.01, -0.09)]\nscale = 1.0\nfor right_m, away_m in stroke_turns:\n    for offset, length, fraction in [(right_m, np.linalg.norm(width), 0.75), (away_m, np.linalg.norm(depth), 0.5)]:\n        if offset > 0:\n            scale = min(scale, (1 - fraction) * length / offset)\n        if offset < 0:\n            scale = min(scale, fraction * length / -offset)\nfor right_m, away_m in stroke_turns:\n    stroke_offset = right_m * width / np.linalg.norm(width) + away_m * depth / np.linalg.norm(depth)\n    grip_xyz = start + scale * stroke_offset + contact_offset\n    goto_pose(grip_xyz, grip_quat)\n\nrelease_xyz = item_center + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n"
   },
   "changes": {
     "result": {
@@ -1449,19 +2446,42 @@
           }
         }
       ],
+      "api_profile": "single",
       "evidence": {},
       "status": "compiled",
       "error": null,
-      "sha256": "0be9216e62db50075270a9fa43b2d04a26277c6be218a158df38712dab48ce3c",
+      "sha256": "0c06c3c5cd587ec09e52b438f47b24c7e8e76313a983fd38ebe9de78e7ac2304",
       "layouts": [
         {
           "seed": 11,
-          "ok": false,
-          "error": "Observed passes cannot fit this surface at a comparable scale.",
-          "checks": [],
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "in-contact passes",
+              true
+            ],
+            [
+              "stayed inside surface bounds",
+              true
+            ],
+            [
+              "returned to original resting spot",
+              true
+            ],
+            [
+              "final ownership of cloth",
+              true
+            ]
+          ],
           "grippers": [
             [
               "close",
+              "left",
+              "cloth"
+            ],
+            [
+              "open",
               "left",
               "cloth"
             ]
@@ -1520,9 +2540,9 @@
                 1.0
               ],
               "phone": [
-                0.3086,
-                -0.1549,
-                0.155,
+                0.42,
+                -0.05,
+                0.144,
                 0.0,
                 0.0,
                 1.0
@@ -1543,9 +2563,38 @@
                 1.0
               ],
               "phone": [
-                0.3086,
-                -0.1549,
-                0.155,
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.218
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
                 0.0,
                 0.0,
                 1.0
@@ -1572,9 +2621,9 @@
                 1.0
               ],
               "phone": [
-                0.3086,
-                -0.1549,
-                0.155,
+                0.42,
+                -0.05,
+                0.144,
                 0.0,
                 0.0,
                 1.0
@@ -1595,15 +2644,15 @@
               "cloth": [
                 0.3386,
                 -0.0003,
-                0.22,
+                0.215,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3086,
-                -0.1549,
-                0.155,
+                0.42,
+                -0.05,
+                0.144,
                 0.0,
                 0.0,
                 1.0
@@ -1613,7 +2662,7 @@
               "left": [
                 0.3515,
                 -0.0038,
-                0.223
+                0.218
               ]
             }
           },
@@ -1622,17 +2671,17 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.4025,
-                -0.2138,
-                0.22,
+                0.42,
+                -0.0713,
+                0.23,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3086,
-                -0.1549,
-                0.155,
+                0.42,
+                -0.05,
+                0.144,
                 0.0,
                 0.0,
                 1.0
@@ -1640,9 +2689,9 @@
             },
             "hands": {
               "left": [
-                0.4155,
-                -0.2172,
-                0.223
+                0.433,
+                -0.0747,
+                0.233
               ]
             }
           },
@@ -1651,17 +2700,17 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.4025,
-                -0.2138,
-                0.155,
+                0.42,
+                -0.0713,
+                0.165,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3086,
-                -0.1549,
-                0.155,
+                0.42,
+                -0.05,
+                0.144,
                 0.0,
                 0.0,
                 1.0
@@ -1669,35 +2718,296 @@
             },
             "hands": {
               "left": [
-                0.4155,
-                -0.2172,
-                0.158
+                0.433,
+                -0.0747,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.423,
+                -0.0895,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.436,
+                -0.0929,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3957,
+                -0.0834,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4087,
+                -0.0869,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.423,
+                -0.0925,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.436,
+                -0.096,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3927,
+                -0.0682,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4056,
+                -0.0717,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3927,
+                -0.0682,
+                0.23,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4056,
+                -0.0717,
+                0.233
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.23,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.233
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release cloth",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.218
               ]
             }
           }
         ],
-        "error": "Observed passes cannot fit this surface at a comparable scale.",
+        "error": null,
         "surfaces": {
           "phone": [
             [
-              0.32,
-              -0.15,
-              0.14
+              0.3375,
+              -0.0075,
+              0.15
             ],
             [
-              0.32,
-              -0.235,
-              0.14
+              0.3375,
+              -0.0925,
+              0.15
             ],
             [
-              0.485,
-              -0.235,
-              0.14
+              0.5025,
+              -0.0925,
+              0.15
             ],
             [
-              0.485,
-              -0.15,
-              0.14
+              0.5025,
+              -0.0075,
+              0.15
             ]
           ]
         },
@@ -1708,9 +3018,9 @@
             0.03
           ],
           "phone": [
-            0.032,
-            0.024,
-            0.03
+            0.165,
+            0.085,
+            0.012
           ]
         }
       },
@@ -1729,11 +3039,11 @@
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
@@ -1752,11 +3062,40 @@
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.218
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.315,
+                0.0028,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
                 1.0
               ]
             },
@@ -1781,11 +3120,11 @@
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
@@ -1804,17 +3143,17 @@
               "cloth": [
                 0.315,
                 0.0028,
-                0.24,
+                0.215,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
@@ -1822,7 +3161,7 @@
               "left": [
                 0.3272,
                 -0.0028,
-                0.243
+                0.218
               ]
             }
           },
@@ -1831,27 +3170,27 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.575,
-                -0.0775,
-                0.24,
+                0.519,
+                0.0288,
+                0.25,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
             "hands": {
               "left": [
-                0.5872,
-                -0.083,
-                0.243
+                0.5312,
+                0.0232,
+                0.253
               ]
             }
           },
@@ -1860,27 +3199,27 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.575,
-                -0.0775,
-                0.175,
+                0.519,
+                0.0288,
+                0.185,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
             "hands": {
               "left": [
-                0.5872,
-                -0.083,
-                0.178
+                0.5312,
+                0.0232,
+                0.188
               ]
             }
           },
@@ -1889,27 +3228,27 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.575,
-                -0.11,
-                0.175,
+                0.5311,
+                0.0033,
+                0.185,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
             "hands": {
               "left": [
-                0.5872,
-                -0.1155,
-                0.178
+                0.5434,
+                -0.0023,
+                0.188
               ]
             }
           },
@@ -1918,27 +3257,27 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.5263,
-                -0.11,
-                0.175,
+                0.4884,
+                0.0007,
+                0.185,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
             "hands": {
               "left": [
-                0.5385,
-                -0.1155,
-                0.178
+                0.5006,
+                -0.0049,
+                0.188
               ]
             }
           },
@@ -1947,27 +3286,27 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.575,
-                -0.11,
-                0.175,
+                0.5324,
+                -0.0012,
+                0.185,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
             "hands": {
               "left": [
-                0.5872,
-                -0.1155,
-                0.178
+                0.5446,
+                -0.0067,
+                0.188
               ]
             }
           },
@@ -1976,27 +3315,27 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.5252,
-                -0.0602,
-                0.175,
+                0.4775,
+                0.0217,
+                0.185,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
             "hands": {
               "left": [
-                0.5374,
-                -0.0657,
-                0.178
+                0.4898,
+                0.0161,
+                0.188
               ]
             }
           },
@@ -2005,27 +3344,27 @@
             "op": "move",
             "objects": {
               "cloth": [
-                0.5252,
-                -0.0602,
-                0.24,
+                0.4775,
+                0.0217,
+                0.25,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
             "hands": {
               "left": [
-                0.5374,
-                -0.0657,
-                0.243
+                0.4898,
+                0.0161,
+                0.253
               ]
             }
           },
@@ -2036,17 +3375,17 @@
               "cloth": [
                 0.315,
                 0.0028,
-                0.24,
+                0.25,
                 0.0,
                 0.0,
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
@@ -2054,7 +3393,7 @@
               "left": [
                 0.3272,
                 -0.0028,
-                0.243
+                0.253
               ]
             }
           },
@@ -2071,11 +3410,11 @@
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
@@ -2100,11 +3439,11 @@
                 1.0
               ],
               "phone": [
-                0.3796,
-                -0.1631,
-                0.155,
+                0.51,
+                0.06,
+                0.164,
                 0.0,
-                -0.0,
+                0.0,
                 1.0
               ]
             },
@@ -2115,30 +3454,59 @@
                 0.153
               ]
             }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.315,
+                0.0028,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.218
+              ]
+            }
           }
         ],
         "error": null,
         "surfaces": {
           "phone": [
             [
-              0.46,
-              0.02,
-              0.16
+              0.3815,
+              0.0907,
+              0.17
             ],
             [
-              0.46,
-              -0.11,
-              0.16
+              0.4174,
+              -0.0342,
+              0.17
             ],
             [
-              0.69,
-              -0.11,
-              0.16
+              0.6385,
+              0.0293,
+              0.17
             ],
             [
-              0.69,
-              0.02,
-              0.16
+              0.6026,
+              0.1542,
+              0.17
             ]
           ]
         },
@@ -2149,14 +3517,14 @@
             0.03
           ],
           "phone": [
-            0.032,
-            0.024,
-            0.03
+            0.23,
+            0.13,
+            0.012
           ]
         }
       }
     ],
-    "source": "from readable_api import Hands, Surface\n\n\ndef perform(robot):\n    hands = Hands(robot, ('left',))\n    left = hands['left']\n\n    left.grasp('cloth')\n    surface = Surface(robot, 'phone')\n    start = surface.region('middle right')\n    left.touch_surface(surface, start)\n    passes = [\n        ('right edge', 6),\n        ('near edge', 9),\n        ('far edge', 9),\n        ('near left corner', 13),\n    ]\n    scale = surface.fit_passes(start, passes)\n    for edge, distance_cm in passes:\n        left.wipe_toward(surface, edge, distance_cm=distance_cm * scale)\n    left.return_to_pickup_spot()\n    left.release()\n",
-    "reading": "The robot grasps a cloth, touches a phone\u2019s middle-right region, and wipes across four specified edges (right edge 6cm, near edge 9cm, far edge 9cm, near-left corner 13cm) scaled to the surface\u2019s actual dimensions. It then returns to the pickup spot and releases the cloth."
+    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_center, item_quat, item_size = get_object_pose('cloth', return_bbox_extent=True)\nitem_axes = Rotation.from_quat(np.roll(item_quat, -1)).as_matrix()\nitem_span = np.abs(item_axes) @ item_size\n\ngrip_xyz, grip_quat = sample_grasp_pose('cloth')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_center\n\nsurface_center, surface_quat, surface_size = get_object_pose('phone', return_bbox_extent=True)\nsurface_axes = Rotation.from_quat(np.roll(surface_quat, -1)).as_matrix()\nsurface_span = np.abs(surface_axes) @ surface_size\n# Bind right and far to the observed face in the robot workspace.\nnormal_index = np.argmin(surface_size)\nplane_a = (normal_index + 1) % 3\nplane_b = (normal_index + 2) % 3\nif abs(surface_axes[1, plane_a]) < abs(surface_axes[1, plane_b]):\n    plane_a, plane_b = plane_b, plane_a\nwidth = surface_axes[:, plane_a] * surface_size[plane_a]\ndepth = surface_axes[:, plane_b] * surface_size[plane_b]\nwidth = -width if width[1] > 0 else width\ndepth = -depth if depth[0] < 0 else depth\nnormal = surface_axes[:, normal_index]\nnormal = -normal if normal[2] < 0 else normal\nnear_left = surface_center + normal * surface_size[normal_index] / 2 - (width + depth) / 2\n# Put the underside of the tool on the face.\ncontact_offset = grip_offset + normal * (np.dot(np.abs(item_axes.T @ normal), item_size) / 2)\nstart = near_left + 0.75 * width + 0.5 * depth\ngoto_pose(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose(start + contact_offset, grip_quat, z_approach=0.065)\n# Measured stroke turns in metres, along the width and depth from the starting region.\nstroke_turns = [(0.06, 0.01), (0.04, -0.08), (0.07, 0.01), (-0.01, -0.09)]\nscale = 1.0\nfor right_m, away_m in stroke_turns:\n    for offset, length, fraction in [(right_m, np.linalg.norm(width), 0.75), (away_m, np.linalg.norm(depth), 0.5)]:\n        if offset > 0:\n            scale = min(scale, (1 - fraction) * length / offset)\n        if offset < 0:\n            scale = min(scale, fraction * length / -offset)\nfor right_m, away_m in stroke_turns:\n    stroke_offset = right_m * width / np.linalg.norm(width) + away_m * depth / np.linalg.norm(depth)\n    grip_xyz = start + scale * stroke_offset + contact_offset\n    goto_pose(grip_xyz, grip_quat)\n\nrelease_xyz = item_center + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "reading": "The robot grasps the cloth, lifts it, and performs four precise strokes across the phone\u2019s surface (right/away directions scaled by 0.75 and 0.5 fractions of width/depth), then transports and releases the cloth onto the phone\u2019s surface without leaving it in hand."
   }
 }

@@ -1,0 +1,35 @@
+{
+  "upstream_revision": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "profiles": {
+    "single": {
+      "source": "https://github.com/capgym/cap-x/blob/acac62fcb1b6f9e02975004a2c729a65e11bffed/capx/integrations/franka/control.py",
+      "functions": {
+        "get_object_pose": "(object_name, return_bbox_extent=False)",
+        "sample_grasp_pose": "(object_name)",
+        "goto_pose": "(position, quaternion_wxyz, z_approach=0.0)",
+        "open_gripper": "()",
+        "close_gripper": "()"
+      }
+    },
+    "two_arm": {
+      "source": "https://github.com/capgym/cap-x/blob/acac62fcb1b6f9e02975004a2c729a65e11bffed/capx/integrations/franka/handover.py",
+      "functions": {
+        "get_object_pose": "(object_name, return_bbox_extent=False)",
+        "sample_grasp_pose": "(object_name, arm_name)",
+        "goto_pose_arm0": "(position, quaternion_wxyz, z_approach=0.0)",
+        "open_gripper_arm0": "()",
+        "close_gripper_arm0": "()",
+        "goto_pose_arm1": "(position, quaternion_wxyz, z_approach=0.0)",
+        "open_gripper_arm1": "()",
+        "close_gripper_arm1": "()"
+      }
+    }
+  },
+  "two_arm_registration": "Expose FrankaHandoverApi.sample_grasp_pose using FrankaHandoverWithGrasp.",
+  "backend_hashes": {
+    "native_emit.py": "9fdded004050abcc1eac27cd77cce7d03429560cce61d78bd59cdfde8bc380c8",
+    "capx_contract.py": "5f01e06495422014bdf2c5412cfdfb4088b92f785cceb7d6ed8e6b421dc879bd",
+    "handover_profile.py": "9b203ddd4ce470afbc31e65fe493d374ac615333f2f776a2b75b71cdeaaac714",
+    "fastener_motion.py": "1cf7f2f62bc5f5bf58a146e3e1ccf2d75a81a3b7a76f2881bf515414b976f908"
+  }
+}
