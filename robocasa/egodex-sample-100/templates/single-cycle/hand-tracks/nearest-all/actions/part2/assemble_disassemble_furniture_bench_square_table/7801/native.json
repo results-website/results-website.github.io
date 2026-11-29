@@ -1,0 +1,126 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.6 | both | reach | box | Reach towards the white box on the bed\n0.6 | 1.2 | right | grasp | bottle | Grasp the white bottle on the bed\n1.2 | 2.0 | right | lift | bottle | Lift the white bottle from the bed\n2.0 | 2.9 | right | lower | bottle | Lower the white bottle into the white box\n2.9 | 3.5 | both | release | bottle | Release the white bottle into the white box\n3.5 | 4.0 | both | withdraw | bottle | Withdraw your hands from the white box",
+  "output_tokens": 142,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.6
+      ],
+      "first": 0,
+      "last": 2,
+      "hand": "both",
+      "verb": "reach",
+      "object": "box",
+      "description": "Reach towards the white box on the bed",
+      "point_tile": 1,
+      "point_raw": "(567, 742)",
+      "point": [
+        1,
+        567.0,
+        742.0
+      ]
+    },
+    {
+      "seconds": [
+        0.6,
+        1.2
+      ],
+      "first": 2,
+      "last": 4,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "bottle",
+      "description": "Grasp the white bottle on the bed",
+      "point_tile": 3,
+      "point_raw": "(732, 784)",
+      "point": [
+        3,
+        732.0,
+        784.0
+      ]
+    },
+    {
+      "seconds": [
+        1.2,
+        2.0
+      ],
+      "first": 4,
+      "last": 7,
+      "hand": "right",
+      "verb": "lift",
+      "object": "bottle",
+      "description": "Lift the white bottle from the bed",
+      "point_tile": 6,
+      "point_raw": "(624, 598)",
+      "point": [
+        6,
+        624.0,
+        598.0
+      ]
+    },
+    {
+      "seconds": [
+        2.0,
+        2.9
+      ],
+      "first": 7,
+      "last": 11,
+      "hand": "right",
+      "verb": "lower",
+      "object": "bottle",
+      "description": "Lower the white bottle into the white box",
+      "point_tile": 9,
+      "point_raw": "(607, 583)",
+      "point": [
+        9,
+        607.0,
+        583.0
+      ]
+    },
+    {
+      "seconds": [
+        2.9,
+        3.5
+      ],
+      "first": 11,
+      "last": 13,
+      "hand": "both",
+      "verb": "release",
+      "object": "bottle",
+      "description": "Release the white bottle into the white box",
+      "point_tile": 12,
+      "point_raw": "(624, 573)",
+      "point": [
+        12,
+        624.0,
+        573.0
+      ]
+    },
+    {
+      "seconds": [
+        3.5,
+        4.0
+      ],
+      "first": 13,
+      "last": 15,
+      "hand": "both",
+      "verb": "withdraw",
+      "object": "bottle",
+      "description": "Withdraw your hands from the white box",
+      "point_tile": 14,
+      "point_raw": "(624, 578)",
+      "point": [
+        14,
+        624.0,
+        578.0
+      ]
+    }
+  ],
+  "dropped_lines": []
+}

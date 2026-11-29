@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.6 | both | grasp | folded t-shirt | Grasp the folded t-shirt with both hands.\n0.6 | 1.8 | both | unfold | folded t-shirt | Unfold the t-shirt carefully to lay it flat.\n1.8 | 4.0 | both | spread | unfolded t-shirt | Spread the t-shirt out evenly on the table.\n4.0 | 6.0 | both | fold | unfolded t-shirt | Fold the t-shirt in half lengthwise.\n6.0 | 8.0 | both | fold | folded t-shirt | Fold the t-shirt again to create a smaller rectangle.\n8.0 | 10.0 | both | fold | folded t-shirt | Fold the t-shirt once more to make it compact.\n10.0 | 12.0 | both | fold | folded t-shirt | Fold the t-shirt into a neat square shape.\n12.0 | 14.0 | both | release | folded t-shirt | Release the folded t-shirt onto the table.",
+  "output_tokens": 223,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.6
+      ],
+      "first": 0,
+      "last": 2,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "folded t-shirt",
+      "description": "Grasp the folded t-shirt with both hands.",
+      "point_tile": 1,
+      "point_raw": "(576, 548)",
+      "point": [
+        1,
+        576.0,
+        548.0
+      ]
+    },
+    {
+      "seconds": [
+        12.0,
+        14.0
+      ],
+      "first": 45,
+      "last": 52,
+      "hand": "both",
+      "verb": "release",
+      "object": "folded t-shirt",
+      "description": "Release the folded t-shirt onto the table.",
+      "point_tile": 48,
+      "point_raw": "(576, 628)",
+      "point": [
+        48,
+        576.0,
+        628.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "0.6 | 1.8 | both | unfold | folded t-shirt | Unfold the t-shirt carefully to lay it flat.",
+    "1.8 | 4.0 | both | spread | unfolded t-shirt | Spread the t-shirt out evenly on the table.",
+    "4.0 | 6.0 | both | fold | unfolded t-shirt | Fold the t-shirt in half lengthwise.",
+    "6.0 | 8.0 | both | fold | folded t-shirt | Fold the t-shirt again to create a smaller rectangle.",
+    "8.0 | 10.0 | both | fold | folded t-shirt | Fold the t-shirt once more to make it compact.",
+    "10.0 | 12.0 | both | fold | folded t-shirt | Fold the t-shirt into a neat square shape."
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.6 | both | reach | cup | Reach towards the white cup with the right hand.\n0.6 | 1.2 | right | grasp | cup | Grasp the white cup with the right hand.\n1.2 | 2.3 | right | lift | cup | Lift the white cup with the right hand.\n2.3 | 3.0 | right | translate | cup | Translate the white cup towards the base.\n3.0 | 3.9 | right | release | cup | Release the white cup onto the base.",
+  "output_tokens": 121,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.6
+      ],
+      "first": 0,
+      "last": 2,
+      "hand": "both",
+      "verb": "reach",
+      "object": "cup",
+      "description": "Reach towards the white cup with the right hand.",
+      "point_tile": 1,
+      "point_raw": "(763, 724)",
+      "point": [
+        1,
+        763.0,
+        724.0
+      ]
+    },
+    {
+      "seconds": [
+        0.6,
+        1.2
+      ],
+      "first": 2,
+      "last": 4,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "cup",
+      "description": "Grasp the white cup with the right hand.",
+      "point_tile": 3,
+      "point_raw": "(769, 723)",
+      "point": [
+        3,
+        769.0,
+        723.0
+      ]
+    },
+    {
+      "seconds": [
+        1.2,
+        2.3
+      ],
+      "first": 4,
+      "last": 8,
+      "hand": "right",
+      "verb": "lift",
+      "object": "cup",
+      "description": "Lift the white cup with the right hand.",
+      "point_tile": 6,
+      "point_raw": "(793, 684)",
+      "point": [
+        6,
+        793.0,
+        684.0
+      ]
+    },
+    {
+      "seconds": [
+        2.3,
+        3.0
+      ],
+      "first": 8,
+      "last": 11,
+      "hand": "right",
+      "verb": "translate",
+      "object": "cup",
+      "description": "Translate the white cup towards the base.",
+      "point_tile": 10,
+      "point_raw": "(624, 635)",
+      "point": [
+        10,
+        624.0,
+        635.0
+      ]
+    },
+    {
+      "seconds": [
+        3.0,
+        3.9
+      ],
+      "first": 11,
+      "last": 14,
+      "hand": "right",
+      "verb": "release",
+      "object": "cup",
+      "description": "Release the white cup onto the base.",
+      "point_tile": 13,
+      "point_raw": "(607, 625)",
+      "point": [
+        13,
+        607.0,
+        625.0
+      ]
+    }
+  ],
+  "dropped_lines": []
+}

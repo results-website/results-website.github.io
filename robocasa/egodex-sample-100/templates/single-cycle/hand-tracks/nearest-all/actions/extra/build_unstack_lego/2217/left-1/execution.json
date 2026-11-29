@@ -1,0 +1,260 @@
+{
+  "policy_sha256": "da3ff3467051334d6cac90c28ec51e0b0c29eff7f25723616346b488ff43024e",
+  "trials": [
+    {
+      "success": false,
+      "issues": [
+        "Object position error reached 3.9 cm (limit 3 cm)",
+        "Object rotation error reached 62.5° (limit 15°)"
+      ],
+      "endpoints": [
+        {
+          "frame": 72,
+          "command": 4,
+          "object_delta_m": [
+            0.01873,
+            -0.0428,
+            0.00382
+          ],
+          "position_error_cm": 3.89,
+          "rotation_error_deg": 62.539,
+          "both_pads": true
+        }
+      ],
+      "physics": {
+        "completed": true,
+        "policy_error": null,
+        "grasp_contact": true,
+        "lift_m": 0.0037,
+        "released": false,
+        "support_contact": true,
+        "final_hand_contact": true,
+        "settle_drift_m": 0.005,
+        "placed": false,
+        "duration_s": 7.14
+      },
+      "seed": 11,
+      "setup_commands": 0,
+      "commands": [
+        {
+          "api": "sample_grasp_pose",
+          "t": 0.44,
+          "line": 13,
+          "label": "lego [frame 93, mask 1]"
+        },
+        {
+          "api": "open_gripper",
+          "t": 0.44,
+          "line": 14
+        },
+        {
+          "api": "goto_pose",
+          "t": 0.92,
+          "line": 15,
+          "target": [
+            0.411429,
+            -0.130036,
+            0.145781
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.06,
+          "measured_endpoint_error_m": 0.00198
+        },
+        {
+          "api": "close_gripper",
+          "t": 4.19,
+          "line": 16
+        },
+        {
+          "api": "goto_pose",
+          "t": 4.67,
+          "line": 21,
+          "target": [
+            0.394729,
+            -0.179036,
+            0.134781
+          ],
+          "quaternion_wxyz": [
+            0.07544,
+            0.995003,
+            -0.03118,
+            -0.057488
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.01115
+        }
+      ]
+    },
+    {
+      "success": false,
+      "issues": [
+        "Object position error reached 3.9 cm (limit 3 cm)",
+        "Object rotation error reached 62.6° (limit 15°)"
+      ],
+      "endpoints": [
+        {
+          "frame": 72,
+          "command": 4,
+          "object_delta_m": [
+            0.01877,
+            -0.04285,
+            0.00383
+          ],
+          "position_error_cm": 3.893,
+          "rotation_error_deg": 62.589,
+          "both_pads": true
+        }
+      ],
+      "physics": {
+        "completed": true,
+        "policy_error": null,
+        "grasp_contact": true,
+        "lift_m": 0.0037,
+        "released": false,
+        "support_contact": true,
+        "final_hand_contact": true,
+        "settle_drift_m": 0.0051,
+        "placed": false,
+        "duration_s": 7.14
+      },
+      "seed": 29,
+      "setup_commands": 0,
+      "commands": [
+        {
+          "api": "sample_grasp_pose",
+          "t": 0.44,
+          "line": 13,
+          "label": "lego [frame 93, mask 1]"
+        },
+        {
+          "api": "open_gripper",
+          "t": 0.44,
+          "line": 14
+        },
+        {
+          "api": "goto_pose",
+          "t": 0.92,
+          "line": 15,
+          "target": [
+            0.407502,
+            -0.129684,
+            0.145781
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.06,
+          "measured_endpoint_error_m": 0.00198
+        },
+        {
+          "api": "close_gripper",
+          "t": 4.19,
+          "line": 16
+        },
+        {
+          "api": "goto_pose",
+          "t": 4.67,
+          "line": 21,
+          "target": [
+            0.390802,
+            -0.178684,
+            0.134781
+          ],
+          "quaternion_wxyz": [
+            0.07544,
+            0.995003,
+            -0.03118,
+            -0.057488
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.01117
+        }
+      ]
+    }
+  ],
+  "disabled_closing": {
+    "success": false,
+    "issues": [
+      "No bilateral grasp contact",
+      "Missing executed object poses",
+      "Object was no longer held at the end"
+    ],
+    "endpoints": [],
+    "physics": {
+      "completed": true,
+      "policy_error": null,
+      "grasp_contact": false,
+      "lift_m": 0.0,
+      "released": false,
+      "support_contact": true,
+      "final_hand_contact": true,
+      "settle_drift_m": 0.0024,
+      "placed": false,
+      "duration_s": 7.14
+    },
+    "seed": 11,
+    "setup_commands": 0,
+    "commands": [
+      {
+        "api": "sample_grasp_pose",
+        "t": 0.44,
+        "line": 13,
+        "label": "lego [frame 93, mask 1]"
+      },
+      {
+        "api": "open_gripper",
+        "t": 0.44,
+        "line": 14
+      },
+      {
+        "api": "goto_pose",
+        "t": 0.92,
+        "line": 15,
+        "target": [
+          0.411429,
+          -0.130036,
+          0.145781
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.06,
+        "measured_endpoint_error_m": 0.00198
+      },
+      {
+        "api": "open_gripper",
+        "t": 4.19,
+        "line": 16
+      },
+      {
+        "api": "goto_pose",
+        "t": 4.67,
+        "line": 21,
+        "target": [
+          0.394729,
+          -0.179036,
+          0.134781
+        ],
+        "quaternion_wxyz": [
+          0.07544,
+          0.995003,
+          -0.03118,
+          -0.057488
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.01531
+      }
+    ]
+  }
+}

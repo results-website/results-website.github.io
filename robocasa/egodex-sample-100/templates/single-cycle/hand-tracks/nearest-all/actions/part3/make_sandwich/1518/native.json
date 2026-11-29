@@ -1,0 +1,47 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 2.0 | both | reach | bread slice | reach for the bread slice\n2.0 | 3.0 | right | place | bread slice | place the bread slice on the plate\n3.0 | 5.0 | right | pick up | green leaf shape | pick up the green leaf shape\n5.0 | 6.0 | left | pick up | brown cookie shape | pick up the brown cookie shape\n6.0 | 7.0 | right | place | green leaf shape | place the green leaf shape on top of the bread slice\n7.0 | 8.0 | left | place | brown cookie shape | place the brown cookie shape on top of the green leaf shape\n8.0 | 10.0 | right | pick up | green circular shapes | pick up the green circular shapes\n10.0 | 11.0 | left | pick up | red star shape | pick up the red star shape\n11.0 | 12.0 | right | place | green circular shapes | place the green circular shapes on top of the brown cookie shape\n12.0 | 13.0 | left | place | red star shape | place the red star shape on top of the green circular shapes\n13.0 | 14.0 | right | pick up | yellow cheese shape | pick up the yellow cheese shape\n14.0 | 15.0 | left | pick up | white egg shape | pick up the white egg shape\n15.0 | 16.0 | right | place | yellow cheese shape | place the yellow cheese shape on top of the red star shape\n16.0 | 17.0 | left | place | white egg shape | place the white egg shape on top of the yellow cheese shape\n17.0 | 18.0 | right | pick up | bread slice | pick up the bread slice\n18.0 | 21.0 | right | place | bread slice | place the bread slice on top of the white egg shape to complete the sandwich",
+  "output_tokens": 449,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        2.0
+      ],
+      "first": 0,
+      "last": 6,
+      "hand": "both",
+      "verb": "reach",
+      "object": "bread slice",
+      "description": "reach for the bread slice",
+      "point_tile": 3,
+      "point_raw": "(637, 524)",
+      "point": [
+        3,
+        637.0,
+        524.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "2.0 | 3.0 | right | place | bread slice | place the bread slice on the plate",
+    "3.0 | 5.0 | right | pick up | green leaf shape | pick up the green leaf shape",
+    "5.0 | 6.0 | left | pick up | brown cookie shape | pick up the brown cookie shape",
+    "6.0 | 7.0 | right | place | green leaf shape | place the green leaf shape on top of the bread slice",
+    "7.0 | 8.0 | left | place | brown cookie shape | place the brown cookie shape on top of the green leaf shape",
+    "8.0 | 10.0 | right | pick up | green circular shapes | pick up the green circular shapes",
+    "10.0 | 11.0 | left | pick up | red star shape | pick up the red star shape",
+    "11.0 | 12.0 | right | place | green circular shapes | place the green circular shapes on top of the brown cookie shape",
+    "12.0 | 13.0 | left | place | red star shape | place the red star shape on top of the green circular shapes",
+    "13.0 | 14.0 | right | pick up | yellow cheese shape | pick up the yellow cheese shape",
+    "14.0 | 15.0 | left | pick up | white egg shape | pick up the white egg shape",
+    "15.0 | 16.0 | right | place | yellow cheese shape | place the yellow cheese shape on top of the red star shape",
+    "16.0 | 17.0 | left | place | white egg shape | place the white egg shape on top of the yellow cheese shape",
+    "17.0 | 18.0 | right | pick up | bread slice | pick up the bread slice",
+    "18.0 | 21.0 | right | place | bread slice | place the bread slice on top of the white egg shape to complete the sandwich"
+  ]
+}

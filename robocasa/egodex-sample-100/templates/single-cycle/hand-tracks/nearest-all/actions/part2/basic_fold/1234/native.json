@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 1.1 | both | grasp | grey t-shirt | Grasp the crumpled grey t-shirt with both hands.\n1.1 | 2.3 | both | lift | grey t-shirt | Lift the grey t-shirt off the bed.\n2.3 | 5.9 | both | unfold | grey t-shirt | Unfold the grey t-shirt to reveal its full shape.\n5.9 | 7.7 | both | place | grey t-shirt | Place the unfolded grey t-shirt flat on the bed.\n7.7 | 9.1 | both | fold | grey t-shirt | Fold the grey t-shirt in half lengthwise.\n9.1 | 10.8 | both | fold | grey t-shirt | Fold the grey t-shirt in half again, creating a smaller rectangle.\n10.8 | 12.3 | both | fold | grey t-shirt | Fold the grey t-shirt once more, making it into a compact square.\n12.3 | 14.3 | both | press | grey t-shirt | Press down on the folded grey t-shirt to smooth it out.",
+  "output_tokens": 239,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        1.1
+      ],
+      "first": 0,
+      "last": 5,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "grey t-shirt",
+      "description": "Grasp the crumpled grey t-shirt with both hands.",
+      "point_tile": 2,
+      "point_raw": "(634, 652)",
+      "point": [
+        2,
+        634.0,
+        652.0
+      ]
+    },
+    {
+      "seconds": [
+        1.1,
+        2.3
+      ],
+      "first": 5,
+      "last": 8,
+      "hand": "both",
+      "verb": "lift",
+      "object": "grey t-shirt",
+      "description": "Lift the grey t-shirt off the bed.",
+      "point_tile": 6,
+      "point_raw": "(546, 837)",
+      "point": [
+        6,
+        546.0,
+        837.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "2.3 | 5.9 | both | unfold | grey t-shirt | Unfold the grey t-shirt to reveal its full shape.",
+    "5.9 | 7.7 | both | place | grey t-shirt | Place the unfolded grey t-shirt flat on the bed.",
+    "7.7 | 9.1 | both | fold | grey t-shirt | Fold the grey t-shirt in half lengthwise.",
+    "9.1 | 10.8 | both | fold | grey t-shirt | Fold the grey t-shirt in half again, creating a smaller rectangle.",
+    "10.8 | 12.3 | both | fold | grey t-shirt | Fold the grey t-shirt once more, making it into a compact square.",
+    "12.3 | 14.3 | both | press | grey t-shirt | Press down on the folded grey t-shirt to smooth it out."
+  ]
+}

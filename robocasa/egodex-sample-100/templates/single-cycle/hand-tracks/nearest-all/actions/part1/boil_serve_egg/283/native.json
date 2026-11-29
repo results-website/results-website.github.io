@@ -1,0 +1,279 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 1.2 | right | reach | pot | reach for the pot hanging above the stove\n1.2 | 3.0 | both | grasp | pot | grasp the pot to remove it from its hanging position\n3.0 | 6.0 | both | translate | pot | move the pot towards the sink\n6.0 | 7.0 | right | release | pot | place the pot into the sink\n7.0 | 8.0 | both | grasp | pot | grasp the pot again after placing it in the sink\n8.0 | 10.0 | both | translate | pot | move the pot back to the stove\n10.0 | 11.0 | right | release | pot | place the pot back onto the stove\n11.0 | 13.0 | both | grasp | oven door handle | grasp the oven door handle\n13.0 | 15.0 | both | open | oven door | open the oven door\n15.0 | 16.0 | both | close | oven door | close the oven door\n16.0 | 18.0 | right | turn | knob | turn the knob on the stove\n18.0 | 20.0 | right | turn | knob | turn the knob on the stove again\n20.0 | 22.0 | left | grasp | bowl | grasp the bowl\n22.0 | 23.0 | right | grasp | ladle | grasp the ladle\n23.0 | 25.0 | both | translate | ladle | use the ladle to scoop something from the pot\n25.0 | 27.0 | both | translate | ladle | pour the contents of the ladle into the bowl\n27.0 | 29.0 | both | translate | bowl | move the bowl away from the stove\n29.0 | 32.0 | left | translate | bowl | move the bowl to a different location",
+  "output_tokens": 441,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        1.2
+      ],
+      "first": 0,
+      "last": 2,
+      "hand": "right",
+      "verb": "reach",
+      "object": "pot",
+      "description": "reach for the pot hanging above the stove",
+      "point_tile": 1,
+      "point_raw": "(753, 328)",
+      "point": [
+        1,
+        753.0,
+        328.0
+      ]
+    },
+    {
+      "seconds": [
+        1.2,
+        3.0
+      ],
+      "first": 2,
+      "last": 5,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "pot",
+      "description": "grasp the pot to remove it from its hanging position",
+      "point_tile": 4,
+      "point_raw": "(723, 548)",
+      "point": [
+        4,
+        723.0,
+        548.0
+      ]
+    },
+    {
+      "seconds": [
+        3.0,
+        6.0
+      ],
+      "first": 5,
+      "last": 11,
+      "hand": "both",
+      "verb": "translate",
+      "object": "pot",
+      "description": "move the pot towards the sink",
+      "point_tile": 8,
+      "point_raw": "(823, 657)",
+      "point": [
+        8,
+        823.0,
+        657.0
+      ]
+    },
+    {
+      "seconds": [
+        6.0,
+        7.0
+      ],
+      "first": 11,
+      "last": 13,
+      "hand": "right",
+      "verb": "release",
+      "object": "pot",
+      "description": "place the pot into the sink",
+      "point_tile": 12,
+      "point_raw": "(843, 527)",
+      "point": [
+        12,
+        843.0,
+        527.0
+      ]
+    },
+    {
+      "seconds": [
+        7.0,
+        8.0
+      ],
+      "first": 13,
+      "last": 15,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "pot",
+      "description": "grasp the pot again after placing it in the sink",
+      "point_tile": 14,
+      "point_raw": "(624, 375)",
+      "point": [
+        14,
+        624.0,
+        375.0
+      ]
+    },
+    {
+      "seconds": [
+        8.0,
+        10.0
+      ],
+      "first": 15,
+      "last": 18,
+      "hand": "both",
+      "verb": "translate",
+      "object": "pot",
+      "description": "move the pot back to the stove",
+      "point_tile": 16,
+      "point_raw": "(624, 387)",
+      "point": [
+        16,
+        624.0,
+        387.0
+      ]
+    },
+    {
+      "seconds": [
+        10.0,
+        11.0
+      ],
+      "first": 18,
+      "last": 20,
+      "hand": "right",
+      "verb": "release",
+      "object": "pot",
+      "description": "place the pot back onto the stove",
+      "point_tile": 19,
+      "point_raw": "(624, 458)",
+      "point": [
+        19,
+        624.0,
+        458.0
+      ]
+    },
+    {
+      "seconds": [
+        11.0,
+        13.0
+      ],
+      "first": 20,
+      "last": 24,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "oven door handle",
+      "description": "grasp the oven door handle",
+      "point_tile": 22,
+      "point_raw": "unknown",
+      "point": null
+    },
+    {
+      "seconds": [
+        20.0,
+        22.0
+      ],
+      "first": 37,
+      "last": 40,
+      "hand": "left",
+      "verb": "grasp",
+      "object": "bowl",
+      "description": "grasp the bowl",
+      "point_tile": 38,
+      "point_raw": "(253, 647)",
+      "point": [
+        38,
+        253.0,
+        647.0
+      ]
+    },
+    {
+      "seconds": [
+        22.0,
+        23.0
+      ],
+      "first": 40,
+      "last": 42,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "ladle",
+      "description": "grasp the ladle",
+      "point_tile": 41,
+      "point_raw": "(693, 357)",
+      "point": [
+        41,
+        693.0,
+        357.0
+      ]
+    },
+    {
+      "seconds": [
+        23.0,
+        25.0
+      ],
+      "first": 42,
+      "last": 46,
+      "hand": "both",
+      "verb": "translate",
+      "object": "ladle",
+      "description": "use the ladle to scoop something from the pot",
+      "point_tile": 44,
+      "point_raw": "(523, 406)",
+      "point": [
+        44,
+        523.0,
+        406.0
+      ]
+    },
+    {
+      "seconds": [
+        25.0,
+        27.0
+      ],
+      "first": 46,
+      "last": 49,
+      "hand": "both",
+      "verb": "translate",
+      "object": "ladle",
+      "description": "pour the contents of the ladle into the bowl",
+      "point_tile": 48,
+      "point_raw": "(527, 346)",
+      "point": [
+        48,
+        527.0,
+        346.0
+      ]
+    },
+    {
+      "seconds": [
+        27.0,
+        29.0
+      ],
+      "first": 49,
+      "last": 53,
+      "hand": "both",
+      "verb": "translate",
+      "object": "bowl",
+      "description": "move the bowl away from the stove",
+      "point_tile": 51,
+      "point_raw": "(345, 387)",
+      "point": [
+        51,
+        345.0,
+        387.0
+      ]
+    },
+    {
+      "seconds": [
+        29.0,
+        32.0
+      ],
+      "first": 53,
+      "last": 59,
+      "hand": "left",
+      "verb": "translate",
+      "object": "bowl",
+      "description": "move the bowl to a different location",
+      "point_tile": 56,
+      "point_raw": "(472, 683)",
+      "point": [
+        56,
+        472.0,
+        683.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "13.0 | 15.0 | both | open | oven door | open the oven door",
+    "15.0 | 16.0 | both | close | oven door | close the oven door",
+    "16.0 | 18.0 | right | turn | knob | turn the knob on the stove",
+    "18.0 | 20.0 | right | turn | knob | turn the knob on the stove again"
+  ]
+}

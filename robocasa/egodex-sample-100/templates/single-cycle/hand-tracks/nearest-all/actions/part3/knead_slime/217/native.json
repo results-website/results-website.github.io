@@ -1,0 +1,272 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 1.4 | both | grasp | slime | pick up the slime from the table\n1.4 | 10.0 | both | stretch | slime | pull the slime apart to stretch it\n10.0 | 12.0 | both | fold | slime | fold the stretched slime back together\n12.0 | 13.0 | both | release | slime | let go of the slime after folding\n13.0 | 14.0 | both | grasp | slime | pick up the slime again from the table\n14.0 | 24.0 | both | stretch | slime | pull the slime apart to stretch it\n24.0 | 25.0 | both | fold | slime | fold the stretched slime back together\n25.0 | 26.0 | both | release | slime | let go of the slime after folding\n26.0 | 27.0 | both | grasp | slime | pick up the slime again from the table\n27.0 | 37.0 | both | stretch | slime | pull the slime apart to stretch it\n37.0 | 38.0 | both | fold | slime | fold the stretched slime back together\n38.0 | 39.0 | both | release | slime | let go of the slime after folding\n39.0 | 40.0 | both | grasp | slime | pick up the slime again from the table\n40.0 | 50.0 | both | stretch | slime | pull the slime apart to stretch it\n50.0 | 51.0 | both | fold | slime | fold the stretched slime back together\n51.0 | 52.0 | both | release | slime | let go of the slime after folding\n52.0 | 53.0 | both | grasp | slime | pick up the slime again from the table\n53.0 | 63.0 | both | stretch | slime | pull the slime apart to stretch it\n63.0 | 64.0 | both | fold | slime | fold the stretched slime back together\n64.0 | 65.0 | both | release | slime | let go of the slime after folding\n65.0 | 66.0 | both | grasp | slime | pick up the slime again from the table\n66.0 | 76.0 | both | stretch | slime | pull the slime apart to stretch it\n76.0 | 77.0 | both | fold | slime | fold the stretched slime back together\n77.0 | 78.0 | both | release | slime | let go of the slime after folding\n78.0 | 79.0 | both | grasp | slime | pick up the slime again from the",
+  "output_tokens": 620,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        1.4
+      ],
+      "first": 0,
+      "last": 0,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "slime",
+      "description": "pick up the slime from the table",
+      "point_tile": 0,
+      "point_raw": "(547, 723)",
+      "point": [
+        0,
+        547.0,
+        723.0
+      ]
+    },
+    {
+      "seconds": [
+        12.0,
+        13.0
+      ],
+      "first": 4,
+      "last": 5,
+      "hand": "both",
+      "verb": "release",
+      "object": "slime",
+      "description": "let go of the slime after folding",
+      "point_tile": 4,
+      "point_raw": "(523, 406)",
+      "point": [
+        4,
+        523.0,
+        406.0
+      ]
+    },
+    {
+      "seconds": [
+        13.0,
+        14.0
+      ],
+      "first": 5,
+      "last": 5,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "slime",
+      "description": "pick up the slime again from the table",
+      "point_tile": 5,
+      "point_raw": "(546, 437)",
+      "point": [
+        5,
+        546.0,
+        437.0
+      ]
+    },
+    {
+      "seconds": [
+        25.0,
+        26.0
+      ],
+      "first": 9,
+      "last": 9,
+      "hand": "both",
+      "verb": "release",
+      "object": "slime",
+      "description": "let go of the slime after folding",
+      "point_tile": 9,
+      "point_raw": "(567, 432)",
+      "point": [
+        9,
+        567.0,
+        432.0
+      ]
+    },
+    {
+      "seconds": [
+        26.0,
+        27.0
+      ],
+      "first": 9,
+      "last": 9,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "slime",
+      "description": "pick up the slime again from the table",
+      "point_tile": 9,
+      "point_raw": "(567, 432)",
+      "point": [
+        9,
+        567.0,
+        432.0
+      ]
+    },
+    {
+      "seconds": [
+        38.0,
+        39.0
+      ],
+      "first": 13,
+      "last": 14,
+      "hand": "both",
+      "verb": "release",
+      "object": "slime",
+      "description": "let go of the slime after folding",
+      "point_tile": 13,
+      "point_raw": "(573, 402)",
+      "point": [
+        13,
+        573.0,
+        402.0
+      ]
+    },
+    {
+      "seconds": [
+        39.0,
+        40.0
+      ],
+      "first": 14,
+      "last": 14,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "slime",
+      "description": "pick up the slime again from the table",
+      "point_tile": 14,
+      "point_raw": "(579, 362)",
+      "point": [
+        14,
+        579.0,
+        362.0
+      ]
+    },
+    {
+      "seconds": [
+        51.0,
+        52.0
+      ],
+      "first": 18,
+      "last": 18,
+      "hand": "both",
+      "verb": "release",
+      "object": "slime",
+      "description": "let go of the slime after folding",
+      "point_tile": 18,
+      "point_raw": "(548, 423)",
+      "point": [
+        18,
+        548.0,
+        423.0
+      ]
+    },
+    {
+      "seconds": [
+        52.0,
+        53.0
+      ],
+      "first": 18,
+      "last": 18,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "slime",
+      "description": "pick up the slime again from the table",
+      "point_tile": 18,
+      "point_raw": "(548, 423)",
+      "point": [
+        18,
+        548.0,
+        423.0
+      ]
+    },
+    {
+      "seconds": [
+        64.0,
+        65.0
+      ],
+      "first": 22,
+      "last": 23,
+      "hand": "both",
+      "verb": "release",
+      "object": "slime",
+      "description": "let go of the slime after folding",
+      "point_tile": 22,
+      "point_raw": "(584, 462)",
+      "point": [
+        22,
+        584.0,
+        462.0
+      ]
+    },
+    {
+      "seconds": [
+        65.0,
+        66.0
+      ],
+      "first": 23,
+      "last": 23,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "slime",
+      "description": "pick up the slime again from the table",
+      "point_tile": 23,
+      "point_raw": "(546, 398)",
+      "point": [
+        23,
+        546.0,
+        398.0
+      ]
+    },
+    {
+      "seconds": [
+        77.0,
+        78.0
+      ],
+      "first": 27,
+      "last": 27,
+      "hand": "both",
+      "verb": "release",
+      "object": "slime",
+      "description": "let go of the slime after folding",
+      "point_tile": 27,
+      "point_raw": "(576, 423)",
+      "point": [
+        27,
+        576.0,
+        423.0
+      ]
+    },
+    {
+      "seconds": [
+        78.0,
+        79.0
+      ],
+      "first": 27,
+      "last": 27,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "slime",
+      "description": "pick up the slime again from the",
+      "point_tile": 27,
+      "point_raw": "(576, 423)",
+      "point": [
+        27,
+        576.0,
+        423.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "1.4 | 10.0 | both | stretch | slime | pull the slime apart to stretch it",
+    "10.0 | 12.0 | both | fold | slime | fold the stretched slime back together",
+    "14.0 | 24.0 | both | stretch | slime | pull the slime apart to stretch it",
+    "24.0 | 25.0 | both | fold | slime | fold the stretched slime back together",
+    "27.0 | 37.0 | both | stretch | slime | pull the slime apart to stretch it",
+    "37.0 | 38.0 | both | fold | slime | fold the stretched slime back together",
+    "40.0 | 50.0 | both | stretch | slime | pull the slime apart to stretch it",
+    "50.0 | 51.0 | both | fold | slime | fold the stretched slime back together",
+    "53.0 | 63.0 | both | stretch | slime | pull the slime apart to stretch it",
+    "63.0 | 64.0 | both | fold | slime | fold the stretched slime back together",
+    "66.0 | 76.0 | both | stretch | slime | pull the slime apart to stretch it",
+    "76.0 | 77.0 | both | fold | slime | fold the stretched slime back together"
+  ]
+}

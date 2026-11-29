@@ -1,0 +1,259 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.6 | right | reach | books | Reach towards the books on the bed\n0.6 | 1.7 | right | grasp | red book | Grasp the red book on the bed\n1.7 | 2.8 | right | lift | red book | Lift the red book from the bed\n2.8 | 4.8 | right | translate | red book | Translate the red book to stand upright\n4.8 | 6.1 | right | release | red book | Release the red book onto the bed\n6.1 | 7.5 | right | grasp | blue book | Grasp the blue book on the bed\n7.5 | 8.5 | right | lift | blue book | Lift the blue book from the bed\n8.5 | 9.8 | right | translate | blue book | Translate the blue book to stand upright\n9.8 | 10.7 | right | release | blue book | Release the blue book onto the bed\n10.7 | 12.2 | right | grasp | green book | Grasp the green book on the bed\n12.2 | 13.9 | right | lift | green book | Lift the green book from the bed\n13.9 | 14.4 | right | translate | green book | Translate the green book to stand upright\n13.9 | 14.4 | right | release | green book | Release the green book onto the bed",
+  "output_tokens": 323,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.6
+      ],
+      "first": 0,
+      "last": 2,
+      "hand": "right",
+      "verb": "reach",
+      "object": "books",
+      "description": "Reach towards the books on the bed",
+      "point_tile": 1,
+      "point_raw": "(746, 823)",
+      "point": [
+        1,
+        746.0,
+        823.0
+      ]
+    },
+    {
+      "seconds": [
+        0.6,
+        1.7
+      ],
+      "first": 2,
+      "last": 6,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "red book",
+      "description": "Grasp the red book on the bed",
+      "point_tile": 5,
+      "point_raw": "(534, 862)",
+      "point": [
+        5,
+        534.0,
+        862.0
+      ]
+    },
+    {
+      "seconds": [
+        1.7,
+        2.8
+      ],
+      "first": 6,
+      "last": 10,
+      "hand": "right",
+      "verb": "lift",
+      "object": "red book",
+      "description": "Lift the red book from the bed",
+      "point_tile": 8,
+      "point_raw": "(524, 763)",
+      "point": [
+        8,
+        524.0,
+        763.0
+      ]
+    },
+    {
+      "seconds": [
+        2.8,
+        4.8
+      ],
+      "first": 10,
+      "last": 18,
+      "hand": "right",
+      "verb": "translate",
+      "object": "red book",
+      "description": "Translate the red book to stand upright",
+      "point_tile": 14,
+      "point_raw": "(562, 573)",
+      "point": [
+        14,
+        562.0,
+        573.0
+      ]
+    },
+    {
+      "seconds": [
+        4.8,
+        6.1
+      ],
+      "first": 18,
+      "last": 23,
+      "hand": "right",
+      "verb": "release",
+      "object": "red book",
+      "description": "Release the red book onto the bed",
+      "point_tile": 21,
+      "point_raw": "(684, 632)",
+      "point": [
+        21,
+        684.0,
+        632.0
+      ]
+    },
+    {
+      "seconds": [
+        6.1,
+        7.5
+      ],
+      "first": 23,
+      "last": 28,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "blue book",
+      "description": "Grasp the blue book on the bed",
+      "point_tile": 26,
+      "point_raw": "(732, 654)",
+      "point": [
+        26,
+        732.0,
+        654.0
+      ]
+    },
+    {
+      "seconds": [
+        7.5,
+        8.5
+      ],
+      "first": 28,
+      "last": 32,
+      "hand": "right",
+      "verb": "lift",
+      "object": "blue book",
+      "description": "Lift the blue book from the bed",
+      "point_tile": 30,
+      "point_raw": "(593, 627)",
+      "point": [
+        30,
+        593.0,
+        627.0
+      ]
+    },
+    {
+      "seconds": [
+        8.5,
+        9.8
+      ],
+      "first": 32,
+      "last": 37,
+      "hand": "right",
+      "verb": "translate",
+      "object": "blue book",
+      "description": "Translate the blue book to stand upright",
+      "point_tile": 35,
+      "point_raw": "(586, 527)",
+      "point": [
+        35,
+        586.0,
+        527.0
+      ]
+    },
+    {
+      "seconds": [
+        9.8,
+        10.7
+      ],
+      "first": 37,
+      "last": 40,
+      "hand": "right",
+      "verb": "release",
+      "object": "blue book",
+      "description": "Release the blue book onto the bed",
+      "point_tile": 38,
+      "point_raw": "(684, 657)",
+      "point": [
+        38,
+        684.0,
+        657.0
+      ]
+    },
+    {
+      "seconds": [
+        10.7,
+        12.2
+      ],
+      "first": 40,
+      "last": 46,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "green book",
+      "description": "Grasp the green book on the bed",
+      "point_tile": 43,
+      "point_raw": "(723, 546)",
+      "point": [
+        43,
+        723.0,
+        546.0
+      ]
+    },
+    {
+      "seconds": [
+        12.2,
+        13.9
+      ],
+      "first": 46,
+      "last": 52,
+      "hand": "right",
+      "verb": "lift",
+      "object": "green book",
+      "description": "Lift the green book from the bed",
+      "point_tile": 49,
+      "point_raw": "(624, 587)",
+      "point": [
+        49,
+        624.0,
+        587.0
+      ]
+    },
+    {
+      "seconds": [
+        13.9,
+        14.4
+      ],
+      "first": 52,
+      "last": 54,
+      "hand": "right",
+      "verb": "translate",
+      "object": "green book",
+      "description": "Translate the green book to stand upright",
+      "point_tile": 53,
+      "point_raw": "(607, 542)",
+      "point": [
+        53,
+        607.0,
+        542.0
+      ]
+    },
+    {
+      "seconds": [
+        13.9,
+        14.4
+      ],
+      "first": 52,
+      "last": 54,
+      "hand": "right",
+      "verb": "release",
+      "object": "green book",
+      "description": "Release the green book onto the bed",
+      "point_tile": 53,
+      "point_raw": "(607, 548)",
+      "point": [
+        53,
+        607.0,
+        548.0
+      ]
+    }
+  ],
+  "dropped_lines": []
+}

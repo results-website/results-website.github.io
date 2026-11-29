@@ -1,0 +1,88 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.4 | right | grasp | padlock | Grasp the red padlock with the right hand.\n0.4 | 1.5 | right | rotate | padlock | Rotate the padlock to prepare it for unlocking.\n1.5 | 2.0 | right | release | padlock | Release the padlock after rotating it.\n2.0 | 2.5 | right | withdraw | padlock | Withdraw the right hand from the padlock.",
+  "output_tokens": 103,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.4
+      ],
+      "first": 0,
+      "last": 2,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "padlock",
+      "description": "Grasp the red padlock with the right hand.",
+      "point_tile": 1,
+      "point_raw": "(607, 725)",
+      "point": [
+        1,
+        607.0,
+        725.0
+      ]
+    },
+    {
+      "seconds": [
+        0.4,
+        1.5
+      ],
+      "first": 2,
+      "last": 6,
+      "hand": "right",
+      "verb": "rotate",
+      "object": "padlock",
+      "description": "Rotate the padlock to prepare it for unlocking.",
+      "point_tile": 4,
+      "point_raw": "(624, 635)",
+      "point": [
+        4,
+        624.0,
+        635.0
+      ]
+    },
+    {
+      "seconds": [
+        1.5,
+        2.0
+      ],
+      "first": 6,
+      "last": 8,
+      "hand": "right",
+      "verb": "release",
+      "object": "padlock",
+      "description": "Release the padlock after rotating it.",
+      "point_tile": 7,
+      "point_raw": "(675, 592)",
+      "point": [
+        7,
+        675.0,
+        592.0
+      ]
+    },
+    {
+      "seconds": [
+        2.0,
+        2.5
+      ],
+      "first": 8,
+      "last": 10,
+      "hand": "right",
+      "verb": "withdraw",
+      "object": "padlock",
+      "description": "Withdraw the right hand from the padlock.",
+      "point_tile": 9,
+      "point_raw": "(624, 635)",
+      "point": [
+        9,
+        624.0,
+        635.0
+      ]
+    }
+  ],
+  "dropped_lines": []
+}

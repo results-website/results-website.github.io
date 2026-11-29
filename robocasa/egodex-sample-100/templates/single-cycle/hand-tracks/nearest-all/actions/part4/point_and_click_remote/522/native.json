@@ -1,0 +1,183 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.7 | left | grasp | remote control | Grasp the remote control on the table.\n0.7 | 1.2 | left | lift | remote control | Lift the remote control from the table.\n1.2 | 2.3 | left | translate | remote control | Translate the remote control towards the TV screen.\n2.3 | 3.4 | left | lower | remote control | Lower the remote control back onto the table.\n3.4 | 4.5 | left | grasp | remote control | Grasp the remote control on the table again.\n4.5 | 5.5 | left | lift | remote control | Lift the remote control from the table once more.\n5.5 | 6.6 | left | translate | remote control | Translate the remote control towards the TV screen again.\n6.6 | 7.7 | left | lower | remote control | Lower the remote control back onto the table.\n7.7 | 9.3 | left | release | remote control | Release the remote control on the table.",
+  "output_tokens": 227,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.7
+      ],
+      "first": 0,
+      "last": 3,
+      "hand": "left",
+      "verb": "grasp",
+      "object": "remote control",
+      "description": "Grasp the remote control on the table.",
+      "point_tile": 1,
+      "point_raw": "(576, 683)",
+      "point": [
+        1,
+        576.0,
+        683.0
+      ]
+    },
+    {
+      "seconds": [
+        0.7,
+        1.2
+      ],
+      "first": 3,
+      "last": 5,
+      "hand": "left",
+      "verb": "lift",
+      "object": "remote control",
+      "description": "Lift the remote control from the table.",
+      "point_tile": 4,
+      "point_raw": "(526, 534)",
+      "point": [
+        4,
+        526.0,
+        534.0
+      ]
+    },
+    {
+      "seconds": [
+        1.2,
+        2.3
+      ],
+      "first": 5,
+      "last": 9,
+      "hand": "left",
+      "verb": "translate",
+      "object": "remote control",
+      "description": "Translate the remote control towards the TV screen.",
+      "point_tile": 6,
+      "point_raw": "(523, 546)",
+      "point": [
+        6,
+        523.0,
+        546.0
+      ]
+    },
+    {
+      "seconds": [
+        2.3,
+        3.4
+      ],
+      "first": 9,
+      "last": 13,
+      "hand": "left",
+      "verb": "lower",
+      "object": "remote control",
+      "description": "Lower the remote control back onto the table.",
+      "point_tile": 10,
+      "point_raw": "(567, 632)",
+      "point": [
+        10,
+        567.0,
+        632.0
+      ]
+    },
+    {
+      "seconds": [
+        3.4,
+        4.5
+      ],
+      "first": 13,
+      "last": 17,
+      "hand": "left",
+      "verb": "grasp",
+      "object": "remote control",
+      "description": "Grasp the remote control on the table again.",
+      "point_tile": 15,
+      "point_raw": "(562, 673)",
+      "point": [
+        15,
+        562.0,
+        673.0
+      ]
+    },
+    {
+      "seconds": [
+        4.5,
+        5.5
+      ],
+      "first": 17,
+      "last": 21,
+      "hand": "left",
+      "verb": "lift",
+      "object": "remote control",
+      "description": "Lift the remote control from the table once more.",
+      "point_tile": 19,
+      "point_raw": "(562, 634)",
+      "point": [
+        19,
+        562.0,
+        634.0
+      ]
+    },
+    {
+      "seconds": [
+        5.5,
+        6.6
+      ],
+      "first": 21,
+      "last": 24,
+      "hand": "left",
+      "verb": "translate",
+      "object": "remote control",
+      "description": "Translate the remote control towards the TV screen again.",
+      "point_tile": 22,
+      "point_raw": "(532, 548)",
+      "point": [
+        22,
+        532.0,
+        548.0
+      ]
+    },
+    {
+      "seconds": [
+        6.6,
+        7.7
+      ],
+      "first": 24,
+      "last": 29,
+      "hand": "left",
+      "verb": "lower",
+      "object": "remote control",
+      "description": "Lower the remote control back onto the table.",
+      "point_tile": 27,
+      "point_raw": "(532, 507)",
+      "point": [
+        27,
+        532.0,
+        507.0
+      ]
+    },
+    {
+      "seconds": [
+        7.7,
+        9.3
+      ],
+      "first": 29,
+      "last": 35,
+      "hand": "left",
+      "verb": "release",
+      "object": "remote control",
+      "description": "Release the remote control on the table.",
+      "point_tile": 32,
+      "point_raw": "(486, 572)",
+      "point": [
+        32,
+        486.0,
+        572.0
+      ]
+    }
+  ],
+  "dropped_lines": []
+}

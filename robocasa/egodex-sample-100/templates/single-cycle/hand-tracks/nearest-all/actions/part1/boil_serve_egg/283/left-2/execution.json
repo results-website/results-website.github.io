@@ -1,0 +1,260 @@
+{
+  "policy_sha256": "d6418e82f79df23220b3a8b669ee7a42f842d65663436f586fc0f4d92b4fdbae",
+  "trials": [
+    {
+      "success": false,
+      "issues": [
+        "Object position error reached 32.3 cm (limit 3 cm)",
+        "Object rotation error reached 29.4° (limit 15°)"
+      ],
+      "endpoints": [
+        {
+          "frame": 918,
+          "command": 4,
+          "object_delta_m": [
+            0.14202,
+            0.18218,
+            0.00551
+          ],
+          "position_error_cm": 32.289,
+          "rotation_error_deg": 29.385,
+          "both_pads": true
+        }
+      ],
+      "physics": {
+        "completed": true,
+        "policy_error": null,
+        "grasp_contact": true,
+        "lift_m": 0.0059,
+        "released": false,
+        "support_contact": true,
+        "final_hand_contact": true,
+        "settle_drift_m": 0.0198,
+        "placed": false,
+        "duration_s": 8.37
+      },
+      "seed": 11,
+      "setup_commands": 4,
+      "commands": [
+        {
+          "api": "sample_grasp_pose",
+          "t": 0.44,
+          "line": null,
+          "label": "bowl [point at frame 918]"
+        },
+        {
+          "api": "open_gripper",
+          "t": 0.44,
+          "line": null
+        },
+        {
+          "api": "goto_pose",
+          "t": 0.92,
+          "line": null,
+          "target": [
+            0.411429,
+            -0.130036,
+            0.145781
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.06,
+          "measured_endpoint_error_m": 0.00198
+        },
+        {
+          "api": "close_gripper",
+          "t": 4.19,
+          "line": null
+        },
+        {
+          "api": "goto_pose",
+          "t": 4.67,
+          "line": 19,
+          "target": [
+            0.348674,
+            0.026639,
+            -0.096596
+          ],
+          "quaternion_wxyz": [
+            0.127641,
+            0.976353,
+            0.173335,
+            -0.019925
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.31095
+        }
+      ]
+    },
+    {
+      "success": false,
+      "issues": [
+        "Object position error reached 32.3 cm (limit 3 cm)",
+        "Object rotation error reached 28.2° (limit 15°)"
+      ],
+      "endpoints": [
+        {
+          "frame": 918,
+          "command": 4,
+          "object_delta_m": [
+            0.1423,
+            0.18288,
+            0.00492
+          ],
+          "position_error_cm": 32.267,
+          "rotation_error_deg": 28.249,
+          "both_pads": true
+        }
+      ],
+      "physics": {
+        "completed": true,
+        "policy_error": null,
+        "grasp_contact": true,
+        "lift_m": 0.0059,
+        "released": false,
+        "support_contact": true,
+        "final_hand_contact": true,
+        "settle_drift_m": 0.0196,
+        "placed": false,
+        "duration_s": 8.37
+      },
+      "seed": 29,
+      "setup_commands": 4,
+      "commands": [
+        {
+          "api": "sample_grasp_pose",
+          "t": 0.44,
+          "line": null,
+          "label": "bowl [point at frame 918]"
+        },
+        {
+          "api": "open_gripper",
+          "t": 0.44,
+          "line": null
+        },
+        {
+          "api": "goto_pose",
+          "t": 0.92,
+          "line": null,
+          "target": [
+            0.407502,
+            -0.129684,
+            0.145781
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.06,
+          "measured_endpoint_error_m": 0.00198
+        },
+        {
+          "api": "close_gripper",
+          "t": 4.19,
+          "line": null
+        },
+        {
+          "api": "goto_pose",
+          "t": 4.67,
+          "line": 19,
+          "target": [
+            0.344746,
+            0.02699,
+            -0.096596
+          ],
+          "quaternion_wxyz": [
+            0.127642,
+            0.976353,
+            0.173334,
+            -0.019925
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.31166
+        }
+      ]
+    }
+  ],
+  "disabled_closing": {
+    "success": false,
+    "issues": [
+      "No bilateral grasp contact",
+      "Missing executed object poses",
+      "Object was no longer held at the end"
+    ],
+    "endpoints": [],
+    "physics": {
+      "completed": true,
+      "policy_error": null,
+      "grasp_contact": false,
+      "lift_m": 0.0,
+      "released": false,
+      "support_contact": true,
+      "final_hand_contact": false,
+      "settle_drift_m": 0.0,
+      "placed": false,
+      "duration_s": 8.37
+    },
+    "seed": 11,
+    "setup_commands": 4,
+    "commands": [
+      {
+        "api": "sample_grasp_pose",
+        "t": 0.44,
+        "line": null,
+        "label": "bowl [point at frame 918]"
+      },
+      {
+        "api": "open_gripper",
+        "t": 0.44,
+        "line": null
+      },
+      {
+        "api": "goto_pose",
+        "t": 0.92,
+        "line": null,
+        "target": [
+          0.411429,
+          -0.130036,
+          0.145781
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.06,
+        "measured_endpoint_error_m": 0.00198
+      },
+      {
+        "api": "open_gripper",
+        "t": 4.19,
+        "line": null
+      },
+      {
+        "api": "goto_pose",
+        "t": 4.67,
+        "line": 19,
+        "target": [
+          0.34859,
+          0.026663,
+          -0.096685
+        ],
+        "quaternion_wxyz": [
+          0.127635,
+          0.976353,
+          0.173326,
+          -0.02006
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.31188
+      }
+    ]
+  }
+}

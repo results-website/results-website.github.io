@@ -1,0 +1,117 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 1.0 | both | reach | crumpled white t-shirt | Reach towards the crumpled white t-shirt on the bed\n1.0 | 2.0 | both | grasp | crumpled white t-shirt | Grasp the crumpled white t-shirt\n2.0 | 4.0 | both | lift | crumpled white t-shirt | Lift the crumpled white t-shirt off the bed\n4.0 | 5.0 | both | translate | white t-shirt | Lay the white t-shirt flat on the bed\n5.0 | 6.0 | both | press | white t-shirt | Press down on the white t-shirt to flatten it\n6.0 | 7.0 | both | fold | white t-shirt | Fold the white t-shirt in half lengthwise\n7.0 | 8.0 | both | fold | white t-shirt | Fold the white t-shirt in half widthwise\n8.0 | 9.0 | both | fold | white t-shirt | Fold the white t-shirt in half again\n9.0 | 10.0 | both | fold | white t-shirt | Fold the white t-shirt in half once more\n10.0 | 11.0 | both | fold | white t-shirt | Fold the white t-shirt in half one final time\n11.0 | 12.0 | both | press | white t-shirt | Press down on the folded white t-shirt to flatten it\n12.0 | 13.0 | both | fold | white t-shirt | Fold the white t-shirt in half one last time\n13.0 | 14.0 | both | press | white t-shirt | Press down on the folded white t-shirt to flatten it\n14.0 | 15.0 | both | release | white t-shirt | Release the folded white t-shirt onto the bed",
+  "output_tokens": 409,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        1.0
+      ],
+      "first": 0,
+      "last": 4,
+      "hand": "both",
+      "verb": "reach",
+      "object": "crumpled white t-shirt",
+      "description": "Reach towards the crumpled white t-shirt on the bed",
+      "point_tile": 2,
+      "point_raw": "(576, 683)",
+      "point": [
+        2,
+        576.0,
+        683.0
+      ]
+    },
+    {
+      "seconds": [
+        1.0,
+        2.0
+      ],
+      "first": 4,
+      "last": 8,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "crumpled white t-shirt",
+      "description": "Grasp the crumpled white t-shirt",
+      "point_tile": 6,
+      "point_raw": "(568, 723)",
+      "point": [
+        6,
+        568.0,
+        723.0
+      ]
+    },
+    {
+      "seconds": [
+        2.0,
+        4.0
+      ],
+      "first": 8,
+      "last": 15,
+      "hand": "both",
+      "verb": "lift",
+      "object": "crumpled white t-shirt",
+      "description": "Lift the crumpled white t-shirt off the bed",
+      "point_tile": 12,
+      "point_raw": "(523, 478)",
+      "point": [
+        12,
+        523.0,
+        478.0
+      ]
+    },
+    {
+      "seconds": [
+        4.0,
+        5.0
+      ],
+      "first": 15,
+      "last": 18,
+      "hand": "both",
+      "verb": "translate",
+      "object": "white t-shirt",
+      "description": "Lay the white t-shirt flat on the bed",
+      "point_tile": 16,
+      "point_raw": "(523, 678)",
+      "point": [
+        16,
+        523.0,
+        678.0
+      ]
+    },
+    {
+      "seconds": [
+        14.0,
+        15.0
+      ],
+      "first": 53,
+      "last": 56,
+      "hand": "both",
+      "verb": "release",
+      "object": "white t-shirt",
+      "description": "Release the folded white t-shirt onto the bed",
+      "point_tile": 54,
+      "point_raw": "(586, 749)",
+      "point": [
+        54,
+        586.0,
+        749.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "5.0 | 6.0 | both | press | white t-shirt | Press down on the white t-shirt to flatten it",
+    "6.0 | 7.0 | both | fold | white t-shirt | Fold the white t-shirt in half lengthwise",
+    "7.0 | 8.0 | both | fold | white t-shirt | Fold the white t-shirt in half widthwise",
+    "8.0 | 9.0 | both | fold | white t-shirt | Fold the white t-shirt in half again",
+    "9.0 | 10.0 | both | fold | white t-shirt | Fold the white t-shirt in half once more",
+    "10.0 | 11.0 | both | fold | white t-shirt | Fold the white t-shirt in half one final time",
+    "11.0 | 12.0 | both | press | white t-shirt | Press down on the folded white t-shirt to flatten it",
+    "12.0 | 13.0 | both | fold | white t-shirt | Fold the white t-shirt in half one last time",
+    "13.0 | 14.0 | both | press | white t-shirt | Press down on the folded white t-shirt to flatten it"
+  ]
+}

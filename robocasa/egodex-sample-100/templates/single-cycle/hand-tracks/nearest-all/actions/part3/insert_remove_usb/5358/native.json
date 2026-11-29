@@ -1,0 +1,107 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.5 | both | reach | keyboard | Reach towards the keyboard with both hands\n0.5 | 1.2 | left | grasp | keyboard | Grasp the keyboard with the left hand\n1.2 | 2.2 | right | grasp | cable connector | Grasp the cable connector with the right hand\n2.2 | 3.6 | both | steady | keyboard and cable connector | Steady the keyboard and cable connector with both hands\n3.6 | 4.3 | both | release | keyboard and cable connector | Release the keyboard and cable connector",
+  "output_tokens": 127,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.5
+      ],
+      "first": 0,
+      "last": 2,
+      "hand": "both",
+      "verb": "reach",
+      "object": "keyboard",
+      "description": "Reach towards the keyboard with both hands",
+      "point_tile": 1,
+      "point_raw": "(584, 672)",
+      "point": [
+        1,
+        584.0,
+        672.0
+      ]
+    },
+    {
+      "seconds": [
+        0.5,
+        1.2
+      ],
+      "first": 2,
+      "last": 4,
+      "hand": "left",
+      "verb": "grasp",
+      "object": "keyboard",
+      "description": "Grasp the keyboard with the left hand",
+      "point_tile": 3,
+      "point_raw": "(593, 678)",
+      "point": [
+        3,
+        593.0,
+        678.0
+      ]
+    },
+    {
+      "seconds": [
+        1.2,
+        2.2
+      ],
+      "first": 4,
+      "last": 8,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "cable connector",
+      "description": "Grasp the cable connector with the right hand",
+      "point_tile": 6,
+      "point_raw": "(672, 483)",
+      "point": [
+        6,
+        672.0,
+        483.0
+      ]
+    },
+    {
+      "seconds": [
+        2.2,
+        3.6
+      ],
+      "first": 8,
+      "last": 14,
+      "hand": "both",
+      "verb": "steady",
+      "object": "keyboard and cable connector",
+      "description": "Steady the keyboard and cable connector with both hands",
+      "point_tile": 11,
+      "point_raw": "(584, 637)",
+      "point": [
+        11,
+        584.0,
+        637.0
+      ]
+    },
+    {
+      "seconds": [
+        3.6,
+        4.3
+      ],
+      "first": 14,
+      "last": 16,
+      "hand": "both",
+      "verb": "release",
+      "object": "keyboard and cable connector",
+      "description": "Release the keyboard and cable connector",
+      "point_tile": 15,
+      "point_raw": "(584, 627)",
+      "point": [
+        15,
+        584.0,
+        627.0
+      ]
+    }
+  ],
+  "dropped_lines": []
+}

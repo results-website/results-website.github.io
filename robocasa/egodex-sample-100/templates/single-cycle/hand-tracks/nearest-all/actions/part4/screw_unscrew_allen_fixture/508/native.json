@@ -1,0 +1,92 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 1.1 | right | grasp | Allen key | Grasp the Allen key with the right hand.\n1.1 | 2.9 | right | insert | Allen key into screw hole | Insert the Allen key into the screw hole on the device.\n2.9 | 12.4 | right | turn | Allen key | Turn the Allen key to loosen the screw.\n12.4 | 13.3 | right | release | Allen key | Release the Allen key from the screw.\n13.3 | 14.2 | right | grasp | screw | Grasp the screw with the right hand.\n14.2 | 23.8 | right | remove | screw | Remove the screw from the device.\n23.8 | 25.5 | right | lift | device | Lift the device off the table.",
+  "output_tokens": 184,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        1.1
+      ],
+      "first": 0,
+      "last": 3,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "Allen key",
+      "description": "Grasp the Allen key with the right hand.",
+      "point_tile": 1,
+      "point_raw": "(523, 794)",
+      "point": [
+        1,
+        523.0,
+        794.0
+      ]
+    },
+    {
+      "seconds": [
+        12.4,
+        13.3
+      ],
+      "first": 28,
+      "last": 30,
+      "hand": "right",
+      "verb": "release",
+      "object": "Allen key",
+      "description": "Release the Allen key from the screw.",
+      "point_tile": 29,
+      "point_raw": "(526, 703)",
+      "point": [
+        29,
+        526.0,
+        703.0
+      ]
+    },
+    {
+      "seconds": [
+        13.3,
+        14.2
+      ],
+      "first": 30,
+      "last": 33,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "screw",
+      "description": "Grasp the screw with the right hand.",
+      "point_tile": 31,
+      "point_raw": "(482, 395)",
+      "point": [
+        31,
+        482.0,
+        395.0
+      ]
+    },
+    {
+      "seconds": [
+        23.8,
+        25.5
+      ],
+      "first": 54,
+      "last": 58,
+      "hand": "right",
+      "verb": "lift",
+      "object": "device",
+      "description": "Lift the device off the table.",
+      "point_tile": 56,
+      "point_raw": "(546, 478)",
+      "point": [
+        56,
+        546.0,
+        478.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "1.1 | 2.9 | right | insert | Allen key into screw hole | Insert the Allen key into the screw hole on the device.",
+    "2.9 | 12.4 | right | turn | Allen key | Turn the Allen key to loosen the screw.",
+    "14.2 | 23.8 | right | remove | screw | Remove the screw from the device."
+  ]
+}

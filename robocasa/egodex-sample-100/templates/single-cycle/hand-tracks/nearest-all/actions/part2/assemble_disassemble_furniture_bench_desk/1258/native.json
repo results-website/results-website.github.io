@@ -1,0 +1,126 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.5 | both | steady | white blocks structure | Steady the white blocks structure with both hands.\n0.5 | 1.5 | right | grasp | right side white block tower | Grasp the right side white block tower.\n1.5 | 2.5 | right | lift | right side white block tower | Lift the right side white block tower.\n2.5 | 3.5 | right | translate | right side white block tower | Translate the right side white block tower to the right.\n3.5 | 4.5 | right | release | right side white block tower | Release the right side white block tower.\n4.5 | 5.5 | right | withdraw | right side white block tower | Withdraw the right side white block tower from view.",
+  "output_tokens": 169,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.5
+      ],
+      "first": 0,
+      "last": 2,
+      "hand": "both",
+      "verb": "steady",
+      "object": "white blocks structure",
+      "description": "Steady the white blocks structure with both hands.",
+      "point_tile": 1,
+      "point_raw": "(576, 548)",
+      "point": [
+        1,
+        576.0,
+        548.0
+      ]
+    },
+    {
+      "seconds": [
+        0.5,
+        1.5
+      ],
+      "first": 2,
+      "last": 6,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "right side white block tower",
+      "description": "Grasp the right side white block tower.",
+      "point_tile": 4,
+      "point_raw": "(648, 532)",
+      "point": [
+        4,
+        648.0,
+        532.0
+      ]
+    },
+    {
+      "seconds": [
+        1.5,
+        2.5
+      ],
+      "first": 6,
+      "last": 9,
+      "hand": "right",
+      "verb": "lift",
+      "object": "right side white block tower",
+      "description": "Lift the right side white block tower.",
+      "point_tile": 7,
+      "point_raw": "(637, 524)",
+      "point": [
+        7,
+        637.0,
+        524.0
+      ]
+    },
+    {
+      "seconds": [
+        2.5,
+        3.5
+      ],
+      "first": 9,
+      "last": 13,
+      "hand": "right",
+      "verb": "translate",
+      "object": "right side white block tower",
+      "description": "Translate the right side white block tower to the right.",
+      "point_tile": 11,
+      "point_raw": "(658, 524)",
+      "point": [
+        11,
+        658.0,
+        524.0
+      ]
+    },
+    {
+      "seconds": [
+        3.5,
+        4.5
+      ],
+      "first": 13,
+      "last": 16,
+      "hand": "right",
+      "verb": "release",
+      "object": "right side white block tower",
+      "description": "Release the right side white block tower.",
+      "point_tile": 15,
+      "point_raw": "(648, 523)",
+      "point": [
+        15,
+        648.0,
+        523.0
+      ]
+    },
+    {
+      "seconds": [
+        4.5,
+        5.5
+      ],
+      "first": 16,
+      "last": 20,
+      "hand": "right",
+      "verb": "withdraw",
+      "object": "right side white block tower",
+      "description": "Withdraw the right side white block tower from view.",
+      "point_tile": 18,
+      "point_raw": "(746, 523)",
+      "point": [
+        18,
+        746.0,
+        523.0
+      ]
+    }
+  ],
+  "dropped_lines": []
+}

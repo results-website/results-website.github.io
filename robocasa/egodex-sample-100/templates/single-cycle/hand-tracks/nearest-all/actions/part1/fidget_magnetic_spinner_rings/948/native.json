@@ -1,0 +1,71 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 1.2 | right | reach | coins | Reach towards the coins with the right hand\n1.2 | 1.8 | right | grasp | coins | Grasp the coins with the right hand\n1.8 | 15.7 | right | hold | coins | Hold the coins in the right hand\n15.7 | 16.2 | right | release | coins | Release the coins onto the table",
+  "output_tokens": 96,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        1.2
+      ],
+      "first": 0,
+      "last": 4,
+      "hand": "right",
+      "verb": "reach",
+      "object": "coins",
+      "description": "Reach towards the coins with the right hand",
+      "point_tile": 2,
+      "point_raw": "(596, 678)",
+      "point": [
+        2,
+        596.0,
+        678.0
+      ]
+    },
+    {
+      "seconds": [
+        1.2,
+        1.8
+      ],
+      "first": 4,
+      "last": 6,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "coins",
+      "description": "Grasp the coins with the right hand",
+      "point_tile": 5,
+      "point_raw": "(607, 542)",
+      "point": [
+        5,
+        607.0,
+        542.0
+      ]
+    },
+    {
+      "seconds": [
+        15.7,
+        16.2
+      ],
+      "first": 57,
+      "last": 59,
+      "hand": "right",
+      "verb": "release",
+      "object": "coins",
+      "description": "Release the coins onto the table",
+      "point_tile": 58,
+      "point_raw": "(624, 653)",
+      "point": [
+        58,
+        624.0,
+        653.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "1.8 | 15.7 | right | hold | coins | Hold the coins in the right hand"
+  ]
+}

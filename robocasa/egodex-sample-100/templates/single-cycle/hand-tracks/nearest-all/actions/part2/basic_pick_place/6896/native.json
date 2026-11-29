@@ -1,0 +1,88 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.5 | right | reach | rubber duck | reach for the rubber duck\n0.5 | 1.0 | right | grasp | rubber duck | pick up the rubber duck\n1.0 | 2.0 | right | translate | rubber duck | move the rubber duck towards the dustpan\n2.0 | 2.5 | right | release | rubber duck | place the rubber duck into the dustpan",
+  "output_tokens": 94,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.5
+      ],
+      "first": 0,
+      "last": 2,
+      "hand": "right",
+      "verb": "reach",
+      "object": "rubber duck",
+      "description": "reach for the rubber duck",
+      "point_tile": 1,
+      "point_raw": "(689, 625)",
+      "point": [
+        1,
+        689.0,
+        625.0
+      ]
+    },
+    {
+      "seconds": [
+        0.5,
+        1.0
+      ],
+      "first": 2,
+      "last": 4,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "rubber duck",
+      "description": "pick up the rubber duck",
+      "point_tile": 3,
+      "point_raw": "(437, 605)",
+      "point": [
+        3,
+        437.0,
+        605.0
+      ]
+    },
+    {
+      "seconds": [
+        1.0,
+        2.0
+      ],
+      "first": 4,
+      "last": 8,
+      "hand": "right",
+      "verb": "translate",
+      "object": "rubber duck",
+      "description": "move the rubber duck towards the dustpan",
+      "point_tile": 6,
+      "point_raw": "(462, 613)",
+      "point": [
+        6,
+        462.0,
+        613.0
+      ]
+    },
+    {
+      "seconds": [
+        2.0,
+        2.5
+      ],
+      "first": 8,
+      "last": 9,
+      "hand": "right",
+      "verb": "release",
+      "object": "rubber duck",
+      "description": "place the rubber duck into the dustpan",
+      "point_tile": 8,
+      "point_raw": "(526, 473)",
+      "point": [
+        8,
+        526.0,
+        473.0
+      ]
+    }
+  ],
+  "dropped_lines": []
+}

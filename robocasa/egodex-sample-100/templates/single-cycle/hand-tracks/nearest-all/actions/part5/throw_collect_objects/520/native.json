@@ -1,0 +1,444 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.6 | right | grasp | white ball | Grasp the white ball on the table.\n0.6 | 1.2 | right | lift | white ball | Lift the white ball from the table.\n1.2 | 1.8 | right | release | white ball | Release the white ball onto the table.\n1.8 | 2.4 | left | grasp | tube | Grasp the tube on the table.\n2.4 | 3.0 | left | lift | tube | Lift the tube from the table.\n3.0 | 3.6 | left | release | tube | Release the tube onto the table.\n3.6 | 4.2 | left | grasp | blue box | Grasp the blue box on the table.\n4.2 | 4.8 | left | lift | blue box | Lift the blue box from the table.\n4.8 | 5.4 | left | release | blue box | Release the blue box onto the table.\n5.4 | 6.0 | right | grasp | yellow ball | Grasp the yellow ball on the table.\n6.0 | 6.6 | right | lift | yellow ball | Lift the yellow ball from the table.\n6.6 | 7.2 | right | release | yellow ball | Release the yellow ball onto the table.\n7.2 | 7.8 | left | grasp | tube | Grasp the tube on the table.\n7.8 | 8.4 | left | lift | tube | Lift the tube from the table.\n8.4 | 9.0 | left | release | tube | Release the tube onto the table.\n9.0 | 9.6 | right | grasp | white ball | Grasp the white ball on the table.\n9.6 | 10.2 | right | lift | white ball | Lift the white ball from the table.\n10.2 | 10.8 | right | release | white ball | Release the white ball onto the table.\n10.8 | 11.4 | left | grasp | tube | Grasp the tube on the table.\n11.4 | 12.0 | left | lift | tube | Lift the tube from the table.\n12.0 | 12.6 | left | release | tube | Release the tube onto the table.\n12.6 | 13.2 | right | grasp | white ball | Grasp the white ball on the table.\n13.2 | 13.8 | right | lift | white ball | Lift the white ball from the table.\n13.8 | 14.4 | right | release | white ball | Release the white ball onto the table.",
+  "output_tokens": 582,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.6
+      ],
+      "first": 0,
+      "last": 2,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "white ball",
+      "description": "Grasp the white ball on the table.",
+      "point_tile": 1,
+      "point_raw": "(684, 823)",
+      "point": [
+        1,
+        684.0,
+        823.0
+      ]
+    },
+    {
+      "seconds": [
+        0.6,
+        1.2
+      ],
+      "first": 2,
+      "last": 4,
+      "hand": "right",
+      "verb": "lift",
+      "object": "white ball",
+      "description": "Lift the white ball from the table.",
+      "point_tile": 4,
+      "point_raw": "(634, 875)",
+      "point": [
+        4,
+        634.0,
+        875.0
+      ]
+    },
+    {
+      "seconds": [
+        1.2,
+        1.8
+      ],
+      "first": 4,
+      "last": 6,
+      "hand": "right",
+      "verb": "release",
+      "object": "white ball",
+      "description": "Release the white ball onto the table.",
+      "point_tile": 5,
+      "point_raw": "(623, 874)",
+      "point": [
+        5,
+        623.0,
+        874.0
+      ]
+    },
+    {
+      "seconds": [
+        1.8,
+        2.4
+      ],
+      "first": 6,
+      "last": 9,
+      "hand": "left",
+      "verb": "grasp",
+      "object": "tube",
+      "description": "Grasp the tube on the table.",
+      "point_tile": 8,
+      "point_raw": "(562, 843)",
+      "point": [
+        8,
+        562.0,
+        843.0
+      ]
+    },
+    {
+      "seconds": [
+        2.4,
+        3.0
+      ],
+      "first": 9,
+      "last": 11,
+      "hand": "left",
+      "verb": "lift",
+      "object": "tube",
+      "description": "Lift the tube from the table.",
+      "point_tile": 10,
+      "point_raw": "(523, 784)",
+      "point": [
+        10,
+        523.0,
+        784.0
+      ]
+    },
+    {
+      "seconds": [
+        3.0,
+        3.6
+      ],
+      "first": 11,
+      "last": 13,
+      "hand": "left",
+      "verb": "release",
+      "object": "tube",
+      "description": "Release the tube onto the table.",
+      "point_tile": 13,
+      "point_raw": "(534, 762)",
+      "point": [
+        13,
+        534.0,
+        762.0
+      ]
+    },
+    {
+      "seconds": [
+        3.6,
+        4.2
+      ],
+      "first": 13,
+      "last": 16,
+      "hand": "left",
+      "verb": "grasp",
+      "object": "blue box",
+      "description": "Grasp the blue box on the table.",
+      "point_tile": 14,
+      "point_raw": "(562, 703)",
+      "point": [
+        14,
+        562.0,
+        703.0
+      ]
+    },
+    {
+      "seconds": [
+        4.2,
+        4.8
+      ],
+      "first": 16,
+      "last": 18,
+      "hand": "left",
+      "verb": "lift",
+      "object": "blue box",
+      "description": "Lift the blue box from the table.",
+      "point_tile": 17,
+      "point_raw": "(572, 734)",
+      "point": [
+        17,
+        572.0,
+        734.0
+      ]
+    },
+    {
+      "seconds": [
+        4.8,
+        5.4
+      ],
+      "first": 18,
+      "last": 21,
+      "hand": "left",
+      "verb": "release",
+      "object": "blue box",
+      "description": "Release the blue box onto the table.",
+      "point_tile": 19,
+      "point_raw": "(567, 823)",
+      "point": [
+        19,
+        567.0,
+        823.0
+      ]
+    },
+    {
+      "seconds": [
+        5.4,
+        6.0
+      ],
+      "first": 21,
+      "last": 22,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "yellow ball",
+      "description": "Grasp the yellow ball on the table.",
+      "point_tile": 22,
+      "point_raw": "(452, 897)",
+      "point": [
+        22,
+        452.0,
+        897.0
+      ]
+    },
+    {
+      "seconds": [
+        6.0,
+        6.6
+      ],
+      "first": 22,
+      "last": 24,
+      "hand": "right",
+      "verb": "lift",
+      "object": "yellow ball",
+      "description": "Lift the yellow ball from the table.",
+      "point_tile": 23,
+      "point_raw": "(468, 875)",
+      "point": [
+        23,
+        468.0,
+        875.0
+      ]
+    },
+    {
+      "seconds": [
+        6.6,
+        7.2
+      ],
+      "first": 24,
+      "last": 27,
+      "hand": "right",
+      "verb": "release",
+      "object": "yellow ball",
+      "description": "Release the yellow ball onto the table.",
+      "point_tile": 26,
+      "point_raw": "(486, 975)",
+      "point": [
+        26,
+        486.0,
+        975.0
+      ]
+    },
+    {
+      "seconds": [
+        7.2,
+        7.8
+      ],
+      "first": 27,
+      "last": 29,
+      "hand": "left",
+      "verb": "grasp",
+      "object": "tube",
+      "description": "Grasp the tube on the table.",
+      "point_tile": 28,
+      "point_raw": "unknown",
+      "point": null
+    },
+    {
+      "seconds": [
+        7.8,
+        8.4
+      ],
+      "first": 29,
+      "last": 31,
+      "hand": "left",
+      "verb": "lift",
+      "object": "tube",
+      "description": "Lift the tube from the table.",
+      "point_tile": 30,
+      "point_raw": "(607, 893)",
+      "point": [
+        30,
+        607.0,
+        893.0
+      ]
+    },
+    {
+      "seconds": [
+        8.4,
+        9.0
+      ],
+      "first": 31,
+      "last": 33,
+      "hand": "left",
+      "verb": "release",
+      "object": "tube",
+      "description": "Release the tube onto the table.",
+      "point_tile": 32,
+      "point_raw": "unknown",
+      "point": null
+    },
+    {
+      "seconds": [
+        9.0,
+        9.6
+      ],
+      "first": 33,
+      "last": 36,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "white ball",
+      "description": "Grasp the white ball on the table.",
+      "point_tile": 35,
+      "point_raw": "unknown",
+      "point": null
+    },
+    {
+      "seconds": [
+        9.6,
+        10.2
+      ],
+      "first": 36,
+      "last": 38,
+      "hand": "right",
+      "verb": "lift",
+      "object": "white ball",
+      "description": "Lift the white ball from the table.",
+      "point_tile": 37,
+      "point_raw": "(634, 925)",
+      "point": [
+        37,
+        634.0,
+        925.0
+      ]
+    },
+    {
+      "seconds": [
+        10.2,
+        10.8
+      ],
+      "first": 38,
+      "last": 40,
+      "hand": "right",
+      "verb": "release",
+      "object": "white ball",
+      "description": "Release the white ball onto the table.",
+      "point_tile": 39,
+      "point_raw": "(634, 952)",
+      "point": [
+        39,
+        634.0,
+        952.0
+      ]
+    },
+    {
+      "seconds": [
+        10.8,
+        11.4
+      ],
+      "first": 40,
+      "last": 42,
+      "hand": "left",
+      "verb": "grasp",
+      "object": "tube",
+      "description": "Grasp the tube on the table.",
+      "point_tile": 41,
+      "point_raw": "(624, 957)",
+      "point": [
+        41,
+        624.0,
+        957.0
+      ]
+    },
+    {
+      "seconds": [
+        11.4,
+        12.0
+      ],
+      "first": 42,
+      "last": 45,
+      "hand": "left",
+      "verb": "lift",
+      "object": "tube",
+      "description": "Lift the tube from the table.",
+      "point_tile": 44,
+      "point_raw": "unknown",
+      "point": null
+    },
+    {
+      "seconds": [
+        12.0,
+        12.6
+      ],
+      "first": 45,
+      "last": 47,
+      "hand": "left",
+      "verb": "release",
+      "object": "tube",
+      "description": "Release the tube onto the table.",
+      "point_tile": 46,
+      "point_raw": "(623, 945)",
+      "point": [
+        46,
+        623.0,
+        945.0
+      ]
+    },
+    {
+      "seconds": [
+        12.6,
+        13.2
+      ],
+      "first": 47,
+      "last": 49,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "white ball",
+      "description": "Grasp the white ball on the table.",
+      "point_tile": 48,
+      "point_raw": "(562, 973)",
+      "point": [
+        48,
+        562.0,
+        973.0
+      ]
+    },
+    {
+      "seconds": [
+        13.2,
+        13.8
+      ],
+      "first": 49,
+      "last": 51,
+      "hand": "right",
+      "verb": "lift",
+      "object": "white ball",
+      "description": "Lift the white ball from the table.",
+      "point_tile": 50,
+      "point_raw": "unknown",
+      "point": null
+    },
+    {
+      "seconds": [
+        13.8,
+        14.4
+      ],
+      "first": 51,
+      "last": 53,
+      "hand": "right",
+      "verb": "release",
+      "object": "white ball",
+      "description": "Release the white ball onto the table.",
+      "point_tile": 53,
+      "point_raw": "unknown",
+      "point": null
+    }
+  ],
+  "dropped_lines": []
+}

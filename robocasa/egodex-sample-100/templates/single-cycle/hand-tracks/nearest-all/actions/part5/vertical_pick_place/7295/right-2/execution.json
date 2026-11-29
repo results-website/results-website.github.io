@@ -1,0 +1,124 @@
+{
+  "policy_sha256": "5bd4cb9e5db737caa04b410b268714e8449241b2645e2d656a12658111dc93d8",
+  "trials": [
+    {
+      "seed": 11,
+      "success": false,
+      "issues": [
+        "Gripper endpoint error 5.0 cm (limit 3 cm)"
+      ],
+      "endpoint_error_cm": 5.01,
+      "object_displacement_cm": 0.01,
+      "commands": [
+        {
+          "api": "sample_grasp_pose",
+          "t": 0.44,
+          "line": null,
+          "label": "plush object [frame 61, mask 0]"
+        },
+        {
+          "api": "open_gripper",
+          "t": 0.44,
+          "line": null
+        },
+        {
+          "api": "goto_pose",
+          "t": 0.92,
+          "line": null,
+          "target": [
+            0.411429,
+            -0.130036,
+            0.145781
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.06,
+          "measured_endpoint_error_m": 0.00198
+        },
+        {
+          "api": "goto_pose",
+          "t": 4.19,
+          "line": 3,
+          "target": [
+            0.354805,
+            -0.092887,
+            0.106858
+          ],
+          "quaternion_wxyz": [
+            -6.2e-05,
+            1.0,
+            -4e-06,
+            0.000131
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.05082
+        }
+      ],
+      "setup_commands": 3
+    },
+    {
+      "seed": 29,
+      "success": false,
+      "issues": [
+        "Gripper endpoint error 5.0 cm (limit 3 cm)"
+      ],
+      "endpoint_error_cm": 5.05,
+      "object_displacement_cm": 0.01,
+      "commands": [
+        {
+          "api": "sample_grasp_pose",
+          "t": 0.44,
+          "line": null,
+          "label": "plush object [frame 61, mask 0]"
+        },
+        {
+          "api": "open_gripper",
+          "t": 0.44,
+          "line": null
+        },
+        {
+          "api": "goto_pose",
+          "t": 0.92,
+          "line": null,
+          "target": [
+            0.407502,
+            -0.129684,
+            0.145781
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.06,
+          "measured_endpoint_error_m": 0.00198
+        },
+        {
+          "api": "goto_pose",
+          "t": 4.19,
+          "line": 3,
+          "target": [
+            0.35088,
+            -0.092537,
+            0.106858
+          ],
+          "quaternion_wxyz": [
+            -6.3e-05,
+            1.0,
+            -7e-06,
+            0.000134
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.05112
+        }
+      ],
+      "setup_commands": 3
+    }
+  ],
+  "disabled_closing": null
+}

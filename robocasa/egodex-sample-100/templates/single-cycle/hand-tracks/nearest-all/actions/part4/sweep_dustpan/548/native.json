@@ -1,0 +1,72 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 1.0 | right | grasp | brush | Grasp the brush with the right hand.\n1.0 | 10.0 | right | sweep | beads | Sweep the beads towards the center using the brush.\n10.0 | 17.0 | right | sweep | beads | Continue sweeping the beads towards the center using the brush.\n17.0 | 24.0 | right | sweep | beads | Sweep the beads towards the center using the brush.\n24.0 | 31.0 | right | sweep | beads | Sweep the beads towards the center using the brush.\n31.0 | 38.0 | right | sweep | beads | Sweep the beads towards the center using the brush.\n38.0 | 45.0 | left | grasp | plate | Grasp the plate with the left hand.\n45.0 | 52.0 | right | sweep | beads | Sweep the beads into the plate using the brush.\n52.0 | 60.0 | right | sweep | beads | Continue sweeping the beads into the plate using the brush.\n60.0 | 68.0 | right | sweep | beads | Sweep the beads into the plate using the brush.\n68.0 | 76.0 | right | sweep | beads | Sweep the beads into the plate using the brush.\n76.0 | 84.0 | right | sweep | beads | Sweep the beads into the plate using the brush.\n84.0 | 92.0 | right | sweep | beads | Sweep the beads into the plate using the brush.\n92.0 | 100.0 | right | sweep | beads | Sweep the beads into the plate using the brush.\n100.0 | 108.0 | right | sweep | beads | Sweep the beads into the plate using the brush.\n108.0 | 116.0 | right | sweep | beads | Sweep the beads into the plate using the brush.\n116.0 | 124.0 | right | sweep | beads | Sweep the beads into the plate using the brush.\n124.0 | 132.0 | right | sweep | beads | Sweep the beads into the plate using the brush.\n132.0 | 140.0 | right | sweep | beads | Sweep the beads into the plate using the brush.\n140.0 | 148.0 | right | sweep | beads | Sweep the beads into the plate using the brush.\n148.0 | 156.0 | right | sweep | beads | Sweep the beads into the plate using the brush.\n156.0 | 164.0 | right | sweep | beads | Sweep the beads into the plate using the brush.\n164.0 | 172.0",
+  "output_tokens": 620,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        1.0
+      ],
+      "first": 0,
+      "last": 0,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "brush",
+      "description": "Grasp the brush with the right hand.",
+      "point_tile": 0,
+      "point_raw": "(874, 692)",
+      "point": [
+        0,
+        874.0,
+        692.0
+      ]
+    },
+    {
+      "seconds": [
+        38.0,
+        45.0
+      ],
+      "first": 19,
+      "last": 22,
+      "hand": "left",
+      "verb": "grasp",
+      "object": "plate",
+      "description": "Grasp the plate with the left hand.",
+      "point_tile": 21,
+      "point_raw": "(576, 834)",
+      "point": [
+        21,
+        576.0,
+        834.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "1.0 | 10.0 | right | sweep | beads | Sweep the beads towards the center using the brush.",
+    "10.0 | 17.0 | right | sweep | beads | Continue sweeping the beads towards the center using the brush.",
+    "17.0 | 24.0 | right | sweep | beads | Sweep the beads towards the center using the brush.",
+    "24.0 | 31.0 | right | sweep | beads | Sweep the beads towards the center using the brush.",
+    "31.0 | 38.0 | right | sweep | beads | Sweep the beads towards the center using the brush.",
+    "45.0 | 52.0 | right | sweep | beads | Sweep the beads into the plate using the brush.",
+    "52.0 | 60.0 | right | sweep | beads | Continue sweeping the beads into the plate using the brush.",
+    "60.0 | 68.0 | right | sweep | beads | Sweep the beads into the plate using the brush.",
+    "68.0 | 76.0 | right | sweep | beads | Sweep the beads into the plate using the brush.",
+    "76.0 | 84.0 | right | sweep | beads | Sweep the beads into the plate using the brush.",
+    "84.0 | 92.0 | right | sweep | beads | Sweep the beads into the plate using the brush.",
+    "92.0 | 100.0 | right | sweep | beads | Sweep the beads into the plate using the brush.",
+    "100.0 | 108.0 | right | sweep | beads | Sweep the beads into the plate using the brush.",
+    "108.0 | 116.0 | right | sweep | beads | Sweep the beads into the plate using the brush.",
+    "116.0 | 124.0 | right | sweep | beads | Sweep the beads into the plate using the brush.",
+    "124.0 | 132.0 | right | sweep | beads | Sweep the beads into the plate using the brush.",
+    "132.0 | 140.0 | right | sweep | beads | Sweep the beads into the plate using the brush.",
+    "140.0 | 148.0 | right | sweep | beads | Sweep the beads into the plate using the brush.",
+    "148.0 | 156.0 | right | sweep | beads | Sweep the beads into the plate using the brush.",
+    "156.0 | 164.0 | right | sweep | beads | Sweep the beads into the plate using the brush.",
+    "164.0 | 172.0"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.4 | both | reach | yellow and red discs | Reach towards the discs on the table\n0.4 | 0.9 | both | grasp | yellow and red discs | Grasp the yellow and red discs on the table\n0.9 | 1.5 | both | lift | yellow and red discs | Lift the yellow and red discs from the table\n1.5 | 2.3 | both | release | yellow and red discs | Release the yellow and red discs into the grid\n2.3 | 2.8 | both | withdraw | yellow and red discs | Withdraw hands from the grid after placing discs",
+  "output_tokens": 138,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.4
+      ],
+      "first": 0,
+      "last": 2,
+      "hand": "both",
+      "verb": "reach",
+      "object": "yellow and red discs",
+      "description": "Reach towards the discs on the table",
+      "point_tile": 1,
+      "point_raw": "(526, 837)",
+      "point": [
+        1,
+        526.0,
+        837.0
+      ]
+    },
+    {
+      "seconds": [
+        0.4,
+        0.9
+      ],
+      "first": 2,
+      "last": 3,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "yellow and red discs",
+      "description": "Grasp the yellow and red discs on the table",
+      "point_tile": 2,
+      "point_raw": "(576, 823)",
+      "point": [
+        2,
+        576.0,
+        823.0
+      ]
+    },
+    {
+      "seconds": [
+        0.9,
+        1.5
+      ],
+      "first": 3,
+      "last": 6,
+      "hand": "both",
+      "verb": "lift",
+      "object": "yellow and red discs",
+      "description": "Lift the yellow and red discs from the table",
+      "point_tile": 5,
+      "point_raw": "(523, 784)",
+      "point": [
+        5,
+        523.0,
+        784.0
+      ]
+    },
+    {
+      "seconds": [
+        1.5,
+        2.3
+      ],
+      "first": 6,
+      "last": 9,
+      "hand": "both",
+      "verb": "release",
+      "object": "yellow and red discs",
+      "description": "Release the yellow and red discs into the grid",
+      "point_tile": 7,
+      "point_raw": "(576, 583)",
+      "point": [
+        7,
+        576.0,
+        583.0
+      ]
+    },
+    {
+      "seconds": [
+        2.3,
+        2.8
+      ],
+      "first": 9,
+      "last": 10,
+      "hand": "both",
+      "verb": "withdraw",
+      "object": "yellow and red discs",
+      "description": "Withdraw hands from the grid after placing discs",
+      "point_tile": 9,
+      "point_raw": "(582, 634)",
+      "point": [
+        9,
+        582.0,
+        634.0
+      ]
+    }
+  ],
+  "dropped_lines": []
+}

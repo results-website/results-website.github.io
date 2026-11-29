@@ -1,0 +1,470 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.9 | right | grasp | brush | pick up the brush from the table\n0.9 | 2.0 | right | translate | brush | move the brush towards the doll's face\n2.0 | 2.1 | right | grasp | brush | hold the brush firmly\n2.1 | 2.5 | right | translate | brush | move the brush to the doll's eye area\n2.5 | 3.0 | right | reciprocate | brush | apply makeup to the doll's eye using the brush\n3.0 | 3.5 | right | translate | brush | move the brush away from the doll's eye\n3.5 | 4.0 | right | grasp | brush | hold the brush firmly\n4.0 | 4.5 | right | translate | brush | move the brush back to the doll's eye area\n4.5 | 5.0 | right | reciprocate | brush | apply more makeup to the doll's eye using the brush\n5.0 | 5.5 | right | translate | brush | move the brush away from the doll's eye\n5.5 | 6.0 | right | grasp | brush | hold the brush firmly\n6.0 | 6.5 | right | translate | brush | move the brush back to the doll's eye area\n6.5 | 7.0 | right | reciprocate | brush | apply more makeup to the doll's eye using the brush\n7.0 | 7.5 | right | translate | brush | move the brush away from the doll's eye\n7.5 | 8.0 | right | grasp | brush | hold the brush firmly\n8.0 | 8.5 | right | translate | brush | move the brush back to the doll's eye area\n8.5 | 9.0 | right | reciprocate | brush | apply more makeup to the doll's eye using the brush\n9.0 | 9.5 | right | translate | brush | move the brush away from the doll's eye\n9.5 | 10.0 | right | grasp | brush | hold the brush firmly\n10.0 | 10.5 | right | translate | brush | move the brush back to the doll's eye area\n10.5 | 11.0 | right | reciprocate | brush | apply more makeup to the doll's eye using the brush\n11.0 | 11.5 | right | translate | brush | move the brush away from the doll's eye\n11.5 | 12.0 | right | grasp | brush | hold the brush firmly\n12.0 | 12.5 | right | translate | brush | move the brush back to the doll's eye area\n12.5 | 13.0 | right | reciprocate | brush",
+  "output_tokens": 620,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.9
+      ],
+      "first": 0,
+      "last": 2,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "brush",
+      "description": "pick up the brush from the table",
+      "point_tile": 1,
+      "point_raw": "(623, 894)",
+      "point": [
+        1,
+        623.0,
+        894.0
+      ]
+    },
+    {
+      "seconds": [
+        0.9,
+        2.0
+      ],
+      "first": 2,
+      "last": 5,
+      "hand": "right",
+      "verb": "translate",
+      "object": "brush",
+      "description": "move the brush towards the doll's face",
+      "point_tile": 4,
+      "point_raw": "(648, 752)",
+      "point": [
+        4,
+        648.0,
+        752.0
+      ]
+    },
+    {
+      "seconds": [
+        2.0,
+        2.1
+      ],
+      "first": 5,
+      "last": 6,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "brush",
+      "description": "hold the brush firmly",
+      "point_tile": 5,
+      "point_raw": "(632, 798)",
+      "point": [
+        5,
+        632.0,
+        798.0
+      ]
+    },
+    {
+      "seconds": [
+        2.1,
+        2.5
+      ],
+      "first": 6,
+      "last": 7,
+      "hand": "right",
+      "verb": "translate",
+      "object": "brush",
+      "description": "move the brush to the doll's eye area",
+      "point_tile": 6,
+      "point_raw": "(623, 845)",
+      "point": [
+        6,
+        623.0,
+        845.0
+      ]
+    },
+    {
+      "seconds": [
+        2.5,
+        3.0
+      ],
+      "first": 7,
+      "last": 8,
+      "hand": "right",
+      "verb": "reciprocate",
+      "object": "brush",
+      "description": "apply makeup to the doll's eye using the brush",
+      "point_tile": 7,
+      "point_raw": "(548, 796)",
+      "point": [
+        7,
+        548.0,
+        796.0
+      ]
+    },
+    {
+      "seconds": [
+        3.0,
+        3.5
+      ],
+      "first": 8,
+      "last": 9,
+      "hand": "right",
+      "verb": "translate",
+      "object": "brush",
+      "description": "move the brush away from the doll's eye",
+      "point_tile": 9,
+      "point_raw": "(593, 527)",
+      "point": [
+        9,
+        593.0,
+        527.0
+      ]
+    },
+    {
+      "seconds": [
+        3.5,
+        4.0
+      ],
+      "first": 9,
+      "last": 11,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "brush",
+      "description": "hold the brush firmly",
+      "point_tile": 10,
+      "point_raw": "(675, 548)",
+      "point": [
+        10,
+        675.0,
+        548.0
+      ]
+    },
+    {
+      "seconds": [
+        4.0,
+        4.5
+      ],
+      "first": 11,
+      "last": 12,
+      "hand": "right",
+      "verb": "translate",
+      "object": "brush",
+      "description": "move the brush back to the doll's eye area",
+      "point_tile": 11,
+      "point_raw": "(593, 527)",
+      "point": [
+        11,
+        593.0,
+        527.0
+      ]
+    },
+    {
+      "seconds": [
+        4.5,
+        5.0
+      ],
+      "first": 12,
+      "last": 13,
+      "hand": "right",
+      "verb": "reciprocate",
+      "object": "brush",
+      "description": "apply more makeup to the doll's eye using the brush",
+      "point_tile": 13,
+      "point_raw": "(623, 548)",
+      "point": [
+        13,
+        623.0,
+        548.0
+      ]
+    },
+    {
+      "seconds": [
+        5.0,
+        5.5
+      ],
+      "first": 13,
+      "last": 15,
+      "hand": "right",
+      "verb": "translate",
+      "object": "brush",
+      "description": "move the brush away from the doll's eye",
+      "point_tile": 14,
+      "point_raw": "(698, 923)",
+      "point": [
+        14,
+        698.0,
+        923.0
+      ]
+    },
+    {
+      "seconds": [
+        5.5,
+        6.0
+      ],
+      "first": 15,
+      "last": 16,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "brush",
+      "description": "hold the brush firmly",
+      "point_tile": 15,
+      "point_raw": "(693, 875)",
+      "point": [
+        15,
+        693.0,
+        875.0
+      ]
+    },
+    {
+      "seconds": [
+        6.0,
+        6.5
+      ],
+      "first": 16,
+      "last": 17,
+      "hand": "right",
+      "verb": "translate",
+      "object": "brush",
+      "description": "move the brush back to the doll's eye area",
+      "point_tile": 17,
+      "point_raw": "(567, 532)",
+      "point": [
+        17,
+        567.0,
+        532.0
+      ]
+    },
+    {
+      "seconds": [
+        6.5,
+        7.0
+      ],
+      "first": 17,
+      "last": 19,
+      "hand": "right",
+      "verb": "reciprocate",
+      "object": "brush",
+      "description": "apply more makeup to the doll's eye using the brush",
+      "point_tile": 18,
+      "point_raw": "(684, 923)",
+      "point": [
+        18,
+        684.0,
+        923.0
+      ]
+    },
+    {
+      "seconds": [
+        7.0,
+        7.5
+      ],
+      "first": 19,
+      "last": 20,
+      "hand": "right",
+      "verb": "translate",
+      "object": "brush",
+      "description": "move the brush away from the doll's eye",
+      "point_tile": 19,
+      "point_raw": "(624, 537)",
+      "point": [
+        19,
+        624.0,
+        537.0
+      ]
+    },
+    {
+      "seconds": [
+        7.5,
+        8.0
+      ],
+      "first": 20,
+      "last": 21,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "brush",
+      "description": "hold the brush firmly",
+      "point_tile": 21,
+      "point_raw": "(693, 874)",
+      "point": [
+        21,
+        693.0,
+        874.0
+      ]
+    },
+    {
+      "seconds": [
+        8.0,
+        8.5
+      ],
+      "first": 21,
+      "last": 23,
+      "hand": "right",
+      "verb": "translate",
+      "object": "brush",
+      "description": "move the brush back to the doll's eye area",
+      "point_tile": 22,
+      "point_raw": "(759, 548)",
+      "point": [
+        22,
+        759.0,
+        548.0
+      ]
+    },
+    {
+      "seconds": [
+        8.5,
+        9.0
+      ],
+      "first": 23,
+      "last": 24,
+      "hand": "right",
+      "verb": "reciprocate",
+      "object": "brush",
+      "description": "apply more makeup to the doll's eye using the brush",
+      "point_tile": 23,
+      "point_raw": "(723, 546)",
+      "point": [
+        23,
+        723.0,
+        546.0
+      ]
+    },
+    {
+      "seconds": [
+        9.0,
+        9.5
+      ],
+      "first": 24,
+      "last": 25,
+      "hand": "right",
+      "verb": "translate",
+      "object": "brush",
+      "description": "move the brush away from the doll's eye",
+      "point_tile": 25,
+      "point_raw": "(693, 875)",
+      "point": [
+        25,
+        693.0,
+        875.0
+      ]
+    },
+    {
+      "seconds": [
+        9.5,
+        10.0
+      ],
+      "first": 25,
+      "last": 27,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "brush",
+      "description": "hold the brush firmly",
+      "point_tile": 26,
+      "point_raw": "(693, 527)",
+      "point": [
+        26,
+        693.0,
+        527.0
+      ]
+    },
+    {
+      "seconds": [
+        10.0,
+        10.5
+      ],
+      "first": 27,
+      "last": 28,
+      "hand": "right",
+      "verb": "translate",
+      "object": "brush",
+      "description": "move the brush back to the doll's eye area",
+      "point_tile": 27,
+      "point_raw": "(679, 452)",
+      "point": [
+        27,
+        679.0,
+        452.0
+      ]
+    },
+    {
+      "seconds": [
+        10.5,
+        11.0
+      ],
+      "first": 28,
+      "last": 29,
+      "hand": "right",
+      "verb": "reciprocate",
+      "object": "brush",
+      "description": "apply more makeup to the doll's eye using the brush",
+      "point_tile": 29,
+      "point_raw": "(693, 542)",
+      "point": [
+        29,
+        693.0,
+        542.0
+      ]
+    },
+    {
+      "seconds": [
+        11.0,
+        11.5
+      ],
+      "first": 29,
+      "last": 31,
+      "hand": "right",
+      "verb": "translate",
+      "object": "brush",
+      "description": "move the brush away from the doll's eye",
+      "point_tile": 30,
+      "point_raw": "(725, 634)",
+      "point": [
+        30,
+        725.0,
+        634.0
+      ]
+    },
+    {
+      "seconds": [
+        11.5,
+        12.0
+      ],
+      "first": 31,
+      "last": 32,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "brush",
+      "description": "hold the brush firmly",
+      "point_tile": 31,
+      "point_raw": "(684, 923)",
+      "point": [
+        31,
+        684.0,
+        923.0
+      ]
+    },
+    {
+      "seconds": [
+        12.0,
+        12.5
+      ],
+      "first": 32,
+      "last": 33,
+      "hand": "right",
+      "verb": "translate",
+      "object": "brush",
+      "description": "move the brush back to the doll's eye area",
+      "point_tile": 33,
+      "point_raw": "(684, 923)",
+      "point": [
+        33,
+        684.0,
+        923.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "12.5 | 13.0 | right | reciprocate | brush"
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "policy_sha256": "a1b8feb3ad455f6313352de3f75d2b200eb78b7f6b2358c5df566179ad3c1e44",
+  "trials": [
+    {
+      "success": false,
+      "issues": [
+        "Object position error reached 4.3 cm (limit 3 cm)",
+        "Object rotation error reached 40.7° (limit 15°)",
+        "Lost bilateral contact during the motion",
+        "Object was no longer held at the end"
+      ],
+      "endpoints": [
+        {
+          "frame": 233,
+          "command": 4,
+          "object_delta_m": [
+            -0.02955,
+            -0.00106,
+            7e-05
+          ],
+          "position_error_cm": 4.277,
+          "rotation_error_deg": 40.702,
+          "both_pads": false
+        }
+      ],
+      "physics": {
+        "completed": true,
+        "policy_error": null,
+        "grasp_contact": true,
+        "lift_m": 0.0005,
+        "released": false,
+        "support_contact": true,
+        "final_hand_contact": true,
+        "settle_drift_m": 0.0217,
+        "placed": false,
+        "duration_s": 6.93
+      },
+      "seed": 11,
+      "setup_commands": 4,
+      "commands": [
+        {
+          "api": "sample_grasp_pose",
+          "t": 0.44,
+          "line": null,
+          "label": "yellow cup [point at frame 162]"
+        },
+        {
+          "api": "open_gripper",
+          "t": 0.44,
+          "line": null
+        },
+        {
+          "api": "goto_pose",
+          "t": 0.92,
+          "line": null,
+          "target": [
+            0.411429,
+            -0.130036,
+            0.163984
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.06,
+          "measured_endpoint_error_m": 0.00194
+        },
+        {
+          "api": "close_gripper",
+          "t": 4.1,
+          "line": null
+        },
+        {
+          "api": "goto_pose",
+          "t": 4.58,
+          "line": 19,
+          "target": [
+            0.412876,
+            -0.138556,
+            0.135912
+          ],
+          "quaternion_wxyz": [
+            -0.056752,
+            0.990568,
+            -0.018112,
+            -0.123395
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.01699
+        }
+      ]
+    },
+    {
+      "success": false,
+      "issues": [
+        "Object position error reached 4.3 cm (limit 3 cm)",
+        "Object rotation error reached 41.0° (limit 15°)"
+      ],
+      "endpoints": [
+        {
+          "frame": 233,
+          "command": 4,
+          "object_delta_m": [
+            -0.02926,
+            -0.00136,
+            0.00016
+          ],
+          "position_error_cm": 4.257,
+          "rotation_error_deg": 40.991,
+          "both_pads": true
+        }
+      ],
+      "physics": {
+        "completed": true,
+        "policy_error": null,
+        "grasp_contact": true,
+        "lift_m": 0.0005,
+        "released": false,
+        "support_contact": true,
+        "final_hand_contact": true,
+        "settle_drift_m": 0.0213,
+        "placed": false,
+        "duration_s": 6.93
+      },
+      "seed": 29,
+      "setup_commands": 4,
+      "commands": [
+        {
+          "api": "sample_grasp_pose",
+          "t": 0.44,
+          "line": null,
+          "label": "yellow cup [point at frame 162]"
+        },
+        {
+          "api": "open_gripper",
+          "t": 0.44,
+          "line": null
+        },
+        {
+          "api": "goto_pose",
+          "t": 0.92,
+          "line": null,
+          "target": [
+            0.407503,
+            -0.129684,
+            0.163984
+          ],
+          "quaternion_wxyz": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach": 0.06,
+          "measured_endpoint_error_m": 0.00194
+        },
+        {
+          "api": "close_gripper",
+          "t": 4.1,
+          "line": null
+        },
+        {
+          "api": "goto_pose",
+          "t": 4.58,
+          "line": 19,
+          "target": [
+            0.408949,
+            -0.138206,
+            0.135912
+          ],
+          "quaternion_wxyz": [
+            -0.056751,
+            0.990568,
+            -0.018114,
+            -0.123396
+          ],
+          "approach": 0.0,
+          "measured_endpoint_error_m": 0.01695
+        }
+      ]
+    }
+  ],
+  "disabled_closing": {
+    "success": false,
+    "issues": [
+      "No bilateral grasp contact",
+      "Missing executed object poses",
+      "Object was no longer held at the end"
+    ],
+    "endpoints": [],
+    "physics": {
+      "completed": true,
+      "policy_error": null,
+      "grasp_contact": false,
+      "lift_m": 0.0,
+      "released": false,
+      "support_contact": true,
+      "final_hand_contact": false,
+      "settle_drift_m": 0.0598,
+      "placed": false,
+      "duration_s": 6.93
+    },
+    "seed": 11,
+    "setup_commands": 4,
+    "commands": [
+      {
+        "api": "sample_grasp_pose",
+        "t": 0.44,
+        "line": null,
+        "label": "yellow cup [point at frame 162]"
+      },
+      {
+        "api": "open_gripper",
+        "t": 0.44,
+        "line": null
+      },
+      {
+        "api": "goto_pose",
+        "t": 0.92,
+        "line": null,
+        "target": [
+          0.411429,
+          -0.130036,
+          0.163984
+        ],
+        "quaternion_wxyz": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "approach": 0.06,
+        "measured_endpoint_error_m": 0.00194
+      },
+      {
+        "api": "open_gripper",
+        "t": 4.1,
+        "line": null
+      },
+      {
+        "api": "goto_pose",
+        "t": 4.58,
+        "line": 19,
+        "target": [
+          0.412785,
+          -0.138536,
+          0.135811
+        ],
+        "quaternion_wxyz": [
+          -0.056787,
+          0.990548,
+          -0.018107,
+          -0.123539
+        ],
+        "approach": 0.0,
+        "measured_endpoint_error_m": 0.01588
+      }
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.3 | both | grasp | crayon box | Grasp the crayon box with both hands\n0.3 | 0.6 | right | grasp | yellow crayon | Grasp the yellow crayon from the box\n0.6 | 1.1 | right | color | paper | Color the drawing on the paper with the yellow crayon\n1.1 | 1.4 | right | release | yellow crayon | Release the yellow crayon onto the paper\n1.4 | 1.7 | right | grasp | green crayon | Grasp the green crayon from the box\n1.7 | 2.0 | right | color | paper | Color the drawing on the paper with the green crayon\n2.0 | 2.3 | right | release | green crayon | Release the green crayon onto the paper\n2.3 | 2.6 | right | grasp | red crayon | Grasp the red crayon from the box\n2.6 | 2.9 | right | color | paper | Color the drawing on the paper with the red crayon\n2.9 | 3.2 | right | release | red crayon | Release the red crayon onto the paper\n3.2 | 3.5 | right | grasp | blue crayon | Grasp the blue crayon from the box\n3.5 | 3.8 | right | color | paper | Color the drawing on the paper with the blue crayon\n3.8 | 4.1 | right | release | blue crayon | Release the blue crayon onto the paper\n4.1 | 4.4 | right | grasp | purple crayon | Grasp the purple crayon from the box\n4.4 | 4.7 | right | color | paper | Color the drawing on the paper with the purple crayon\n4.7 | 5.0 | right | release | purple crayon | Release the purple crayon onto the paper\n5.0 | 5.3 | right | grasp | orange crayon | Grasp the orange crayon from the box\n5.3 | 5.6 | right | color | paper | Color the drawing on the paper with the orange crayon\n5.6 | 5.9 | right | release | orange crayon | Release the orange crayon onto the paper\n5.9 | 6.2 | right | grasp | pink crayon | Grasp the pink crayon from the box\n6.2 | 6.5 | right | color | paper | Color the drawing on the paper with the pink crayon\n6.5 | 6.8 | right | release | pink crayon | Release the pink crayon onto the paper\n6.8 | 7.1 | right | grasp | brown crayon | Grasp the brown crayon from the box\n7.1 | 7",
+  "output_tokens": 620,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.3
+      ],
+      "first": 0,
+      "last": 3,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "crayon box",
+      "description": "Grasp the crayon box with both hands",
+      "point_tile": 1,
+      "point_raw": "(427, 638)",
+      "point": [
+        1,
+        427.0,
+        638.0
+      ]
+    },
+    {
+      "seconds": [
+        0.3,
+        0.6
+      ],
+      "first": 3,
+      "last": 5,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "yellow crayon",
+      "description": "Grasp the yellow crayon from the box",
+      "point_tile": 4,
+      "point_raw": "(632, 704)",
+      "point": [
+        4,
+        632.0,
+        704.0
+      ]
+    },
+    {
+      "seconds": [
+        1.1,
+        1.4
+      ],
+      "first": 10,
+      "last": 11,
+      "hand": "right",
+      "verb": "release",
+      "object": "yellow crayon",
+      "description": "Release the yellow crayon onto the paper",
+      "point_tile": 11,
+      "point_raw": "unknown",
+      "point": null
+    },
+    {
+      "seconds": [
+        1.4,
+        1.7
+      ],
+      "first": 11,
+      "last": 11,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "green crayon",
+      "description": "Grasp the green crayon from the box",
+      "point_tile": 11,
+      "point_raw": "unknown",
+      "point": null
+    }
+  ],
+  "dropped_lines": [
+    "0.6 | 1.1 | right | color | paper | Color the drawing on the paper with the yellow crayon",
+    "1.7 | 2.0 | right | color | paper | Color the drawing on the paper with the green crayon",
+    "2.0 | 2.3 | right | release | green crayon | Release the green crayon onto the paper",
+    "2.3 | 2.6 | right | grasp | red crayon | Grasp the red crayon from the box",
+    "2.6 | 2.9 | right | color | paper | Color the drawing on the paper with the red crayon",
+    "2.9 | 3.2 | right | release | red crayon | Release the red crayon onto the paper",
+    "3.2 | 3.5 | right | grasp | blue crayon | Grasp the blue crayon from the box",
+    "3.5 | 3.8 | right | color | paper | Color the drawing on the paper with the blue crayon",
+    "3.8 | 4.1 | right | release | blue crayon | Release the blue crayon onto the paper",
+    "4.1 | 4.4 | right | grasp | purple crayon | Grasp the purple crayon from the box",
+    "4.4 | 4.7 | right | color | paper | Color the drawing on the paper with the purple crayon",
+    "4.7 | 5.0 | right | release | purple crayon | Release the purple crayon onto the paper",
+    "5.0 | 5.3 | right | grasp | orange crayon | Grasp the orange crayon from the box",
+    "5.3 | 5.6 | right | color | paper | Color the drawing on the paper with the orange crayon",
+    "5.6 | 5.9 | right | release | orange crayon | Release the orange crayon onto the paper",
+    "5.9 | 6.2 | right | grasp | pink crayon | Grasp the pink crayon from the box",
+    "6.2 | 6.5 | right | color | paper | Color the drawing on the paper with the pink crayon",
+    "6.5 | 6.8 | right | release | pink crayon | Release the pink crayon onto the paper",
+    "6.8 | 7.1 | right | grasp | brown crayon | Grasp the brown crayon from the box",
+    "7.1 | 7"
+  ]
+}

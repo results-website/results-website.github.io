@@ -1,0 +1,185 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.7 | both | grasp | tape dispenser | Grasp the tape dispenser with both hands.\n0.7 | 1.8 | right | grasp | tape dispenser | Grasp the tape dispenser with the right hand.\n1.8 | 2.3 | right | release | tape dispenser | Release the tape dispenser with the right hand.\n2.3 | 3.0 | right | grasp | tape dispenser | Grasp the tape dispenser with the right hand.\n3.0 | 3.9 | right | release | tape dispenser | Release the tape dispenser with the right hand.\n3.9 | 4.5 | right | grasp | tape dispenser | Grasp the tape dispenser with the right hand.\n4.5 | 5.5 | right | press | tape dispenser | Press the tape dispenser with the right hand.\n5.5 | 6.6 | right | release | tape dispenser | Release the tape dispenser with the right hand.\n6.6 | 7.7 | right | grasp | tape dispenser | Grasp the tape dispenser with the right hand.\n7.7 | 8.8 | right | release | tape dispenser | Release the tape dispenser with the right hand.",
+  "output_tokens": 255,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.7
+      ],
+      "first": 0,
+      "last": 3,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "tape dispenser",
+      "description": "Grasp the tape dispenser with both hands.",
+      "point_tile": 1,
+      "point_raw": "(527, 604)",
+      "point": [
+        1,
+        527.0,
+        604.0
+      ]
+    },
+    {
+      "seconds": [
+        0.7,
+        1.8
+      ],
+      "first": 3,
+      "last": 7,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "tape dispenser",
+      "description": "Grasp the tape dispenser with the right hand.",
+      "point_tile": 5,
+      "point_raw": "(532, 604)",
+      "point": [
+        5,
+        532.0,
+        604.0
+      ]
+    },
+    {
+      "seconds": [
+        1.8,
+        2.3
+      ],
+      "first": 7,
+      "last": 9,
+      "hand": "right",
+      "verb": "release",
+      "object": "tape dispenser",
+      "description": "Release the tape dispenser with the right hand.",
+      "point_tile": 8,
+      "point_raw": "(496, 572)",
+      "point": [
+        8,
+        496.0,
+        572.0
+      ]
+    },
+    {
+      "seconds": [
+        2.3,
+        3.0
+      ],
+      "first": 9,
+      "last": 11,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "tape dispenser",
+      "description": "Grasp the tape dispenser with the right hand.",
+      "point_tile": 10,
+      "point_raw": "(503, 497)",
+      "point": [
+        10,
+        503.0,
+        497.0
+      ]
+    },
+    {
+      "seconds": [
+        3.0,
+        3.9
+      ],
+      "first": 11,
+      "last": 15,
+      "hand": "right",
+      "verb": "release",
+      "object": "tape dispenser",
+      "description": "Release the tape dispenser with the right hand.",
+      "point_tile": 13,
+      "point_raw": "(507, 523)",
+      "point": [
+        13,
+        507.0,
+        523.0
+      ]
+    },
+    {
+      "seconds": [
+        3.9,
+        4.5
+      ],
+      "first": 15,
+      "last": 17,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "tape dispenser",
+      "description": "Grasp the tape dispenser with the right hand.",
+      "point_tile": 15,
+      "point_raw": "(523, 497)",
+      "point": [
+        15,
+        523.0,
+        497.0
+      ]
+    },
+    {
+      "seconds": [
+        5.5,
+        6.6
+      ],
+      "first": 21,
+      "last": 24,
+      "hand": "right",
+      "verb": "release",
+      "object": "tape dispenser",
+      "description": "Release the tape dispenser with the right hand.",
+      "point_tile": 22,
+      "point_raw": "(492, 536)",
+      "point": [
+        22,
+        492.0,
+        536.0
+      ]
+    },
+    {
+      "seconds": [
+        6.6,
+        7.7
+      ],
+      "first": 24,
+      "last": 29,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "tape dispenser",
+      "description": "Grasp the tape dispenser with the right hand.",
+      "point_tile": 27,
+      "point_raw": "(503, 548)",
+      "point": [
+        27,
+        503.0,
+        548.0
+      ]
+    },
+    {
+      "seconds": [
+        7.7,
+        8.8
+      ],
+      "first": 29,
+      "last": 33,
+      "hand": "right",
+      "verb": "release",
+      "object": "tape dispenser",
+      "description": "Release the tape dispenser with the right hand.",
+      "point_tile": 31,
+      "point_raw": "(523, 548)",
+      "point": [
+        31,
+        523.0,
+        548.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "4.5 | 5.5 | right | press | tape dispenser | Press the tape dispenser with the right hand."
+  ]
+}

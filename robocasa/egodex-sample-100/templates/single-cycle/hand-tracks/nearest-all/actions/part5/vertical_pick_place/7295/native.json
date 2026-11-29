@@ -1,0 +1,122 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.5 | right | reach | green toy | Reach towards the green toy with the right hand\n0.5 | 1.0 | right | grasp | green toy | Grasp the green toy with the right hand\n1.0 | 1.5 | right | lift | green toy | Lift the green toy with the right hand\n1.5 | 2.0 | right | translate | green toy | Translate the green toy towards the transparent container\n2.0 | 2.5 | right | release | green toy | Release the green toy into the transparent container\n2.5 | 3.0 | right | withdraw | green toy | Withdraw the right hand after releasing the green toy",
+  "output_tokens": 153,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.5
+      ],
+      "first": 0,
+      "last": 2,
+      "hand": "right",
+      "verb": "reach",
+      "object": "green toy",
+      "description": "Reach towards the green toy with the right hand",
+      "point_tile": 1,
+      "point_raw": "(579, 648)",
+      "point": [
+        1,
+        579.0,
+        648.0
+      ]
+    },
+    {
+      "seconds": [
+        0.5,
+        1.0
+      ],
+      "first": 2,
+      "last": 4,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "green toy",
+      "description": "Grasp the green toy with the right hand",
+      "point_tile": 3,
+      "point_raw": "(576, 642)",
+      "point": [
+        3,
+        576.0,
+        642.0
+      ]
+    },
+    {
+      "seconds": [
+        1.0,
+        1.5
+      ],
+      "first": 4,
+      "last": 6,
+      "hand": "right",
+      "verb": "lift",
+      "object": "green toy",
+      "description": "Lift the green toy with the right hand",
+      "point_tile": 5,
+      "point_raw": "(567, 642)",
+      "point": [
+        5,
+        567.0,
+        642.0
+      ]
+    },
+    {
+      "seconds": [
+        1.5,
+        2.0
+      ],
+      "first": 6,
+      "last": 8,
+      "hand": "right",
+      "verb": "translate",
+      "object": "green toy",
+      "description": "Translate the green toy towards the transparent container",
+      "point_tile": 7,
+      "point_raw": "(679, 324)",
+      "point": [
+        7,
+        679.0,
+        324.0
+      ]
+    },
+    {
+      "seconds": [
+        2.0,
+        2.5
+      ],
+      "first": 8,
+      "last": 9,
+      "hand": "right",
+      "verb": "release",
+      "object": "green toy",
+      "description": "Release the green toy into the transparent container",
+      "point_tile": 8,
+      "point_raw": "(658, 523)",
+      "point": [
+        8,
+        658.0,
+        523.0
+      ]
+    },
+    {
+      "seconds": [
+        2.5,
+        3.0
+      ],
+      "first": 9,
+      "last": 11,
+      "hand": "right",
+      "verb": "withdraw",
+      "object": "green toy",
+      "description": "Withdraw the right hand after releasing the green toy",
+      "point_tile": 10,
+      "point_raw": "unknown",
+      "point": null
+    }
+  ],
+  "dropped_lines": []
+}

@@ -1,0 +1,172 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 1.0 | right | grasp | plate | Grasp the blue plate.\n1.0 | 2.0 | right | lift | plate | Lift the blue plate.\n2.0 | 3.0 | right | place | plate | Place the blue plate to the left side of the cup.\n3.0 | 4.0 | right | grasp | fork | Grasp the blue fork.\n4.0 | 5.0 | right | lift | fork | Lift the blue fork.\n5.0 | 6.0 | right | place | fork | Place the blue fork into the cup.\n6.0 | 7.0 | right | grasp | knife | Grasp the blue knife.\n7.0 | 8.0 | right | lift | knife | Lift the blue knife.\n8.0 | 9.0 | right | place | knife | Place the blue knife into the cup.\n9.0 | 10.0 | right | grasp | spoon | Grasp the blue spoon.\n10.0 | 11.0 | right | lift | spoon | Lift the blue spoon.\n11.0 | 12.0 | right | place | spoon | Place the blue spoon into the cup.\n12.0 | 13.0 | both | fold | napkin | Fold the red napkin in half.\n13.0 | 14.0 | both | fold | napkin | Fold the red napkin in half again.\n14.0 | 15.0 | both | fold | napkin | Fold the red napkin in half once more.",
+  "output_tokens": 347,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        1.0
+      ],
+      "first": 0,
+      "last": 4,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "plate",
+      "description": "Grasp the blue plate.",
+      "point_tile": 2,
+      "point_raw": "(654, 627)",
+      "point": [
+        2,
+        654.0,
+        627.0
+      ]
+    },
+    {
+      "seconds": [
+        1.0,
+        2.0
+      ],
+      "first": 4,
+      "last": 7,
+      "hand": "right",
+      "verb": "lift",
+      "object": "plate",
+      "description": "Lift the blue plate.",
+      "point_tile": 5,
+      "point_raw": "(658, 523)",
+      "point": [
+        5,
+        658.0,
+        523.0
+      ]
+    },
+    {
+      "seconds": [
+        3.0,
+        4.0
+      ],
+      "first": 11,
+      "last": 15,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "fork",
+      "description": "Grasp the blue fork.",
+      "point_tile": 13,
+      "point_raw": "(768, 594)",
+      "point": [
+        13,
+        768.0,
+        594.0
+      ]
+    },
+    {
+      "seconds": [
+        4.0,
+        5.0
+      ],
+      "first": 15,
+      "last": 18,
+      "hand": "right",
+      "verb": "lift",
+      "object": "fork",
+      "description": "Lift the blue fork.",
+      "point_tile": 17,
+      "point_raw": "(703, 584)",
+      "point": [
+        17,
+        703.0,
+        584.0
+      ]
+    },
+    {
+      "seconds": [
+        6.0,
+        7.0
+      ],
+      "first": 22,
+      "last": 26,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "knife",
+      "description": "Grasp the blue knife.",
+      "point_tile": 24,
+      "point_raw": "(579, 632)",
+      "point": [
+        24,
+        579.0,
+        632.0
+      ]
+    },
+    {
+      "seconds": [
+        7.0,
+        8.0
+      ],
+      "first": 26,
+      "last": 29,
+      "hand": "right",
+      "verb": "lift",
+      "object": "knife",
+      "description": "Lift the blue knife.",
+      "point_tile": 28,
+      "point_raw": "(584, 472)",
+      "point": [
+        28,
+        584.0,
+        472.0
+      ]
+    },
+    {
+      "seconds": [
+        9.0,
+        10.0
+      ],
+      "first": 33,
+      "last": 37,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "spoon",
+      "description": "Grasp the blue spoon.",
+      "point_tile": 35,
+      "point_raw": "(523, 476)",
+      "point": [
+        35,
+        523.0,
+        476.0
+      ]
+    },
+    {
+      "seconds": [
+        10.0,
+        11.0
+      ],
+      "first": 37,
+      "last": 40,
+      "hand": "right",
+      "verb": "lift",
+      "object": "spoon",
+      "description": "Lift the blue spoon.",
+      "point_tile": 39,
+      "point_raw": "(376, 458)",
+      "point": [
+        39,
+        376.0,
+        458.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "2.0 | 3.0 | right | place | plate | Place the blue plate to the left side of the cup.",
+    "5.0 | 6.0 | right | place | fork | Place the blue fork into the cup.",
+    "8.0 | 9.0 | right | place | knife | Place the blue knife into the cup.",
+    "11.0 | 12.0 | right | place | spoon | Place the blue spoon into the cup.",
+    "12.0 | 13.0 | both | fold | napkin | Fold the red napkin in half.",
+    "13.0 | 14.0 | both | fold | napkin | Fold the red napkin in half again.",
+    "14.0 | 15.0 | both | fold | napkin | Fold the red napkin in half once more."
+  ]
+}

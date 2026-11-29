@@ -1,0 +1,246 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 1.0 | right | grasp | blue cup | Grasp the blue cup.\n1.0 | 2.0 | right | lift | blue cup | Lift the blue cup.\n2.0 | 3.0 | right | translate | blue cup | Translate the blue cup to the left side.\n3.0 | 4.0 | right | grasp | banana | Grasp the banana.\n4.0 | 5.0 | right | lift | banana | Lift the banana.\n5.0 | 6.0 | right | translate | banana | Translate the banana to the left side.\n6.0 | 7.0 | right | grasp | plate | Grasp the plate.\n7.0 | 8.0 | right | lift | plate | Lift the plate.\n8.0 | 9.0 | right | translate | plate | Translate the plate to the left side.\n9.0 | 10.0 | right | grasp | fork | Grasp the fork.\n10.0 | 11.0 | right | lift | fork | Lift the fork.\n11.0 | 12.0 | right | translate | fork | Translate the fork to the left side.\n12.0 | 13.0 | both | fold | red cloth | Fold the red cloth in half.\n13.0 | 14.0 | both | press | red cloth | Press down on the folded red cloth.\n14.0 | 15.0 | both | fold | red cloth | Fold the red cloth again.\n15.0 | 16.0 | both | press | red cloth | Press down on the folded red cloth.\n16.0 | 17.0 | both | hold | red cloth | Hold the folded red cloth.",
+  "output_tokens": 385,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        1.0
+      ],
+      "first": 0,
+      "last": 3,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "blue cup",
+      "description": "Grasp the blue cup.",
+      "point_tile": 2,
+      "point_raw": "(723, 485)",
+      "point": [
+        2,
+        723.0,
+        485.0
+      ]
+    },
+    {
+      "seconds": [
+        1.0,
+        2.0
+      ],
+      "first": 3,
+      "last": 7,
+      "hand": "right",
+      "verb": "lift",
+      "object": "blue cup",
+      "description": "Lift the blue cup.",
+      "point_tile": 5,
+      "point_raw": "(527, 463)",
+      "point": [
+        5,
+        527.0,
+        463.0
+      ]
+    },
+    {
+      "seconds": [
+        2.0,
+        3.0
+      ],
+      "first": 7,
+      "last": 10,
+      "hand": "right",
+      "verb": "translate",
+      "object": "blue cup",
+      "description": "Translate the blue cup to the left side.",
+      "point_tile": 8,
+      "point_raw": "(376, 485)",
+      "point": [
+        8,
+        376.0,
+        485.0
+      ]
+    },
+    {
+      "seconds": [
+        3.0,
+        4.0
+      ],
+      "first": 10,
+      "last": 14,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "banana",
+      "description": "Grasp the banana.",
+      "point_tile": 12,
+      "point_raw": "(723, 508)",
+      "point": [
+        12,
+        723.0,
+        508.0
+      ]
+    },
+    {
+      "seconds": [
+        4.0,
+        5.0
+      ],
+      "first": 14,
+      "last": 17,
+      "hand": "right",
+      "verb": "lift",
+      "object": "banana",
+      "description": "Lift the banana.",
+      "point_tile": 15,
+      "point_raw": "(302, 514)",
+      "point": [
+        15,
+        302.0,
+        514.0
+      ]
+    },
+    {
+      "seconds": [
+        5.0,
+        6.0
+      ],
+      "first": 17,
+      "last": 20,
+      "hand": "right",
+      "verb": "translate",
+      "object": "banana",
+      "description": "Translate the banana to the left side.",
+      "point_tile": 19,
+      "point_raw": "(283, 564)",
+      "point": [
+        19,
+        283.0,
+        564.0
+      ]
+    },
+    {
+      "seconds": [
+        6.0,
+        7.0
+      ],
+      "first": 20,
+      "last": 24,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "plate",
+      "description": "Grasp the plate.",
+      "point_tile": 22,
+      "point_raw": "(398, 524)",
+      "point": [
+        22,
+        398.0,
+        524.0
+      ]
+    },
+    {
+      "seconds": [
+        7.0,
+        8.0
+      ],
+      "first": 24,
+      "last": 27,
+      "hand": "right",
+      "verb": "lift",
+      "object": "plate",
+      "description": "Lift the plate.",
+      "point_tile": 25,
+      "point_raw": "(284, 653)",
+      "point": [
+        25,
+        284.0,
+        653.0
+      ]
+    },
+    {
+      "seconds": [
+        8.0,
+        9.0
+      ],
+      "first": 27,
+      "last": 31,
+      "hand": "right",
+      "verb": "translate",
+      "object": "plate",
+      "description": "Translate the plate to the left side.",
+      "point_tile": 29,
+      "point_raw": "(238, 657)",
+      "point": [
+        29,
+        238.0,
+        657.0
+      ]
+    },
+    {
+      "seconds": [
+        9.0,
+        10.0
+      ],
+      "first": 31,
+      "last": 34,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "fork",
+      "description": "Grasp the fork.",
+      "point_tile": 32,
+      "point_raw": "(427, 583)",
+      "point": [
+        32,
+        427.0,
+        583.0
+      ]
+    },
+    {
+      "seconds": [
+        10.0,
+        11.0
+      ],
+      "first": 34,
+      "last": 37,
+      "hand": "right",
+      "verb": "lift",
+      "object": "fork",
+      "description": "Lift the fork.",
+      "point_tile": 36,
+      "point_raw": "(357, 629)",
+      "point": [
+        36,
+        357.0,
+        629.0
+      ]
+    },
+    {
+      "seconds": [
+        11.0,
+        12.0
+      ],
+      "first": 37,
+      "last": 41,
+      "hand": "right",
+      "verb": "translate",
+      "object": "fork",
+      "description": "Translate the fork to the left side.",
+      "point_tile": 39,
+      "point_raw": "(284, 673)",
+      "point": [
+        39,
+        284.0,
+        673.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "12.0 | 13.0 | both | fold | red cloth | Fold the red cloth in half.",
+    "13.0 | 14.0 | both | press | red cloth | Press down on the folded red cloth.",
+    "14.0 | 15.0 | both | fold | red cloth | Fold the red cloth again.",
+    "15.0 | 16.0 | both | press | red cloth | Press down on the folded red cloth.",
+    "16.0 | 17.0 | both | hold | red cloth | Hold the folded red cloth."
+  ]
+}

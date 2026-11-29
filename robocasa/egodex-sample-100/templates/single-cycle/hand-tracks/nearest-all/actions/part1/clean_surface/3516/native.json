@@ -1,0 +1,146 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.7 | both | hold | sponge | Hold the sponge firmly with your left hand.\n0.7 | 1.2 | left | press | sponge | Press down slightly on the sponge to ensure it’s flat against the surface.\n1.2 | 2.0 | left | rub | sponge | Rub the sponge back and forth across the surface.\n2.0 | 2.5 | left | lift | sponge | Lift the sponge slightly off the surface.\n2.5 | 3.0 | left | place | sponge | Place the sponge back down on the surface.\n3.0 | 3.5 | left | rub | sponge | Continue rubbing the sponge back and forth across the surface.\n3.5 | 4.0 | left | lift | sponge | Lift the sponge slightly off the surface again.\n4.0 | 4.5 | left | place | sponge | Place the sponge back down on the surface.\n4.5 | 5.0 | left | rub | sponge | Rub the sponge back and forth across the surface once more.\n5.0 | 5.5 | left | lift | sponge | Lift the sponge slightly off the surface.\n5.5 | 6.0 | left | place | sponge | Place the sponge back down on the surface.\n6.0 | 6.5 | left | rub | sponge | Rub the sponge back and forth across the surface.\n6.5 | 7.0 | left | lift | sponge | Lift the sponge slightly off the surface.\n7.0 | 7.5 | left | place | sponge | Place the sponge back down on the surface.\n7.5 | 8.0 | left | rub | sponge | Rub the sponge back and forth across the surface.\n8.0 | 8.5 | left | lift | sponge | Lift the sponge slightly off the surface.\n8.5 | 9.0 | left | place | sponge | Place the sponge back down on the surface.\n9.0 | 9.5 | left | rub | sponge | Rub the sponge back and forth across the surface.\n9.5 | 10.0 | left | lift | sponge | Lift the sponge slightly off the surface.\n10.0 | 10.5 | left | place | sponge | Place the sponge back down on the surface.\n10.5 | 11.0 | left | rub | sponge | Rub the sponge back and forth across the surface.\n11.0 | 11.5 | left | lift | sponge | Lift the sponge slightly off the surface.\n11.5 | 12.0 | left | place | sponge | Place the sponge back down on the surface.\n12.0 | 12.5 | left | rub | sponge | Rub the sponge back and forth across the surface.\n12.5 | 13.0 | left | lift | sponge | Lift the sponge slightly off",
+  "output_tokens": 620,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        2.0,
+        2.5
+      ],
+      "first": 7,
+      "last": 9,
+      "hand": "left",
+      "verb": "lift",
+      "object": "sponge",
+      "description": "Lift the sponge slightly off the surface.",
+      "point_tile": 8,
+      "point_raw": "(624, 783)",
+      "point": [
+        8,
+        624.0,
+        783.0
+      ]
+    },
+    {
+      "seconds": [
+        3.5,
+        4.0
+      ],
+      "first": 13,
+      "last": 15,
+      "hand": "left",
+      "verb": "lift",
+      "object": "sponge",
+      "description": "Lift the sponge slightly off the surface again.",
+      "point_tile": 14,
+      "point_raw": "(624, 783)",
+      "point": [
+        14,
+        624.0,
+        783.0
+      ]
+    },
+    {
+      "seconds": [
+        5.0,
+        5.5
+      ],
+      "first": 19,
+      "last": 21,
+      "hand": "left",
+      "verb": "lift",
+      "object": "sponge",
+      "description": "Lift the sponge slightly off the surface.",
+      "point_tile": 20,
+      "point_raw": "(562, 673)",
+      "point": [
+        20,
+        562.0,
+        673.0
+      ]
+    },
+    {
+      "seconds": [
+        6.5,
+        7.0
+      ],
+      "first": 24,
+      "last": 26,
+      "hand": "left",
+      "verb": "lift",
+      "object": "sponge",
+      "description": "Lift the sponge slightly off the surface.",
+      "point_tile": 25,
+      "point_raw": "(562, 548)",
+      "point": [
+        25,
+        562.0,
+        548.0
+      ]
+    },
+    {
+      "seconds": [
+        8.0,
+        8.5
+      ],
+      "first": 30,
+      "last": 32,
+      "hand": "left",
+      "verb": "lift",
+      "object": "sponge",
+      "description": "Lift the sponge slightly off the surface.",
+      "point_tile": 31,
+      "point_raw": "(624, 783)",
+      "point": [
+        31,
+        624.0,
+        783.0
+      ]
+    },
+    {
+      "seconds": [
+        9.5,
+        10.0
+      ],
+      "first": 35,
+      "last": 37,
+      "hand": "left",
+      "verb": "lift",
+      "object": "sponge",
+      "description": "Lift the sponge slightly off the surface.",
+      "point_tile": 36,
+      "point_raw": "(607, 752)",
+      "point": [
+        36,
+        607.0,
+        752.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "0.0 | 0.7 | both | hold | sponge | Hold the sponge firmly with your left hand.",
+    "0.7 | 1.2 | left | press | sponge | Press down slightly on the sponge to ensure it’s flat against the surface.",
+    "1.2 | 2.0 | left | rub | sponge | Rub the sponge back and forth across the surface.",
+    "2.5 | 3.0 | left | place | sponge | Place the sponge back down on the surface.",
+    "3.0 | 3.5 | left | rub | sponge | Continue rubbing the sponge back and forth across the surface.",
+    "4.0 | 4.5 | left | place | sponge | Place the sponge back down on the surface.",
+    "4.5 | 5.0 | left | rub | sponge | Rub the sponge back and forth across the surface once more.",
+    "5.5 | 6.0 | left | place | sponge | Place the sponge back down on the surface.",
+    "6.0 | 6.5 | left | rub | sponge | Rub the sponge back and forth across the surface.",
+    "7.0 | 7.5 | left | place | sponge | Place the sponge back down on the surface.",
+    "7.5 | 8.0 | left | rub | sponge | Rub the sponge back and forth across the surface.",
+    "8.5 | 9.0 | left | place | sponge | Place the sponge back down on the surface.",
+    "9.0 | 9.5 | left | rub | sponge | Rub the sponge back and forth across the surface.",
+    "10.0 | 10.5 | left | place | sponge | Place the sponge back down on the surface.",
+    "10.5 | 11.0 | left | rub | sponge | Rub the sponge back and forth across the surface.",
+    "11.0 | 11.5 | left | lift | sponge | Lift the sponge slightly off the surface.",
+    "11.5 | 12.0 | left | place | sponge | Place the sponge back down on the surface.",
+    "12.0 | 12.5 | left | rub | sponge | Rub the sponge back and forth across the surface.",
+    "12.5 | 13.0 | left | lift | sponge | Lift the sponge slightly off"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.6 | both | reach | padlock and key | Reach towards the padlock and key on the surface\n0.6 | 1.2 | left | grasp | padlock | Grasp the red padlock with the left hand\n1.2 | 2.2 | right | grasp | key | Grasp the red key with the right hand\n2.2 | 3.2 | right | insert | key into padlock | Insert the key into the lock mechanism of the padlock\n3.2 | 4.2 | right | reciprocate | key in padlock | Turn the key back and forth within the padlock\n4.2 | 5.3 | both | release | padlock and key | Release the padlock and key onto the surface",
+  "output_tokens": 170,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.6
+      ],
+      "first": 0,
+      "last": 2,
+      "hand": "both",
+      "verb": "reach",
+      "object": "padlock and key",
+      "description": "Reach towards the padlock and key on the surface",
+      "point_tile": 1,
+      "point_raw": "(572, 784)",
+      "point": [
+        1,
+        572.0,
+        784.0
+      ]
+    },
+    {
+      "seconds": [
+        0.6,
+        1.2
+      ],
+      "first": 2,
+      "last": 4,
+      "hand": "left",
+      "verb": "grasp",
+      "object": "padlock",
+      "description": "Grasp the red padlock with the left hand",
+      "point_tile": 3,
+      "point_raw": "(567, 802)",
+      "point": [
+        3,
+        567.0,
+        802.0
+      ]
+    },
+    {
+      "seconds": [
+        1.2,
+        2.2
+      ],
+      "first": 4,
+      "last": 8,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "key",
+      "description": "Grasp the red key with the right hand",
+      "point_tile": 6,
+      "point_raw": "(648, 732)",
+      "point": [
+        6,
+        648.0,
+        732.0
+      ]
+    },
+    {
+      "seconds": [
+        3.2,
+        4.2
+      ],
+      "first": 12,
+      "last": 16,
+      "hand": "right",
+      "verb": "reciprocate",
+      "object": "key in padlock",
+      "description": "Turn the key back and forth within the padlock",
+      "point_tile": 14,
+      "point_raw": "(658, 723)",
+      "point": [
+        14,
+        658.0,
+        723.0
+      ]
+    },
+    {
+      "seconds": [
+        4.2,
+        5.3
+      ],
+      "first": 16,
+      "last": 20,
+      "hand": "both",
+      "verb": "release",
+      "object": "padlock and key",
+      "description": "Release the padlock and key onto the surface",
+      "point_tile": 18,
+      "point_raw": "(547, 698)",
+      "point": [
+        18,
+        547.0,
+        698.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "2.2 | 3.2 | right | insert | key into padlock | Insert the key into the lock mechanism of the padlock"
+  ]
+}

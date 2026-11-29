@@ -1,0 +1,145 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.6 | both | grasp | plastic bag | Grasp the plastic bag on the bed with both hands.\n0.6 | 1.2 | right | grasp | yellow object | Grasp the yellow object inside the plastic bag with the right hand.\n1.2 | 2.0 | right | release | yellow object | Release the yellow object into the plastic bag.\n2.0 | 2.6 | both | grasp | plastic bag | Grasp the plastic bag with both hands.\n2.6 | 3.2 | both | release | plastic bag | Release the plastic bag onto the bed.\n3.2 | 3.8 | both | grasp | plastic bag | Grasp the plastic bag with both hands.\n3.8 | 4.4 | both | release | plastic bag | Release the plastic bag onto the bed.",
+  "output_tokens": 182,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.6
+      ],
+      "first": 0,
+      "last": 2,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "plastic bag",
+      "description": "Grasp the plastic bag on the bed with both hands.",
+      "point_tile": 1,
+      "point_raw": "(562, 743)",
+      "point": [
+        1,
+        562.0,
+        743.0
+      ]
+    },
+    {
+      "seconds": [
+        0.6,
+        1.2
+      ],
+      "first": 2,
+      "last": 4,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "yellow object",
+      "description": "Grasp the yellow object inside the plastic bag with the right hand.",
+      "point_tile": 3,
+      "point_raw": "(697, 684)",
+      "point": [
+        3,
+        697.0,
+        684.0
+      ]
+    },
+    {
+      "seconds": [
+        1.2,
+        2.0
+      ],
+      "first": 4,
+      "last": 7,
+      "hand": "right",
+      "verb": "release",
+      "object": "yellow object",
+      "description": "Release the yellow object into the plastic bag.",
+      "point_tile": 6,
+      "point_raw": "(562, 734)",
+      "point": [
+        6,
+        562.0,
+        734.0
+      ]
+    },
+    {
+      "seconds": [
+        2.0,
+        2.6
+      ],
+      "first": 7,
+      "last": 10,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "plastic bag",
+      "description": "Grasp the plastic bag with both hands.",
+      "point_tile": 8,
+      "point_raw": "(586, 723)",
+      "point": [
+        8,
+        586.0,
+        723.0
+      ]
+    },
+    {
+      "seconds": [
+        2.6,
+        3.2
+      ],
+      "first": 10,
+      "last": 12,
+      "hand": "both",
+      "verb": "release",
+      "object": "plastic bag",
+      "description": "Release the plastic bag onto the bed.",
+      "point_tile": 11,
+      "point_raw": "(576, 648)",
+      "point": [
+        11,
+        576.0,
+        648.0
+      ]
+    },
+    {
+      "seconds": [
+        3.2,
+        3.8
+      ],
+      "first": 12,
+      "last": 14,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "plastic bag",
+      "description": "Grasp the plastic bag with both hands.",
+      "point_tile": 13,
+      "point_raw": "(586, 723)",
+      "point": [
+        13,
+        586.0,
+        723.0
+      ]
+    },
+    {
+      "seconds": [
+        3.8,
+        4.4
+      ],
+      "first": 14,
+      "last": 16,
+      "hand": "both",
+      "verb": "release",
+      "object": "plastic bag",
+      "description": "Release the plastic bag onto the bed.",
+      "point_tile": 15,
+      "point_raw": "(576, 742)",
+      "point": [
+        15,
+        576.0,
+        742.0
+      ]
+    }
+  ],
+  "dropped_lines": []
+}

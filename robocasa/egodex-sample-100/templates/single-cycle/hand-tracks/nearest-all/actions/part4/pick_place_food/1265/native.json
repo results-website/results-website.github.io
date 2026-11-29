@@ -1,0 +1,69 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.3 | right | grasp | bread | Grasp the bread on the plate.\n0.3 | 0.7 | right | lift | bread | Lift the bread from the plate.\n0.7 | 1.0 | right | release | bread | Release the bread into the basket.",
+  "output_tokens": 68,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.3
+      ],
+      "first": 0,
+      "last": 1,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "bread",
+      "description": "Grasp the bread on the plate.",
+      "point_tile": 1,
+      "point_raw": "(679, 583)",
+      "point": [
+        1,
+        679.0,
+        583.0
+      ]
+    },
+    {
+      "seconds": [
+        0.3,
+        0.7
+      ],
+      "first": 1,
+      "last": 3,
+      "hand": "right",
+      "verb": "lift",
+      "object": "bread",
+      "description": "Lift the bread from the plate.",
+      "point_tile": 2,
+      "point_raw": "(675, 548)",
+      "point": [
+        2,
+        675.0,
+        548.0
+      ]
+    },
+    {
+      "seconds": [
+        0.7,
+        1.0
+      ],
+      "first": 3,
+      "last": 5,
+      "hand": "right",
+      "verb": "release",
+      "object": "bread",
+      "description": "Release the bread into the basket.",
+      "point_tile": 4,
+      "point_raw": "(658, 627)",
+      "point": [
+        4,
+        658.0,
+        627.0
+      ]
+    }
+  ],
+  "dropped_lines": []
+}

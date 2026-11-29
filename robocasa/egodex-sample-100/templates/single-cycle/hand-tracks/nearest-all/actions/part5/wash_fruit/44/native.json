@@ -1,0 +1,34 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 6.5 | both | wash | grapes | Wash the grapes under running water using both hands.\n6.5 | 7.7 | left | place | grapes | Place the washed grapes into the white bowl.\n7.7 | 9.8 | left | reach | basket of fruits | Reach towards the basket of fruits to pick up more items.",
+  "output_tokens": 79,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        7.7,
+        9.8
+      ],
+      "first": 29,
+      "last": 37,
+      "hand": "left",
+      "verb": "reach",
+      "object": "basket of fruits",
+      "description": "Reach towards the basket of fruits to pick up more items.",
+      "point_tile": 32,
+      "point_raw": "(486, 625)",
+      "point": [
+        32,
+        486.0,
+        625.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "0.0 | 6.5 | both | wash | grapes | Wash the grapes under running water using both hands.",
+    "6.5 | 7.7 | left | place | grapes | Place the washed grapes into the white bowl."
+  ]
+}

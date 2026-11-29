@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.7 | both | grasp | foil-wrapped item | grasp the foil-wrapped item with both hands\n0.7 | 1.2 | both | open | foil-wrapped item | begin to unwrap the foil-wrapped item\n1.2 | 2.2 | both | manipulate | foil-wrapped item | continue unwrapping the foil-wrapped item\n2.2 | 3.9 | both | tear | foil-wrapped item | tear away the foil to reveal the contents\n3.9 | 5.5 | both | remove | foil-wrapped item | fully remove the foil to expose the toy burger\n5.5 | 6.9 | both | place | toy burger | place the toy burger onto the blue plate\n6.9 | 7.6 | right | lift | toy burger | lift the toy burger off the blue plate\n7.6 | 8.6 | right | place | toy burger | place the toy burger back onto the blue plate",
+  "output_tokens": 214,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.7
+      ],
+      "first": 0,
+      "last": 3,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "foil-wrapped item",
+      "description": "grasp the foil-wrapped item with both hands",
+      "point_tile": 1,
+      "point_raw": "(567, 689)",
+      "point": [
+        1,
+        567.0,
+        689.0
+      ]
+    },
+    {
+      "seconds": [
+        6.9,
+        7.6
+      ],
+      "first": 26,
+      "last": 29,
+      "hand": "right",
+      "verb": "lift",
+      "object": "toy burger",
+      "description": "lift the toy burger off the blue plate",
+      "point_tile": 27,
+      "point_raw": "(567, 683)",
+      "point": [
+        27,
+        567.0,
+        683.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "0.7 | 1.2 | both | open | foil-wrapped item | begin to unwrap the foil-wrapped item",
+    "1.2 | 2.2 | both | manipulate | foil-wrapped item | continue unwrapping the foil-wrapped item",
+    "2.2 | 3.9 | both | tear | foil-wrapped item | tear away the foil to reveal the contents",
+    "3.9 | 5.5 | both | remove | foil-wrapped item | fully remove the foil to expose the toy burger",
+    "5.5 | 6.9 | both | place | toy burger | place the toy burger onto the blue plate",
+    "7.6 | 8.6 | right | place | toy burger | place the toy burger back onto the blue plate"
+  ]
+}

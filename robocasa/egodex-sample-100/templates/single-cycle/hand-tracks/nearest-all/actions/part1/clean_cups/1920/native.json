@@ -1,0 +1,33 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 6.0 | both | press | blue sponge inside green cup | Press the blue sponge firmly into the green cup to ensure it fits snugly.\n6.0 | 9.9 | both | rotate | green cup with blue sponge inside | Rotate the green cup while holding the blue sponge inside to demonstrate its fit.",
+  "output_tokens": 71,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        6.0,
+        9.9
+      ],
+      "first": 22,
+      "last": 37,
+      "hand": "both",
+      "verb": "rotate",
+      "object": "green cup with blue sponge inside",
+      "description": "Rotate the green cup while holding the blue sponge inside to demonstrate its fit.",
+      "point_tile": 30,
+      "point_raw": "(723, 745)",
+      "point": [
+        30,
+        723.0,
+        745.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "0.0 | 6.0 | both | press | blue sponge inside green cup | Press the blue sponge firmly into the green cup to ensure it fits snugly."
+  ]
+}

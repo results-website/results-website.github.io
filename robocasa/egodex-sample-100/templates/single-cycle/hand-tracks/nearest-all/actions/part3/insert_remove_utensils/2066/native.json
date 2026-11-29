@@ -1,0 +1,430 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.8 | right | grasp | yellow plastic fork | Grasp the yellow plastic fork with the right hand.\n0.8 | 1.4 | right | grasp | blue plastic spoon | Grasp the blue plastic spoon with the right hand.\n1.4 | 2.0 | right | grasp | green plastic spoon | Grasp the green plastic spoon with the right hand.\n2.0 | 2.5 | right | grasp | red plastic spoon | Grasp the red plastic spoon with the right hand.\n2.5 | 3.1 | right | grasp | yellow plastic knife | Grasp the yellow plastic knife with the right hand.\n3.1 | 3.8 | right | grasp | blue plastic knife | Grasp the blue plastic knife with the right hand.\n3.8 | 4.4 | right | grasp | red plastic knife | Grasp the red plastic knife with the right hand.\n4.4 | 5.0 | right | grasp | yellow plastic fork | Grasp the yellow plastic fork with the right hand.\n5.0 | 5.6 | right | grasp | blue plastic fork | Grasp the blue plastic fork with the right hand.\n5.6 | 6.2 | right | grasp | red plastic fork | Grasp the red plastic fork with the right hand.\n6.2 | 6.8 | right | grasp | yellow plastic knife | Grasp the yellow plastic knife with the right hand.\n6.8 | 7.4 | right | grasp | blue plastic knife | Grasp the blue plastic knife with the right hand.\n7.4 | 8.0 | right | grasp | red plastic knife | Grasp the red plastic knife with the right hand.\n8.0 | 8.6 | right | grasp | yellow plastic fork | Grasp the yellow plastic fork with the right hand.\n8.6 | 9.2 | right | grasp | blue plastic fork | Grasp the blue plastic fork with the right hand.\n9.2 | 9.8 | right | grasp | red plastic fork | Grasp the red plastic fork with the right hand.\n9.8 | 10.4 | right | grasp | yellow plastic knife | Grasp the yellow plastic knife with the right hand.\n10.4 | 11.0 | right | grasp | blue plastic knife | Grasp the blue plastic knife with the right hand.\n11.0 | 11.6 | right | grasp | red plastic knife | Grasp the red plastic knife with the right hand.\n11.6 | 12.2 | right | grasp | yellow plastic fork | Grasp the yellow plastic fork with the right hand.\n12.2 | 12.8 | right | grasp | blue plastic fork | Grasp the blue plastic fork with the right hand.\n12.8 | 13.4 | right | grasp | red plastic fork | Grasp the red",
+  "output_tokens": 620,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.8
+      ],
+      "first": 0,
+      "last": 3,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "yellow plastic fork",
+      "description": "Grasp the yellow plastic fork with the right hand.",
+      "point_tile": 1,
+      "point_raw": "(874, 723)",
+      "point": [
+        1,
+        874.0,
+        723.0
+      ]
+    },
+    {
+      "seconds": [
+        0.8,
+        1.4
+      ],
+      "first": 3,
+      "last": 5,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "blue plastic spoon",
+      "description": "Grasp the blue plastic spoon with the right hand.",
+      "point_tile": 4,
+      "point_raw": "(742, 635)",
+      "point": [
+        4,
+        742.0,
+        635.0
+      ]
+    },
+    {
+      "seconds": [
+        1.4,
+        2.0
+      ],
+      "first": 5,
+      "last": 7,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "green plastic spoon",
+      "description": "Grasp the green plastic spoon with the right hand.",
+      "point_tile": 6,
+      "point_raw": "(672, 634)",
+      "point": [
+        6,
+        672.0,
+        634.0
+      ]
+    },
+    {
+      "seconds": [
+        2.0,
+        2.5
+      ],
+      "first": 7,
+      "last": 8,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "red plastic spoon",
+      "description": "Grasp the red plastic spoon with the right hand.",
+      "point_tile": 7,
+      "point_raw": "(763, 684)",
+      "point": [
+        7,
+        763.0,
+        684.0
+      ]
+    },
+    {
+      "seconds": [
+        2.5,
+        3.1
+      ],
+      "first": 8,
+      "last": 10,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "yellow plastic knife",
+      "description": "Grasp the yellow plastic knife with the right hand.",
+      "point_tile": 9,
+      "point_raw": "(742, 536)",
+      "point": [
+        9,
+        742.0,
+        536.0
+      ]
+    },
+    {
+      "seconds": [
+        3.1,
+        3.8
+      ],
+      "first": 10,
+      "last": 13,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "blue plastic knife",
+      "description": "Grasp the blue plastic knife with the right hand.",
+      "point_tile": 12,
+      "point_raw": "(746, 583)",
+      "point": [
+        12,
+        746.0,
+        583.0
+      ]
+    },
+    {
+      "seconds": [
+        3.8,
+        4.4
+      ],
+      "first": 13,
+      "last": 15,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "red plastic knife",
+      "description": "Grasp the red plastic knife with the right hand.",
+      "point_tile": 14,
+      "point_raw": "(576, 629)",
+      "point": [
+        14,
+        576.0,
+        629.0
+      ]
+    },
+    {
+      "seconds": [
+        4.4,
+        5.0
+      ],
+      "first": 15,
+      "last": 17,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "yellow plastic fork",
+      "description": "Grasp the yellow plastic fork with the right hand.",
+      "point_tile": 16,
+      "point_raw": "(786, 452)",
+      "point": [
+        16,
+        786.0,
+        452.0
+      ]
+    },
+    {
+      "seconds": [
+        5.0,
+        5.6
+      ],
+      "first": 17,
+      "last": 19,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "blue plastic fork",
+      "description": "Grasp the blue plastic fork with the right hand.",
+      "point_tile": 18,
+      "point_raw": "(562, 634)",
+      "point": [
+        18,
+        562.0,
+        634.0
+      ]
+    },
+    {
+      "seconds": [
+        5.6,
+        6.2
+      ],
+      "first": 19,
+      "last": 21,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "red plastic fork",
+      "description": "Grasp the red plastic fork with the right hand.",
+      "point_tile": 20,
+      "point_raw": "(562, 634)",
+      "point": [
+        20,
+        562.0,
+        634.0
+      ]
+    },
+    {
+      "seconds": [
+        6.2,
+        6.8
+      ],
+      "first": 21,
+      "last": 23,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "yellow plastic knife",
+      "description": "Grasp the yellow plastic knife with the right hand.",
+      "point_tile": 22,
+      "point_raw": "(624, 538)",
+      "point": [
+        22,
+        624.0,
+        538.0
+      ]
+    },
+    {
+      "seconds": [
+        6.8,
+        7.4
+      ],
+      "first": 23,
+      "last": 25,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "blue plastic knife",
+      "description": "Grasp the blue plastic knife with the right hand.",
+      "point_tile": 24,
+      "point_raw": "(586, 632)",
+      "point": [
+        24,
+        586.0,
+        632.0
+      ]
+    },
+    {
+      "seconds": [
+        7.4,
+        8.0
+      ],
+      "first": 25,
+      "last": 27,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "red plastic knife",
+      "description": "Grasp the red plastic knife with the right hand.",
+      "point_tile": 26,
+      "point_raw": "(546, 627)",
+      "point": [
+        26,
+        546.0,
+        627.0
+      ]
+    },
+    {
+      "seconds": [
+        8.0,
+        8.6
+      ],
+      "first": 27,
+      "last": 29,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "yellow plastic fork",
+      "description": "Grasp the yellow plastic fork with the right hand.",
+      "point_tile": 28,
+      "point_raw": "(675, 428)",
+      "point": [
+        28,
+        675.0,
+        428.0
+      ]
+    },
+    {
+      "seconds": [
+        8.6,
+        9.2
+      ],
+      "first": 29,
+      "last": 31,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "blue plastic fork",
+      "description": "Grasp the blue plastic fork with the right hand.",
+      "point_tile": 30,
+      "point_raw": "(562, 573)",
+      "point": [
+        30,
+        562.0,
+        573.0
+      ]
+    },
+    {
+      "seconds": [
+        9.2,
+        9.8
+      ],
+      "first": 31,
+      "last": 33,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "red plastic fork",
+      "description": "Grasp the red plastic fork with the right hand.",
+      "point_tile": 32,
+      "point_raw": "(623, 478)",
+      "point": [
+        32,
+        623.0,
+        478.0
+      ]
+    },
+    {
+      "seconds": [
+        9.8,
+        10.4
+      ],
+      "first": 33,
+      "last": 35,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "yellow plastic knife",
+      "description": "Grasp the yellow plastic knife with the right hand.",
+      "point_tile": 34,
+      "point_raw": "(648, 523)",
+      "point": [
+        34,
+        648.0,
+        523.0
+      ]
+    },
+    {
+      "seconds": [
+        10.4,
+        11.0
+      ],
+      "first": 35,
+      "last": 37,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "blue plastic knife",
+      "description": "Grasp the blue plastic knife with the right hand.",
+      "point_tile": 36,
+      "point_raw": "(542, 437)",
+      "point": [
+        36,
+        542.0,
+        437.0
+      ]
+    },
+    {
+      "seconds": [
+        11.0,
+        11.6
+      ],
+      "first": 37,
+      "last": 39,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "red plastic knife",
+      "description": "Grasp the red plastic knife with the right hand.",
+      "point_tile": 38,
+      "point_raw": "(427, 605)",
+      "point": [
+        38,
+        427.0,
+        605.0
+      ]
+    },
+    {
+      "seconds": [
+        11.6,
+        12.2
+      ],
+      "first": 39,
+      "last": 41,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "yellow plastic fork",
+      "description": "Grasp the yellow plastic fork with the right hand.",
+      "point_tile": 40,
+      "point_raw": "(548, 376)",
+      "point": [
+        40,
+        548.0,
+        376.0
+      ]
+    },
+    {
+      "seconds": [
+        12.2,
+        12.8
+      ],
+      "first": 41,
+      "last": 43,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "blue plastic fork",
+      "description": "Grasp the blue plastic fork with the right hand.",
+      "point_tile": 42,
+      "point_raw": "(562, 437)",
+      "point": [
+        42,
+        562.0,
+        437.0
+      ]
+    },
+    {
+      "seconds": [
+        12.8,
+        13.4
+      ],
+      "first": 43,
+      "last": 45,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "red plastic fork",
+      "description": "Grasp the red",
+      "point_tile": 44,
+      "point_raw": "(427, 583)",
+      "point": [
+        44,
+        427.0,
+        583.0
+      ]
+    }
+  ],
+  "dropped_lines": []
+}

@@ -1,0 +1,126 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.6 | both | grasp | watch | Grasp the watch with both hands.\n0.6 | 1.2 | left | release | watch | Release the watch into the left hand.\n1.2 | 1.8 | right | grasp | watch | Grasp the watch with the right hand.\n1.8 | 2.4 | left | release | watch | Release the watch into the left hand.\n2.4 | 3.0 | right | grasp | watch | Grasp the watch with the right hand.\n3.0 | 3.6 | both | release | watch | Release the watch with both hands.",
+  "output_tokens": 140,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.6
+      ],
+      "first": 0,
+      "last": 2,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "watch",
+      "description": "Grasp the watch with both hands.",
+      "point_tile": 1,
+      "point_raw": "(572, 803)",
+      "point": [
+        1,
+        572.0,
+        803.0
+      ]
+    },
+    {
+      "seconds": [
+        0.6,
+        1.2
+      ],
+      "first": 2,
+      "last": 4,
+      "hand": "left",
+      "verb": "release",
+      "object": "watch",
+      "description": "Release the watch into the left hand.",
+      "point_tile": 3,
+      "point_raw": "(562, 734)",
+      "point": [
+        3,
+        562.0,
+        734.0
+      ]
+    },
+    {
+      "seconds": [
+        1.2,
+        1.8
+      ],
+      "first": 4,
+      "last": 7,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "watch",
+      "description": "Grasp the watch with the right hand.",
+      "point_tile": 5,
+      "point_raw": "(586, 723)",
+      "point": [
+        5,
+        586.0,
+        723.0
+      ]
+    },
+    {
+      "seconds": [
+        1.8,
+        2.4
+      ],
+      "first": 7,
+      "last": 9,
+      "hand": "left",
+      "verb": "release",
+      "object": "watch",
+      "description": "Release the watch into the left hand.",
+      "point_tile": 8,
+      "point_raw": "(452, 703)",
+      "point": [
+        8,
+        452.0,
+        703.0
+      ]
+    },
+    {
+      "seconds": [
+        2.4,
+        3.0
+      ],
+      "first": 9,
+      "last": 11,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "watch",
+      "description": "Grasp the watch with the right hand.",
+      "point_tile": 10,
+      "point_raw": "(586, 723)",
+      "point": [
+        10,
+        586.0,
+        723.0
+      ]
+    },
+    {
+      "seconds": [
+        3.0,
+        3.6
+      ],
+      "first": 11,
+      "last": 13,
+      "hand": "both",
+      "verb": "release",
+      "object": "watch",
+      "description": "Release the watch with both hands.",
+      "point_tile": 12,
+      "point_raw": "(567, 723)",
+      "point": [
+        12,
+        567.0,
+        723.0
+      ]
+    }
+  ],
+  "dropped_lines": []
+}

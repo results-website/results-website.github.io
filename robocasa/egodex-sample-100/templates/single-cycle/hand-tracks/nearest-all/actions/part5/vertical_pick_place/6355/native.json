@@ -1,0 +1,88 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.6 | both | reach | plastic container | Reach towards the plastic container\n0.6 | 1.2 | right | grasp | coffee lid | Grasp the coffee lid\n1.2 | 2.5 | right | lift | coffee lid | Lift the coffee lid\n2.5 | 3.4 | right | release | coffee lid | Release the coffee lid into the plastic container",
+  "output_tokens": 90,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.6
+      ],
+      "first": 0,
+      "last": 2,
+      "hand": "both",
+      "verb": "reach",
+      "object": "plastic container",
+      "description": "Reach towards the plastic container",
+      "point_tile": 1,
+      "point_raw": "(576, 632)",
+      "point": [
+        1,
+        576.0,
+        632.0
+      ]
+    },
+    {
+      "seconds": [
+        0.6,
+        1.2
+      ],
+      "first": 2,
+      "last": 4,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "coffee lid",
+      "description": "Grasp the coffee lid",
+      "point_tile": 3,
+      "point_raw": "(607, 784)",
+      "point": [
+        3,
+        607.0,
+        784.0
+      ]
+    },
+    {
+      "seconds": [
+        1.2,
+        2.5
+      ],
+      "first": 4,
+      "last": 9,
+      "hand": "right",
+      "verb": "lift",
+      "object": "coffee lid",
+      "description": "Lift the coffee lid",
+      "point_tile": 7,
+      "point_raw": "(586, 542)",
+      "point": [
+        7,
+        586.0,
+        542.0
+      ]
+    },
+    {
+      "seconds": [
+        2.5,
+        3.4
+      ],
+      "first": 9,
+      "last": 13,
+      "hand": "right",
+      "verb": "release",
+      "object": "coffee lid",
+      "description": "Release the coffee lid into the plastic container",
+      "point_tile": 11,
+      "point_raw": "(607, 683)",
+      "point": [
+        11,
+        607.0,
+        683.0
+      ]
+    }
+  ],
+  "dropped_lines": []
+}

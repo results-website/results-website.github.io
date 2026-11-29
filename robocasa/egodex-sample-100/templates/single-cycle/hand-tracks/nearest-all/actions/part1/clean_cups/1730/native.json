@@ -1,0 +1,148 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.7 | both | grasp | blue cup | Grasp the blue cup with both hands.\n0.7 | 1.8 | both | press | blue cup | Press down on the blue cup to flatten it.\n1.8 | 2.9 | both | rotate | blue cup | Rotate the flattened blue cup slightly.\n2.9 | 4.5 | both | press | blue cup | Press down on the blue cup again to flatten it further.\n4.5 | 5.5 | both | rotate | blue cup | Rotate the flattened blue cup slightly.\n5.5 | 6.6 | both | lift | blue cup | Lift the flattened blue cup off the table.\n6.6 | 7.7 | left | translate | blue cup | Translate the blue cup to the left side of the table.\n7.7 | 8.8 | right | translate | blue cup | Translate the blue cup to the right side of the table.\n8.8 | 9.8 | right | release | blue cup | Release the blue cup onto the table.",
+  "output_tokens": 231,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.7
+      ],
+      "first": 0,
+      "last": 3,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "blue cup",
+      "description": "Grasp the blue cup with both hands.",
+      "point_tile": 1,
+      "point_raw": "(576, 624)",
+      "point": [
+        1,
+        576.0,
+        624.0
+      ]
+    },
+    {
+      "seconds": [
+        1.8,
+        2.9
+      ],
+      "first": 7,
+      "last": 11,
+      "hand": "both",
+      "verb": "rotate",
+      "object": "blue cup",
+      "description": "Rotate the flattened blue cup slightly.",
+      "point_tile": 9,
+      "point_raw": "(584, 627)",
+      "point": [
+        9,
+        584.0,
+        627.0
+      ]
+    },
+    {
+      "seconds": [
+        4.5,
+        5.5
+      ],
+      "first": 17,
+      "last": 21,
+      "hand": "both",
+      "verb": "rotate",
+      "object": "blue cup",
+      "description": "Rotate the flattened blue cup slightly.",
+      "point_tile": 19,
+      "point_raw": "(562, 548)",
+      "point": [
+        19,
+        562.0,
+        548.0
+      ]
+    },
+    {
+      "seconds": [
+        5.5,
+        6.6
+      ],
+      "first": 21,
+      "last": 24,
+      "hand": "both",
+      "verb": "lift",
+      "object": "blue cup",
+      "description": "Lift the flattened blue cup off the table.",
+      "point_tile": 22,
+      "point_raw": "(576, 583)",
+      "point": [
+        22,
+        576.0,
+        583.0
+      ]
+    },
+    {
+      "seconds": [
+        6.6,
+        7.7
+      ],
+      "first": 24,
+      "last": 29,
+      "hand": "left",
+      "verb": "translate",
+      "object": "blue cup",
+      "description": "Translate the blue cup to the left side of the table.",
+      "point_tile": 27,
+      "point_raw": "(523, 546)",
+      "point": [
+        27,
+        523.0,
+        546.0
+      ]
+    },
+    {
+      "seconds": [
+        7.7,
+        8.8
+      ],
+      "first": 29,
+      "last": 33,
+      "hand": "right",
+      "verb": "translate",
+      "object": "blue cup",
+      "description": "Translate the blue cup to the right side of the table.",
+      "point_tile": 31,
+      "point_raw": "(624, 758)",
+      "point": [
+        31,
+        624.0,
+        758.0
+      ]
+    },
+    {
+      "seconds": [
+        8.8,
+        9.8
+      ],
+      "first": 33,
+      "last": 37,
+      "hand": "right",
+      "verb": "release",
+      "object": "blue cup",
+      "description": "Release the blue cup onto the table.",
+      "point_tile": 35,
+      "point_raw": "(376, 548)",
+      "point": [
+        35,
+        376.0,
+        548.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "0.7 | 1.8 | both | press | blue cup | Press down on the blue cup to flatten it.",
+    "2.9 | 4.5 | both | press | blue cup | Press down on the blue cup again to flatten it further."
+  ]
+}

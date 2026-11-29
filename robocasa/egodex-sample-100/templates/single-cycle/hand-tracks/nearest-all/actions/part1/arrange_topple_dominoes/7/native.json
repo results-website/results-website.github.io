@@ -1,0 +1,126 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.7 | both | reach | cards | Reach towards the scattered cards on the table with both hands.\n0.7 | 1.7 | both | grasp | cards | Grasp the cards with both hands to gather them together.\n1.7 | 2.3 | both | translate | cards | Move the gathered cards slightly across the table surface.\n2.3 | 3.4 | both | release | cards | Release the cards onto the table, allowing them to spread out slightly.\n3.4 | 4.9 | left | grasp | cards | Grasp the cards with the left hand, preparing to move them further.\n4.9 | 5.5 | left | translate | cards | Translate the cards held in the left hand slightly across the table.",
+  "output_tokens": 167,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.7
+      ],
+      "first": 0,
+      "last": 3,
+      "hand": "both",
+      "verb": "reach",
+      "object": "cards",
+      "description": "Reach towards the scattered cards on the table with both hands.",
+      "point_tile": 1,
+      "point_raw": "(637, 548)",
+      "point": [
+        1,
+        637.0,
+        548.0
+      ]
+    },
+    {
+      "seconds": [
+        0.7,
+        1.7
+      ],
+      "first": 3,
+      "last": 6,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "cards",
+      "description": "Grasp the cards with both hands to gather them together.",
+      "point_tile": 4,
+      "point_raw": "(586, 479)",
+      "point": [
+        4,
+        586.0,
+        479.0
+      ]
+    },
+    {
+      "seconds": [
+        1.7,
+        2.3
+      ],
+      "first": 6,
+      "last": 9,
+      "hand": "both",
+      "verb": "translate",
+      "object": "cards",
+      "description": "Move the gathered cards slightly across the table surface.",
+      "point_tile": 8,
+      "point_raw": "(624, 537)",
+      "point": [
+        8,
+        624.0,
+        537.0
+      ]
+    },
+    {
+      "seconds": [
+        2.3,
+        3.4
+      ],
+      "first": 9,
+      "last": 13,
+      "hand": "both",
+      "verb": "release",
+      "object": "cards",
+      "description": "Release the cards onto the table, allowing them to spread out slightly.",
+      "point_tile": 11,
+      "point_raw": "(624, 537)",
+      "point": [
+        11,
+        624.0,
+        537.0
+      ]
+    },
+    {
+      "seconds": [
+        3.4,
+        4.9
+      ],
+      "first": 13,
+      "last": 18,
+      "hand": "left",
+      "verb": "grasp",
+      "object": "cards",
+      "description": "Grasp the cards with the left hand, preparing to move them further.",
+      "point_tile": 16,
+      "point_raw": "(567, 723)",
+      "point": [
+        16,
+        567.0,
+        723.0
+      ]
+    },
+    {
+      "seconds": [
+        4.9,
+        5.5
+      ],
+      "first": 18,
+      "last": 21,
+      "hand": "left",
+      "verb": "translate",
+      "object": "cards",
+      "description": "Translate the cards held in the left hand slightly across the table.",
+      "point_tile": 20,
+      "point_raw": "(546, 723)",
+      "point": [
+        20,
+        546.0,
+        723.0
+      ]
+    }
+  ],
+  "dropped_lines": []
+}

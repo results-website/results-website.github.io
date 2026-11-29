@@ -1,0 +1,126 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.6 | right | grasp | red plate | Grasp the red plate.\n0.6 | 1.2 | right | translate | red plate | Translate the red plate towards the corner.\n1.2 | 1.8 | right | grasp | yellow plate | Grasp the yellow plate.\n1.8 | 2.4 | right | translate | yellow plate | Translate the yellow plate onto the red plate.\n2.4 | 3.0 | right | grasp | blue plate | Grasp the blue plate.\n3.0 | 3.3 | right | translate | blue plate | Translate the blue plate onto the yellow plate.",
+  "output_tokens": 141,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.6
+      ],
+      "first": 0,
+      "last": 2,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "red plate",
+      "description": "Grasp the red plate.",
+      "point_tile": 1,
+      "point_raw": "(507, 834)",
+      "point": [
+        1,
+        507.0,
+        834.0
+      ]
+    },
+    {
+      "seconds": [
+        0.6,
+        1.2
+      ],
+      "first": 2,
+      "last": 4,
+      "hand": "right",
+      "verb": "translate",
+      "object": "red plate",
+      "description": "Translate the red plate towards the corner.",
+      "point_tile": 3,
+      "point_raw": "(579, 642)",
+      "point": [
+        3,
+        579.0,
+        642.0
+      ]
+    },
+    {
+      "seconds": [
+        1.2,
+        1.8
+      ],
+      "first": 4,
+      "last": 7,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "yellow plate",
+      "description": "Grasp the yellow plate.",
+      "point_tile": 5,
+      "point_raw": "(658, 793)",
+      "point": [
+        5,
+        658.0,
+        793.0
+      ]
+    },
+    {
+      "seconds": [
+        1.8,
+        2.4
+      ],
+      "first": 7,
+      "last": 9,
+      "hand": "right",
+      "verb": "translate",
+      "object": "yellow plate",
+      "description": "Translate the yellow plate onto the red plate.",
+      "point_tile": 8,
+      "point_raw": "(593, 578)",
+      "point": [
+        8,
+        593.0,
+        578.0
+      ]
+    },
+    {
+      "seconds": [
+        2.4,
+        3.0
+      ],
+      "first": 9,
+      "last": 11,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "blue plate",
+      "description": "Grasp the blue plate.",
+      "point_tile": 10,
+      "point_raw": "(593, 602)",
+      "point": [
+        10,
+        593.0,
+        602.0
+      ]
+    },
+    {
+      "seconds": [
+        3.0,
+        3.3
+      ],
+      "first": 11,
+      "last": 12,
+      "hand": "right",
+      "verb": "translate",
+      "object": "blue plate",
+      "description": "Translate the blue plate onto the yellow plate.",
+      "point_tile": 11,
+      "point_raw": "(607, 625)",
+      "point": [
+        11,
+        607.0,
+        625.0
+      ]
+    }
+  ],
+  "dropped_lines": []
+}

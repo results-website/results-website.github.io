@@ -1,0 +1,126 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 2.8 | right | grasp | book | Grasp the blue book on the shelf.\n2.8 | 5.4 | right | translate | book | Move the blue book to the center of the shelf.\n5.4 | 8.1 | right | grasp | book | Grasp the red book on the shelf.\n8.1 | 11.8 | right | translate | book | Move the red book to the center of the shelf.\n11.8 | 12.9 | right | grasp | book | Grasp the green book on the shelf.\n12.9 | 12.9 | right | release | book | Release the green book onto the shelf.",
+  "output_tokens": 153,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        2.8
+      ],
+      "first": 0,
+      "last": 11,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "book",
+      "description": "Grasp the blue book on the shelf.",
+      "point_tile": 5,
+      "point_raw": "(723, 745)",
+      "point": [
+        5,
+        723.0,
+        745.0
+      ]
+    },
+    {
+      "seconds": [
+        2.8,
+        5.4
+      ],
+      "first": 11,
+      "last": 20,
+      "hand": "right",
+      "verb": "translate",
+      "object": "book",
+      "description": "Move the blue book to the center of the shelf.",
+      "point_tile": 15,
+      "point_raw": "(648, 592)",
+      "point": [
+        15,
+        648.0,
+        592.0
+      ]
+    },
+    {
+      "seconds": [
+        5.4,
+        8.1
+      ],
+      "first": 20,
+      "last": 31,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "book",
+      "description": "Grasp the red book on the shelf.",
+      "point_tile": 25,
+      "point_raw": "(675, 723)",
+      "point": [
+        25,
+        675.0,
+        723.0
+      ]
+    },
+    {
+      "seconds": [
+        8.1,
+        11.8
+      ],
+      "first": 31,
+      "last": 44,
+      "hand": "right",
+      "verb": "translate",
+      "object": "book",
+      "description": "Move the red book to the center of the shelf.",
+      "point_tile": 37,
+      "point_raw": "(387, 824)",
+      "point": [
+        37,
+        387.0,
+        824.0
+      ]
+    },
+    {
+      "seconds": [
+        11.8,
+        12.9
+      ],
+      "first": 44,
+      "last": 48,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "book",
+      "description": "Grasp the green book on the shelf.",
+      "point_tile": 46,
+      "point_raw": "(634, 572)",
+      "point": [
+        46,
+        634.0,
+        572.0
+      ]
+    },
+    {
+      "seconds": [
+        12.9,
+        12.9
+      ],
+      "first": 48,
+      "last": 48,
+      "hand": "right",
+      "verb": "release",
+      "object": "book",
+      "description": "Release the green book onto the shelf.",
+      "point_tile": 48,
+      "point_raw": "(634, 578)",
+      "point": [
+        48,
+        634.0,
+        578.0
+      ]
+    }
+  ],
+  "dropped_lines": []
+}

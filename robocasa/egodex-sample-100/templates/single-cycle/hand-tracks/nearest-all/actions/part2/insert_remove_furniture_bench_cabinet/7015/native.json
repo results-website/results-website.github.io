@@ -1,0 +1,69 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.3 | right | grasp | dice | Grasp the dice on the bedsheet.\n0.3 | 0.7 | right | lift | dice | Lift the dice from the bedsheet.\n0.7 | 1.0 | right | release | dice | Release the dice onto the bedsheet.",
+  "output_tokens": 71,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.3
+      ],
+      "first": 0,
+      "last": 1,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "dice",
+      "description": "Grasp the dice on the bedsheet.",
+      "point_tile": 1,
+      "point_raw": "(576, 783)",
+      "point": [
+        1,
+        576.0,
+        783.0
+      ]
+    },
+    {
+      "seconds": [
+        0.3,
+        0.7
+      ],
+      "first": 1,
+      "last": 4,
+      "hand": "right",
+      "verb": "lift",
+      "object": "dice",
+      "description": "Lift the dice from the bedsheet.",
+      "point_tile": 3,
+      "point_raw": "(452, 836)",
+      "point": [
+        3,
+        452.0,
+        836.0
+      ]
+    },
+    {
+      "seconds": [
+        0.7,
+        1.0
+      ],
+      "first": 4,
+      "last": 5,
+      "hand": "right",
+      "verb": "release",
+      "object": "dice",
+      "description": "Release the dice onto the bedsheet.",
+      "point_tile": 5,
+      "point_raw": "(523, 647)",
+      "point": [
+        5,
+        523.0,
+        647.0
+      ]
+    }
+  ],
+  "dropped_lines": []
+}

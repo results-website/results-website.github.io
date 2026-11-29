@@ -1,0 +1,168 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.7 | both | grasp | tissue paper | Grasp the tissue paper with the left hand.\n0.7 | 1.8 | left | press | tissue paper | Press down on the tissue paper with the left hand.\n1.8 | 2.8 | left | spread | tissue paper | Spread the tissue paper with the left hand.\n2.8 | 3.8 | left | steady | tissue paper | Steady the tissue paper with the left hand.\n3.8 | 4.8 | left | release | tissue paper | Release the tissue paper with the left hand.\n4.8 | 5.8 | left | steady | tissue paper | Steady the tissue paper with the left hand.\n5.8 | 6.8 | left | release | tissue paper | Release the tissue paper with the left hand.\n6.8 | 7.8 | left | steady | tissue paper | Steady the tissue paper with the left hand.\n7.8 | 8.8 | left | release | tissue paper | Release the tissue paper with the left hand.\n8.8 | 9.8 | left | steady | tissue paper | Steady the tissue paper with the left hand.\n9.8 | 10.8 | left | release | tissue paper | Release the tissue paper with the left hand.",
+  "output_tokens": 284,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.7
+      ],
+      "first": 0,
+      "last": 3,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "tissue paper",
+      "description": "Grasp the tissue paper with the left hand.",
+      "point_tile": 1,
+      "point_raw": "(623, 597)",
+      "point": [
+        1,
+        623.0,
+        597.0
+      ]
+    },
+    {
+      "seconds": [
+        2.8,
+        3.8
+      ],
+      "first": 10,
+      "last": 14,
+      "hand": "left",
+      "verb": "steady",
+      "object": "tissue paper",
+      "description": "Steady the tissue paper with the left hand.",
+      "point_tile": 12,
+      "point_raw": "(523, 647)",
+      "point": [
+        12,
+        523.0,
+        647.0
+      ]
+    },
+    {
+      "seconds": [
+        3.8,
+        4.8
+      ],
+      "first": 14,
+      "last": 18,
+      "hand": "left",
+      "verb": "release",
+      "object": "tissue paper",
+      "description": "Release the tissue paper with the left hand.",
+      "point_tile": 16,
+      "point_raw": "(532, 647)",
+      "point": [
+        16,
+        532.0,
+        647.0
+      ]
+    },
+    {
+      "seconds": [
+        4.8,
+        5.8
+      ],
+      "first": 18,
+      "last": 22,
+      "hand": "left",
+      "verb": "steady",
+      "object": "tissue paper",
+      "description": "Steady the tissue paper with the left hand.",
+      "point_tile": 20,
+      "point_raw": "(576, 632)",
+      "point": [
+        20,
+        576.0,
+        632.0
+      ]
+    },
+    {
+      "seconds": [
+        5.8,
+        6.8
+      ],
+      "first": 22,
+      "last": 25,
+      "hand": "left",
+      "verb": "release",
+      "object": "tissue paper",
+      "description": "Release the tissue paper with the left hand.",
+      "point_tile": 23,
+      "point_raw": "(567, 632)",
+      "point": [
+        23,
+        567.0,
+        632.0
+      ]
+    },
+    {
+      "seconds": [
+        6.8,
+        7.8
+      ],
+      "first": 25,
+      "last": 29,
+      "hand": "left",
+      "verb": "steady",
+      "object": "tissue paper",
+      "description": "Steady the tissue paper with the left hand.",
+      "point_tile": 27,
+      "point_raw": "(526, 638)",
+      "point": [
+        27,
+        526.0,
+        638.0
+      ]
+    },
+    {
+      "seconds": [
+        7.8,
+        8.8
+      ],
+      "first": 29,
+      "last": 33,
+      "hand": "left",
+      "verb": "release",
+      "object": "tissue paper",
+      "description": "Release the tissue paper with the left hand.",
+      "point_tile": 31,
+      "point_raw": "(534, 627)",
+      "point": [
+        31,
+        534.0,
+        627.0
+      ]
+    },
+    {
+      "seconds": [
+        8.8,
+        9.8
+      ],
+      "first": 33,
+      "last": 37,
+      "hand": "left",
+      "verb": "steady",
+      "object": "tissue paper",
+      "description": "Steady the tissue paper with the left hand.",
+      "point_tile": 35,
+      "point_raw": "(579, 628)",
+      "point": [
+        35,
+        579.0,
+        628.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "0.7 | 1.8 | left | press | tissue paper | Press down on the tissue paper with the left hand.",
+    "1.8 | 2.8 | left | spread | tissue paper | Spread the tissue paper with the left hand.",
+    "9.8 | 10.8 | left | release | tissue paper | Release the tissue paper with the left hand."
+  ]
+}

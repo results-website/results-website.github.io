@@ -1,0 +1,34 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 10.0 | right | hold | screwdriver | Hold the screwdriver steady above the green block.\n0.0 | 10.0 | left | hold | green block | Keep the green block firmly in place under the screwdriver.\n0.0 | 10.0 | both | steady | screwdriver and green block | Ensure both the screwdriver and green block remain stable during the process.",
+  "output_tokens": 91,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        10.0
+      ],
+      "first": 0,
+      "last": 37,
+      "hand": "both",
+      "verb": "steady",
+      "object": "screwdriver and green block",
+      "description": "Ensure both the screwdriver and green block remain stable during the process.",
+      "point_tile": 19,
+      "point_raw": "(625, 487)",
+      "point": [
+        19,
+        625.0,
+        487.0
+      ]
+    }
+  ],
+  "dropped_lines": [
+    "0.0 | 10.0 | right | hold | screwdriver | Hold the screwdriver steady above the green block.",
+    "0.0 | 10.0 | left | hold | green block | Keep the green block firmly in place under the screwdriver."
+  ]
+}

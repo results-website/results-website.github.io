@@ -1,0 +1,88 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.5 | right | grasp | yellow toy block | Grasp the yellow toy block with the right hand.\n0.5 | 1.1 | right | lift | yellow toy block | Lift the yellow toy block using the right hand.\n1.1 | 1.6 | right | translate | yellow toy block | Translate the yellow toy block towards the blue plate.\n1.6 | 2.1 | right | lower | yellow toy block | Lower the yellow toy block onto the blue plate.",
+  "output_tokens": 110,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.5
+      ],
+      "first": 0,
+      "last": 2,
+      "hand": "right",
+      "verb": "grasp",
+      "object": "yellow toy block",
+      "description": "Grasp the yellow toy block with the right hand.",
+      "point_tile": 1,
+      "point_raw": "(603, 527)",
+      "point": [
+        1,
+        603.0,
+        527.0
+      ]
+    },
+    {
+      "seconds": [
+        0.5,
+        1.1
+      ],
+      "first": 2,
+      "last": 5,
+      "hand": "right",
+      "verb": "lift",
+      "object": "yellow toy block",
+      "description": "Lift the yellow toy block using the right hand.",
+      "point_tile": 3,
+      "point_raw": "(593, 527)",
+      "point": [
+        3,
+        593.0,
+        527.0
+      ]
+    },
+    {
+      "seconds": [
+        1.1,
+        1.6
+      ],
+      "first": 5,
+      "last": 6,
+      "hand": "right",
+      "verb": "translate",
+      "object": "yellow toy block",
+      "description": "Translate the yellow toy block towards the blue plate.",
+      "point_tile": 5,
+      "point_raw": "(593, 524)",
+      "point": [
+        5,
+        593.0,
+        524.0
+      ]
+    },
+    {
+      "seconds": [
+        1.6,
+        2.1
+      ],
+      "first": 6,
+      "last": 8,
+      "hand": "right",
+      "verb": "lower",
+      "object": "yellow toy block",
+      "description": "Lower the yellow toy block onto the blue plate.",
+      "point_tile": 7,
+      "point_raw": "(579, 432)",
+      "point": [
+        7,
+        579.0,
+        432.0
+      ]
+    }
+  ],
+  "dropped_lines": []
+}

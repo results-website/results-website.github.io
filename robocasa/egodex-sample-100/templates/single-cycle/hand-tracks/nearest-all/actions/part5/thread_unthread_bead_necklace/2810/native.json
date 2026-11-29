@@ -1,0 +1,430 @@
+{
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this first-person video in time order. What observable low-level actions do the hands perform, in sequence? Give a concise expanded instruction that someone could follow. Separate distinct actions, object switches and overlapping support by the other hand. Group uninterrupted repetitive motion. Describe what is visible even when an action is already underway. Only report a grasp or release if you see evidence of the transition. Preserve details such as inserting, pressing or threading in the instruction.\n\nWrite one line per action, with six fields separated by |. Format:\nstart seconds | end seconds | hand | verb | object acted on | short instruction\nHand is left, right, both or unknown from the camera wearer's perspective. Verb is reach, grasp, lift, translate, lower, rotate, reciprocate, release, withdraw, steady or other. Use other for movements outside these choices. Use the supplied video timestamps. No header, preamble, summary or confidence scores.",
+  "point_prompt": "Point to the center of the visible {object} that the {hand} hand interacts with. Return only (x, y), normalized to 0–1000 across this image. If you cannot locate that object, return unknown.",
+  "raw": "0.0 | 0.7 | both | grasp | red string | Grasp the red string near the tape dispenser.\n0.7 | 1.7 | both | translate | red string | Pull the red string taut across the table.\n1.7 | 2.7 | both | grasp | red string | Grasp the red string again near the pile of beads.\n2.7 | 3.7 | both | translate | red string | Pull the red string taut across the table.\n3.7 | 4.7 | both | grasp | red string | Grasp the red string again near the pile of beads.\n4.7 | 5.7 | both | translate | red string | Pull the red string taut across the table.\n5.7 | 6.7 | both | grasp | red string | Grasp the red string again near the pile of beads.\n6.7 | 7.7 | both | translate | red string | Pull the red string taut across the table.\n7.7 | 8.7 | both | grasp | red string | Grasp the red string again near the pile of beads.\n8.7 | 9.7 | both | translate | red string | Pull the red string taut across the table.\n9.7 | 10.7 | both | grasp | red string | Grasp the red string again near the pile of beads.\n10.7 | 11.7 | both | translate | red string | Pull the red string taut across the table.\n11.7 | 12.7 | both | grasp | red string | Grasp the red string again near the pile of beads.\n12.7 | 13.7 | both | translate | red string | Pull the red string taut across the table.\n13.7 | 14.7 | both | grasp | red string | Grasp the red string again near the pile of beads.\n14.7 | 15.7 | both | translate | red string | Pull the red string taut across the table.\n15.7 | 16.7 | both | grasp | red string | Grasp the red string again near the pile of beads.\n16.7 | 17.7 | both | translate | red string | Pull the red string taut across the table.\n17.7 | 18.7 | both | grasp | red string | Grasp the red string again near the pile of beads.\n18.7 | 19.7 | both | translate | red string | Pull the red string taut across the table.\n19.7 | 20.7 | both | grasp | red string | Grasp the red string again near the pile of beads.\n20.7 | 21.7 | both | translate | red string | Pull the red string taut across the table.",
+  "output_tokens": 616,
+  "limit": 620,
+  "rows": [
+    {
+      "seconds": [
+        0.0,
+        0.7
+      ],
+      "first": 0,
+      "last": 2,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "red string",
+      "description": "Grasp the red string near the tape dispenser.",
+      "point_tile": 1,
+      "point_raw": "(472, 695)",
+      "point": [
+        1,
+        472.0,
+        695.0
+      ]
+    },
+    {
+      "seconds": [
+        0.7,
+        1.7
+      ],
+      "first": 2,
+      "last": 4,
+      "hand": "both",
+      "verb": "translate",
+      "object": "red string",
+      "description": "Pull the red string taut across the table.",
+      "point_tile": 3,
+      "point_raw": "(468, 725)",
+      "point": [
+        3,
+        468.0,
+        725.0
+      ]
+    },
+    {
+      "seconds": [
+        1.7,
+        2.7
+      ],
+      "first": 4,
+      "last": 7,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "red string",
+      "description": "Grasp the red string again near the pile of beads.",
+      "point_tile": 6,
+      "point_raw": "(579, 623)",
+      "point": [
+        6,
+        579.0,
+        623.0
+      ]
+    },
+    {
+      "seconds": [
+        2.7,
+        3.7
+      ],
+      "first": 7,
+      "last": 10,
+      "hand": "both",
+      "verb": "translate",
+      "object": "red string",
+      "description": "Pull the red string taut across the table.",
+      "point_tile": 8,
+      "point_raw": "(576, 583)",
+      "point": [
+        8,
+        576.0,
+        583.0
+      ]
+    },
+    {
+      "seconds": [
+        3.7,
+        4.7
+      ],
+      "first": 10,
+      "last": 12,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "red string",
+      "description": "Grasp the red string again near the pile of beads.",
+      "point_tile": 11,
+      "point_raw": "(523, 604)",
+      "point": [
+        11,
+        523.0,
+        604.0
+      ]
+    },
+    {
+      "seconds": [
+        4.7,
+        5.7
+      ],
+      "first": 12,
+      "last": 15,
+      "hand": "both",
+      "verb": "translate",
+      "object": "red string",
+      "description": "Pull the red string taut across the table.",
+      "point_tile": 14,
+      "point_raw": "(486, 625)",
+      "point": [
+        14,
+        486.0,
+        625.0
+      ]
+    },
+    {
+      "seconds": [
+        5.7,
+        6.7
+      ],
+      "first": 15,
+      "last": 18,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "red string",
+      "description": "Grasp the red string again near the pile of beads.",
+      "point_tile": 16,
+      "point_raw": "(523, 614)",
+      "point": [
+        16,
+        523.0,
+        614.0
+      ]
+    },
+    {
+      "seconds": [
+        6.7,
+        7.7
+      ],
+      "first": 18,
+      "last": 20,
+      "hand": "both",
+      "verb": "translate",
+      "object": "red string",
+      "description": "Pull the red string taut across the table.",
+      "point_tile": 19,
+      "point_raw": "(472, 583)",
+      "point": [
+        19,
+        472.0,
+        583.0
+      ]
+    },
+    {
+      "seconds": [
+        7.7,
+        8.7
+      ],
+      "first": 20,
+      "last": 23,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "red string",
+      "description": "Grasp the red string again near the pile of beads.",
+      "point_tile": 22,
+      "point_raw": "(486, 592)",
+      "point": [
+        22,
+        486.0,
+        592.0
+      ]
+    },
+    {
+      "seconds": [
+        8.7,
+        9.7
+      ],
+      "first": 23,
+      "last": 26,
+      "hand": "both",
+      "verb": "translate",
+      "object": "red string",
+      "description": "Pull the red string taut across the table.",
+      "point_tile": 24,
+      "point_raw": "(486, 572)",
+      "point": [
+        24,
+        486.0,
+        572.0
+      ]
+    },
+    {
+      "seconds": [
+        9.7,
+        10.7
+      ],
+      "first": 26,
+      "last": 28,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "red string",
+      "description": "Grasp the red string again near the pile of beads.",
+      "point_tile": 27,
+      "point_raw": "(478, 632)",
+      "point": [
+        27,
+        478.0,
+        632.0
+      ]
+    },
+    {
+      "seconds": [
+        10.7,
+        11.7
+      ],
+      "first": 28,
+      "last": 31,
+      "hand": "both",
+      "verb": "translate",
+      "object": "red string",
+      "description": "Pull the red string taut across the table.",
+      "point_tile": 30,
+      "point_raw": "(486, 597)",
+      "point": [
+        30,
+        486.0,
+        597.0
+      ]
+    },
+    {
+      "seconds": [
+        11.7,
+        12.7
+      ],
+      "first": 31,
+      "last": 34,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "red string",
+      "description": "Grasp the red string again near the pile of beads.",
+      "point_tile": 32,
+      "point_raw": "(452, 607)",
+      "point": [
+        32,
+        452.0,
+        607.0
+      ]
+    },
+    {
+      "seconds": [
+        12.7,
+        13.7
+      ],
+      "first": 34,
+      "last": 36,
+      "hand": "both",
+      "verb": "translate",
+      "object": "red string",
+      "description": "Pull the red string taut across the table.",
+      "point_tile": 35,
+      "point_raw": "(523, 574)",
+      "point": [
+        35,
+        523.0,
+        574.0
+      ]
+    },
+    {
+      "seconds": [
+        13.7,
+        14.7
+      ],
+      "first": 36,
+      "last": 39,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "red string",
+      "description": "Grasp the red string again near the pile of beads.",
+      "point_tile": 37,
+      "point_raw": "(472, 635)",
+      "point": [
+        37,
+        472.0,
+        635.0
+      ]
+    },
+    {
+      "seconds": [
+        14.7,
+        15.7
+      ],
+      "first": 39,
+      "last": 41,
+      "hand": "both",
+      "verb": "translate",
+      "object": "red string",
+      "description": "Pull the red string taut across the table.",
+      "point_tile": 40,
+      "point_raw": "(486, 625)",
+      "point": [
+        40,
+        486.0,
+        625.0
+      ]
+    },
+    {
+      "seconds": [
+        15.7,
+        16.7
+      ],
+      "first": 41,
+      "last": 44,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "red string",
+      "description": "Grasp the red string again near the pile of beads.",
+      "point_tile": 43,
+      "point_raw": "(523, 604)",
+      "point": [
+        43,
+        523.0,
+        604.0
+      ]
+    },
+    {
+      "seconds": [
+        16.7,
+        17.7
+      ],
+      "first": 44,
+      "last": 47,
+      "hand": "both",
+      "verb": "translate",
+      "object": "red string",
+      "description": "Pull the red string taut across the table.",
+      "point_tile": 45,
+      "point_raw": "(472, 603)",
+      "point": [
+        45,
+        472.0,
+        603.0
+      ]
+    },
+    {
+      "seconds": [
+        17.7,
+        18.7
+      ],
+      "first": 47,
+      "last": 49,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "red string",
+      "description": "Grasp the red string again near the pile of beads.",
+      "point_tile": 48,
+      "point_raw": "(548, 572)",
+      "point": [
+        48,
+        548.0,
+        572.0
+      ]
+    },
+    {
+      "seconds": [
+        18.7,
+        19.7
+      ],
+      "first": 49,
+      "last": 52,
+      "hand": "both",
+      "verb": "translate",
+      "object": "red string",
+      "description": "Pull the red string taut across the table.",
+      "point_tile": 51,
+      "point_raw": "(523, 647)",
+      "point": [
+        51,
+        523.0,
+        647.0
+      ]
+    },
+    {
+      "seconds": [
+        19.7,
+        20.7
+      ],
+      "first": 52,
+      "last": 55,
+      "hand": "both",
+      "verb": "grasp",
+      "object": "red string",
+      "description": "Grasp the red string again near the pile of beads.",
+      "point_tile": 53,
+      "point_raw": "(523, 647)",
+      "point": [
+        53,
+        523.0,
+        647.0
+      ]
+    },
+    {
+      "seconds": [
+        20.7,
+        21.7
+      ],
+      "first": 55,
+      "last": 57,
+      "hand": "both",
+      "verb": "translate",
+      "object": "red string",
+      "description": "Pull the red string taut across the table.",
+      "point_tile": 56,
+      "point_raw": "(472, 605)",
+      "point": [
+        56,
+        472.0,
+        605.0
+      ]
+    }
+  ],
+  "dropped_lines": []
+}
