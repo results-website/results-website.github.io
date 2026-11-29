@@ -1,0 +1,1573 @@
+{
+  "draft": {
+    "result": {
+      "id": "part3/insert_remove_utensils/2188",
+      "status": "unresolved",
+      "events": [
+        {
+          "hand": "left",
+          "part": "colorful spoons",
+          "op": "MOVE",
+          "feature": "metal container",
+          "relation": "IN",
+          "dest": "green tablecloth",
+          "brace": null,
+          "starts": "take",
+          "lo": 2,
+          "hi": 5,
+          "orientation": "KEEP"
+        }
+      ],
+      "evidence": {},
+      "error": "The operator would have to choose the release location.",
+      "sha256": null
+    },
+    "source": null
+  },
+  "final": {
+    "result": {
+      "id": "part3/insert_remove_utensils/2188",
+      "status": "compiled",
+      "events": [
+        {
+          "hand": "left",
+          "part": "colorful spoons",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "IN",
+          "dest": "metal container",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP"
+        }
+      ],
+      "evidence": {},
+      "error": null,
+      "sha256": "fdf052aeface2221c091a49a257c510e9f4093c439b38aedf6ece8f25bfde473",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in metal container",
+              true
+            ],
+            [
+              "final ownership of colorful spoons",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "colorful spoons"
+            ],
+            [
+              "open",
+              "left",
+              "colorful spoons"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in metal container",
+              true
+            ],
+            [
+              "final ownership of colorful spoons",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "colorful spoons"
+            ],
+            [
+              "open",
+              "left",
+              "colorful spoons"
+            ]
+          ]
+        }
+      ]
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "colorful spoons": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "metal container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "colorful spoons": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "metal container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp colorful spoons",
+            "objects": {
+              "colorful spoons": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "metal container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "colorful spoons": [
+                0.3386,
+                -0.0003,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "metal container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "colorful spoons": [
+                0.3086,
+                -0.1549,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "metal container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "colorful spoons": [
+                0.3086,
+                -0.1549,
+                0.152,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "metal container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.155
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release colorful spoons",
+            "objects": {
+              "colorful spoons": [
+                0.3086,
+                -0.1549,
+                0.152,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "metal container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.155
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "colorful spoons": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "metal container": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "colorful spoons": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "metal container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "colorful spoons": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "metal container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp colorful spoons",
+            "objects": {
+              "colorful spoons": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "metal container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "colorful spoons": [
+                0.315,
+                0.0028,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "metal container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "colorful spoons": [
+                0.3796,
+                -0.1631,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "metal container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "colorful spoons": [
+                0.3796,
+                -0.1631,
+                0.152,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "metal container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.155
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release colorful spoons",
+            "objects": {
+              "colorful spoons": [
+                0.3796,
+                -0.1631,
+                0.152,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "metal container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.155
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "colorful spoons": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "metal container": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      }
+    ],
+    "source": "from readable_api import Hands\n\n\ndef perform(robot):\n    hands = Hands(robot, ('left',))\n    left = hands['left']\n\n    left.grasp('colorful spoons')\n    left.lower_into('metal container')\n    left.release()\n"
+  },
+  "verified": {
+    "result": {
+      "id": "part3/insert_remove_utensils/2188",
+      "status": "compiled",
+      "events": [
+        {
+          "hand": "left",
+          "part": "utensils",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "IN",
+          "dest": "container",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "evidence": {
+        "verified_candidate": "Object and receiver were checked in both video orders."
+      },
+      "error": null,
+      "sha256": "46babc0d2d337ae9ecd51fe99b1c15d8fde997db9a525b3f81443dd7ad80a0ce",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in container",
+              true
+            ],
+            [
+              "final ownership of utensils",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "utensils"
+            ],
+            [
+              "open",
+              "left",
+              "utensils"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in container",
+              true
+            ],
+            [
+              "final ownership of utensils",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "utensils"
+            ],
+            [
+              "open",
+              "left",
+              "utensils"
+            ]
+          ]
+        }
+      ]
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "utensils": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp utensils",
+            "objects": {
+              "utensils": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3386,
+                -0.0003,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3086,
+                -0.1549,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3086,
+                -0.1549,
+                0.152,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.155
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release utensils",
+            "objects": {
+              "utensils": [
+                0.3086,
+                -0.1549,
+                0.152,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.155
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "utensils": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "container": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "utensils": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp utensils",
+            "objects": {
+              "utensils": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.315,
+                0.0028,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3796,
+                -0.1631,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3796,
+                -0.1631,
+                0.152,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.155
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release utensils",
+            "objects": {
+              "utensils": [
+                0.3796,
+                -0.1631,
+                0.152,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.155
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "utensils": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "container": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      }
+    ],
+    "source": "from readable_api import Hands\n\n\ndef perform(robot):\n    hands = Hands(robot, ('left',))\n    left = hands['left']\n\n    left.grasp('utensils')\n    if not left.fits_in_opening('container'):\n        left.stand_long_axis_upright()\n    left.lower_into('container')\n    left.release()\n"
+  },
+  "changes": {
+    "result": {
+      "id": "part3/insert_remove_utensils/2188",
+      "events": [
+        {
+          "hand": "left",
+          "part": "utensils",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "IN",
+          "dest": "container",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "evidence": {
+        "verified_candidate": "Object and receiver were checked in both video orders."
+      },
+      "status": "compiled",
+      "error": null,
+      "sha256": "46babc0d2d337ae9ecd51fe99b1c15d8fde997db9a525b3f81443dd7ad80a0ce",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in container",
+              true
+            ],
+            [
+              "final ownership of utensils",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "utensils"
+            ],
+            [
+              "open",
+              "left",
+              "utensils"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in container",
+              true
+            ],
+            [
+              "final ownership of utensils",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "utensils"
+            ],
+            [
+              "open",
+              "left",
+              "utensils"
+            ]
+          ]
+        }
+      ]
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "utensils": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp utensils",
+            "objects": {
+              "utensils": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3386,
+                -0.0003,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3086,
+                -0.1549,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3086,
+                -0.1549,
+                0.152,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.155
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release utensils",
+            "objects": {
+              "utensils": [
+                0.3086,
+                -0.1549,
+                0.152,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.155
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "utensils": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "container": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "utensils": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp utensils",
+            "objects": {
+              "utensils": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.315,
+                0.0028,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3796,
+                -0.1631,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3796,
+                -0.1631,
+                0.152,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.155
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release utensils",
+            "objects": {
+              "utensils": [
+                0.3796,
+                -0.1631,
+                0.152,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.155
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "utensils": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "container": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      }
+    ],
+    "source": "from readable_api import Hands\n\n\ndef perform(robot):\n    hands = Hands(robot, ('left',))\n    left = hands['left']\n\n    left.grasp('utensils')\n    if not left.fits_in_opening('container'):\n        left.stand_long_axis_upright()\n    left.lower_into('container')\n    left.release()\n",
+    "reading": "The robot grasps a utensil, stands it upright if it doesn\u2019t fit in the container\u2019s opening, lowers it into the container, and releases it\u2014leaving the utensil in the container."
+  }
+}

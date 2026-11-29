@@ -1,0 +1,215 @@
+{
+  "discovery": {
+    "raw": "```json\n[\n    {\n        \"active hand\": \"right\",\n        \"specific graspable object\": \"phone\",\n        \"operation\": \"MOVE\",\n        \"fixture or surface worked on\": \"-\",\n        \"final relation\": \"ON\",\n        \"final landmark or\": \"bed\",\n        \"object steadied by the other hand or\": \"cloth\",\n        \"take\": \"take\",\n        \"first photo number\": 1,\n        \"last photo number\": 2\n    },\n    {\n        \"active hand\": \"left\",\n        \"specific graspable object\": \"cloth\",\n        \"operation\": \"MOVE\",\n        \"fixture or surface worked on\": \"-\",\n        \"final relation\": \"ON\",\n        \"final landmark or\": \"bed\",\n        \"object steadied by the other hand or\": \"phone\",\n        \"take\": \"take\",\n        \"first photo number\": 3,\n        \"last photo number\": 3\n    },\n    {\n        \"active hand\": \"left\",\n        \"specific graspable object\": \"cloth\",\n        \"operation\": \"WIPE\",\n        \"fixture or surface worked on\": \"phone\",\n        \"final relation\": \"ON\",\n        \"final landmark or\": \"bed\",\n        \"object steadied by the other hand or\": \"phone\",\n        \"take\": \"holding\",\n        \"first photo number\": 4,\n        \"last photo number\": 6\n    },\n    {\n        \"active hand\": \"right\",\n        \"specific graspable object\": \"phone\",\n        \"operation\": \"MOVE\",\n        \"fixture or surface worked on\": \"-\",\n        \"final relation\": \"ON\",\n        \"final landmark or\": \"bed\",\n        \"object steadied by the other hand or\": \"cloth\",\n        \"take\": \"holding\",\n        \"first photo number\": 7,\n        \"last photo number\": 7\n    }\n]\n```",
+    "rows": null,
+    "prompt": "Read these nine consecutive frames, numbered 0 to 8, as one short movie. Identify what was moved, in which direction relative to which stationary object, and whether it is visibly released afterward. Give one entry per distinct manipulation of an object. Do not turn a continuous held motion into a new pick per frame. Preserve sequential transfers of different objects. Distinguish a fastener from the whole housing. For rubbing back and forth give one WIPE entry spanning the strokes. Describe what actually happens.\nReturn a JSON array. Each entry has exactly ten fields in this order:\n[active hand (\"left\"/\"right\"), specific graspable object, operation, fixture or surface worked on (\"-\" for simple transfers), final relation, final landmark or \"-\", object steadied by the other hand or \"-\", \"take\" if the grasp begins in this video or \"holding\" if already in hand at the start, first photo number, last photo number].\nOperations: MOVE, INSERT, EXTRACT, UNSCREW, FASTEN, WIPE, POUR, SLIDE_OPEN, SLIDE_CLOSED, OTHER.\nFinal relations: ON, IN, LEFT, RIGHT, NEAR, FAR, HELD, SEATED, UNKNOWN. LEFT/RIGHT/NEAR/FAR mean resting on the work surface beside a named landmark from the person's perspective. HELD means still in the moving hand. SEATED means visibly seated in a fitting. Name the specific port, threaded neck, rails, or opening as feature. WIPE names the cloth/tool and actual surface, POUR names the source vessel and receiving vessel. Name a compact landing landmark where an object is released. The color of the whole tablecloth does not identify a landing place. If uncertain report UNKNOWN. If the person steadies an object with the second hand, name the housing, never the hand. [] is allowed.",
+    "frames": [
+      0,
+      21,
+      43,
+      64,
+      86,
+      107,
+      128,
+      150,
+      171
+    ]
+  },
+  "checked": {
+    "raw": "```json\n[\n    {\n        \"active hand\": \"left\",\n        \"specific graspable object\": \"cloth\",\n        \"operation\": \"WIPE\",\n        \"fixture or surface worked on\": \"phone\",\n        \"final relation\": \"ON\",\n        \"final landmark or\": \"table\",\n        \"object steadied by the other hand or\": \"phone\",\n        \"take\": \"take\",\n        \"first photo number\": 1,\n        \"last photo number\": 8\n    }\n]\n```",
+    "rows": null,
+    "prompt": "Watch the nine ordered photos again as a movie. The tentative object names below are fallible. Determine the actual direction, which part moves, what the other hand steadies, and the end of each grasp. Inspect the last frames: when the fingers leave a resting part, report where it comes to rest. Track distinct foreground pieces across time; count each actual transfer once and leave the stationary bottom piece in place. Record only meaningful changes. For fittings ask specifically: does the part go IN, come OUT, or is the direction unclear? Pulling a cable away after touching a socket does not imply insertion. For surface motions decide whether the tool stays in hand and whether it travels back and forth. For loose objects identify the actual receiver; use LEFT/RIGHT/NEAR/FAR for a free resting spot relative to a particular object. Read the named candidates as hints only. Do not invent a grasp or set-down outside the recording.\nReturn a JSON array. Each entry has exactly ten fields in this order:\n[active hand (\"left\"/\"right\"), specific graspable object, operation, fixture or surface worked on (\"-\" for simple transfers), final relation, final landmark or \"-\", object steadied by the other hand or \"-\", \"take\" if the grasp begins in this video or \"holding\" if already in hand at the start, first photo number, last photo number].\nOperations: MOVE, INSERT, EXTRACT, UNSCREW, FASTEN, WIPE, POUR, SLIDE_OPEN, SLIDE_CLOSED, OTHER.\nFinal relations: ON, IN, LEFT, RIGHT, NEAR, FAR, HELD, SEATED, UNKNOWN. LEFT/RIGHT/NEAR/FAR mean resting on the work surface beside a named landmark from the person's perspective. HELD means still in the moving hand. SEATED means visibly seated in a fitting. Name the specific port, threaded neck, rails, or opening as feature. WIPE names the cloth/tool and actual surface, POUR names the source vessel and receiving vessel. Name a compact landing landmark where an object is released. The color of the whole tablecloth does not identify a landing place. If uncertain report UNKNOWN. If the person steadies an object with the second hand, name the housing, never the hand. [] is allowed.\nPossible object or part names: []",
+    "frames": [
+      0,
+      21,
+      43,
+      64,
+      86,
+      107,
+      128,
+      150,
+      171
+    ]
+  },
+  "focused": {
+    "family": "WIPE",
+    "identity": "WIPE|cloth|phone|bed",
+    "direction": "The cloth is moved back and forth along the bed\u2019s surface, already held at the start, and is held at the end. The left hand moves the cloth primarily in a lateral direction, as seen when it grasps and drags the cloth across the bed in the third image.",
+    "raw": "left | cloth | WIPE | bed | ON | bed | right | take | 0 | 8 | KEEP\nright | phone | MOVE | - | ON | bed | left | take | 0 | 8 | KEEP",
+    "prompts": [
+      "Inspect nine frames of a real tabletop manipulation. List the key physical relationship as ONE plain pipe-delimited line:\nfamily | specific movable part or tool | specific stationary reference or receiver | second object or -.\nFamily options: CONNECT (a plug, pin, removable shade, model furniture joint or snapped part), THREADED (a rotating cap or screw), DRAWER (a drawer sliding on rails), TRANSFER (one or many loose items relocated/stacked), WIPE (a tool sliding across a surface including rolling or scrubbing), POUR (a vessel tips over another), OTHER. Name the movable part precisely enough for a person to grasp it. The hand stabilizing a housing is secondary. Visible objects take precedence over suggested vocabulary. No verb in the movable part or reference fields. Return only the one line.\nCandidate vocabulary (fallible): blue, phone, screen, table, wooden, phone, bed, cloth",
+      "The pictures are successive instants in the order given. Follow cloth / phone / bed. Which tool moves back and forth along which physical surface? State whether already held at the start, and whether held or released at the end. Name the hand and principal direction. Give one sentence of visible evidence.",
+      "Generate one plain pipe-delimited row per actual uninterrupted manipulation, using EXACTLY these eleven fields; no header:\nhand | graspable part | operation | original mating feature, wiping surface or receiving vessel, or - | final relation | final landmark or - | other hand stabilizes or - | starts | first photo | last photo | orientation.\nExample formatting using unrelated objects: right | brass token | MOVE | - | IN | glass dish | - | take | 1 | 7 | KEEP\nOperations: MOVE, INSERT, EXTRACT, UNSCREW, FASTEN, WIPE, POUR, SLIDE_OPEN, SLIDE_CLOSED, OTHER.\nRelations: ON or IN (specific support or receiving interior); LEFT, RIGHT, NEAR or FAR (resting BESIDE a named stationary object, in the person's coordinates); ORIGIN (returned to its original resting position); HELD (still in hand); SEATED (engaged with named fitting); UNKNOWN. If visibly detached and then set beside the base, combine this into ONE row with lateral relation and the base. Distinguish putting down from still holding. If the object is set down on the broad table, report the nearest stable object and the side; otherwise UNKNOWN. For connected pieces name a specific socket, neck, bore, rail, or mounting location, not the whole assembly. If several pieces travel together describe the bundle once. If something is already held throughout, starts=holding. Otherwise starts=take. Use photos 0..8. For WIPE delimit just the surface strokes. Orientation=KEEP by default, UPRIGHT for standing a part or bundle on end, RETURN_UPRIGHT when a tilted vessel returns upright, or TILTED if it stays tilted. For a WIPE where the tool begins and ends in hand emit a single HELD row. Preserve every distinct transfer. Only output rows, no prose.\nObject and reference candidates: cloth / phone / bed\nTemporal reading to check: The cloth is moved back and forth along the bed\u2019s surface, already held at the start, and is held at the end. The left hand moves the cloth primarily in a lateral direction, as seen when it grasps and drags the cloth across the bed in the third image."
+    ],
+    "frames": [
+      0,
+      21,
+      43,
+      64,
+      86,
+      107,
+      128,
+      150,
+      171
+    ]
+  },
+  "facts": {
+    "version": 2,
+    "family": "SURFACE",
+    "identity": "WIPE|cloth|phone|bed|SURFACE",
+    "values": {
+      "details": "phone | cloth | bed | phone | NO | YES | 4 | 6",
+      "end": "ON_TOP | bed",
+      "start_region": "near right"
+    },
+    "log": [
+      {
+        "prompt": "For the sustained tool-against-surface motion, return exactly one short line:\nactive hand | actual tool or cloth | actual surface it contacts | other hand steadies which object or - | tool already held in first frame YES or NO | tool ends in hand YES or NO | first photo of strokes 0..8 | last photo of strokes 0..8\nDistinguish a rolling tool from a wiping cloth. Trace contact through consecutive frames.\nPossible scene names: blue, phone, screen, table, wooden\nPossible object pair: cloth / phone / bed / SURFACE",
+        "raw": "phone | cloth | bed | phone | NO | YES | 4 | 6"
+      },
+      {
+        "prompt": "Track the named moving part to the final frame. Where does that specific part end? Select SEATED, STILL_HELD, LEFT_OF, RIGHT_OF, IN_FRONT_OF, BEHIND, ON_TOP, INSIDE, ORIGINAL_SPOT or UNKNOWN. A lateral relation means the part is put down on the work surface beside the named landmark, from the person's viewpoint. If still attached in a fully extended rail use EXTENDED. Reply only 'choice | named resting landmark or -'. Do not count the fixture being held as the moving part.\nTool details: phone | cloth | bed | phone | NO | YES | 4 | 6",
+        "raw": "ON_TOP | bed"
+      },
+      {
+        "prompt": "Focus on the FIRST time tool and working surface touch, ignoring positions before contact. On which part of the surface is the initial stroke? Return only one: near left, near center, near right, middle left, center, middle right, far left, far center, far right, unknown. Use the viewpoint of the person.\nphone | cloth | bed | phone | NO | YES | 4 | 6",
+        "raw": "near right"
+      }
+    ],
+    "frames": [
+      0,
+      21,
+      43,
+      64,
+      86,
+      107,
+      128,
+      150,
+      171
+    ]
+  },
+  "measured-outline": {
+    "frame": 86,
+    "raw": "[[586, 577],[673, 630],[620, 577],[538, 527]]",
+    "surface": "phone",
+    "prompt": "Give the four physical corners of the phone itself as a quadrilateral [[x,y],[x,y],[x,y],[x,y]], normalized 0..1000. Order: bottom left, bottom right, top right, top left. If any corner is outside view, reply UNBOUNDED. Do not use boundaries of the camera image."
+  },
+  "answers": {
+    "values": {
+      "pair": "cloth|phone",
+      "side": "LEFT",
+      "entry": "PICKED_UP",
+      "end": "RETURNED",
+      "brace": "NONE",
+      "span": "1, 7",
+      "region": "middle right"
+    },
+    "log": [
+      {
+        "q": "Name exactly the tool that rubs the surface and the object whose surface is rubbed. The images are in chronological order. Candidate object words: blue, phone, screen, table, wooden. Possible pair: WIPE|cloth|phone|bed.  Answer TOOL | SURFACE, no other words.",
+        "a": "cloth|phone"
+      },
+      {
+        "q": "Which hand actually moves the cloth? Answer LEFT or RIGHT.",
+        "a": "LEFT"
+      },
+      {
+        "q": "In the very first view before the manipulation, is the cloth already in the hand, or is it picked up afterwards? Answer ALREADY_HELD, PICKED_UP or UNCLEAR.",
+        "a": "PICKED_UP"
+      },
+      {
+        "q": "At the end, is the cloth still in the hand, put back where it started, or set down somewhere else? Answer HELD, RETURNED, ELSEWHERE or UNKNOWN.",
+        "a": "RETURNED"
+      },
+      {
+        "q": "What other object, if any, does the opposite hand actually hold steady during the action with cloth? Reply with the object name, or NONE.",
+        "a": "NONE"
+      },
+      {
+        "q": "Number these nine photos 0..8. Which is the first photo when the cloth touches the worked surface, and which is the last before it separates? Reply only with two indices like 1, 7.",
+        "a": "1, 7"
+      },
+      {
+        "q": "At the first stroke, where on the phone is the cloth? Choose near left, near center, near right, middle left, center, middle right, far left, far center, or far right. Answer only the region.",
+        "a": "middle right"
+      }
+    ]
+  },
+  "bounds": {
+    "surface": "phone",
+    "prompt": "Locate the phone that the cloth rubs. Give its full object's bounding box as [x_min,y_min,x_max,y_max] normalized to 0..1000. Reply null if it extends beyond the image. Return only the numeric box or null.",
+    "boxes": [
+      {
+        "frame": 43,
+        "raw": "[654,416,727,616]"
+      },
+      {
+        "frame": 64,
+        "raw": "[643,416,730,652]"
+      },
+      {
+        "frame": 86,
+        "raw": "[588, 552, 677, 660]"
+      },
+      {
+        "frame": 107,
+        "raw": "[607,365,695,500]"
+      },
+      {
+        "frame": 128,
+        "raw": "[567,466,653,630]"
+      }
+    ],
+    "end": "The cloth and the phone are both on the yellow surface. The cloth is to the left of the phone. The phone is set down, and the cloth is also set down, not held."
+  },
+  "candidate": {
+    "proposal": "NO",
+    "values": {},
+    "log": [
+      {
+        "prompt": "Read this caption as a *hypothesis*. Does it explicitly describe a single loose object or a bundle being picked up and put onto a different support or into a receiver? Exclude assembly, disassembly, scooping, pouring, opening, closing, twisting, doing several different things, wiping, and piling up many pieces. Return NO if so excluded. Otherwise copy the object and the destination noun phrase, using '?' if the destination is not named. Output exactly: moving object | destination. No action verbs or comments. Caption: Wipe the screen of the phone using the blue wipe while sitting at a wooden table.",
+        "raw": "NO"
+      }
+    ]
+  },
+  "entry": {
+    "first": "HOLD. The left hand is already grasping the cloth in the first image, with fingers curled around it, indicating it was holding it before the sequence began.",
+    "end": "BACK_AT_START_AND_RELEASED",
+    "prompts": [
+      "These are the earliest consecutive images, before and during approach. Observe the LEFT hand and the cloth. Does it reach in from an empty hand and take hold (TAKE), or does it begin already holding the part (HOLD)? Reply TAKE, HOLD or UNCLEAR and a short physical observation.",
+      "Where is the cloth at the end of this movie? Choose BACK_AT_START_AND_RELEASED, STILL_HELD, RELEASED_ELSEWHERE, or UNCLEAR. Use separation of the fingers as evidence. First view is before the action."
+    ]
+  },
+  "endpoints": {
+    "frames": [
+      0,
+      12,
+      24,
+      37,
+      49,
+      61,
+      73,
+      86,
+      98,
+      110,
+      122,
+      134,
+      147,
+      159,
+      171
+    ],
+    "description": "The phone is picked up and then placed back down in the same position on the bed. The cloth is picked up, used to wipe the phone, then placed back down in the same position on the bed. No other objects are moved.",
+    "rows": "MOVE | right | phone | - | - | ON | bed\nMOVE | left | cloth | - | - | NEAR | phone\nINSERT | left | cloth | phone | right | HELD | phone\nMOVE | right | phone | - | left | ON | bed\nMOVE | left | cloth | - | - | NEAR | phone\nMOVE | right | phone | - | - | ON | bed",
+    "verdict": "SUPPORTED\nThe sequence is physically consistent: the phone is initially on the bed, the cloth is moved near it, the cloth is then used to wipe the phone (held in the right hand), the phone is placed back on the bed, and the cloth is moved near the phone again \u2014 all actions align with the visual evidence.",
+    "prompts": [
+      "Watch the whole movie. Describe the actual physical change between the opening and ending frames for EACH moved object, in order. Identify the specific part that changed attachment, the stationary housing, and its exact mount (including which corner or face when relevant). If it was taken out and placed down, say which side of the housing it was placed on. For several distinct books, utensils, plates or blocks, identify each by appearance or by its position in the row. Do not infer an insertion merely because two pieces touch. If a thing ends partly inserted or the hand is still turning it, say so. Keep separate parts separate. Say what the other hand actually braces. Concise prose.",
+      "Compare that description with these fresh chronological frames. Write a sequence an operator could follow with objects at new positions. One row per continuous manipulation, from taking hold through its eventual release. Use these exact seven pipe-separated columns:\noperation | moving hand (left/right) | uniquely graspable part | specific mount on named housing or - | housing physically braced by other hand or - | ending | landmark\nOperations MOVE, INSERT, EXTRACT, FASTEN, UNSCREW, SLIDE_OPEN, SLIDE_CLOSED. For example an unplug uses EXTRACT with a particular port on its device. A press fit uses INSERT. Use FASTEN/UNSCREW only for visible turning. A drawer needs rails on its named cabinet. Ending is one of SEATED (in a named mount), IN (inside a named receiver), ON (on top of one), LEFT, RIGHT, NEAR or FAR (beside a named reference), HELD (visibly held at clip end), UNKNOWN. For putting something on the bare table, say which side of the stationary object it ends on. Do not return generic 'table' as a landing point. If multiple screws or mounts are visually indistinguishable and their choice matters, say UNKNOWN. Do not compress several pieces into one action. For wiping, pouring, rolling, or an unrepresentable main action, return UNSUPPORTED. No commentary. Original motion reading: The phone is picked up and then placed back down in the same position on the bed. The cloth is picked up, used to wipe the phone, then placed back down in the same position on the bed. No other objects are moved.\nDataset's possible object vocabulary (caption can be incorrect): Wipe the screen of the phone using the blue wipe while sitting at a wooden table.",
+      "These images show beginning, middle and end. Assess the entire proposed sequence below. If the wrong thing moves, the direction is reversed, a key phase is missing, a fictitious object or mounting feature is named, or the named landing locations are contradicted, answer CONTRADICTED. If you cannot distinguish direction from the images, answer UNCLEAR. If the main changes are all visibly supported, answer SUPPORTED. Give the choice first, followed by one sentence giving physical evidence. Proposed sequence:\nMOVE | right | phone | - | - | ON | bed\nMOVE | left | cloth | - | - | NEAR | phone\nINSERT | left | cloth | phone | right | HELD | phone\nMOVE | right | phone | - | left | ON | bed\nMOVE | left | cloth | - | - | NEAR | phone\nMOVE | right | phone | - | - | ON | bed"
+    ]
+  },
+  "sentence-check": {
+    "plan": "The right hand picks up the phone. It releases the phone on the bed.\nThe left hand picks up the cloth. It sets the cloth down on the near side of the phone.\nThe left hand grasps the cloth and presses into the fitting phone. The part stays in the hand at the end.\nThe right hand picks up the phone. It releases the phone on the bed.\nThe left hand picks up the cloth. It sets the cloth down on the near side of the phone.\nThe right hand picks up the phone. It releases the phone on the bed.",
+    "verdict": "MISMATCH. The left hand never grasps the cloth and presses it into the phone; instead, it only touches the cloth and moves it slightly, and the cloth remains separate from the phone throughout.",
+    "prompt": "Judge whether this description would accomplish what the person does. Check the main object, which way it moves, each destination, and any indispensable intermediate action. A hand resting on the table may be ignored. If the event is an attachment, inspect whether the part actually ends attached, detached or unchanged. Reply MATCH, MISMATCH or UNCERTAIN, with one sentence of visual evidence. Candidate description:\nThe right hand picks up the phone. It releases the phone on the bed.\nThe left hand picks up the cloth. It sets the cloth down on the near side of the phone.\nThe left hand grasps the cloth and presses into the fitting phone. The part stays in the hand at the end.\nThe right hand picks up the phone. It releases the phone on the bed.\nThe left hand picks up the cloth. It sets the cloth down on the near side of the phone.\nThe right hand picks up the phone. It releases the phone on the bed."
+  }
+}

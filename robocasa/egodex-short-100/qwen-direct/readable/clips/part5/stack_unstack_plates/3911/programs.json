@@ -1,0 +1,182 @@
+{
+  "draft": {
+    "result": {
+      "id": "part5/stack_unstack_plates/3911",
+      "status": "unresolved",
+      "events": [
+        {
+          "hand": "right",
+          "part": "yellow plate",
+          "op": "MOVE",
+          "feature": "-",
+          "relation": "ON",
+          "dest": "bed",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 3,
+          "orientation": "KEEP"
+        },
+        {
+          "hand": "right",
+          "part": "red plate",
+          "op": "MOVE",
+          "feature": "-",
+          "relation": "ON",
+          "dest": "bed",
+          "brace": null,
+          "starts": "take",
+          "lo": 1,
+          "hi": 5,
+          "orientation": "KEEP"
+        },
+        {
+          "hand": "right",
+          "part": "green plate",
+          "op": "MOVE",
+          "feature": "-",
+          "relation": "ON",
+          "dest": "bed",
+          "brace": null,
+          "starts": "take",
+          "lo": 2,
+          "hi": 6,
+          "orientation": "KEEP"
+        },
+        {
+          "hand": "right",
+          "part": "blue plate",
+          "op": "MOVE",
+          "feature": "-",
+          "relation": "ON",
+          "dest": "bed",
+          "brace": null,
+          "starts": "take",
+          "lo": 3,
+          "hi": 7,
+          "orientation": "KEEP"
+        }
+      ],
+      "evidence": {},
+      "error": "The operator would have to choose the release location.",
+      "sha256": null
+    },
+    "source": null
+  },
+  "final": {
+    "result": {
+      "id": "part5/stack_unstack_plates/3911",
+      "status": "unresolved",
+      "events": [
+        {
+          "hand": "right",
+          "part": "yellow plate",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "RIGHT",
+          "dest": "red plate",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP"
+        },
+        {
+          "hand": "right",
+          "part": "green plate",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "BETWEEN_RED_PLATE_AND_YELLOW_PLATE",
+          "dest": "red plate",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP"
+        },
+        {
+          "hand": "right",
+          "part": "blue plate",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "LEFT",
+          "dest": "green plate",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP"
+        }
+      ],
+      "evidence": {},
+      "error": "The resting place or final grasp state is unresolved.",
+      "sha256": null
+    },
+    "source": null
+  },
+  "verified": {
+    "result": {
+      "id": "part5/stack_unstack_plates/3911",
+      "status": "unresolved",
+      "events": [
+        {
+          "hand": "right",
+          "part": "yellow plate",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "RIGHT",
+          "dest": "red plate",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        },
+        {
+          "hand": "right",
+          "part": "green plate",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "BETWEEN_RED_PLATE_AND_YELLOW_PLATE",
+          "dest": "red plate",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        },
+        {
+          "hand": "right",
+          "part": "blue plate",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "LEFT",
+          "dest": "green plate",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "evidence": {},
+      "error": "The resting place or final grasp state is unresolved.",
+      "sha256": null
+    },
+    "source": null
+  },
+  "changes": {
+    "result": {
+      "id": "part5/stack_unstack_plates/3911",
+      "events": [],
+      "evidence": {},
+      "status": "unresolved",
+      "error": "The resting place or final grasp state is unresolved. The before-and-after reading did not confirm the proposed sequence.",
+      "sha256": null
+    },
+    "source": null
+  }
+}

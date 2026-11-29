@@ -1,0 +1,1368 @@
+{
+  "draft": {
+    "result": {
+      "id": "part3/insert_remove_plug_socket/3002",
+      "status": "unresolved",
+      "events": [
+        {
+          "hand": "right",
+          "part": "power strip",
+          "op": "MOVE",
+          "feature": "-",
+          "relation": "ON",
+          "dest": "bed",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP"
+        }
+      ],
+      "evidence": {},
+      "error": "The operator would have to choose the release location.",
+      "sha256": null
+    },
+    "source": null
+  },
+  "final": {
+    "result": {
+      "id": "part3/insert_remove_plug_socket/3002",
+      "status": "prefix",
+      "events": [
+        {
+          "hand": "right",
+          "part": "plug",
+          "op": "EXTRACT",
+          "feature": "socket on power strip",
+          "relation": "HELD",
+          "dest": null,
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "unresolved_end": "The release site after separation is unclear."
+        }
+      ],
+      "evidence": {},
+      "error": null,
+      "sha256": "f28c3089ebfe4bc7f8049a2fe8440bf7723a8725e6c1b9f165ae74526126d24c",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              true
+            ],
+            [
+              "final ownership of plug",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "plug"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              true
+            ],
+            [
+              "final ownership of plug",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "plug"
+            ]
+          ]
+        }
+      ]
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "plug": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.1498,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp plug",
+            "objects": {
+              "plug": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.1498,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.3197,
+                -0.156,
+                0.1696,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3321,
+                -0.1509,
+                0.1726
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.3308,
+                -0.1571,
+                0.1841,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3432,
+                -0.152,
+                0.1871
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.3419,
+                -0.1582,
+                0.1987,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3543,
+                -0.1531,
+                0.2017
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "plug": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "socket on power strip": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "plug": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1764,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp plug",
+            "objects": {
+              "plug": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1764,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.388,
+                -0.1645,
+                0.1712,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.39,
+                -0.1778,
+                0.1742
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.3965,
+                -0.1659,
+                0.1874,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3985,
+                -0.1792,
+                0.1904
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.405,
+                -0.1673,
+                0.2036,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.407,
+                -0.1806,
+                0.2066
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "plug": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "socket on power strip": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      }
+    ],
+    "source": "from readable_api import Hands\n\n\ndef perform(robot):\n    hands = Hands(robot, ('right',))\n    right = hands['right']\n\n    right.verify_fit('plug', 'socket on power strip', 'EXTRACT')\n    right.grasp('plug')\n    right.pull_out_of('socket on power strip')\n"
+  },
+  "verified": {
+    "result": {
+      "id": "part3/insert_remove_plug_socket/3002",
+      "status": "prefix",
+      "events": [
+        {
+          "hand": "right",
+          "part": "plug",
+          "op": "EXTRACT",
+          "feature": "socket on power strip",
+          "relation": "HELD",
+          "dest": null,
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "unresolved_end": "The release site after separation is unclear.",
+          "adaptive": true
+        }
+      ],
+      "evidence": {},
+      "error": null,
+      "sha256": "f28c3089ebfe4bc7f8049a2fe8440bf7723a8725e6c1b9f165ae74526126d24c",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              true
+            ],
+            [
+              "final ownership of plug",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "plug"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              true
+            ],
+            [
+              "final ownership of plug",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "plug"
+            ]
+          ]
+        }
+      ]
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "plug": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.1498,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp plug",
+            "objects": {
+              "plug": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.1498,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.3197,
+                -0.156,
+                0.1696,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3321,
+                -0.1509,
+                0.1726
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.3308,
+                -0.1571,
+                0.1841,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3432,
+                -0.152,
+                0.1871
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.3419,
+                -0.1582,
+                0.1987,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3543,
+                -0.1531,
+                0.2017
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "plug": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "socket on power strip": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "plug": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1764,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp plug",
+            "objects": {
+              "plug": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1764,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.388,
+                -0.1645,
+                0.1712,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.39,
+                -0.1778,
+                0.1742
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.3965,
+                -0.1659,
+                0.1874,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3985,
+                -0.1792,
+                0.1904
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.405,
+                -0.1673,
+                0.2036,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.407,
+                -0.1806,
+                0.2066
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "plug": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "socket on power strip": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      }
+    ],
+    "source": "from readable_api import Hands\n\n\ndef perform(robot):\n    hands = Hands(robot, ('right',))\n    right = hands['right']\n\n    right.verify_fit('plug', 'socket on power strip', 'EXTRACT')\n    right.grasp('plug')\n    right.pull_out_of('socket on power strip')\n"
+  },
+  "changes": {
+    "result": {
+      "id": "part3/insert_remove_plug_socket/3002",
+      "events": [
+        {
+          "hand": "right",
+          "part": "plug",
+          "op": "EXTRACT",
+          "feature": "socket on power strip",
+          "relation": "HELD",
+          "dest": null,
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "unresolved_end": "The release site after separation is unclear.",
+          "adaptive": true
+        }
+      ],
+      "evidence": {},
+      "status": "prefix",
+      "error": null,
+      "sha256": "f28c3089ebfe4bc7f8049a2fe8440bf7723a8725e6c1b9f165ae74526126d24c",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              true
+            ],
+            [
+              "final ownership of plug",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "plug"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              true
+            ],
+            [
+              "final ownership of plug",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "plug"
+            ]
+          ]
+        }
+      ]
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "plug": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.1498,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp plug",
+            "objects": {
+              "plug": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.1498,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.3197,
+                -0.156,
+                0.1696,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3321,
+                -0.1509,
+                0.1726
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.3308,
+                -0.1571,
+                0.1841,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3432,
+                -0.152,
+                0.1871
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.3419,
+                -0.1582,
+                0.1987,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3543,
+                -0.1531,
+                0.2017
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "plug": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "socket on power strip": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "plug": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1764,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp plug",
+            "objects": {
+              "plug": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1764,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.388,
+                -0.1645,
+                0.1712,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.39,
+                -0.1778,
+                0.1742
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.3965,
+                -0.1659,
+                0.1874,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3985,
+                -0.1792,
+                0.1904
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plug": [
+                0.405,
+                -0.1673,
+                0.2036,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "socket on power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.407,
+                -0.1806,
+                0.2066
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "plug": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "socket on power strip": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      }
+    ],
+    "source": "from readable_api import Hands\n\n\ndef perform(robot):\n    hands = Hands(robot, ('right',))\n    right = hands['right']\n\n    right.verify_fit('plug', 'socket on power strip', 'EXTRACT')\n    right.grasp('plug')\n    right.pull_out_of('socket on power strip')\n",
+    "reading": "The robot\u2019s right hand grasps the plug and pulls it out of the socket on the power strip. It leaves the plug in the hand after extraction."
+  }
+}

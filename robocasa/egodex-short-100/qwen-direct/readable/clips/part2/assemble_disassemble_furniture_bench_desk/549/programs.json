@@ -1,0 +1,1569 @@
+{
+  "draft": {
+    "result": {
+      "id": "part2/assemble_disassemble_furniture_bench_desk/549",
+      "status": "unresolved",
+      "events": [
+        {
+          "hand": "left",
+          "part": "white block",
+          "op": "MOVE",
+          "feature": "white plastic base",
+          "relation": "ON",
+          "dest": "green tablecloth",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 7,
+          "orientation": "KEEP"
+        }
+      ],
+      "evidence": {},
+      "error": "The operator would have to choose the release location.",
+      "sha256": null
+    },
+    "source": null
+  },
+  "final": {
+    "result": {
+      "id": "part2/assemble_disassemble_furniture_bench_desk/549",
+      "status": "compiled",
+      "events": [
+        {
+          "hand": "left",
+          "part": "white block",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "ON",
+          "dest": "white plastic base",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP"
+        }
+      ],
+      "evidence": {},
+      "error": null,
+      "sha256": "e262c41976b1c3762310c092d5fbdafddfa9f9a591173302f77138d36e3adb6a",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on white plastic base",
+              true
+            ],
+            [
+              "final ownership of white block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "white block"
+            ],
+            [
+              "open",
+              "left",
+              "white block"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on white plastic base",
+              true
+            ],
+            [
+              "final ownership of white block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "white block"
+            ],
+            [
+              "open",
+              "left",
+              "white block"
+            ]
+          ]
+        }
+      ]
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "white block": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp white block",
+            "objects": {
+              "white block": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3386,
+                -0.0003,
+                0.257,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.26
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3086,
+                -0.1549,
+                0.257,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.26
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3086,
+                -0.1549,
+                0.192,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.195
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release white block",
+            "objects": {
+              "white block": [
+                0.3086,
+                -0.1549,
+                0.192,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.195
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "white block": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "white plastic base": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "white block": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp white block",
+            "objects": {
+              "white block": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.315,
+                0.0028,
+                0.257,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.26
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3796,
+                -0.1631,
+                0.257,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.26
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3796,
+                -0.1631,
+                0.192,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.195
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release white block",
+            "objects": {
+              "white block": [
+                0.3796,
+                -0.1631,
+                0.192,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.195
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "white block": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "white plastic base": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      }
+    ],
+    "source": "from readable_api import Hands\n\n\ndef perform(robot):\n    hands = Hands(robot, ('left',))\n    left = hands['left']\n\n    left.grasp('white block')\n    left.lower_onto('white plastic base')\n    left.release()\n"
+  },
+  "verified": {
+    "result": {
+      "id": "part2/assemble_disassemble_furniture_bench_desk/549",
+      "status": "compiled",
+      "events": [
+        {
+          "hand": "left",
+          "part": "white block",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "ON",
+          "dest": "white plastic base",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "evidence": {},
+      "error": null,
+      "sha256": "e262c41976b1c3762310c092d5fbdafddfa9f9a591173302f77138d36e3adb6a",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on white plastic base",
+              true
+            ],
+            [
+              "final ownership of white block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "white block"
+            ],
+            [
+              "open",
+              "left",
+              "white block"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on white plastic base",
+              true
+            ],
+            [
+              "final ownership of white block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "white block"
+            ],
+            [
+              "open",
+              "left",
+              "white block"
+            ]
+          ]
+        }
+      ]
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "white block": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp white block",
+            "objects": {
+              "white block": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3386,
+                -0.0003,
+                0.257,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.26
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3086,
+                -0.1549,
+                0.257,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.26
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3086,
+                -0.1549,
+                0.192,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.195
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release white block",
+            "objects": {
+              "white block": [
+                0.3086,
+                -0.1549,
+                0.192,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.195
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "white block": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "white plastic base": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "white block": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp white block",
+            "objects": {
+              "white block": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.315,
+                0.0028,
+                0.257,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.26
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3796,
+                -0.1631,
+                0.257,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.26
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3796,
+                -0.1631,
+                0.192,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.195
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release white block",
+            "objects": {
+              "white block": [
+                0.3796,
+                -0.1631,
+                0.192,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.195
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "white block": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "white plastic base": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      }
+    ],
+    "source": "from readable_api import Hands\n\n\ndef perform(robot):\n    hands = Hands(robot, ('left',))\n    left = hands['left']\n\n    left.grasp('white block')\n    left.lower_onto('white plastic base')\n    left.release()\n"
+  },
+  "changes": {
+    "result": {
+      "id": "part2/assemble_disassemble_furniture_bench_desk/549",
+      "events": [
+        {
+          "hand": "left",
+          "part": "white block",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "ON",
+          "dest": "white plastic base",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "evidence": {},
+      "status": "compiled",
+      "error": null,
+      "sha256": "e262c41976b1c3762310c092d5fbdafddfa9f9a591173302f77138d36e3adb6a",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on white plastic base",
+              true
+            ],
+            [
+              "final ownership of white block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "white block"
+            ],
+            [
+              "open",
+              "left",
+              "white block"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on white plastic base",
+              true
+            ],
+            [
+              "final ownership of white block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "white block"
+            ],
+            [
+              "open",
+              "left",
+              "white block"
+            ]
+          ]
+        }
+      ]
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "white block": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp white block",
+            "objects": {
+              "white block": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3386,
+                -0.0003,
+                0.257,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.26
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3086,
+                -0.1549,
+                0.257,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.26
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3086,
+                -0.1549,
+                0.192,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.195
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release white block",
+            "objects": {
+              "white block": [
+                0.3086,
+                -0.1549,
+                0.192,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.195
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "white block": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "white plastic base": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "white block": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp white block",
+            "objects": {
+              "white block": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.315,
+                0.0028,
+                0.257,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.26
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3796,
+                -0.1631,
+                0.257,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.26
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3796,
+                -0.1631,
+                0.192,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.195
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release white block",
+            "objects": {
+              "white block": [
+                0.3796,
+                -0.1631,
+                0.192,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white plastic base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.195
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "white block": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "white plastic base": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      }
+    ],
+    "source": "from readable_api import Hands\n\n\ndef perform(robot):\n    hands = Hands(robot, ('left',))\n    left = hands['left']\n\n    left.grasp('white block')\n    left.lower_onto('white plastic base')\n    left.release()\n",
+    "reading": "The robot grasps the white block, lowers it onto the white plastic base, and releases it there \u2014 leaving the part in the hand after release."
+  }
+}

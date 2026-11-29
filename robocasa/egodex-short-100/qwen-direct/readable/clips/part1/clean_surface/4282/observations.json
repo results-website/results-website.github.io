@@ -1,0 +1,214 @@
+{
+  "discovery": {
+    "raw": "```json\n[\n    {\n        \"active hand\": \"right\",\n        \"specific graspable object\": \"spray bottle\",\n        \"operation\": \"MOVE\",\n        \"fixture or surface worked on\": \"table\",\n        \"final relation\": \"ON\",\n        \"final landmark or\": \"table\",\n        \"object steadied by the other hand or\": \"-\",\n        \"take\": \"take\",\n        \"first photo number\": 0,\n        \"last photo number\": 8\n    },\n    {\n        \"active hand\": \"left\",\n        \"specific graspable object\": \"cloth\",\n        \"operation\": \"MOVE\",\n        \"fixture or surface worked on\": \"table\",\n        \"final relation\": \"ON\",\n        \"final landmark or\": \"table\",\n        \"object steadied by the other hand or\": \"-\",\n        \"take\": \"take\",\n        \"first photo number\": 0,\n        \"last photo number\": 8\n    }\n]\n```",
+    "rows": null,
+    "prompt": "Read these nine consecutive frames, numbered 0 to 8, as one short movie. Identify what was moved, in which direction relative to which stationary object, and whether it is visibly released afterward. Give one entry per distinct manipulation of an object. Do not turn a continuous held motion into a new pick per frame. Preserve sequential transfers of different objects. Distinguish a fastener from the whole housing. For rubbing back and forth give one WIPE entry spanning the strokes. Describe what actually happens.\nReturn a JSON array. Each entry has exactly ten fields in this order:\n[active hand (\"left\"/\"right\"), specific graspable object, operation, fixture or surface worked on (\"-\" for simple transfers), final relation, final landmark or \"-\", object steadied by the other hand or \"-\", \"take\" if the grasp begins in this video or \"holding\" if already in hand at the start, first photo number, last photo number].\nOperations: MOVE, INSERT, EXTRACT, UNSCREW, FASTEN, WIPE, POUR, SLIDE_OPEN, SLIDE_CLOSED, OTHER.\nFinal relations: ON, IN, LEFT, RIGHT, NEAR, FAR, HELD, SEATED, UNKNOWN. LEFT/RIGHT/NEAR/FAR mean resting on the work surface beside a named landmark from the person's perspective. HELD means still in the moving hand. SEATED means visibly seated in a fitting. Name the specific port, threaded neck, rails, or opening as feature. WIPE names the cloth/tool and actual surface, POUR names the source vessel and receiving vessel. Name a compact landing landmark where an object is released. The color of the whole tablecloth does not identify a landing place. If uncertain report UNKNOWN. If the person steadies an object with the second hand, name the housing, never the hand. [] is allowed.",
+    "frames": [
+      0,
+      20,
+      39,
+      58,
+      78,
+      98,
+      117,
+      136,
+      156
+    ]
+  },
+  "checked": {
+    "raw": "```json\n[\n    {\n        \"active hand\": \"right\",\n        \"specific graspable object\": \"spray bottle\",\n        \"operation\": \"MOVE\",\n        \"fixture or surface worked on\": \"-\",\n        \"final relation\": \"ON\",\n        \"final landmark or\": \"table\",\n        \"object steadied by the other hand or\": \"-\",\n        \"take\": \"take\",\n        \"first photo number\": 1,\n        \"last photo number\": 8\n    },\n    {\n        \"active hand\": \"left\",\n        \"specific graspable object\": \"cloth\",\n        \"operation\": \"MOVE\",\n        \"fixture or surface worked on\": \"-\",\n        \"final relation\": \"ON\",\n        \"final landmark or\": \"table\",\n        \"object steadied by the other hand or\": \"-\",\n        \"take\": \"take\",\n        \"first photo number\": 1,\n        \"last photo number\": 8\n    }\n]\n```",
+    "rows": null,
+    "prompt": "Watch the nine ordered photos again as a movie. The tentative object names below are fallible. Determine the actual direction, which part moves, what the other hand steadies, and the end of each grasp. Inspect the last frames: when the fingers leave a resting part, report where it comes to rest. Track distinct foreground pieces across time; count each actual transfer once and leave the stationary bottom piece in place. Record only meaningful changes. For fittings ask specifically: does the part go IN, come OUT, or is the direction unclear? Pulling a cable away after touching a socket does not imply insertion. For surface motions decide whether the tool stays in hand and whether it travels back and forth. For loose objects identify the actual receiver; use LEFT/RIGHT/NEAR/FAR for a free resting spot relative to a particular object. Read the named candidates as hints only. Do not invent a grasp or set-down outside the recording.\nReturn a JSON array. Each entry has exactly ten fields in this order:\n[active hand (\"left\"/\"right\"), specific graspable object, operation, fixture or surface worked on (\"-\" for simple transfers), final relation, final landmark or \"-\", object steadied by the other hand or \"-\", \"take\" if the grasp begins in this video or \"holding\" if already in hand at the start, first photo number, last photo number].\nOperations: MOVE, INSERT, EXTRACT, UNSCREW, FASTEN, WIPE, POUR, SLIDE_OPEN, SLIDE_CLOSED, OTHER.\nFinal relations: ON, IN, LEFT, RIGHT, NEAR, FAR, HELD, SEATED, UNKNOWN. LEFT/RIGHT/NEAR/FAR mean resting on the work surface beside a named landmark from the person's perspective. HELD means still in the moving hand. SEATED means visibly seated in a fitting. Name the specific port, threaded neck, rails, or opening as feature. WIPE names the cloth/tool and actual surface, POUR names the source vessel and receiving vessel. Name a compact landing landmark where an object is released. The color of the whole tablecloth does not identify a landing place. If uncertain report UNKNOWN. If the person steadies an object with the second hand, name the housing, never the hand. [] is allowed.\nPossible object or part names: []",
+    "frames": [
+      0,
+      20,
+      39,
+      58,
+      78,
+      98,
+      117,
+      136,
+      156
+    ]
+  },
+  "focused": {
+    "family": "WIPE",
+    "identity": "WIPE | cloth | table | spray bottle",
+    "direction": "The cloth is held by the left hand at the start and remains held throughout, moving back and forth along the table\u2019s surface. Visible evidence: the left hand continuously manipulates the cloth\u2019s position on the table without releasing it.",
+    "raw": "left | cloth | WIPE | table | NEAR | spray bottle | right hand stabilizes spray bottle | take | 0 | 8 | KEEP\nright | spray bottle | MOVE | - | NEAR | cloth | left hand stabilizes cloth | take | 0 | 8 | KEEP",
+    "prompts": [
+      "Inspect nine frames of a real tabletop manipulation. List the key physical relationship as ONE plain pipe-delimited line:\nfamily | specific movable part or tool | specific stationary reference or receiver | second object or -.\nFamily options: CONNECT (a plug, pin, removable shade, model furniture joint or snapped part), THREADED (a rotating cap or screw), DRAWER (a drawer sliding on rails), TRANSFER (one or many loose items relocated/stacked), WIPE (a tool sliding across a surface including rolling or scrubbing), POUR (a vessel tips over another), OTHER. Name the movable part precisely enough for a person to grasp it. The hand stabilizing a housing is secondary. Visible objects take precedence over suggested vocabulary. No verb in the movable part or reference fields. Return only the one line.\nCandidate vocabulary (fallible): cloth, surface, spray bottle, table, cloth",
+      "The pictures are successive instants in the order given. Follow cloth / table / spray bottle. Which tool moves back and forth along which physical surface? State whether already held at the start, and whether held or released at the end. Name the hand and principal direction. Give one sentence of visible evidence.",
+      "Generate one plain pipe-delimited row per actual uninterrupted manipulation, using EXACTLY these eleven fields; no header:\nhand | graspable part | operation | original mating feature, wiping surface or receiving vessel, or - | final relation | final landmark or - | other hand stabilizes or - | starts | first photo | last photo | orientation.\nExample formatting using unrelated objects: right | brass token | MOVE | - | IN | glass dish | - | take | 1 | 7 | KEEP\nOperations: MOVE, INSERT, EXTRACT, UNSCREW, FASTEN, WIPE, POUR, SLIDE_OPEN, SLIDE_CLOSED, OTHER.\nRelations: ON or IN (specific support or receiving interior); LEFT, RIGHT, NEAR or FAR (resting BESIDE a named stationary object, in the person's coordinates); ORIGIN (returned to its original resting position); HELD (still in hand); SEATED (engaged with named fitting); UNKNOWN. If visibly detached and then set beside the base, combine this into ONE row with lateral relation and the base. Distinguish putting down from still holding. If the object is set down on the broad table, report the nearest stable object and the side; otherwise UNKNOWN. For connected pieces name a specific socket, neck, bore, rail, or mounting location, not the whole assembly. If several pieces travel together describe the bundle once. If something is already held throughout, starts=holding. Otherwise starts=take. Use photos 0..8. For WIPE delimit just the surface strokes. Orientation=KEEP by default, UPRIGHT for standing a part or bundle on end, RETURN_UPRIGHT when a tilted vessel returns upright, or TILTED if it stays tilted. For a WIPE where the tool begins and ends in hand emit a single HELD row. Preserve every distinct transfer. Only output rows, no prose.\nObject and reference candidates: cloth / table / spray bottle\nTemporal reading to check: The cloth is held by the left hand at the start and remains held throughout, moving back and forth along the table\u2019s surface. Visible evidence: the left hand continuously manipulates the cloth\u2019s position on the table without releasing it."
+    ],
+    "frames": [
+      0,
+      20,
+      39,
+      58,
+      78,
+      98,
+      117,
+      136,
+      156
+    ]
+  },
+  "facts": {
+    "version": 2,
+    "family": "SURFACE",
+    "identity": "SURFACE | cloth | table",
+    "values": {
+      "details": "NO | YES | 0 | 8",
+      "end": "STILL_HELD | spray bottle",
+      "start_region": "near left"
+    },
+    "log": [
+      {
+        "prompt": "For the sustained tool-against-surface motion, return exactly one short line:\nactive hand | actual tool or cloth | actual surface it contacts | other hand steadies which object or - | tool already held in first frame YES or NO | tool ends in hand YES or NO | first photo of strokes 0..8 | last photo of strokes 0..8\nDistinguish a rolling tool from a wiping cloth. Trace contact through consecutive frames.\nPossible scene names: cloth, surface\nPossible object pair: cloth / table",
+        "raw": "NO | YES | 0 | 8"
+      },
+      {
+        "prompt": "Track the named moving part to the final frame. Where does that specific part end? Select SEATED, STILL_HELD, LEFT_OF, RIGHT_OF, IN_FRONT_OF, BEHIND, ON_TOP, INSIDE, ORIGINAL_SPOT or UNKNOWN. A lateral relation means the part is put down on the work surface beside the named landmark, from the person's viewpoint. If still attached in a fully extended rail use EXTENDED. Reply only 'choice | named resting landmark or -'. Do not count the fixture being held as the moving part.\nTool details: NO | YES | 0 | 8",
+        "raw": "STILL_HELD | spray bottle"
+      },
+      {
+        "prompt": "Focus on the FIRST time tool and working surface touch, ignoring positions before contact. On which part of the surface is the initial stroke? Return only one: near left, near center, near right, middle left, center, middle right, far left, far center, far right, unknown. Use the viewpoint of the person.\nNO | YES | 0 | 8",
+        "raw": "near left"
+      }
+    ],
+    "frames": [
+      0,
+      20,
+      39,
+      58,
+      78,
+      98,
+      117,
+      136,
+      156
+    ]
+  },
+  "measured-outline": {
+    "frame": 78,
+    "raw": "[[0, 0], [1000, 0], [1000, 1000], [0, 1000]]",
+    "surface": "table",
+    "prompt": "Give the four physical corners of the table itself as a quadrilateral [[x,y],[x,y],[x,y],[x,y]], normalized 0..1000. Order: bottom left, bottom right, top right, top left. If any corner is outside view, reply UNBOUNDED. Do not use boundaries of the camera image."
+  },
+  "answers": {
+    "values": {
+      "pair": "cloth | table",
+      "side": "LEFT",
+      "entry": "ALREADY_HELD",
+      "end": "RETURNED",
+      "brace": "NONE",
+      "span": "1, 7",
+      "region": "middle left"
+    },
+    "log": [
+      {
+        "q": "Name exactly the tool that rubs the surface and the object whose surface is rubbed. The images are in chronological order. Candidate object words: cloth, surface. Possible pair: WIPE | cloth | table | spray bottle.  Answer TOOL | SURFACE, no other words.",
+        "a": "cloth | table"
+      },
+      {
+        "q": "Which hand actually moves the cloth? Answer LEFT or RIGHT.",
+        "a": "LEFT"
+      },
+      {
+        "q": "In the very first view before the manipulation, is the cloth already in the hand, or is it picked up afterwards? Answer ALREADY_HELD, PICKED_UP or UNCLEAR.",
+        "a": "ALREADY_HELD"
+      },
+      {
+        "q": "At the end, is the cloth still in the hand, put back where it started, or set down somewhere else? Answer HELD, RETURNED, ELSEWHERE or UNKNOWN.",
+        "a": "RETURNED"
+      },
+      {
+        "q": "What other object, if any, does the opposite hand actually hold steady during the action with cloth? Reply with the object name, or NONE.",
+        "a": "NONE"
+      },
+      {
+        "q": "Number these nine photos 0..8. Which is the first photo when the cloth touches the worked surface, and which is the last before it separates? Reply only with two indices like 1, 7.",
+        "a": "1, 7"
+      },
+      {
+        "q": "At the first stroke, where on the table is the cloth? Choose near left, near center, near right, middle left, center, middle right, far left, far center, or far right. Answer only the region.",
+        "a": "middle left"
+      }
+    ]
+  },
+  "bounds": {
+    "surface": "table",
+    "prompt": "Locate the table that the cloth rubs. Give its full object's bounding box as [x_min,y_min,x_max,y_max] normalized to 0..1000. Reply null if it extends beyond the image. Return only the numeric box or null.",
+    "boxes": [
+      {
+        "frame": 39,
+        "raw": "[0, 312, 1000, 1000]"
+      },
+      {
+        "frame": 58,
+        "raw": "[0, 312, 1000, 1000]"
+      },
+      {
+        "frame": 78,
+        "raw": "[0, 353, 1000, 1000]"
+      },
+      {
+        "frame": 98,
+        "raw": "[0, 357, 1000, 1000]"
+      },
+      {
+        "frame": 117,
+        "raw": "[0, 342, 1000, 1000]"
+      }
+    ],
+    "end": "The cloth is on the table, and the table is under the cloth. The tool (spray bottle) is set down on the table, to the right of the cloth."
+  },
+  "candidate": {
+    "proposal": "NO",
+    "values": {},
+    "log": [
+      {
+        "prompt": "Read this caption as a *hypothesis*. Does it explicitly describe a single loose object or a bundle being picked up and put onto a different support or into a receiver? Exclude assembly, disassembly, scooping, pouring, opening, closing, twisting, doing several different things, wiping, and piling up many pieces. Return NO if so excluded. Otherwise copy the object and the destination noun phrase, using '?' if the destination is not named. Output exactly: moving object | destination. No action verbs or comments. Caption: Wipe the surface clean using a cloth while sitting.",
+        "raw": "NO"
+      }
+    ]
+  },
+  "entry": {
+    "first": "HOLD. The left hand is already gripping the cloth, actively manipulating it, not reaching in from empty.",
+    "end": "BACK_AT_START_AND_RELEASED",
+    "prompts": [
+      "These are the earliest consecutive images, before and during approach. Observe the LEFT hand and the cloth. Does it reach in from an empty hand and take hold (TAKE), or does it begin already holding the part (HOLD)? Reply TAKE, HOLD or UNCLEAR and a short physical observation.",
+      "Where is the cloth at the end of this movie? Choose BACK_AT_START_AND_RELEASED, STILL_HELD, RELEASED_ELSEWHERE, or UNCLEAR. Use separation of the fingers as evidence. First view is before the action."
+    ]
+  },
+  "endpoints": {
+    "frames": [
+      0,
+      11,
+      22,
+      33,
+      45,
+      56,
+      67,
+      78,
+      89,
+      100,
+      111,
+      123,
+      134,
+      145,
+      156
+    ],
+    "description": "The spray bottle is held and then placed down on the table, its cap still on. The cloth is held and then placed down on the table, its position adjusted slightly. The cap of the spray bottle is placed down on the table, to the right of the bottle. The hand braces the cloth with the left hand.",
+    "rows": "PLACE | right | spray bottle | - | - | ON | table\nPLACE | left | cloth | - | - | ON | table\nPLACE | right | spray bottle cap | - | - | ON | table\nBRACE | left | cloth | - | - | NEAR | spray bottle",
+    "verdict": "SUPPORTED. The spray bottle and cloth are both visibly placed on the table, and the spray bottle cap is also seen resting on the table, matching the described placements.",
+    "prompts": [
+      "Watch the whole movie. Describe the actual physical change between the opening and ending frames for EACH moved object, in order. Identify the specific part that changed attachment, the stationary housing, and its exact mount (including which corner or face when relevant). If it was taken out and placed down, say which side of the housing it was placed on. For several distinct books, utensils, plates or blocks, identify each by appearance or by its position in the row. Do not infer an insertion merely because two pieces touch. If a thing ends partly inserted or the hand is still turning it, say so. Keep separate parts separate. Say what the other hand actually braces. Concise prose.",
+      "Compare that description with these fresh chronological frames. Write a sequence an operator could follow with objects at new positions. One row per continuous manipulation, from taking hold through its eventual release. Use these exact seven pipe-separated columns:\noperation | moving hand (left/right) | uniquely graspable part | specific mount on named housing or - | housing physically braced by other hand or - | ending | landmark\nOperations MOVE, INSERT, EXTRACT, FASTEN, UNSCREW, SLIDE_OPEN, SLIDE_CLOSED. For example an unplug uses EXTRACT with a particular port on its device. A press fit uses INSERT. Use FASTEN/UNSCREW only for visible turning. A drawer needs rails on its named cabinet. Ending is one of SEATED (in a named mount), IN (inside a named receiver), ON (on top of one), LEFT, RIGHT, NEAR or FAR (beside a named reference), HELD (visibly held at clip end), UNKNOWN. For putting something on the bare table, say which side of the stationary object it ends on. Do not return generic 'table' as a landing point. If multiple screws or mounts are visually indistinguishable and their choice matters, say UNKNOWN. Do not compress several pieces into one action. For wiping, pouring, rolling, or an unrepresentable main action, return UNSUPPORTED. No commentary. Original motion reading: The spray bottle is held and then placed down on the table, its cap still on. The cloth is held and then placed down on the table, its position adjusted slightly. The cap of the spray bottle is placed down on the table, to the right of the bottle. The hand braces the cloth with the left hand.\nDataset's possible object vocabulary (caption can be incorrect): Wipe the surface clean using a cloth while sitting.",
+      "These images show beginning, middle and end. Assess the entire proposed sequence below. If the wrong thing moves, the direction is reversed, a key phase is missing, a fictitious object or mounting feature is named, or the named landing locations are contradicted, answer CONTRADICTED. If you cannot distinguish direction from the images, answer UNCLEAR. If the main changes are all visibly supported, answer SUPPORTED. Give the choice first, followed by one sentence giving physical evidence. Proposed sequence:\nPLACE | right | spray bottle | - | - | ON | table\nPLACE | left | cloth | - | - | ON | table\nPLACE | right | spray bottle cap | - | - | ON | table\nBRACE | left | cloth | - | - | NEAR | spray bottle"
+    ]
+  },
+  "sentence-check": {
+    "plan": null,
+    "verdict": "Unsupported main motion."
+  }
+}

@@ -1,0 +1,611 @@
+{
+  "draft": {
+    "result": {
+      "id": "part1/clean_surface/2457",
+      "status": "unresolved",
+      "events": [
+        {
+          "hand": "left",
+          "part": "cloth",
+          "op": "WIPE",
+          "feature": "table",
+          "relation": "ON",
+          "dest": "table",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP"
+        },
+        {
+          "hand": "right",
+          "part": "spray bottle",
+          "op": "MOVE",
+          "feature": "-",
+          "relation": "ON",
+          "dest": "table",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP"
+        }
+      ],
+      "evidence": {},
+      "error": "The operator would have to choose the release location.",
+      "sha256": null
+    },
+    "source": null
+  },
+  "final": {
+    "result": {
+      "id": "part1/clean_surface/2457",
+      "status": "compiled",
+      "events": [
+        {
+          "hand": "left",
+          "part": "cloth",
+          "op": "WIPE",
+          "feature": "surface",
+          "relation": "ORIGIN",
+          "dest": null,
+          "brace": null,
+          "starts": "holding",
+          "lo": 0,
+          "hi": 7,
+          "orientation": "KEEP",
+          "region": "near center",
+          "stroke": {
+            "handheld_translation_compensated": false,
+            "edge_passes": [
+              {
+                "toward": "near right corner",
+                "cm": 21
+              },
+              {
+                "toward": "far edge",
+                "cm": 17
+              },
+              {
+                "toward": "near edge",
+                "cm": 20
+              },
+              {
+                "toward": "far edge",
+                "cm": 20
+              },
+              {
+                "toward": "near edge",
+                "cm": 20
+              },
+              {
+                "toward": "far edge",
+                "cm": 19
+              },
+              {
+                "toward": "near edge",
+                "cm": 19
+              },
+              {
+                "toward": "far edge",
+                "cm": 22
+              },
+              {
+                "toward": "near edge",
+                "cm": 21
+              },
+              {
+                "toward": "far left corner",
+                "cm": 31
+              }
+            ],
+            "units": "cm",
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                13.0,
+                -16.0
+              ],
+              [
+                11.0,
+                1.0
+              ],
+              [
+                15.0,
+                -19.0
+              ],
+              [
+                11.0,
+                1.0
+              ],
+              [
+                15.0,
+                -19.0
+              ],
+              [
+                11.0,
+                0.0
+              ],
+              [
+                15.0,
+                -19.0
+              ],
+              [
+                9.0,
+                2.0
+              ],
+              [
+                14.0,
+                -18.0
+              ],
+              [
+                -4.0,
+                7.0
+              ]
+            ],
+            "endpoints": [
+              [
+                10.0,
+                1.0
+              ],
+              [
+                15.0,
+                -19.0
+              ]
+            ],
+            "alternating": false,
+            "frames": [
+              47,
+              58,
+              66,
+              75,
+              83,
+              92,
+              100,
+              108,
+              118,
+              128,
+              145
+            ],
+            "span_cm": 34.3
+          }
+        }
+      ],
+      "evidence": {},
+      "error": null,
+      "sha256": "0381ac2d5d4a8ff898c9a1aa6031a0cf1125ea9ca26e7e1c06dac81e63a8b797",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": false,
+          "error": "Stroke would exceed the localized surface",
+          "checks": [],
+          "grippers": []
+        },
+        {
+          "seed": 29,
+          "ok": false,
+          "error": "Stroke would exceed the localized surface",
+          "checks": [],
+          "grippers": []
+        }
+      ]
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "surface": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "surface": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.44,
+                -0.42,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "surface": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.453,
+                -0.4235,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.44,
+                -0.42,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "surface": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.453,
+                -0.4235,
+                0.158
+              ]
+            }
+          }
+        ],
+        "error": "Stroke would exceed the localized surface",
+        "surfaces": {
+          "surface": [
+            [
+              0.32,
+              -0.15,
+              0.14
+            ],
+            [
+              0.32,
+              -0.69,
+              0.14
+            ],
+            [
+              0.8,
+              -0.69,
+              0.14
+            ],
+            [
+              0.8,
+              -0.15,
+              0.14
+            ]
+          ]
+        },
+        "extents": {
+          "cloth": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "surface": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "cloth": [
+                0.315,
+                0.0028,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "surface": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.315,
+                0.0028,
+                0.24,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "surface": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.243
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.615,
+                -0.38,
+                0.24,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "surface": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.6272,
+                -0.3855,
+                0.243
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.615,
+                -0.38,
+                0.175,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "surface": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.6272,
+                -0.3855,
+                0.178
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.4665,
+                -0.5285,
+                0.175,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "surface": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4787,
+                -0.534,
+                0.178
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.6365,
+                -0.5285,
+                0.175,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "surface": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.6487,
+                -0.534,
+                0.178
+              ]
+            }
+          }
+        ],
+        "error": "Stroke would exceed the localized surface",
+        "surfaces": {
+          "surface": [
+            [
+              0.46,
+              0.02,
+              0.16
+            ],
+            [
+              0.46,
+              -0.78,
+              0.16
+            ],
+            [
+              1.08,
+              -0.78,
+              0.16
+            ],
+            [
+              1.08,
+              0.02,
+              0.16
+            ]
+          ]
+        },
+        "extents": {
+          "cloth": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "surface": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      }
+    ],
+    "source": "from readable_api import Hands, Surface\n\n\ndef perform(robot):\n    hands = Hands(robot, ('left',))\n    left = hands['left']\n\n    left.remember_resting_spot('cloth', support='tabletop support surface')\n    left.require_holding('cloth')\n    surface = Surface(robot, 'surface')\n    start = surface.region('near center')\n    left.touch_surface(surface, start)\n    passes = [\n        ('near right corner', 21),\n        ('far edge', 17),\n        ('near edge', 20),\n        ('far edge', 20),\n        ('near edge', 20),\n        ('far edge', 19),\n        ('near edge', 19),\n        ('far edge', 22),\n        ('near edge', 21),\n        ('far left corner', 31),\n    ]\n    for edge, distance_cm in passes:\n        left.wipe_toward(surface, edge, distance_cm=distance_cm)\n    left.return_to_pickup_spot()\n    left.release()\n"
+  },
+  "verified": {
+    "result": {
+      "id": "part1/clean_surface/2457",
+      "status": "unresolved",
+      "events": [
+        {
+          "hand": "left",
+          "part": "cloth",
+          "op": "WIPE",
+          "feature": "tabletop",
+          "relation": "ORIGIN",
+          "dest": null,
+          "brace": null,
+          "starts": "holding",
+          "lo": 0,
+          "hi": 7,
+          "orientation": "KEEP",
+          "region": "near center",
+          "adaptive": true
+        }
+      ],
+      "evidence": {},
+      "error": "Too little hand motion near the working surface.",
+      "sha256": null
+    },
+    "source": null
+  },
+  "changes": {
+    "result": {
+      "id": "part1/clean_surface/2457",
+      "events": [],
+      "evidence": {},
+      "status": "unresolved",
+      "error": "Too little hand motion near the working surface. The before-and-after reading did not confirm the proposed sequence.",
+      "sha256": null
+    },
+    "source": null
+  }
+}

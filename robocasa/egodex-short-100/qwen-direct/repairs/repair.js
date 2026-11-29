@@ -9,7 +9,7 @@ async function load(){
  const seq=++ver,id=$('clip').value,mode=$('mode').value,row=data.clips.find(r=>r.id===id);
  const q='?clip='+encodeURIComponent(id),base='clips/'+id+'/';dir=base+mode+'/';
  history.replaceState({},'',q+(mode==='rgb'?'&mode=rgb':''));
- $('direct').href='../'+q;$('tracks').href='../../'+q;$('id').textContent=id+' · '+row.duration.toFixed(2)+' s';$('caption').textContent=row.caption;$('task').textContent=id.split('/')[1].replaceAll('_',' ');
+ $('readable').href='../readable/'+q;$('direct').href='../'+q;$('tracks').href='../../'+q;$('id').textContent=id+' · '+row.duration.toFixed(2)+' s';$('caption').textContent=row.caption;$('task').textContent=id.split('/')[1].replaceAll('_',' ');
  const h=$('human');h.pause();if(h.getAttribute('src')!=='../../clips/'+id+'/human.mp4')h.src='../../clips/'+id+'/human.mp4';
  $('reference').textContent=row.reference;$('sheet').src=dir+'input.webp';$('hand').href=base+'evidence.json';$('raw').href=dir+'record.json';$('depth').href='../../clips/'+id+'/depth.webp';$('trace').open=false;
  const rec=await get(dir+'record.json',true);if(ver!==seq)return;current=rec;

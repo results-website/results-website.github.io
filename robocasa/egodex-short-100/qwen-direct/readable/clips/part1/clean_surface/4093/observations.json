@@ -1,0 +1,256 @@
+{
+  "discovery": {
+    "raw": "```json\n[\n    {\n        \"active hand\": \"right\",\n        \"specific graspable object\": \"lint roller\",\n        \"operation\": \"MOVE\",\n        \"fixture or surface worked on\": \"yellow table\",\n        \"final relation\": \"ON\",\n        \"final landmark or\": \"yellow table\",\n        \"object steadied by the other hand or\": \"-\",\n        \"take\": \"take\",\n        \"first photo number\": 0,\n        \"last photo number\": 3\n    },\n    {\n        \"active hand\": \"right\",\n        \"specific graspable object\": \"lint roller\",\n        \"operation\": \"EXTRACT\",\n        \"fixture or surface worked on\": \"-\",\n        \"final relation\": \"SEATED\",\n        \"final landmark or\": \"yellow table\",\n        \"object steadied by the other hand or\": \"-\",\n        \"take\": \"holding\",\n        \"first photo number\": 4,\n        \"last photo number\": 4\n    }\n]\n```",
+    "rows": [
+      [
+        "right",
+        "lint roller",
+        "MOVE",
+        "yellow table",
+        "ON",
+        "yellow table",
+        "-",
+        "take",
+        0,
+        3
+      ],
+      [
+        "right",
+        "lint roller",
+        "EXTRACT",
+        "-",
+        "SEATED",
+        "yellow table",
+        "-",
+        "holding",
+        4,
+        4
+      ]
+    ],
+    "prompt": "Read these nine consecutive frames, numbered 0 to 8, as one short movie. Identify what was moved, in which direction relative to which stationary object, and whether it is visibly released afterward. Give one entry per distinct manipulation of an object. Do not turn a continuous held motion into a new pick per frame. Preserve sequential transfers of different objects. Distinguish a fastener from the whole housing. For rubbing back and forth give one WIPE entry spanning the strokes. Describe what actually happens.\nReturn a JSON array. Each entry has exactly ten fields in this order:\n[active hand (\"left\"/\"right\"), specific graspable object, operation, fixture or surface worked on (\"-\" for simple transfers), final relation, final landmark or \"-\", object steadied by the other hand or \"-\", \"take\" if the grasp begins in this video or \"holding\" if already in hand at the start, first photo number, last photo number].\nOperations: MOVE, INSERT, EXTRACT, UNSCREW, FASTEN, WIPE, POUR, SLIDE_OPEN, SLIDE_CLOSED, OTHER.\nFinal relations: ON, IN, LEFT, RIGHT, NEAR, FAR, HELD, SEATED, UNKNOWN. LEFT/RIGHT/NEAR/FAR mean resting on the work surface beside a named landmark from the person's perspective. HELD means still in the moving hand. SEATED means visibly seated in a fitting. Name the specific port, threaded neck, rails, or opening as feature. WIPE names the cloth/tool and actual surface, POUR names the source vessel and receiving vessel. Name a compact landing landmark where an object is released. The color of the whole tablecloth does not identify a landing place. If uncertain report UNKNOWN. If the person steadies an object with the second hand, name the housing, never the hand. [] is allowed.",
+    "frames": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      51,
+      61,
+      71,
+      81
+    ]
+  },
+  "checked": {
+    "raw": "[{\"active hand\": \"right\", \"specific graspable object\": \"lint roller\", \"operation\": \"MOVE\", \"fixture or surface worked on\": \"yellow table\", \"final relation\": \"SEATED\", \"final landmark or\": \"yellow table\", \"object steadied by the other hand or\": \"orange shirt\", \"take\": \"take\", \"first photo number\": 1, \"last photo number\": 4}]",
+    "rows": [
+      [
+        "right",
+        "lint roller",
+        "MOVE",
+        "yellow table",
+        "SEATED",
+        "yellow table",
+        "orange shirt",
+        "take",
+        1,
+        4
+      ]
+    ],
+    "prompt": "Watch the nine ordered photos again as a movie. The tentative object names below are fallible. Determine the actual direction, which part moves, what the other hand steadies, and the end of each grasp. Inspect the last frames: when the fingers leave a resting part, report where it comes to rest. Track distinct foreground pieces across time; count each actual transfer once and leave the stationary bottom piece in place. Record only meaningful changes. For fittings ask specifically: does the part go IN, come OUT, or is the direction unclear? Pulling a cable away after touching a socket does not imply insertion. For surface motions decide whether the tool stays in hand and whether it travels back and forth. For loose objects identify the actual receiver; use LEFT/RIGHT/NEAR/FAR for a free resting spot relative to a particular object. Read the named candidates as hints only. Do not invent a grasp or set-down outside the recording.\nReturn a JSON array. Each entry has exactly ten fields in this order:\n[active hand (\"left\"/\"right\"), specific graspable object, operation, fixture or surface worked on (\"-\" for simple transfers), final relation, final landmark or \"-\", object steadied by the other hand or \"-\", \"take\" if the grasp begins in this video or \"holding\" if already in hand at the start, first photo number, last photo number].\nOperations: MOVE, INSERT, EXTRACT, UNSCREW, FASTEN, WIPE, POUR, SLIDE_OPEN, SLIDE_CLOSED, OTHER.\nFinal relations: ON, IN, LEFT, RIGHT, NEAR, FAR, HELD, SEATED, UNKNOWN. LEFT/RIGHT/NEAR/FAR mean resting on the work surface beside a named landmark from the person's perspective. HELD means still in the moving hand. SEATED means visibly seated in a fitting. Name the specific port, threaded neck, rails, or opening as feature. WIPE names the cloth/tool and actual surface, POUR names the source vessel and receiving vessel. Name a compact landing landmark where an object is released. The color of the whole tablecloth does not identify a landing place. If uncertain report UNKNOWN. If the person steadies an object with the second hand, name the housing, never the hand. [] is allowed.\nPossible object or part names: [\"lint roller\", \"yellow table\"]",
+    "frames": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      51,
+      61,
+      71,
+      81
+    ]
+  },
+  "focused": {
+    "family": "WIPE",
+    "identity": "WIPE | lint roller | shirt | yellow table",
+    "direction": "The lint roller, already held at the start, is moved back and forth along the yellow table surface by the right hand, primarily in a horizontal direction. Visible evidence: the lint roller is seen being pressed down and dragged across the shirt\u2019s surface on the yellow table, leaving a visible path of lint removal.",
+    "raw": "right | lint roller | WIPE | shirt | ON | yellow table | left | take | 0 | 3 | KEEP",
+    "prompts": [
+      "Inspect nine frames of a real tabletop manipulation. List the key physical relationship as ONE plain pipe-delimited line:\nfamily | specific movable part or tool | specific stationary reference or receiver | second object or -.\nFamily options: CONNECT (a plug, pin, removable shade, model furniture joint or snapped part), THREADED (a rotating cap or screw), DRAWER (a drawer sliding on rails), TRANSFER (one or many loose items relocated/stacked), WIPE (a tool sliding across a surface including rolling or scrubbing), POUR (a vessel tips over another), OTHER. Name the movable part precisely enough for a person to grasp it. The hand stabilizing a housing is secondary. Visible objects take precedence over suggested vocabulary. No verb in the movable part or reference fields. Return only the one line.\nCandidate vocabulary (fallible): large, roller, shirt, surface, lint roller, yellow table",
+      "The pictures are successive instants in the order given. Follow lint roller / shirt / yellow table. Which tool moves back and forth along which physical surface? State whether already held at the start, and whether held or released at the end. Name the hand and principal direction. Give one sentence of visible evidence.",
+      "Generate one plain pipe-delimited row per actual uninterrupted manipulation, using EXACTLY these eleven fields; no header:\nhand | graspable part | operation | original mating feature, wiping surface or receiving vessel, or - | final relation | final landmark or - | other hand stabilizes or - | starts | first photo | last photo | orientation.\nExample formatting using unrelated objects: right | brass token | MOVE | - | IN | glass dish | - | take | 1 | 7 | KEEP\nOperations: MOVE, INSERT, EXTRACT, UNSCREW, FASTEN, WIPE, POUR, SLIDE_OPEN, SLIDE_CLOSED, OTHER.\nRelations: ON or IN (specific support or receiving interior); LEFT, RIGHT, NEAR or FAR (resting BESIDE a named stationary object, in the person's coordinates); ORIGIN (returned to its original resting position); HELD (still in hand); SEATED (engaged with named fitting); UNKNOWN. If visibly detached and then set beside the base, combine this into ONE row with lateral relation and the base. Distinguish putting down from still holding. If the object is set down on the broad table, report the nearest stable object and the side; otherwise UNKNOWN. For connected pieces name a specific socket, neck, bore, rail, or mounting location, not the whole assembly. If several pieces travel together describe the bundle once. If something is already held throughout, starts=holding. Otherwise starts=take. Use photos 0..8. For WIPE delimit just the surface strokes. Orientation=KEEP by default, UPRIGHT for standing a part or bundle on end, RETURN_UPRIGHT when a tilted vessel returns upright, or TILTED if it stays tilted. For a WIPE where the tool begins and ends in hand emit a single HELD row. Preserve every distinct transfer. Only output rows, no prose.\nObject and reference candidates: lint roller / shirt / yellow table\nTemporal reading to check: The lint roller, already held at the start, is moved back and forth along the yellow table surface by the right hand, primarily in a horizontal direction. Visible evidence: the lint roller is seen being pressed down and dragged across the shirt\u2019s surface on the yellow table, leaving a visible path of lint removal."
+    ],
+    "frames": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      51,
+      61,
+      71,
+      81
+    ]
+  },
+  "facts": {
+    "version": 2,
+    "family": "SURFACE",
+    "identity": "SURFACE",
+    "values": {
+      "details": "NO | YES | 0 | 2",
+      "end": "ORIGINAL_SPOT | Tool",
+      "start_region": "near center"
+    },
+    "log": [
+      {
+        "prompt": "Identify the interaction from these consecutive photos. Candidate words may be wrong. For an attachment distinguish the MOVABLE END from its large parent housing (e.g. a cord's rigid tip and its socket). For miniature model furniture identify which leg, panel or fastener and which mount. A cup tipped over another is a tilt even if no liquid is visible. Return one line only:\nfamily | what is grasped and moved | reference, feature or support\nFamilies: FIT for a part joining/leaving a mating feature, THREAD for threaded connections, SURFACE for scrubbing/rolling against a surface, TILT for pouring, LAYOUT for loose object placements including stacking, SLIDE for drawers/doors, OTHER for unsupported motion.\nPossible scene vocabulary: large, roller, shirt, surface\nPossible visible objects: WIPE | lint roller | shirt | yellow table",
+        "raw": "SURFACE"
+      },
+      {
+        "prompt": "For the sustained tool-against-surface motion, return exactly one short line:\nactive hand | actual tool or cloth | actual surface it contacts | other hand steadies which object or - | tool already held in first frame YES or NO | tool ends in hand YES or NO | first photo of strokes 0..8 | last photo of strokes 0..8\nDistinguish a rolling tool from a wiping cloth. Trace contact through consecutive frames.\nPossible scene names: large, roller, shirt, surface\nPossible object pair: ",
+        "raw": "NO | YES | 0 | 2"
+      },
+      {
+        "prompt": "Track the named moving part to the final frame. Where does that specific part end? Select SEATED, STILL_HELD, LEFT_OF, RIGHT_OF, IN_FRONT_OF, BEHIND, ON_TOP, INSIDE, ORIGINAL_SPOT or UNKNOWN. A lateral relation means the part is put down on the work surface beside the named landmark, from the person's viewpoint. If still attached in a fully extended rail use EXTENDED. Reply only 'choice | named resting landmark or -'. Do not count the fixture being held as the moving part.\nTool details: NO | YES | 0 | 2",
+        "raw": "ORIGINAL_SPOT | Tool"
+      },
+      {
+        "prompt": "Focus on the FIRST time tool and working surface touch, ignoring positions before contact. On which part of the surface is the initial stroke? Return only one: near left, near center, near right, middle left, center, middle right, far left, far center, far right, unknown. Use the viewpoint of the person.\nNO | YES | 0 | 2",
+        "raw": "near center"
+      }
+    ],
+    "frames": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      51,
+      61,
+      71,
+      81
+    ]
+  },
+  "measured-outline": {
+    "frame": 40,
+    "raw": "[[200, 950],[997, 987],[997, 500],[200, 500]]",
+    "surface": "shirt",
+    "prompt": "Give the four physical corners of the shirt itself as a quadrilateral [[x,y],[x,y],[x,y],[x,y]], normalized 0..1000. Order: bottom left, bottom right, top right, top left. If any corner is outside view, reply UNBOUNDED. Do not use boundaries of the camera image."
+  },
+  "answers": {
+    "values": {
+      "pair": "lint roller | shirt",
+      "side": "RIGHT",
+      "entry": "ALREADY_HELD",
+      "end": "RETURNED",
+      "brace": "NONE",
+      "span": "1, 7",
+      "region": "middle right"
+    },
+    "log": [
+      {
+        "q": "Name exactly the tool that rubs the surface and the object whose surface is rubbed. The images are in chronological order. Candidate object words: large, roller, shirt, surface. Possible pair: WIPE | lint roller | shirt | yellow table.  Answer TOOL | SURFACE, no other words.",
+        "a": "lint roller | shirt"
+      },
+      {
+        "q": "Which hand actually moves the lint roller? Answer LEFT or RIGHT.",
+        "a": "RIGHT"
+      },
+      {
+        "q": "In the very first view before the manipulation, is the lint roller already in the hand, or is it picked up afterwards? Answer ALREADY_HELD, PICKED_UP or UNCLEAR.",
+        "a": "ALREADY_HELD"
+      },
+      {
+        "q": "At the end, is the lint roller still in the hand, put back where it started, or set down somewhere else? Answer HELD, RETURNED, ELSEWHERE or UNKNOWN.",
+        "a": "RETURNED"
+      },
+      {
+        "q": "What other object, if any, does the opposite hand actually hold steady during the action with lint roller? Reply with the object name, or NONE.",
+        "a": "NONE"
+      },
+      {
+        "q": "Number these nine photos 0..8. Which is the first photo when the lint roller touches the worked surface, and which is the last before it separates? Reply only with two indices like 1, 7.",
+        "a": "1, 7"
+      },
+      {
+        "q": "At the first stroke, where on the shirt is the lint roller? Choose near left, near center, near right, middle left, center, middle right, far left, far center, or far right. Answer only the region.",
+        "a": "middle right"
+      }
+    ]
+  },
+  "bounds": {
+    "surface": "shirt",
+    "prompt": "Locate the shirt that the lint roller rubs. Give its full object's bounding box as [x_min,y_min,x_max,y_max] normalized to 0..1000. Reply null if it extends beyond the image. Return only the numeric box or null.",
+    "boxes": [
+      {
+        "frame": 20,
+        "raw": "[107,483,945,1000]"
+      },
+      {
+        "frame": 30,
+        "raw": "[127,492,937,1000]"
+      },
+      {
+        "frame": 40,
+        "raw": "[194,468,1000,1000]"
+      },
+      {
+        "frame": 51,
+        "raw": "[214,458,1000,1000]"
+      },
+      {
+        "frame": 61,
+        "raw": "[200,530,970,1000]"
+      }
+    ],
+    "end": "The lint roller is set down to the right of the shirt, near the corner of the room. The shirt is spread out on the yellow surface, and the lint roller is resting upright in its holder, which is positioned to the right side of the shirt."
+  },
+  "candidate": {
+    "proposal": "NO",
+    "values": {},
+    "log": [
+      {
+        "prompt": "Read this caption as a *hypothesis*. Does it explicitly describe a single loose object or a bundle being picked up and put onto a different support or into a receiver? Exclude assembly, disassembly, scooping, pouring, opening, closing, twisting, doing several different things, wiping, and piling up many pieces. Return NO if so excluded. Otherwise copy the object and the destination noun phrase, using '?' if the destination is not named. Output exactly: moving object | destination. No action verbs or comments. Caption: Roll large shirt surface with roller while sitting.",
+        "raw": "NO"
+      }
+    ]
+  },
+  "entry": {
+    "first": "HOLD. The right hand is already gripping the lint roller handle, indicating it begins the sequence already holding the part.",
+    "end": "BACK_AT_START_AND_RELEASED",
+    "prompts": [
+      "These are the earliest consecutive images, before and during approach. Observe the RIGHT hand and the lint roller. Does it reach in from an empty hand and take hold (TAKE), or does it begin already holding the part (HOLD)? Reply TAKE, HOLD or UNCLEAR and a short physical observation.",
+      "Where is the lint roller at the end of this movie? Choose BACK_AT_START_AND_RELEASED, STILL_HELD, RELEASED_ELSEWHERE, or UNCLEAR. Use separation of the fingers as evidence. First view is before the action."
+    ]
+  },
+  "endpoints": {
+    "frames": [
+      0,
+      6,
+      12,
+      17,
+      23,
+      29,
+      35,
+      40,
+      46,
+      52,
+      58,
+      64,
+      69,
+      75,
+      81
+    ],
+    "description": "The lint roller is placed down, its gray handle resting upright in its white cylindrical housing, which is now stationary on the yellow surface in the corner where the two walls meet. The orange shirt remains spread flat on the yellow surface, with no change in its position or state. No other objects are moved or changed.",
+    "rows": "PLACE | RIGHT | gray handle | white cylindrical housing | NO | ON | yellow surface",
+    "verdict": "SUPPORTED\nThe gray handle with white cylindrical housing is visibly placed on the yellow surface in the corner, as shown in the first image.",
+    "prompts": [
+      "Watch the whole movie. Describe the actual physical change between the opening and ending frames for EACH moved object, in order. Identify the specific part that changed attachment, the stationary housing, and its exact mount (including which corner or face when relevant). If it was taken out and placed down, say which side of the housing it was placed on. For several distinct books, utensils, plates or blocks, identify each by appearance or by its position in the row. Do not infer an insertion merely because two pieces touch. If a thing ends partly inserted or the hand is still turning it, say so. Keep separate parts separate. Say what the other hand actually braces. Concise prose.",
+      "Compare that description with these fresh chronological frames. Write a sequence an operator could follow with objects at new positions. One row per continuous manipulation, from taking hold through its eventual release. Use these exact seven pipe-separated columns:\noperation | moving hand (left/right) | uniquely graspable part | specific mount on named housing or - | housing physically braced by other hand or - | ending | landmark\nOperations MOVE, INSERT, EXTRACT, FASTEN, UNSCREW, SLIDE_OPEN, SLIDE_CLOSED. For example an unplug uses EXTRACT with a particular port on its device. A press fit uses INSERT. Use FASTEN/UNSCREW only for visible turning. A drawer needs rails on its named cabinet. Ending is one of SEATED (in a named mount), IN (inside a named receiver), ON (on top of one), LEFT, RIGHT, NEAR or FAR (beside a named reference), HELD (visibly held at clip end), UNKNOWN. For putting something on the bare table, say which side of the stationary object it ends on. Do not return generic 'table' as a landing point. If multiple screws or mounts are visually indistinguishable and their choice matters, say UNKNOWN. Do not compress several pieces into one action. For wiping, pouring, rolling, or an unrepresentable main action, return UNSUPPORTED. No commentary. Original motion reading: The lint roller is placed down, its gray handle resting upright in its white cylindrical housing, which is now stationary on the yellow surface in the corner where the two walls meet. The orange shirt remains spread flat on the yellow surface, with no change in its position or state. No other objects are moved or changed.\nDataset's possible object vocabulary (caption can be incorrect): Roll large shirt surface with roller while sitting.",
+      "These images show beginning, middle and end. Assess the entire proposed sequence below. If the wrong thing moves, the direction is reversed, a key phase is missing, a fictitious object or mounting feature is named, or the named landing locations are contradicted, answer CONTRADICTED. If you cannot distinguish direction from the images, answer UNCLEAR. If the main changes are all visibly supported, answer SUPPORTED. Give the choice first, followed by one sentence giving physical evidence. Proposed sequence:\nPLACE | RIGHT | gray handle | white cylindrical housing | NO | ON | yellow surface"
+    ]
+  },
+  "sentence-check": {
+    "plan": null,
+    "verdict": "Unsupported main motion."
+  }
+}

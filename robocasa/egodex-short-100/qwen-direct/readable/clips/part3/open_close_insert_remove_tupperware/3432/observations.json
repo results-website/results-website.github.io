@@ -1,0 +1,230 @@
+{
+  "discovery": {
+    "raw": "```json\n[\n    {\n        \"active hand\": \"right\",\n        \"specific graspable object\": \"remote control battery cover\",\n        \"operation\": \"MOVE\",\n        \"fixture or surface worked on\": \"bed\",\n        \"final relation\": \"ON\",\n        \"final landmark or\": \"bed\",\n        \"object steadied by the other hand or\": \"-\",\n        \"take\": \"take\",\n        \"first photo number\": 0,\n        \"last photo number\": 0\n    },\n    {\n        \"active hand\": \"right\",\n        \"specific graspable object\": \"remote control\",\n        \"operation\": \"SLIDE_OPEN\",\n        \"fixture or surface worked on\": \"-\",\n        \"final relation\": \"IN\",\n        \"final landmark or\": \"left hand\",\n        \"object steadied by the other hand or\": \"-\",\n        \"take\": \"holding\",\n        \"first photo number\": 1,\n        \"last photo number\": 1\n    },\n    {\n        \"active hand\": \"right\",\n        \"specific graspable object\": \"remote control battery\",\n        \"operation\": \"EXTRACT\",\n        \"fixture or surface worked on\": \"remote control\",\n        \"final relation\": \"IN\",\n        \"final landmark or\": \"right hand\",\n        \"object steadied by the other hand or\": \"remote control\",\n        \"take\": \"take\",\n        \"first photo number\": 2,\n        \"last photo number\": 2\n    },\n    {\n        \"active hand\": \"right\",\n        \"specific graspable object\": \"remote control battery\",\n        \"operation\": \"INSERT\",\n        \"fixture or surface worked on\": \"remote control\",\n        \"final relation\": \"IN\",\n        \"final landmark or\": \"remote control\",\n        \"object steadied by the other hand or\": \"remote control\",\n        \"take\": \"holding\",\n        \"first photo number\": 3,\n        \"last photo number\": 3\n    },\n    {\n        \"active hand\": \"right\",\n        \"specific graspable object\": \"remote control battery cover\",\n        \"operation\": \"FASTEN\",\n        \"fixture or surface worked on\": \"remote control\",\n        \"final relation\": \"SEATED\",\n        \"final landmark or\": \"-\",\n        \"object steadied by the other hand or\": \"remote control\",\n        \"",
+    "rows": null,
+    "prompt": "Read these nine consecutive frames, numbered 0 to 8, as one short movie. Identify what was moved, in which direction relative to which stationary object, and whether it is visibly released afterward. Give one entry per distinct manipulation of an object. Do not turn a continuous held motion into a new pick per frame. Preserve sequential transfers of different objects. Distinguish a fastener from the whole housing. For rubbing back and forth give one WIPE entry spanning the strokes. Describe what actually happens.\nReturn a JSON array. Each entry has exactly ten fields in this order:\n[active hand (\"left\"/\"right\"), specific graspable object, operation, fixture or surface worked on (\"-\" for simple transfers), final relation, final landmark or \"-\", object steadied by the other hand or \"-\", \"take\" if the grasp begins in this video or \"holding\" if already in hand at the start, first photo number, last photo number].\nOperations: MOVE, INSERT, EXTRACT, UNSCREW, FASTEN, WIPE, POUR, SLIDE_OPEN, SLIDE_CLOSED, OTHER.\nFinal relations: ON, IN, LEFT, RIGHT, NEAR, FAR, HELD, SEATED, UNKNOWN. LEFT/RIGHT/NEAR/FAR mean resting on the work surface beside a named landmark from the person's perspective. HELD means still in the moving hand. SEATED means visibly seated in a fitting. Name the specific port, threaded neck, rails, or opening as feature. WIPE names the cloth/tool and actual surface, POUR names the source vessel and receiving vessel. Name a compact landing landmark where an object is released. The color of the whole tablecloth does not identify a landing place. If uncertain report UNKNOWN. If the person steadies an object with the second hand, name the housing, never the hand. [] is allowed.",
+    "frames": [
+      0,
+      18,
+      35,
+      53,
+      70,
+      88,
+      106,
+      123,
+      141
+    ]
+  },
+  "checked": {
+    "raw": "```json\n[\n    {\n        \"active hand\": \"right\",\n        \"specific graspable object\": \"remote control battery cover\",\n        \"operation\": \"EXTRACT\",\n        \"fixture or surface worked on\": \"-\",\n        \"final relation\": \"ON\",\n        \"final landmark or -\": \"bed\",\n        \"object steadied by the other hand or -\": \"remote control\",\n        \"take\": \"take\",\n        \"first photo number\": 1,\n        \"last photo number\": 4\n    },\n    {\n        \"active hand\": \"right\",\n        \"specific graspable object\": \"battery\",\n        \"operation\": \"EXTRACT\",\n        \"fixture or surface worked on\": \"remote control\",\n        \"final relation\": \"ON\",\n        \"final landmark or -\": \"bed\",\n        \"object steadied by the other hand or -\": \"remote control\",\n        \"take\": \"holding\",\n        \"first photo number\": 5,\n        \"last photo number\": 8\n    },\n    {\n        \"active hand\": \"right\",\n        \"specific graspable object\": \"battery\",\n        \"operation\": \"INSERT\",\n        \"fixture or surface worked on\": \"remote control\",\n        \"final relation\": \"IN\",\n        \"final landmark or -\": \"remote control\",\n        \"object steadied by the other hand or -\": \"remote control\",\n        \"take\": \"holding\",\n        \"first photo number\": 8,\n        \"last photo number\": 9\n    }\n]\n```",
+    "rows": null,
+    "prompt": "Watch the nine ordered photos again as a movie. The tentative object names below are fallible. Determine the actual direction, which part moves, what the other hand steadies, and the end of each grasp. Inspect the last frames: when the fingers leave a resting part, report where it comes to rest. Track distinct foreground pieces across time; count each actual transfer once and leave the stationary bottom piece in place. Record only meaningful changes. For fittings ask specifically: does the part go IN, come OUT, or is the direction unclear? Pulling a cable away after touching a socket does not imply insertion. For surface motions decide whether the tool stays in hand and whether it travels back and forth. For loose objects identify the actual receiver; use LEFT/RIGHT/NEAR/FAR for a free resting spot relative to a particular object. Read the named candidates as hints only. Do not invent a grasp or set-down outside the recording.\nReturn a JSON array. Each entry has exactly ten fields in this order:\n[active hand (\"left\"/\"right\"), specific graspable object, operation, fixture or surface worked on (\"-\" for simple transfers), final relation, final landmark or \"-\", object steadied by the other hand or \"-\", \"take\" if the grasp begins in this video or \"holding\" if already in hand at the start, first photo number, last photo number].\nOperations: MOVE, INSERT, EXTRACT, UNSCREW, FASTEN, WIPE, POUR, SLIDE_OPEN, SLIDE_CLOSED, OTHER.\nFinal relations: ON, IN, LEFT, RIGHT, NEAR, FAR, HELD, SEATED, UNKNOWN. LEFT/RIGHT/NEAR/FAR mean resting on the work surface beside a named landmark from the person's perspective. HELD means still in the moving hand. SEATED means visibly seated in a fitting. Name the specific port, threaded neck, rails, or opening as feature. WIPE names the cloth/tool and actual surface, POUR names the source vessel and receiving vessel. Name a compact landing landmark where an object is released. The color of the whole tablecloth does not identify a landing place. If uncertain report UNKNOWN. If the person steadies an object with the second hand, name the housing, never the hand. [] is allowed.\nPossible object or part names: []",
+    "frames": [
+      0,
+      18,
+      35,
+      53,
+      70,
+      88,
+      106,
+      123,
+      141
+    ]
+  },
+  "focused": {
+    "family": "TRANSFER",
+    "identity": "TRANSFER | battery | remote control | battery holder",
+    "direction": "The battery is inserted into the remote control, which rests on the green bedsheet. The battery holder remains on the bedsheet, and the remote control\u2019s battery compartment is open. Visible evidence: the battery is being placed into the remote\u2019s compartment, with the remote held in the left hand and the battery in the right.",
+    "raw": "right | battery | INSERT | remote control battery compartment | IN | remote control | - | take | 0 | 8 | KEEP\nleft | remote control | HOLD | - | HELD | - | right | - | 0 | 8 | KEEP",
+    "prompts": [
+      "Inspect nine frames of a real tabletop manipulation. List the key physical relationship as ONE plain pipe-delimited line:\nfamily | specific movable part or tool | specific stationary reference or receiver | second object or -.\nFamily options: CONNECT (a plug, pin, removable shade, model furniture joint or snapped part), THREADED (a rotating cap or screw), DRAWER (a drawer sliding on rails), TRANSFER (one or many loose items relocated/stacked), WIPE (a tool sliding across a surface including rolling or scrubbing), POUR (a vessel tips over another), OTHER. Name the movable part precisely enough for a person to grasp it. The hand stabilizing a housing is secondary. Visible objects take precedence over suggested vocabulary. No verb in the movable part or reference fields. Return only the one line.\nCandidate vocabulary (fallible): bread, brown, green, medium, sized, tablecloth, tupperware",
+      "The pictures are successive instants in the order given. Follow battery / remote control / battery holder. Describe the moved objects in order and name exactly what each rests on or inside at the end. For a spread give the specific base item and side, leaving the bottom item still. Give one sentence of visible evidence.",
+      "Generate one plain pipe-delimited row per actual uninterrupted manipulation, using EXACTLY these eleven fields; no header:\nhand | graspable part | operation | original mating feature, wiping surface or receiving vessel, or - | final relation | final landmark or - | other hand stabilizes or - | starts | first photo | last photo | orientation.\nExample formatting using unrelated objects: right | brass token | MOVE | - | IN | glass dish | - | take | 1 | 7 | KEEP\nOperations: MOVE, INSERT, EXTRACT, UNSCREW, FASTEN, WIPE, POUR, SLIDE_OPEN, SLIDE_CLOSED, OTHER.\nRelations: ON or IN (specific support or receiving interior); LEFT, RIGHT, NEAR or FAR (resting BESIDE a named stationary object, in the person's coordinates); ORIGIN (returned to its original resting position); HELD (still in hand); SEATED (engaged with named fitting); UNKNOWN. If visibly detached and then set beside the base, combine this into ONE row with lateral relation and the base. Distinguish putting down from still holding. If the object is set down on the broad table, report the nearest stable object and the side; otherwise UNKNOWN. For connected pieces name a specific socket, neck, bore, rail, or mounting location, not the whole assembly. If several pieces travel together describe the bundle once. If something is already held throughout, starts=holding. Otherwise starts=take. Use photos 0..8. For WIPE delimit just the surface strokes. Orientation=KEEP by default, UPRIGHT for standing a part or bundle on end, RETURN_UPRIGHT when a tilted vessel returns upright, or TILTED if it stays tilted. For a WIPE where the tool begins and ends in hand emit a single HELD row. Preserve every distinct transfer. Only output rows, no prose.\nObject and reference candidates: battery / remote control / battery holder\nTemporal reading to check: The battery is inserted into the remote control, which rests on the green bedsheet. The battery holder remains on the bedsheet, and the remote control\u2019s battery compartment is open. Visible evidence: the battery is being placed into the remote\u2019s compartment, with the remote held in the left hand and the battery in the right."
+    ],
+    "frames": [
+      0,
+      18,
+      35,
+      53,
+      70,
+      88,
+      106,
+      123,
+      141
+    ]
+  },
+  "facts": {
+    "version": 2,
+    "family": "FIT",
+    "identity": "FIT | battery | battery holder",
+    "values": {
+      "roles": "battery | battery holder | right | -",
+      "change": "INSERTED",
+      "end": "INSIDE | battery holder"
+    },
+    "log": [
+      {
+        "prompt": "Which small part actually changes its attachment? Which named port, threaded neck, rail or particular mount on the stationary housing does it meet? Name the housing held by the other hand only if visibly steadied. Reply in exactly this format:\nspecific moving part | specific mating feature on a named object | active hand (left/right) | housing physically braced by other hand, or -\nLocalize similar mounts by their position on the assembly. If you cannot tell which, say UNKNOWN. Never give the whole housing as the mating feature.\nPossible scene names: bread, brown, green, medium, sized, tablecloth, tupperware\nPossible object pair: battery / battery holder",
+        "raw": "battery | battery holder | right | -"
+      },
+      {
+        "prompt": "Does the moving part enter its fitting (INSERTED), leave its fitting (REMOVED), or neither (UNKNOWN)? The images are successive instants. Follow the moving part relative to its fitting. Reply with the choice and brief visible evidence.\nbattery | battery holder | right | -",
+        "raw": "INSERTED"
+      },
+      {
+        "prompt": "Track the named moving part to the final frame. Where does that specific part end? Select SEATED, STILL_HELD, LEFT_OF, RIGHT_OF, IN_FRONT_OF, BEHIND, ON_TOP, INSIDE, ORIGINAL_SPOT or UNKNOWN. A lateral relation means the part is put down on the work surface beside the named landmark, from the person's viewpoint. If still attached in a fully extended rail use EXTENDED. Reply only 'choice | named resting landmark or -'. Do not count the fixture being held as the moving part.\nTracked part and fixture: battery | battery holder | right | -",
+        "raw": "INSIDE | battery holder"
+      }
+    ],
+    "frames": [
+      0,
+      18,
+      35,
+      53,
+      70,
+      88,
+      106,
+      123,
+      141
+    ]
+  },
+  "answers": {
+    "values": {
+      "pair": "battery | battery holder",
+      "direction": "ENTER",
+      "side": "RIGHT",
+      "brace": "NONE",
+      "end": "in its socket"
+    },
+    "log": [
+      {
+        "q": "Look specifically for the small moving end that goes in/out of or screws on/off another object. What is the graspable moving part, and what is the specific fitting it meets? If it's a connected cable, name its rigid connector. Include which housing has that fitting.  The images are in chronological order. Candidate object words: bread, brown, green, medium, sized, tablecloth, tupperware. Possible pair: TRANSFER | battery | remote control | battery holder. Answer MOVING PART | FITTING ON HOUSING. No other text.",
+        "a": "battery | battery holder"
+      },
+      {
+        "q": "Watch the relative motion of battery | battery holder. Does the part ENTER, LEAVE, or stay UNCHANGED? Reply with one word.",
+        "a": "ENTER"
+      },
+      {
+        "q": "Which hand manipulates battery, as opposed to steadying the housing? Answer LEFT or RIGHT.",
+        "a": "RIGHT"
+      },
+      {
+        "q": "Which housing if any does the other hand actually stabilize while battery moves? Give the name or NONE.",
+        "a": "NONE"
+      },
+      {
+        "q": "Follow just the battery. Where does it end? Answer with one phrase like 'still held', 'in its socket', 'on top of the box', 'on the table to the right of the hub', or 'unknown'. Include a specific nearby object if put down.",
+        "a": "in its socket"
+      }
+    ]
+  },
+  "inverse": {
+    "nouns": "medium-sized tupperware | unknown",
+    "visible": "NO",
+    "bound": "battery | battery holder",
+    "forward": "INSERTED (joins the fitting)\nThe battery is visibly placed into the battery holder, aligning and securing it within the compartment.",
+    "reverse": "INSERTED (joins the fitting)\nThe battery is visibly placed into the battery holder and secured within it.",
+    "naming": "battery | battery holder | NONE",
+    "end": "SEATED | battery holder",
+    "log": [
+      {
+        "prompt": "Extract ONLY noun phrases from the annotation below. Name the smallest potentially movable part and the socket, mounting point, guide or housing it meets. Do not mention any action, direction, motion or end state. If unspecified answer UNKNOWN. Format: part | fitting or housing. Annotation: Open the medium-sized tupperware, remove the bread, and close the tupperware on a green tablecloth with a brown background while sitting.",
+        "raw": "medium-sized tupperware | unknown"
+      },
+      {
+        "prompt": "Consider these candidate object or part names: medium-sized tupperware | unknown. Are these both physically present in the movie and related to the person's interaction? Answer YES, NO or UNKNOWN.",
+        "raw": "NO"
+      },
+      {
+        "prompt": "These are consecutive views of a single manipulation, earliest to latest in the order supplied. Track the battery  relative to the  battery holder. Which observable change happens? Choose INSERTED (joins the fitting), REMOVED (leaves it), UNCHANGED or UNKNOWN. Answer with your choice then one sentence describing the visible motion.",
+        "raw": "INSERTED (joins the fitting)\nThe battery is visibly placed into the battery holder, aligning and securing it within the compartment."
+      },
+      {
+        "prompt": "These are consecutive views of a single manipulation, earliest to latest in the order supplied. Track the battery  relative to the  battery holder. Which observable change happens? Choose INSERTED (joins the fitting), REMOVED (leaves it), UNCHANGED or UNKNOWN. Answer with your choice then one sentence describing the visible motion.",
+        "raw": "INSERTED (joins the fitting)\nThe battery is visibly placed into the battery holder and secured within it."
+      },
+      {
+        "prompt": "From the video name the rigid part grasped, its exact fitting on which housing, and the housing if physically steadied by the opposite hand. Include a differentiating description when there are similar pieces. Use three noun phrases: moving part | specific fitting on housing | braced housing or NONE. Candidates: battery | battery holder",
+        "raw": "battery | battery holder | NONE"
+      },
+      {
+        "prompt": "Where does the moving part finally rest relative to the housing? Watch the fingers through the last photo. Answer HELD, SEATED, LEFT_OF, RIGHT_OF, IN_FRONT_OF, BEHIND, ON_TOP, or UNKNOWN, followed by | and the named landmark or -. Part and housing: battery | battery holder",
+        "raw": "SEATED | battery holder"
+      }
+    ]
+  },
+  "candidate": {
+    "proposal": "moving bread | ?",
+    "values": {
+      "part": "moving bread",
+      "goal": "UNKNOWN",
+      "forward": "OTHER",
+      "reverse": "OTHER",
+      "relation": "ON_TOP of it",
+      "hand": "RIGHT",
+      "posture": "KEEP"
+    },
+    "log": [
+      {
+        "prompt": "Read this caption as a *hypothesis*. Does it explicitly describe a single loose object or a bundle being picked up and put onto a different support or into a receiver? Exclude assembly, disassembly, scooping, pouring, opening, closing, twisting, doing several different things, wiping, and piling up many pieces. Return NO if so excluded. Otherwise copy the object and the destination noun phrase, using '?' if the destination is not named. Output exactly: moving object | destination. No action verbs or comments. Caption: Open the medium-sized tupperware, remove the bread, and close the tupperware on a green tablecloth with a brown background while sitting.",
+        "raw": "moving bread | ?"
+      },
+      {
+        "prompt": "Where does the moving bread actually end up, relative to a physical receiving object? Identify that receiving object by its material, color and role. Reply with a noun phrase or UNKNOWN.",
+        "raw": "UNKNOWN"
+      },
+      {
+        "prompt": "Track the moving bread relative to the UNKNOWN in these consecutive views. Does it get placed onto/into that receiver (PLACED), taken away from that receiver (TAKEN), or neither (OTHER)? Answer just the choice. First image is earliest in the presentation.",
+        "raw": "OTHER"
+      },
+      {
+        "prompt": "Track the moving bread relative to the UNKNOWN in these consecutive views. Does it get placed onto/into that receiver (PLACED), taken away from that receiver (TAKEN), or neither (OTHER)? Answer just the choice. First image is earliest in the presentation.",
+        "raw": "OTHER"
+      },
+      {
+        "prompt": "In the final view, is the moving bread resting INSIDE the UNKNOWN, ON_TOP of it, BESIDE it, still HELD, or UNKNOWN? Reply with one choice.",
+        "raw": "ON_TOP of it"
+      },
+      {
+        "prompt": "Which hand takes the moving bread to the UNKNOWN? Answer LEFT or RIGHT.",
+        "raw": "RIGHT"
+      },
+      {
+        "prompt": "During placement does the person stand the moving bread on end, or keep a similar orientation? Answer STAND or KEEP.",
+        "raw": "KEEP"
+      }
+    ]
+  },
+  "endpoints": {
+    "frames": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      81,
+      91,
+      101,
+      111,
+      121,
+      131,
+      141
+    ],
+    "description": "The remote\u2019s battery compartment cover is removed and placed on the bed to the right of the remote\u2019s main body. The remote\u2019s battery compartment is opened, revealing two AA batteries. The right hand holds the remote steady while the left hand removes the batteries. The batteries are then placed on the bed to the right of the remote\u2019s main body. The remote\u2019s battery compartment cover is then placed back on the remote\u2019s main body. The remote is then placed back on the bed.",
+    "rows": "SLIDE_CLOSED | right | battery compartment cover | remote's main body | left | ON | remote's main body\nINSERT | left | AA battery | battery compartment | right | IN | battery compartment\nINSERT | left | AA battery | battery compartment | right | IN | battery compartment\nSLIDE_OPEN | right | battery compartment cover | remote's main body | left | ON | remote's main body\nPLACE | right | remote's main body | bed | left | NEAR | pillow",
+    "verdict": "CONTRADICTED\nThe sequence incorrectly states that the battery compartment cover is slid closed to the right, but the images show the cover being slid open to the right to access the battery compartment, and then slid closed to the left after inserting the batteries. The direction of sliding the cover is reversed in the proposed sequence.",
+    "prompts": [
+      "Watch the whole movie. Describe the actual physical change between the opening and ending frames for EACH moved object, in order. Identify the specific part that changed attachment, the stationary housing, and its exact mount (including which corner or face when relevant). If it was taken out and placed down, say which side of the housing it was placed on. For several distinct books, utensils, plates or blocks, identify each by appearance or by its position in the row. Do not infer an insertion merely because two pieces touch. If a thing ends partly inserted or the hand is still turning it, say so. Keep separate parts separate. Say what the other hand actually braces. Concise prose.",
+      "Compare that description with these fresh chronological frames. Write a sequence an operator could follow with objects at new positions. One row per continuous manipulation, from taking hold through its eventual release. Use these exact seven pipe-separated columns:\noperation | moving hand (left/right) | uniquely graspable part | specific mount on named housing or - | housing physically braced by other hand or - | ending | landmark\nOperations MOVE, INSERT, EXTRACT, FASTEN, UNSCREW, SLIDE_OPEN, SLIDE_CLOSED. For example an unplug uses EXTRACT with a particular port on its device. A press fit uses INSERT. Use FASTEN/UNSCREW only for visible turning. A drawer needs rails on its named cabinet. Ending is one of SEATED (in a named mount), IN (inside a named receiver), ON (on top of one), LEFT, RIGHT, NEAR or FAR (beside a named reference), HELD (visibly held at clip end), UNKNOWN. For putting something on the bare table, say which side of the stationary object it ends on. Do not return generic 'table' as a landing point. If multiple screws or mounts are visually indistinguishable and their choice matters, say UNKNOWN. Do not compress several pieces into one action. For wiping, pouring, rolling, or an unrepresentable main action, return UNSUPPORTED. No commentary. Original motion reading: The remote\u2019s battery compartment cover is removed and placed on the bed to the right of the remote\u2019s main body. The remote\u2019s battery compartment is opened, revealing two AA batteries. The right hand holds the remote steady while the left hand removes the batteries. The batteries are then placed on the bed to the right of the remote\u2019s main body. The remote\u2019s battery compartment cover is then placed back on the remote\u2019s main body. The remote is then placed back on the bed.\nDataset's possible object vocabulary (caption can be incorrect): Open the medium-sized tupperware, remove the bread, and close the tupperware on a green tablecloth with a brown background while sitting.",
+      "These images show beginning, middle and end. Assess the entire proposed sequence below. If the wrong thing moves, the direction is reversed, a key phase is missing, a fictitious object or mounting feature is named, or the named landing locations are contradicted, answer CONTRADICTED. If you cannot distinguish direction from the images, answer UNCLEAR. If the main changes are all visibly supported, answer SUPPORTED. Give the choice first, followed by one sentence giving physical evidence. Proposed sequence:\nSLIDE_CLOSED | right | battery compartment cover | remote's main body | left | ON | remote's main body\nINSERT | left | AA battery | battery compartment | right | IN | battery compartment\nINSERT | left | AA battery | battery compartment | right | IN | battery compartment\nSLIDE_OPEN | right | battery compartment cover | remote's main body | left | ON | remote's main body\nPLACE | right | remote's main body | bed | left | NEAR | pillow"
+    ]
+  },
+  "sentence-check": {
+    "plan": null,
+    "verdict": "Unsupported main motion."
+  }
+}

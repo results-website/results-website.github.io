@@ -1,0 +1,1212 @@
+{
+  "draft": {
+    "result": {
+      "id": "part1/clean_surface/4093",
+      "status": "unresolved",
+      "events": [
+        {
+          "hand": "right",
+          "part": "lint roller",
+          "op": "WIPE",
+          "feature": "shirt",
+          "relation": "ON",
+          "dest": "yellow table",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 3,
+          "orientation": "KEEP"
+        }
+      ],
+      "evidence": {},
+      "error": "The operator would have to choose the release location.",
+      "sha256": null
+    },
+    "source": null
+  },
+  "final": {
+    "result": {
+      "id": "part1/clean_surface/4093",
+      "status": "compiled",
+      "events": [
+        {
+          "hand": "right",
+          "part": "lint roller",
+          "op": "WIPE",
+          "feature": "shirt",
+          "relation": "ORIGIN",
+          "dest": null,
+          "brace": null,
+          "starts": "holding",
+          "lo": 1,
+          "hi": 7,
+          "orientation": "KEEP",
+          "region": "middle right",
+          "stroke": {
+            "handheld_translation_compensated": false,
+            "edge_passes": [
+              {
+                "toward": "near edge",
+                "cm": 7
+              }
+            ],
+            "units": "cm",
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                -2.0,
+                -7.0
+              ]
+            ],
+            "endpoints": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                -2.0,
+                -7.0
+              ]
+            ],
+            "alternating": false,
+            "frames": [
+              38,
+              71
+            ],
+            "span_cm": 8.4
+          }
+        }
+      ],
+      "evidence": {},
+      "error": null,
+      "sha256": "7edb685b5cc0b3d343e3422ea108547e79af16b1f655895961bf085513ff4091",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": false,
+          "error": "Hand.wipe_toward() takes 3 positional arguments but 4 were given",
+          "checks": [],
+          "grippers": []
+        },
+        {
+          "seed": 29,
+          "ok": false,
+          "error": "Hand.wipe_toward() takes 3 positional arguments but 4 were given",
+          "checks": [],
+          "grippers": []
+        }
+      ]
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "lint roller": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "lint roller": [
+                0.3386,
+                -0.0003,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "lint roller": [
+                0.56,
+                -0.555,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.573,
+                -0.5585,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "lint roller": [
+                0.56,
+                -0.555,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.573,
+                -0.5585,
+                0.158
+              ]
+            }
+          }
+        ],
+        "error": "Hand.wipe_toward() takes 3 positional arguments but 4 were given",
+        "surfaces": {
+          "shirt": [
+            [
+              0.32,
+              -0.15,
+              0.14
+            ],
+            [
+              0.32,
+              -0.69,
+              0.14
+            ],
+            [
+              0.8,
+              -0.69,
+              0.14
+            ],
+            [
+              0.8,
+              -0.15,
+              0.14
+            ]
+          ]
+        },
+        "extents": {
+          "lint roller": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "shirt": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "lint roller": [
+                0.315,
+                0.0028,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "lint roller": [
+                0.315,
+                0.0028,
+                0.24,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.243
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "lint roller": [
+                0.77,
+                -0.58,
+                0.24,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.7822,
+                -0.5855,
+                0.243
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "lint roller": [
+                0.77,
+                -0.58,
+                0.175,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.7822,
+                -0.5855,
+                0.178
+              ]
+            }
+          }
+        ],
+        "error": "Hand.wipe_toward() takes 3 positional arguments but 4 were given",
+        "surfaces": {
+          "shirt": [
+            [
+              0.46,
+              0.02,
+              0.16
+            ],
+            [
+              0.46,
+              -0.78,
+              0.16
+            ],
+            [
+              1.08,
+              -0.78,
+              0.16
+            ],
+            [
+              1.08,
+              0.02,
+              0.16
+            ]
+          ]
+        },
+        "extents": {
+          "lint roller": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "shirt": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      }
+    ],
+    "source": "from readable_api import Hands, Surface\n\n\ndef perform(robot):\n    hands = Hands(robot, ('right',))\n    right = hands['right']\n\n    right.remember_resting_spot('lint roller', support='tabletop support surface')\n    right.require_holding('lint roller')\n    surface = Surface(robot, 'shirt')\n    start = surface.region('middle right')\n    right.touch_surface(surface, start)\n    right.roll_toward(surface, 'near edge', distance_cm=7)\n    right.return_to_pickup_spot()\n    right.release()\n"
+  },
+  "verified": {
+    "result": {
+      "id": "part1/clean_surface/4093",
+      "status": "compiled",
+      "events": [
+        {
+          "hand": "right",
+          "part": "lint roller",
+          "op": "WIPE",
+          "feature": "shirt",
+          "relation": "ORIGIN",
+          "dest": null,
+          "brace": null,
+          "starts": "holding",
+          "lo": 1,
+          "hi": 7,
+          "orientation": "KEEP",
+          "region": "middle right",
+          "adaptive": true,
+          "stroke": {
+            "handheld_translation_compensated": false,
+            "edge_passes": [
+              {
+                "toward": "near edge",
+                "cm": 7
+              }
+            ],
+            "units": "cm",
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                -2.0,
+                -7.0
+              ]
+            ],
+            "endpoints": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                -2.0,
+                -7.0
+              ]
+            ],
+            "alternating": false,
+            "frames": [
+              38,
+              71
+            ],
+            "span_cm": 8.4
+          }
+        }
+      ],
+      "evidence": {},
+      "error": null,
+      "sha256": "7edb685b5cc0b3d343e3422ea108547e79af16b1f655895961bf085513ff4091",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": false,
+          "error": "Hand.wipe_toward() takes 3 positional arguments but 4 were given",
+          "checks": [],
+          "grippers": []
+        },
+        {
+          "seed": 29,
+          "ok": false,
+          "error": "Hand.wipe_toward() takes 3 positional arguments but 4 were given",
+          "checks": [],
+          "grippers": []
+        }
+      ]
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "lint roller": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "lint roller": [
+                0.3386,
+                -0.0003,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "lint roller": [
+                0.56,
+                -0.555,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.573,
+                -0.5585,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "lint roller": [
+                0.56,
+                -0.555,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.573,
+                -0.5585,
+                0.158
+              ]
+            }
+          }
+        ],
+        "error": "Hand.wipe_toward() takes 3 positional arguments but 4 were given",
+        "surfaces": {
+          "shirt": [
+            [
+              0.32,
+              -0.15,
+              0.14
+            ],
+            [
+              0.32,
+              -0.69,
+              0.14
+            ],
+            [
+              0.8,
+              -0.69,
+              0.14
+            ],
+            [
+              0.8,
+              -0.15,
+              0.14
+            ]
+          ]
+        },
+        "extents": {
+          "lint roller": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "shirt": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "lint roller": [
+                0.315,
+                0.0028,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "lint roller": [
+                0.315,
+                0.0028,
+                0.24,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.243
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "lint roller": [
+                0.77,
+                -0.58,
+                0.24,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.7822,
+                -0.5855,
+                0.243
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "lint roller": [
+                0.77,
+                -0.58,
+                0.175,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.7822,
+                -0.5855,
+                0.178
+              ]
+            }
+          }
+        ],
+        "error": "Hand.wipe_toward() takes 3 positional arguments but 4 were given",
+        "surfaces": {
+          "shirt": [
+            [
+              0.46,
+              0.02,
+              0.16
+            ],
+            [
+              0.46,
+              -0.78,
+              0.16
+            ],
+            [
+              1.08,
+              -0.78,
+              0.16
+            ],
+            [
+              1.08,
+              0.02,
+              0.16
+            ]
+          ]
+        },
+        "extents": {
+          "lint roller": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "shirt": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      }
+    ],
+    "source": "from readable_api import Hands, Surface\n\n\ndef perform(robot):\n    hands = Hands(robot, ('right',))\n    right = hands['right']\n\n    right.remember_resting_spot('lint roller', support='tabletop support surface')\n    right.require_holding('lint roller')\n    surface = Surface(robot, 'shirt')\n    start = surface.region('middle right')\n    right.touch_surface(surface, start)\n    right.roll_toward(surface, 'near edge', distance_cm=7)\n    right.return_to_pickup_spot()\n    right.release()\n"
+  },
+  "changes": {
+    "result": {
+      "id": "part1/clean_surface/4093",
+      "events": [
+        {
+          "hand": "right",
+          "part": "lint roller",
+          "op": "WIPE",
+          "feature": "shirt",
+          "relation": "ORIGIN",
+          "dest": null,
+          "brace": null,
+          "starts": "holding",
+          "lo": 1,
+          "hi": 7,
+          "orientation": "KEEP",
+          "region": "middle right",
+          "adaptive": true,
+          "stroke": {
+            "handheld_translation_compensated": false,
+            "edge_passes": [
+              {
+                "toward": "near edge",
+                "cm": 7
+              }
+            ],
+            "units": "cm",
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                -2.0,
+                -7.0
+              ]
+            ],
+            "endpoints": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                -2.0,
+                -7.0
+              ]
+            ],
+            "alternating": false,
+            "frames": [
+              38,
+              71
+            ],
+            "span_cm": 8.4
+          }
+        }
+      ],
+      "evidence": {},
+      "status": "compiled",
+      "error": null,
+      "sha256": "7edb685b5cc0b3d343e3422ea108547e79af16b1f655895961bf085513ff4091",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": false,
+          "error": "Hand.wipe_toward() takes 3 positional arguments but 4 were given",
+          "checks": [],
+          "grippers": []
+        },
+        {
+          "seed": 29,
+          "ok": false,
+          "error": "Hand.wipe_toward() takes 3 positional arguments but 4 were given",
+          "checks": [],
+          "grippers": []
+        }
+      ]
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "lint roller": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "lint roller": [
+                0.3386,
+                -0.0003,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "lint roller": [
+                0.56,
+                -0.555,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.573,
+                -0.5585,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "lint roller": [
+                0.56,
+                -0.555,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.573,
+                -0.5585,
+                0.158
+              ]
+            }
+          }
+        ],
+        "error": "Hand.wipe_toward() takes 3 positional arguments but 4 were given",
+        "surfaces": {
+          "shirt": [
+            [
+              0.32,
+              -0.15,
+              0.14
+            ],
+            [
+              0.32,
+              -0.69,
+              0.14
+            ],
+            [
+              0.8,
+              -0.69,
+              0.14
+            ],
+            [
+              0.8,
+              -0.15,
+              0.14
+            ]
+          ]
+        },
+        "extents": {
+          "lint roller": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "shirt": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "lint roller": [
+                0.315,
+                0.0028,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "lint roller": [
+                0.315,
+                0.0028,
+                0.24,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.243
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "lint roller": [
+                0.77,
+                -0.58,
+                0.24,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.7822,
+                -0.5855,
+                0.243
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "lint roller": [
+                0.77,
+                -0.58,
+                0.175,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shirt": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.7822,
+                -0.5855,
+                0.178
+              ]
+            }
+          }
+        ],
+        "error": "Hand.wipe_toward() takes 3 positional arguments but 4 were given",
+        "surfaces": {
+          "shirt": [
+            [
+              0.46,
+              0.02,
+              0.16
+            ],
+            [
+              0.46,
+              -0.78,
+              0.16
+            ],
+            [
+              1.08,
+              -0.78,
+              0.16
+            ],
+            [
+              1.08,
+              0.02,
+              0.16
+            ]
+          ]
+        },
+        "extents": {
+          "lint roller": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "shirt": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      }
+    ],
+    "source": "from readable_api import Hands, Surface\n\n\ndef perform(robot):\n    hands = Hands(robot, ('right',))\n    right = hands['right']\n\n    right.remember_resting_spot('lint roller', support='tabletop support surface')\n    right.require_holding('lint roller')\n    surface = Surface(robot, 'shirt')\n    start = surface.region('middle right')\n    right.touch_surface(surface, start)\n    right.roll_toward(surface, 'near edge', distance_cm=7)\n    right.return_to_pickup_spot()\n    right.release()\n",
+    "reading": "The robot rolls the lint roller 7 cm toward the near edge of the shirt, then returns to its resting spot and releases the lint roller onto the tabletop support surface. It requires an initial grasp and leaves the lint roller in the hand before release."
+  }
+}

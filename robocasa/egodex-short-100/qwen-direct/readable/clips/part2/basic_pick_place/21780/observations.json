@@ -1,0 +1,155 @@
+{
+  "discovery": {
+    "raw": "```json\n[\n    {\n        \"active hand\": \"right\",\n        \"specific graspable object\": \"screwdriver\",\n        \"operation\": \"MOVE\",\n        \"fixture or surface worked on\": \"tray\",\n        \"final relation\": \"ON\",\n        \"final landmark or\": \"tray\",\n        \"object steadied by the other hand or\": \"-\",\n        \"take\": \"take\",\n        \"first photo number\": 3,\n        \"last photo number\": 7\n    }\n]\n```",
+    "rows": null,
+    "prompt": "Read these nine consecutive frames, numbered 0 to 8, as one short movie. Identify what was moved, in which direction relative to which stationary object, and whether it is visibly released afterward. Give one entry per distinct manipulation of an object. Do not turn a continuous held motion into a new pick per frame. Preserve sequential transfers of different objects. Distinguish a fastener from the whole housing. For rubbing back and forth give one WIPE entry spanning the strokes. Describe what actually happens.\nReturn a JSON array. Each entry has exactly ten fields in this order:\n[active hand (\"left\"/\"right\"), specific graspable object, operation, fixture or surface worked on (\"-\" for simple transfers), final relation, final landmark or \"-\", object steadied by the other hand or \"-\", \"take\" if the grasp begins in this video or \"holding\" if already in hand at the start, first photo number, last photo number].\nOperations: MOVE, INSERT, EXTRACT, UNSCREW, FASTEN, WIPE, POUR, SLIDE_OPEN, SLIDE_CLOSED, OTHER.\nFinal relations: ON, IN, LEFT, RIGHT, NEAR, FAR, HELD, SEATED, UNKNOWN. LEFT/RIGHT/NEAR/FAR mean resting on the work surface beside a named landmark from the person's perspective. HELD means still in the moving hand. SEATED means visibly seated in a fitting. Name the specific port, threaded neck, rails, or opening as feature. WIPE names the cloth/tool and actual surface, POUR names the source vessel and receiving vessel. Name a compact landing landmark where an object is released. The color of the whole tablecloth does not identify a landing place. If uncertain report UNKNOWN. If the person steadies an object with the second hand, name the housing, never the hand. [] is allowed.",
+    "frames": [
+      0,
+      17,
+      34,
+      52,
+      69,
+      86,
+      104,
+      121,
+      138
+    ]
+  },
+  "checked": {
+    "raw": "```json\n[\n    {\n        \"active hand\": \"right\",\n        \"specific graspable object\": \"screwdriver\",\n        \"operation\": \"MOVE\",\n        \"fixture or surface worked on\": \"tray\",\n        \"final relation\": \"ON\",\n        \"final landmark or\": \"tray\",\n        \"object steadied by the other hand or\": \"-\",\n        \"take\": \"take\",\n        \"first photo number\": 3,\n        \"last photo number\": 7\n    }\n]\n```",
+    "rows": null,
+    "prompt": "Watch the nine ordered photos again as a movie. The tentative object names below are fallible. Determine the actual direction, which part moves, what the other hand steadies, and the end of each grasp. Inspect the last frames: when the fingers leave a resting part, report where it comes to rest. Track distinct foreground pieces across time; count each actual transfer once and leave the stationary bottom piece in place. Record only meaningful changes. For fittings ask specifically: does the part go IN, come OUT, or is the direction unclear? Pulling a cable away after touching a socket does not imply insertion. For surface motions decide whether the tool stays in hand and whether it travels back and forth. For loose objects identify the actual receiver; use LEFT/RIGHT/NEAR/FAR for a free resting spot relative to a particular object. Read the named candidates as hints only. Do not invent a grasp or set-down outside the recording.\nReturn a JSON array. Each entry has exactly ten fields in this order:\n[active hand (\"left\"/\"right\"), specific graspable object, operation, fixture or surface worked on (\"-\" for simple transfers), final relation, final landmark or \"-\", object steadied by the other hand or \"-\", \"take\" if the grasp begins in this video or \"holding\" if already in hand at the start, first photo number, last photo number].\nOperations: MOVE, INSERT, EXTRACT, UNSCREW, FASTEN, WIPE, POUR, SLIDE_OPEN, SLIDE_CLOSED, OTHER.\nFinal relations: ON, IN, LEFT, RIGHT, NEAR, FAR, HELD, SEATED, UNKNOWN. LEFT/RIGHT/NEAR/FAR mean resting on the work surface beside a named landmark from the person's perspective. HELD means still in the moving hand. SEATED means visibly seated in a fitting. Name the specific port, threaded neck, rails, or opening as feature. WIPE names the cloth/tool and actual surface, POUR names the source vessel and receiving vessel. Name a compact landing landmark where an object is released. The color of the whole tablecloth does not identify a landing place. If uncertain report UNKNOWN. If the person steadies an object with the second hand, name the housing, never the hand. [] is allowed.\nPossible object or part names: []",
+    "frames": [
+      0,
+      17,
+      34,
+      52,
+      69,
+      86,
+      104,
+      121,
+      138
+    ]
+  },
+  "focused": {
+    "family": "TRANSFER",
+    "identity": "TRANSFER|screwdriver|tray|baking",
+    "direction": "The screwdriver is moved from the countertop to rest inside the tray, which contains a baking sheet. Visible evidence: the screwdriver is now positioned within the tray, which holds the baking sheet.",
+    "raw": "right | screwdriver | MOVE | tray | IN | tray | - | take | 0 | 6 | KEEP",
+    "prompts": [
+      "Inspect nine frames of a real tabletop manipulation. List the key physical relationship as ONE plain pipe-delimited line:\nfamily | specific movable part or tool | specific stationary reference or receiver | second object or -.\nFamily options: CONNECT (a plug, pin, removable shade, model furniture joint or snapped part), THREADED (a rotating cap or screw), DRAWER (a drawer sliding on rails), TRANSFER (one or many loose items relocated/stacked), WIPE (a tool sliding across a surface including rolling or scrubbing), POUR (a vessel tips over another), OTHER. Name the movable part precisely enough for a person to grasp it. The hand stabilizing a housing is secondary. Visible objects take precedence over suggested vocabulary. No verb in the movable part or reference fields. Return only the one line.\nCandidate vocabulary (fallible): baking, it, metal, red, screwdriver, table, tray, screwdriver, tray",
+      "The pictures are successive instants in the order given. Follow screwdriver / tray / baking. Describe the moved objects in order and name exactly what each rests on or inside at the end. For a spread give the specific base item and side, leaving the bottom item still. Give one sentence of visible evidence.",
+      "Generate one plain pipe-delimited row per actual uninterrupted manipulation, using EXACTLY these eleven fields; no header:\nhand | graspable part | operation | original mating feature, wiping surface or receiving vessel, or - | final relation | final landmark or - | other hand stabilizes or - | starts | first photo | last photo | orientation.\nExample formatting using unrelated objects: right | brass token | MOVE | - | IN | glass dish | - | take | 1 | 7 | KEEP\nOperations: MOVE, INSERT, EXTRACT, UNSCREW, FASTEN, WIPE, POUR, SLIDE_OPEN, SLIDE_CLOSED, OTHER.\nRelations: ON or IN (specific support or receiving interior); LEFT, RIGHT, NEAR or FAR (resting BESIDE a named stationary object, in the person's coordinates); ORIGIN (returned to its original resting position); HELD (still in hand); SEATED (engaged with named fitting); UNKNOWN. If visibly detached and then set beside the base, combine this into ONE row with lateral relation and the base. Distinguish putting down from still holding. If the object is set down on the broad table, report the nearest stable object and the side; otherwise UNKNOWN. For connected pieces name a specific socket, neck, bore, rail, or mounting location, not the whole assembly. If several pieces travel together describe the bundle once. If something is already held throughout, starts=holding. Otherwise starts=take. Use photos 0..8. For WIPE delimit just the surface strokes. Orientation=KEEP by default, UPRIGHT for standing a part or bundle on end, RETURN_UPRIGHT when a tilted vessel returns upright, or TILTED if it stays tilted. For a WIPE where the tool begins and ends in hand emit a single HELD row. Preserve every distinct transfer. Only output rows, no prose.\nObject and reference candidates: screwdriver / tray / baking\nTemporal reading to check: The screwdriver is moved from the countertop to rest inside the tray, which contains a baking sheet. Visible evidence: the screwdriver is now positioned within the tray, which holds the baking sheet."
+    ],
+    "frames": [
+      0,
+      17,
+      34,
+      52,
+      69,
+      86,
+      104,
+      121,
+      138
+    ]
+  },
+  "facts": {
+    "version": 2,
+    "family": "LAYOUT",
+    "identity": "TRANSFER|screwdriver|tray",
+    "values": {
+      "layout": "screwdriver | ON_TOP | tray | right hand | UPRIGHT"
+    },
+    "log": [
+      {
+        "prompt": "Watch the objects change position across the sequence, comparing the first and final views. For every DISTINCT moved object, in actual order, write one short line:\nmoving object | where it ENDS relative to a stable landmark | landmark | active hand | final orientation\nThe second field is exactly INSIDE, ON_TOP, LEFT_OF, RIGHT_OF, IN_FRONT_OF (near operator), BEHIND, ORIGINAL_SPOT, STILL_HELD or UNKNOWN. For unstacking, identify the stationary bottom object's color and give each moved object's side relative to it. For a stack, use the actual supporting object at each step. Do not move the tablecloth, stationary bottom object, or second hand. If it is put down near where it started, ORIGINAL_SPOT is valid only if actually back at that spot. If several utensils move together, one bundle. Last field UPRIGHT if stood on end, otherwise KEEP. Include specific visual names. No other text.\nPossible scene names: baking, it, metal, red, screwdriver, table, tray\nPossible object pair: screwdriver / tray",
+        "raw": "screwdriver | ON_TOP | tray | right hand | UPRIGHT"
+      }
+    ],
+    "frames": [
+      0,
+      17,
+      34,
+      52,
+      69,
+      86,
+      104,
+      121,
+      138
+    ]
+  },
+  "answers": {
+    "values": {},
+    "log": []
+  },
+  "candidate": {
+    "proposal": "red screwdriver | baking tray",
+    "values": {
+      "part": "red screwdriver",
+      "goal": "baking tray",
+      "forward": "PLACED",
+      "reverse": "TAKEN",
+      "relation": "ON_TOP of it",
+      "hand": "RIGHT",
+      "posture": "STAND"
+    },
+    "log": [
+      {
+        "prompt": "Read this caption as a *hypothesis*. Does it explicitly describe a single loose object or a bundle being picked up and put onto a different support or into a receiver? Exclude assembly, disassembly, scooping, pouring, opening, closing, twisting, doing several different things, wiping, and piling up many pieces. Return NO if so excluded. Otherwise copy the object and the destination noun phrase, using '?' if the destination is not named. Output exactly: moving object | destination. No action verbs or comments. Caption: Pick up a red screwdriver from the metal table and place it on the baking tray.",
+        "raw": "red screwdriver | baking tray"
+      },
+      {
+        "prompt": "Track the red screwdriver relative to the baking tray in these consecutive views. Does it get placed onto/into that receiver (PLACED), taken away from that receiver (TAKEN), or neither (OTHER)? Answer just the choice. First image is earliest in the presentation.",
+        "raw": "PLACED"
+      },
+      {
+        "prompt": "Track the red screwdriver relative to the baking tray in these consecutive views. Does it get placed onto/into that receiver (PLACED), taken away from that receiver (TAKEN), or neither (OTHER)? Answer just the choice. First image is earliest in the presentation.",
+        "raw": "TAKEN"
+      },
+      {
+        "prompt": "In the final view, is the red screwdriver resting INSIDE the baking tray, ON_TOP of it, BESIDE it, still HELD, or UNKNOWN? Reply with one choice.",
+        "raw": "ON_TOP of it"
+      },
+      {
+        "prompt": "Which hand takes the red screwdriver to the baking tray? Answer LEFT or RIGHT.",
+        "raw": "RIGHT"
+      },
+      {
+        "prompt": "During placement does the person stand the red screwdriver on end, or keep a similar orientation? Answer STAND or KEEP.",
+        "raw": "STAND"
+      }
+    ]
+  },
+  "endpoints": {
+    "frames": [
+      0,
+      10,
+      20,
+      30,
+      39,
+      49,
+      59,
+      69,
+      79,
+      89,
+      99,
+      108,
+      118,
+      128,
+      138
+    ],
+    "description": "The red-handled screwdriver was picked up and placed into the metal tray. The other hand braced the countertop. No other objects were moved.",
+    "rows": "MOVE | right | handle | screwdriver | countertop braced | ON | baking tray",
+    "verdict": "SUPPORTED. The screwdriver is visibly moved from the countertop to the baking tray in the sequence, with the hand reaching from the right side to place it there.",
+    "prompts": [
+      "Watch the whole movie. Describe the actual physical change between the opening and ending frames for EACH moved object, in order. Identify the specific part that changed attachment, the stationary housing, and its exact mount (including which corner or face when relevant). If it was taken out and placed down, say which side of the housing it was placed on. For several distinct books, utensils, plates or blocks, identify each by appearance or by its position in the row. Do not infer an insertion merely because two pieces touch. If a thing ends partly inserted or the hand is still turning it, say so. Keep separate parts separate. Say what the other hand actually braces. Concise prose.",
+      "Compare that description with these fresh chronological frames. Write a sequence an operator could follow with objects at new positions. One row per continuous manipulation, from taking hold through its eventual release. Use these exact seven pipe-separated columns:\noperation | moving hand (left/right) | uniquely graspable part | specific mount on named housing or - | housing physically braced by other hand or - | ending | landmark\nOperations MOVE, INSERT, EXTRACT, FASTEN, UNSCREW, SLIDE_OPEN, SLIDE_CLOSED. For example an unplug uses EXTRACT with a particular port on its device. A press fit uses INSERT. Use FASTEN/UNSCREW only for visible turning. A drawer needs rails on its named cabinet. Ending is one of SEATED (in a named mount), IN (inside a named receiver), ON (on top of one), LEFT, RIGHT, NEAR or FAR (beside a named reference), HELD (visibly held at clip end), UNKNOWN. For putting something on the bare table, say which side of the stationary object it ends on. Do not return generic 'table' as a landing point. If multiple screws or mounts are visually indistinguishable and their choice matters, say UNKNOWN. Do not compress several pieces into one action. For wiping, pouring, rolling, or an unrepresentable main action, return UNSUPPORTED. No commentary. Original motion reading: The red-handled screwdriver was picked up and placed into the metal tray. The other hand braced the countertop. No other objects were moved.\nDataset's possible object vocabulary (caption can be incorrect): Pick up a red screwdriver from the metal table and place it on the baking tray.",
+      "These images show beginning, middle and end. Assess the entire proposed sequence below. If the wrong thing moves, the direction is reversed, a key phase is missing, a fictitious object or mounting feature is named, or the named landing locations are contradicted, answer CONTRADICTED. If you cannot distinguish direction from the images, answer UNCLEAR. If the main changes are all visibly supported, answer SUPPORTED. Give the choice first, followed by one sentence giving physical evidence. Proposed sequence:\nMOVE | right | handle | screwdriver | countertop braced | ON | baking tray"
+    ]
+  },
+  "sentence-check": {
+    "plan": "The right hand picks up the handle. It releases the handle on the baking tray. The other hand steadies the countertop braced.",
+    "verdict": "MISMATCH. The right hand picks up the red-handled screwdriver and places it on the baking tray, but there is no indication that the other hand steadies the countertop, nor is there any action involving a \"handle\" being picked up or released.",
+    "prompt": "Judge whether this description would accomplish what the person does. Check the main object, which way it moves, each destination, and any indispensable intermediate action. A hand resting on the table may be ignored. If the event is an attachment, inspect whether the part actually ends attached, detached or unchanged. Reply MATCH, MISMATCH or UNCERTAIN, with one sentence of visual evidence. Candidate description:\nThe right hand picks up the handle. It releases the handle on the baking tray. The other hand steadies the countertop braced."
+  }
+}

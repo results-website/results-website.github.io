@@ -1,0 +1,3154 @@
+{
+  "draft": {
+    "result": {
+      "id": "part2/insert_remove_furniture_bench_round_table/1065",
+      "status": "unresolved",
+      "events": [
+        {
+          "hand": "right",
+          "part": "white cross-shaped object",
+          "op": "EXTRACT",
+          "feature": "white circular base",
+          "relation": "ON",
+          "dest": "white circular base",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP"
+        },
+        {
+          "hand": "right",
+          "part": "white cross-shaped object",
+          "op": "MOVE",
+          "feature": "-",
+          "relation": "NEAR",
+          "dest": "white circular base",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP"
+        }
+      ],
+      "evidence": {},
+      "error": "Missing a graspable named object.",
+      "sha256": null
+    },
+    "source": null
+  },
+  "final": {
+    "result": {
+      "id": "part2/insert_remove_furniture_bench_round_table/1065",
+      "status": "unresolved",
+      "events": [
+        {
+          "hand": "right",
+          "part": "white cross-shaped object",
+          "op": "UNSCREW",
+          "feature": "threaded neck on white circular base",
+          "relation": "RIGHT",
+          "dest": "white circular base",
+          "brace": "white circular base",
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP"
+        }
+      ],
+      "evidence": {},
+      "error": "Missing a graspable named object.",
+      "sha256": null
+    },
+    "source": null
+  },
+  "verified": {
+    "result": {
+      "id": "part2/insert_remove_furniture_bench_round_table/1065",
+      "status": "compiled",
+      "events": [
+        {
+          "hand": "right",
+          "part": "white cross-shaped object",
+          "op": "UNSCREW",
+          "feature": "threaded neck on white circular base",
+          "relation": "RIGHT",
+          "dest": "white circular base",
+          "brace": "white circular base",
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "evidence": {},
+      "error": null,
+      "sha256": "dc994ef157e46fbeb299fbb81f363b6d6615e2b7f34785bdc35822a97543a979",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              true
+            ],
+            [
+              "placed right white circular base",
+              true
+            ],
+            [
+              "final ownership of white cross-shaped object",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "white circular base"
+            ],
+            [
+              "close",
+              "right",
+              "white cross-shaped object"
+            ],
+            [
+              "open",
+              "right",
+              "white cross-shaped object"
+            ],
+            [
+              "open",
+              "left",
+              "white circular base"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              true
+            ],
+            [
+              "placed right white circular base",
+              true
+            ],
+            [
+              "final ownership of white cross-shaped object",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "white circular base"
+            ],
+            [
+              "close",
+              "right",
+              "white cross-shaped object"
+            ],
+            [
+              "open",
+              "right",
+              "white cross-shaped object"
+            ],
+            [
+              "open",
+              "left",
+              "white circular base"
+            ]
+          ]
+        }
+      ]
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "white cross-shaped object": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp white circular base",
+            "objects": {
+              "white cross-shaped object": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.321,
+                -0.1498,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp white cross-shaped object",
+            "objects": {
+              "white cross-shaped object": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.321,
+                -0.1498,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3034,
+                -0.1505,
+                0.1547,
+                0.2496,
+                0.2897,
+                0.924
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.316,
+                -0.1453,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.2981,
+                -0.146,
+                0.1545,
+                0.4659,
+                0.5313,
+                0.7076
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.3098,
+                -0.1423,
+                0.1482
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.2929,
+                -0.1416,
+                0.1542,
+                0.6158,
+                0.6882,
+                0.3837
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.3026,
+                -0.1405,
+                0.1445
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.2876,
+                -0.1371,
+                0.1539,
+                0.6766,
+                0.7364,
+                0.0016
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.2946,
+                -0.1394,
+                0.1422
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.2824,
+                -0.1327,
+                0.1536,
+                0.639,
+                0.6685,
+                -0.3805
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.2862,
+                -0.1386,
+                0.1418
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.2772,
+                -0.1283,
+                0.1534,
+                0.5087,
+                0.495,
+                -0.7044
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.278,
+                -0.1375,
+                0.1432
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.2719,
+                -0.1238,
+                0.1531,
+                0.3056,
+                0.2422,
+                -0.9208
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.2705,
+                -0.1356,
+                0.1462
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.2667,
+                -0.1194,
+                0.1528,
+                0.0606,
+                -0.0514,
+                -0.9968
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.2638,
+                -0.1326,
+                0.1503
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.2667,
+                -0.1194,
+                0.2509,
+                0.0606,
+                -0.0514,
+                -0.9968
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.2638,
+                -0.1326,
+                0.2484
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3211,
+                -0.2286,
+                0.2509,
+                0.0606,
+                -0.0514,
+                -0.9968
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.3183,
+                -0.2418,
+                0.2484
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3211,
+                -0.2286,
+                0.1529,
+                0.0606,
+                -0.0514,
+                -0.9968
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.3183,
+                -0.2418,
+                0.1504
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release white cross-shaped object",
+            "objects": {
+              "white cross-shaped object": [
+                0.3211,
+                -0.2286,
+                0.1529,
+                0.0606,
+                -0.0514,
+                -0.9968
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.3183,
+                -0.2418,
+                0.1504
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release white circular base",
+            "objects": {
+              "white cross-shaped object": [
+                0.3211,
+                -0.2286,
+                0.1529,
+                0.0606,
+                -0.0514,
+                -0.9968
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.3183,
+                -0.2418,
+                0.1504
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "white cross-shaped object": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "threaded neck on white circular base": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "white circular base": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "white cross-shaped object": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp white circular base",
+            "objects": {
+              "white cross-shaped object": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.3815,
+                -0.1764,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp white cross-shaped object",
+            "objects": {
+              "white cross-shaped object": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.3815,
+                -0.1764,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3743,
+                -0.166,
+                0.1481,
+                0.1544,
+                -0.2028,
+                0.967
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.3803,
+                -0.1784,
+                0.1477
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.369,
+                -0.169,
+                0.1412,
+                0.3514,
+                -0.3385,
+                0.8729
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.378,
+                -0.1786,
+                0.1373
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3637,
+                -0.1719,
+                0.1343,
+                0.561,
+                -0.3863,
+                0.7321
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.3743,
+                -0.1773,
+                0.1274
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3584,
+                -0.1748,
+                0.1274,
+                0.7514,
+                -0.339,
+                0.5661
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.3689,
+                -0.1753,
+                0.1185
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3531,
+                -0.1777,
+                0.1205,
+                0.8936,
+                -0.2037,
+                0.4
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.3618,
+                -0.1732,
+                0.1109
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3478,
+                -0.1806,
+                0.1136,
+                0.9658,
+                -0.0012,
+                0.2593
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.3533,
+                -0.1718,
+                0.1046
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3478,
+                -0.1806,
+                0.2555,
+                0.9658,
+                -0.0012,
+                0.2593
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.3533,
+                -0.1718,
+                0.2465
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.4181,
+                -0.1171,
+                0.2555,
+                0.9658,
+                -0.0012,
+                0.2593
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.4237,
+                -0.1083,
+                0.2465
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.4181,
+                -0.1171,
+                0.1575,
+                0.9658,
+                -0.0012,
+                0.2593
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.4237,
+                -0.1083,
+                0.1485
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release white cross-shaped object",
+            "objects": {
+              "white cross-shaped object": [
+                0.4181,
+                -0.1171,
+                0.1575,
+                0.9658,
+                -0.0012,
+                0.2593
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.4237,
+                -0.1083,
+                0.1485
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release white circular base",
+            "objects": {
+              "white cross-shaped object": [
+                0.4181,
+                -0.1171,
+                0.1575,
+                0.9658,
+                -0.0012,
+                0.2593
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.4237,
+                -0.1083,
+                0.1485
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "white cross-shaped object": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "threaded neck on white circular base": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "white circular base": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      }
+    ],
+    "source": "from readable_api import Hands\n\n\ndef perform(robot):\n    hands = Hands(robot, ('left', 'right'))\n    left = hands['left']\n    right = hands['right']\n\n    right.verify_fit('white cross-shaped object', 'threaded neck on white circular base', 'UNSCREW')\n    left.grasp('white circular base')\n    right.grasp('white cross-shaped object')\n    right.unscrew_from('threaded neck on white circular base')\n    right.lower_beside('white circular base', side='right')\n    right.release()\n    left.release()\n"
+  },
+  "changes": {
+    "result": {
+      "id": "part2/insert_remove_furniture_bench_round_table/1065",
+      "events": [
+        {
+          "hand": "right",
+          "part": "white cross-shaped object",
+          "op": "UNSCREW",
+          "feature": "threaded neck on white circular base",
+          "relation": "RIGHT",
+          "dest": "white circular base",
+          "brace": "white circular base",
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "evidence": {},
+      "status": "compiled",
+      "error": null,
+      "sha256": "dc994ef157e46fbeb299fbb81f363b6d6615e2b7f34785bdc35822a97543a979",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              true
+            ],
+            [
+              "placed right white circular base",
+              true
+            ],
+            [
+              "final ownership of white cross-shaped object",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "white circular base"
+            ],
+            [
+              "close",
+              "right",
+              "white cross-shaped object"
+            ],
+            [
+              "open",
+              "right",
+              "white cross-shaped object"
+            ],
+            [
+              "open",
+              "left",
+              "white circular base"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              true
+            ],
+            [
+              "placed right white circular base",
+              true
+            ],
+            [
+              "final ownership of white cross-shaped object",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "white circular base"
+            ],
+            [
+              "close",
+              "right",
+              "white cross-shaped object"
+            ],
+            [
+              "open",
+              "right",
+              "white cross-shaped object"
+            ],
+            [
+              "open",
+              "left",
+              "white circular base"
+            ]
+          ]
+        }
+      ]
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "white cross-shaped object": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp white circular base",
+            "objects": {
+              "white cross-shaped object": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.321,
+                -0.1498,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp white cross-shaped object",
+            "objects": {
+              "white cross-shaped object": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.321,
+                -0.1498,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3034,
+                -0.1505,
+                0.1547,
+                0.2496,
+                0.2897,
+                0.924
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.316,
+                -0.1453,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.2981,
+                -0.146,
+                0.1545,
+                0.4659,
+                0.5313,
+                0.7076
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.3098,
+                -0.1423,
+                0.1482
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.2929,
+                -0.1416,
+                0.1542,
+                0.6158,
+                0.6882,
+                0.3837
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.3026,
+                -0.1405,
+                0.1445
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.2876,
+                -0.1371,
+                0.1539,
+                0.6766,
+                0.7364,
+                0.0016
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.2946,
+                -0.1394,
+                0.1422
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.2824,
+                -0.1327,
+                0.1536,
+                0.639,
+                0.6685,
+                -0.3805
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.2862,
+                -0.1386,
+                0.1418
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.2772,
+                -0.1283,
+                0.1534,
+                0.5087,
+                0.495,
+                -0.7044
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.278,
+                -0.1375,
+                0.1432
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.2719,
+                -0.1238,
+                0.1531,
+                0.3056,
+                0.2422,
+                -0.9208
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.2705,
+                -0.1356,
+                0.1462
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.2667,
+                -0.1194,
+                0.1528,
+                0.0606,
+                -0.0514,
+                -0.9968
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.2638,
+                -0.1326,
+                0.1503
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.2667,
+                -0.1194,
+                0.2509,
+                0.0606,
+                -0.0514,
+                -0.9968
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.2638,
+                -0.1326,
+                0.2484
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3211,
+                -0.2286,
+                0.2509,
+                0.0606,
+                -0.0514,
+                -0.9968
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.3183,
+                -0.2418,
+                0.2484
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3211,
+                -0.2286,
+                0.1529,
+                0.0606,
+                -0.0514,
+                -0.9968
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.3183,
+                -0.2418,
+                0.1504
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release white cross-shaped object",
+            "objects": {
+              "white cross-shaped object": [
+                0.3211,
+                -0.2286,
+                0.1529,
+                0.0606,
+                -0.0514,
+                -0.9968
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.3183,
+                -0.2418,
+                0.1504
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release white circular base",
+            "objects": {
+              "white cross-shaped object": [
+                0.3211,
+                -0.2286,
+                0.1529,
+                0.0606,
+                -0.0514,
+                -0.9968
+              ],
+              "threaded neck on white circular base": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ],
+              "right": [
+                0.3183,
+                -0.2418,
+                0.1504
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "white cross-shaped object": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "threaded neck on white circular base": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "white circular base": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "white cross-shaped object": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp white circular base",
+            "objects": {
+              "white cross-shaped object": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.3815,
+                -0.1764,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp white cross-shaped object",
+            "objects": {
+              "white cross-shaped object": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.3815,
+                -0.1764,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3743,
+                -0.166,
+                0.1481,
+                0.1544,
+                -0.2028,
+                0.967
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.3803,
+                -0.1784,
+                0.1477
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.369,
+                -0.169,
+                0.1412,
+                0.3514,
+                -0.3385,
+                0.8729
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.378,
+                -0.1786,
+                0.1373
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3637,
+                -0.1719,
+                0.1343,
+                0.561,
+                -0.3863,
+                0.7321
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.3743,
+                -0.1773,
+                0.1274
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3584,
+                -0.1748,
+                0.1274,
+                0.7514,
+                -0.339,
+                0.5661
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.3689,
+                -0.1753,
+                0.1185
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3531,
+                -0.1777,
+                0.1205,
+                0.8936,
+                -0.2037,
+                0.4
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.3618,
+                -0.1732,
+                0.1109
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3478,
+                -0.1806,
+                0.1136,
+                0.9658,
+                -0.0012,
+                0.2593
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.3533,
+                -0.1718,
+                0.1046
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.3478,
+                -0.1806,
+                0.2555,
+                0.9658,
+                -0.0012,
+                0.2593
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.3533,
+                -0.1718,
+                0.2465
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.4181,
+                -0.1171,
+                0.2555,
+                0.9658,
+                -0.0012,
+                0.2593
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.4237,
+                -0.1083,
+                0.2465
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white cross-shaped object": [
+                0.4181,
+                -0.1171,
+                0.1575,
+                0.9658,
+                -0.0012,
+                0.2593
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.4237,
+                -0.1083,
+                0.1485
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release white cross-shaped object",
+            "objects": {
+              "white cross-shaped object": [
+                0.4181,
+                -0.1171,
+                0.1575,
+                0.9658,
+                -0.0012,
+                0.2593
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.4237,
+                -0.1083,
+                0.1485
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release white circular base",
+            "objects": {
+              "white cross-shaped object": [
+                0.4181,
+                -0.1171,
+                0.1575,
+                0.9658,
+                -0.0012,
+                0.2593
+              ],
+              "threaded neck on white circular base": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "white circular base": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ],
+              "right": [
+                0.4237,
+                -0.1083,
+                0.1485
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "white cross-shaped object": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "threaded neck on white circular base": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "white circular base": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      }
+    ],
+    "source": "from readable_api import Hands\n\n\ndef perform(robot):\n    hands = Hands(robot, ('left', 'right'))\n    left = hands['left']\n    right = hands['right']\n\n    right.verify_fit('white cross-shaped object', 'threaded neck on white circular base', 'UNSCREW')\n    left.grasp('white circular base')\n    right.grasp('white cross-shaped object')\n    right.unscrew_from('threaded neck on white circular base')\n    right.lower_beside('white circular base', side='right')\n    right.release()\n    left.release()\n",
+    "reading": "The robot uses its right hand to unscrew the white cross-shaped object from the threaded neck on the white circular base, then lowers the object beside the base on its right side before releasing it. The left hand grasps and holds the white circular base throughout, releasing it last. No initial grasp is required for the cross-shaped object; it is picked up after being unscrewed."
+  }
+}

@@ -50,7 +50,7 @@ function panel(row,key,dir,code){
 async function update(){
   const id=byId('clip').value,token=++serial,row=catalog.clips.find(r=>r.id===id),dir='clips/'+id+'/';
   const q='?clip='+encodeURIComponent(id),parent='../'+q;
-  history.replaceState({},'',q);byId('parent').href=parent;byId('other').href=parent;byId('repairs').href='repairs/'+(row.reference?q:'');
+  history.replaceState({},'',q);byId('readable').href='readable/'+q;byId('parent').href=parent;byId('other').href=parent;byId('repairs').href='repairs/'+(row.reference?q:'');
   byId('human').pause();byId('human').src='../clips/'+id+'/human.mp4';byId('human').poster='../clips/'+id+'/poster.jpg';
   byId('frames').src=dir+'frames.webp';byId('identity').textContent=id+' · '+row.duration.toFixed(2)+' s';
   byId('task').textContent=id.split('/')[1].replaceAll('_',' ');byId('caption').textContent=row.caption;

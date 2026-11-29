@@ -1,0 +1,185 @@
+{
+  "discovery": {
+    "raw": "```json\n[\n    {\n        \"active hand\": \"right\",\n        \"specific graspable object\": \"green die\",\n        \"operation\": \"MOVE\",\n        \"fixture or surface worked on\": \"red bedspread\",\n        \"final relation\": \"ON\",\n        \"final landmark or\": \"blue plate\",\n        \"object steadied by the other hand or\": \"-\",\n        \"take\": \"take\",\n        \"first photo number\": 3,\n        \"last photo number\": 8\n    }\n]\n```",
+    "rows": [
+      [
+        "right",
+        "green die",
+        "MOVE",
+        "red bedspread",
+        "ON",
+        "blue plate",
+        "-",
+        "take",
+        3,
+        8
+      ]
+    ],
+    "prompt": "Read these nine consecutive frames, numbered 0 to 8, as one short movie. Identify what was moved, in which direction relative to which stationary object, and whether it is visibly released afterward. Give one entry per distinct manipulation of an object. Do not turn a continuous held motion into a new pick per frame. Preserve sequential transfers of different objects. Distinguish a fastener from the whole housing. For rubbing back and forth give one WIPE entry spanning the strokes. Describe what actually happens.\nReturn a JSON array. Each entry has exactly ten fields in this order:\n[active hand (\"left\"/\"right\"), specific graspable object, operation, fixture or surface worked on (\"-\" for simple transfers), final relation, final landmark or \"-\", object steadied by the other hand or \"-\", \"take\" if the grasp begins in this video or \"holding\" if already in hand at the start, first photo number, last photo number].\nOperations: MOVE, INSERT, EXTRACT, UNSCREW, FASTEN, WIPE, POUR, SLIDE_OPEN, SLIDE_CLOSED, OTHER.\nFinal relations: ON, IN, LEFT, RIGHT, NEAR, FAR, HELD, SEATED, UNKNOWN. LEFT/RIGHT/NEAR/FAR mean resting on the work surface beside a named landmark from the person's perspective. HELD means still in the moving hand. SEATED means visibly seated in a fitting. Name the specific port, threaded neck, rails, or opening as feature. WIPE names the cloth/tool and actual surface, POUR names the source vessel and receiving vessel. Name a compact landing landmark where an object is released. The color of the whole tablecloth does not identify a landing place. If uncertain report UNKNOWN. If the person steadies an object with the second hand, name the housing, never the hand. [] is allowed.",
+    "frames": [
+      0,
+      11,
+      22,
+      33,
+      44,
+      55,
+      66,
+      77,
+      88
+    ]
+  },
+  "candidate": {
+    "proposal": "green dice | blue plate",
+    "values": {
+      "part": "green dice",
+      "goal": "blue plate",
+      "forward": "PLACED",
+      "reverse": "TAKEN",
+      "relation": "ON_TOP of it",
+      "hand": "RIGHT",
+      "posture": "STAND"
+    },
+    "log": [
+      {
+        "prompt": "Read this caption as a *hypothesis*. Does it explicitly describe a single loose object or a bundle being picked up and put onto a different support or into a receiver? Exclude assembly, disassembly, scooping, pouring, opening, closing, twisting, doing several different things, wiping, and piling up many pieces. Return NO if so excluded. Otherwise copy the object and the destination noun phrase, using '?' if the destination is not named. Output exactly: moving object | destination. No action verbs or comments. Caption: Pick up the green dice from the metal table with the right hand and place it in the blue plate.",
+        "raw": "green dice | blue plate"
+      },
+      {
+        "prompt": "Track the green dice relative to the blue plate in these consecutive views. Does it get placed onto/into that receiver (PLACED), taken away from that receiver (TAKEN), or neither (OTHER)? Answer just the choice. First image is earliest in the presentation.",
+        "raw": "PLACED"
+      },
+      {
+        "prompt": "Track the green dice relative to the blue plate in these consecutive views. Does it get placed onto/into that receiver (PLACED), taken away from that receiver (TAKEN), or neither (OTHER)? Answer just the choice. First image is earliest in the presentation.",
+        "raw": "TAKEN"
+      },
+      {
+        "prompt": "In the final view, is the green dice resting INSIDE the blue plate, ON_TOP of it, BESIDE it, still HELD, or UNKNOWN? Reply with one choice.",
+        "raw": "ON_TOP of it"
+      },
+      {
+        "prompt": "Which hand takes the green dice to the blue plate? Answer LEFT or RIGHT.",
+        "raw": "RIGHT"
+      },
+      {
+        "prompt": "During placement does the person stand the green dice on end, or keep a similar orientation? Answer STAND or KEEP.",
+        "raw": "STAND"
+      }
+    ]
+  },
+  "checked": {
+    "raw": "```json\n[\n    {\n        \"active hand\": \"right\",\n        \"specific graspable object\": \"green die\",\n        \"operation\": \"MOVE\",\n        \"fixture or surface worked on\": \"blue plate\",\n        \"final relation\": \"ON\",\n        \"final landmark or\": \"blue plate\",\n        \"object steadied by the other hand or\": \"-\",\n        \"take\": \"take\",\n        \"first photo number\": 4,\n        \"last photo number\": 8\n    }\n]\n```",
+    "rows": [
+      [
+        "right",
+        "green die",
+        "MOVE",
+        "blue plate",
+        "ON",
+        "blue plate",
+        "-",
+        "take",
+        4,
+        8
+      ]
+    ],
+    "prompt": "Watch the nine ordered photos again as a movie. The tentative object names below are fallible. Determine the actual direction, which part moves, what the other hand steadies, and the end of each grasp. Inspect the last frames: when the fingers leave a resting part, report where it comes to rest. Track distinct foreground pieces across time; count each actual transfer once and leave the stationary bottom piece in place. Record only meaningful changes. For fittings ask specifically: does the part go IN, come OUT, or is the direction unclear? Pulling a cable away after touching a socket does not imply insertion. For surface motions decide whether the tool stays in hand and whether it travels back and forth. For loose objects identify the actual receiver; use LEFT/RIGHT/NEAR/FAR for a free resting spot relative to a particular object. Read the named candidates as hints only. Do not invent a grasp or set-down outside the recording.\nReturn a JSON array. Each entry has exactly ten fields in this order:\n[active hand (\"left\"/\"right\"), specific graspable object, operation, fixture or surface worked on (\"-\" for simple transfers), final relation, final landmark or \"-\", object steadied by the other hand or \"-\", \"take\" if the grasp begins in this video or \"holding\" if already in hand at the start, first photo number, last photo number].\nOperations: MOVE, INSERT, EXTRACT, UNSCREW, FASTEN, WIPE, POUR, SLIDE_OPEN, SLIDE_CLOSED, OTHER.\nFinal relations: ON, IN, LEFT, RIGHT, NEAR, FAR, HELD, SEATED, UNKNOWN. LEFT/RIGHT/NEAR/FAR mean resting on the work surface beside a named landmark from the person's perspective. HELD means still in the moving hand. SEATED means visibly seated in a fitting. Name the specific port, threaded neck, rails, or opening as feature. WIPE names the cloth/tool and actual surface, POUR names the source vessel and receiving vessel. Name a compact landing landmark where an object is released. The color of the whole tablecloth does not identify a landing place. If uncertain report UNKNOWN. If the person steadies an object with the second hand, name the housing, never the hand. [] is allowed.\nPossible object or part names: [\"green die\", \"red bedspread\", \"blue plate\"]",
+    "frames": [
+      0,
+      11,
+      22,
+      33,
+      44,
+      55,
+      66,
+      77,
+      88
+    ]
+  },
+  "focused": {
+    "family": "TRANSFER",
+    "identity": "TRANSFER | green die | blue plate | -",
+    "direction": "The green die is moved from the red bedspread to rest on the blue plate. The blue plate remains stationary on the red bedspread. Visible evidence: the green die is now positioned on top of the blue plate, which is centered on the red bedspread.",
+    "raw": "right | green die | MOVE | - | ON | blue plate | - | take | 0 | 7 | KEEP",
+    "prompts": [
+      "Inspect nine frames of a real tabletop manipulation. List the key physical relationship as ONE plain pipe-delimited line:\nfamily | specific movable part or tool | specific stationary reference or receiver | second object or -.\nFamily options: CONNECT (a plug, pin, removable shade, model furniture joint or snapped part), THREADED (a rotating cap or screw), DRAWER (a drawer sliding on rails), TRANSFER (one or many loose items relocated/stacked), WIPE (a tool sliding across a surface including rolling or scrubbing), POUR (a vessel tips over another), OTHER. Name the movable part precisely enough for a person to grasp it. The hand stabilizing a housing is secondary. Visible objects take precedence over suggested vocabulary. No verb in the movable part or reference fields. Return only the one line.\nCandidate vocabulary (fallible): blue, dice, green, it, metal, plate, table, green die, red bedspread, blue plate",
+      "The pictures are successive instants in the order given. Follow green die / blue plate / -. Describe the moved objects in order and name exactly what each rests on or inside at the end. For a spread give the specific base item and side, leaving the bottom item still. Give one sentence of visible evidence.",
+      "Generate one plain pipe-delimited row per actual uninterrupted manipulation, using EXACTLY these eleven fields; no header:\nhand | graspable part | operation | original mating feature, wiping surface or receiving vessel, or - | final relation | final landmark or - | other hand stabilizes or - | starts | first photo | last photo | orientation.\nExample formatting using unrelated objects: right | brass token | MOVE | - | IN | glass dish | - | take | 1 | 7 | KEEP\nOperations: MOVE, INSERT, EXTRACT, UNSCREW, FASTEN, WIPE, POUR, SLIDE_OPEN, SLIDE_CLOSED, OTHER.\nRelations: ON or IN (specific support or receiving interior); LEFT, RIGHT, NEAR or FAR (resting BESIDE a named stationary object, in the person's coordinates); ORIGIN (returned to its original resting position); HELD (still in hand); SEATED (engaged with named fitting); UNKNOWN. If visibly detached and then set beside the base, combine this into ONE row with lateral relation and the base. Distinguish putting down from still holding. If the object is set down on the broad table, report the nearest stable object and the side; otherwise UNKNOWN. For connected pieces name a specific socket, neck, bore, rail, or mounting location, not the whole assembly. If several pieces travel together describe the bundle once. If something is already held throughout, starts=holding. Otherwise starts=take. Use photos 0..8. For WIPE delimit just the surface strokes. Orientation=KEEP by default, UPRIGHT for standing a part or bundle on end, RETURN_UPRIGHT when a tilted vessel returns upright, or TILTED if it stays tilted. For a WIPE where the tool begins and ends in hand emit a single HELD row. Preserve every distinct transfer. Only output rows, no prose.\nObject and reference candidates: green die / blue plate / -\nTemporal reading to check: The green die is moved from the red bedspread to rest on the blue plate. The blue plate remains stationary on the red bedspread. Visible evidence: the green die is now positioned on top of the blue plate, which is centered on the red bedspread."
+    ],
+    "frames": [
+      0,
+      11,
+      22,
+      33,
+      44,
+      55,
+      66,
+      77,
+      88
+    ]
+  },
+  "facts": {
+    "version": 2,
+    "family": "LAYOUT",
+    "identity": "TRANSFER | green die | blue plate",
+    "values": {
+      "layout": "green die | ON_TOP | blue plate | right hand | KEEP"
+    },
+    "log": [
+      {
+        "prompt": "Identify the interaction from these consecutive photos. Candidate words may be wrong. For an attachment distinguish the MOVABLE END from its large parent housing (e.g. a cord's rigid tip and its socket). For miniature model furniture identify which leg, panel or fastener and which mount. A cup tipped over another is a tilt even if no liquid is visible. Return one line only:\nfamily | what is grasped and moved | reference, feature or support\nFamilies: FIT for a part joining/leaving a mating feature, THREAD for threaded connections, SURFACE for scrubbing/rolling against a surface, TILT for pouring, LAYOUT for loose object placements including stacking, SLIDE for drawers/doors, OTHER for unsupported motion.\nPossible scene vocabulary: blue, dice, green, it, metal, plate, table\nPossible visible objects: TRANSFER | green die | blue plate | -",
+        "raw": "TRANSFER | green die | blue plate"
+      },
+      {
+        "prompt": "Watch the objects change position across the sequence, comparing the first and final views. For every DISTINCT moved object, in actual order, write one short line:\nmoving object | where it ENDS relative to a stable landmark | landmark | active hand | final orientation\nThe second field is exactly INSIDE, ON_TOP, LEFT_OF, RIGHT_OF, IN_FRONT_OF (near operator), BEHIND, ORIGINAL_SPOT, STILL_HELD or UNKNOWN. For unstacking, identify the stationary bottom object's color and give each moved object's side relative to it. For a stack, use the actual supporting object at each step. Do not move the tablecloth, stationary bottom object, or second hand. If it is put down near where it started, ORIGINAL_SPOT is valid only if actually back at that spot. If several utensils move together, one bundle. Last field UPRIGHT if stood on end, otherwise KEEP. Include specific visual names. No other text.\nPossible scene names: blue, dice, green, it, metal, plate, table\nPossible object pair: green die / blue plate",
+        "raw": "green die | ON_TOP | blue plate | right hand | KEEP"
+      }
+    ],
+    "frames": [
+      0,
+      11,
+      22,
+      33,
+      44,
+      55,
+      66,
+      77,
+      88
+    ]
+  },
+  "answers": {
+    "values": {},
+    "log": []
+  },
+  "endpoints": {
+    "frames": [
+      0,
+      6,
+      13,
+      19,
+      25,
+      31,
+      38,
+      44,
+      50,
+      57,
+      63,
+      69,
+      75,
+      82,
+      88
+    ],
+    "description": "The green die, initially on the red surface, is picked up and placed onto the blue plate. No other objects are moved.",
+    "rows": "MOVE | right | green die | blue plate | ON | blue plate",
+    "verdict": "SUPPORTED. The hand picks up the green die and places it directly onto the blue plate, as shown in the transition from the third to the fourth image.",
+    "prompts": [
+      "Watch the whole movie. Describe the actual physical change between the opening and ending frames for EACH moved object, in order. Identify the specific part that changed attachment, the stationary housing, and its exact mount (including which corner or face when relevant). If it was taken out and placed down, say which side of the housing it was placed on. For several distinct books, utensils, plates or blocks, identify each by appearance or by its position in the row. Do not infer an insertion merely because two pieces touch. If a thing ends partly inserted or the hand is still turning it, say so. Keep separate parts separate. Say what the other hand actually braces. Concise prose.",
+      "Compare that description with these fresh chronological frames. Write a sequence an operator could follow with objects at new positions. One row per continuous manipulation, from taking hold through its eventual release. Use these exact seven pipe-separated columns:\noperation | moving hand (left/right) | uniquely graspable part | specific mount on named housing or - | housing physically braced by other hand or - | ending | landmark\nOperations MOVE, INSERT, EXTRACT, FASTEN, UNSCREW, SLIDE_OPEN, SLIDE_CLOSED. For example an unplug uses EXTRACT with a particular port on its device. A press fit uses INSERT. Use FASTEN/UNSCREW only for visible turning. A drawer needs rails on its named cabinet. Ending is one of SEATED (in a named mount), IN (inside a named receiver), ON (on top of one), LEFT, RIGHT, NEAR or FAR (beside a named reference), HELD (visibly held at clip end), UNKNOWN. For putting something on the bare table, say which side of the stationary object it ends on. Do not return generic 'table' as a landing point. If multiple screws or mounts are visually indistinguishable and their choice matters, say UNKNOWN. Do not compress several pieces into one action. For wiping, pouring, rolling, or an unrepresentable main action, return UNSUPPORTED. No commentary. Original motion reading: The green die, initially on the red surface, is picked up and placed onto the blue plate. No other objects are moved.\nDataset's possible object vocabulary (caption can be incorrect): Pick up the green dice from the metal table with the right hand and place it in the blue plate.",
+      "These images show beginning, middle and end. Assess the entire proposed sequence below. If the wrong thing moves, the direction is reversed, a key phase is missing, a fictitious object or mounting feature is named, or the named landing locations are contradicted, answer CONTRADICTED. If you cannot distinguish direction from the images, answer UNCLEAR. If the main changes are all visibly supported, answer SUPPORTED. Give the choice first, followed by one sentence giving physical evidence. Proposed sequence:\nMOVE | right | green die | blue plate | ON | blue plate"
+    ]
+  },
+  "sentence-check": {
+    "plan": "The right hand picks up the green die. It releases the green die on the blue plate.",
+    "verdict": "MATCH. The hand picks up the green die and places it directly onto the blue plate, as shown in the frames.",
+    "prompt": "Judge whether this description would accomplish what the person does. Check the main object, which way it moves, each destination, and any indispensable intermediate action. A hand resting on the table may be ignored. If the event is an attachment, inspect whether the part actually ends attached, detached or unchanged. Reply MATCH, MISMATCH or UNCERTAIN, with one sentence of visual evidence. Candidate description:\nThe right hand picks up the green die. It releases the green die on the blue plate."
+  }
+}

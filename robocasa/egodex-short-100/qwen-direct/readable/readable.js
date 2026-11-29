@@ -1,0 +1,39 @@
+'use strict';
+const el=id=>document.getElementById(id),rat={usable:'Usable goal program',partial:'Partial goal program',wrong:'Incorrect goal or logic',abstain:'Unresolved'};
+const picks=[['Plate layout','part5/stack_unstack_plates/4785'],['Phone wiping','part5/wipe_screen/668'],['Table wiping','part1/clean_surface/4282'],['Pouring','part4/pour/1664'],['Rigid transfer','part2/basic_pick_place/3078']];
+let rows=[],current,programs,stamp=0,timer=null;
+const q=new URLSearchParams(location.search);let reading=q.get('reading')==='1',revealed=false;
+function link(id,mode){let p=new URLSearchParams({clip:id,pass:mode});return '?'+p;}
+function option(s,v,t){s.add(new Option(t,v));}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='Play';}
+function render(){if(!programs)return;const r=programs[el('mode').value],view=r.replays?.[+el('layout').value];if(!view)return;let i=+el('step').value;drawScene(view,i,el('projection').value==='side');let f=view.frames[i];el('event').textContent=(i+1)+' / '+view.frames.length+' · '+[f.side,f.op].filter(Boolean).join(' ');}
+function layout(){stop();if(!programs)return;const r=programs[el('mode').value];if(!r.replays)return;const n=r.replays[+el('layout').value].frames.length;el('step').max=n-1;el('step').value=0;render();}
+function camera(){if(!programs)return;const r=programs[el('mode').value],v=el('robot');v.pause();v.hidden=!r.cameraPrefix;el('camlabel').hidden=!r.cameraPrefix;if(r.cameraPrefix)v.src='clips/'+current.id+'/'+r.cameraPrefix+'-'+el('camera').value+'.mp4';else{v.removeAttribute('src');v.load();}}
+function update(){
+ stop();const m=el('mode').value,r=programs[m],s=r.result,dir='clips/'+current.id+'/';history.replaceState({},'',reading?'?reading=1&n='+rows.indexOf(current):link(current.id,m));
+ const rating=current.review[m];el('review').textContent=rating?rat[rating.rating]:'Earlier compiler pass';el('note').textContent=rating?.note||'';el('why').textContent=s.error||((s.status==='prefix')?'The compiler recovered only the initial part of the action.':'');
+ el('modelPanel').hidden=!r.reading;el('modelPanel').open=false;el('modelRead').textContent=r.reading||'';
+ el('grips').textContent=r.replays?'Gripper calls · '+(s.layouts[0].grippers.map(([op,side,part])=>side+' '+op+' ('+part+')').join(' → ')||'none'):'';
+ el('source').textContent=r.source||'No program emitted.';el('download').hidden=!r.source;el('download').href=dir+m+'.py';el('sim').hidden=!r.replays;
+ el('checks').textContent=r.replays?s.layouts.map((x,i)=>'Layout '+('AB'[i])+' · '+(x.ok?'passed':x.error||x.checks.filter(y=>!y[1]).map(y=>y[0]).join(', ')+' failed')).join('   /   '):'No program to execute.';
+ el('physical').hidden=!r.physics;if(r.physics)el('trials').textContent=r.physics.map(t=>(t.disable_close?'Closing disabled':'Layout '+(t.seed===11?'A':'B'))+' · '+(t.success?'object lifted and placed':t.error||'object did not reach its goal')).join(' / ');camera();
+ const e=Object.values(s.evidence||{}).map(v=>typeof v==='string'?v:'Color components, fingertip proximity and final positions establish the stack order and destinations.');
+ for(const a of s.events){if(a.stroke)e.push(a.stroke.method+' '+(a.stroke.points.length-1)+' passes.'+(a.stroke.contact_coverage?' Valid contact projections cover '+Math.round(a.stroke.contact_coverage*100)+'% of the estimated interval.':''));if(a.degrees)e.push('Tracked wrist rotation supplies an approximate '+a.degrees+'° tilt.');}
+ el('measure').textContent=e.join(' ')||'The observations file contains the visual readings and the proposed bindings.';el('record').href=dir+'programs.json';layout();
+}
+async function load(){stop();programs=null;el('source').textContent='Loading program…';el('download').hidden=true;el('sim').hidden=true;el('physical').hidden=true;el('modelPanel').hidden=true;el('note').textContent='';el('review').textContent='';el('why').textContent='';const token=++stamp;current=rows.find(x=>x.id===el('clip').value);const {id,caption,external,review}=current,dir='clips/'+id+'/';el('id').textContent=id+' · '+current.duration.toFixed(2)+' s · '+current.split;el('caption').textContent=caption;el('title').textContent=id.split('/')[1].replaceAll('_',' ');el('reference').textContent=review.goal;
+ el('human').src=(external?'../../':'')+dir+'human.mp4';el('sheet').src=dir+'tracks.webp';el('observations').href=dir+'observations.json';el('prior').hidden=!external;el('prior').href='../../?clip='+encodeURIComponent(id);el('measurePanel').open=false;
+ const res=await fetch(dir+'programs.json');if(!res.ok)throw Error('Program records did not load.');const data=await res.json();if(token!==stamp)return;programs=data;update();}
+function filtered(id){const v=el('split').value;el('clip').replaceChildren();for(const r of rows.filter(r=>!v||r.split===v))option(el('clip'),r.id,r.id);if([...el('clip').options].some(o=>o.value===id))el('clip').value=id;load().catch(error);}
+function error(e){el('error').textContent=e.message;}
+fetch('index.json').then(r=>r.json()).then(data=>{rows=data.clips;let id=q.get('clip')||picks[0][1];if(q.has('clip')&&!rows.some(r=>r.id===id)){id=picks[0][1];el('error').textContent='The requested recording is outside this sample. Showing the plate example.';}const splits=[...new Set(rows.map(r=>r.split))];
+ for(const s of splits)option(el('split'),s,s);for(const [title,id] of picks){const a=document.createElement('a');a.textContent=title;a.href=link(id,'changes');a.onclick=e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();el('mode').value='changes';el('split').value='';filtered(id);};el('examples').append(a);}
+ for(const split of [...splits,'All clips']){let sub=rows.filter(r=>split==='All clips'||r.split===split),row=el('scores').tBodies[0].insertRow();const h=document.createElement('th');h.scope='row';h.textContent=split;row.append(h);for(const n of [sub.length,...Object.keys(rat).map(k=>sub.filter(r=>r.review.changes.rating===k).length)])row.insertCell().textContent=n;}
+ if(data.modes.includes(q.get('pass')))el('mode').value=q.get('pass');if(reading){id=rows[Number(q.get('n'))]?.hasCode?rows[Number(q.get('n'))].id:picks[0][1];el('mode').value='changes';}filtered(id);readerUI();
+}).catch(error);
+el('split').onchange=()=>filtered();el('clip').onchange=()=>load().catch(error);el('mode').onchange=()=>programs&&update();el('camera').onchange=camera;el('layout').onchange=layout;el('projection').onchange=render;el('step').oninput=()=>{stop();render();};el('play').onclick=()=>{if(timer){stop();return;}const s=el('step');if(+s.value===+s.max)s.value=0;el('play').textContent='Pause';timer=setInterval(()=>{if(+s.value>=+s.max){stop();return;}s.value=+s.value+1;render();},240);};
+
+function readerUI(){document.body.classList.toggle('reading',reading);document.body.classList.toggle('concealed',reading&&!revealed);el('reading').hidden=!reading;el('reader').textContent=reading?'Leave reading test':'Try the code-only reading test';el('reveal').disabled=revealed;}
+function nextReader(){const pool=rows.filter(r=>r.hasCode&&r.id!==current?.id);if(!pool.length)return;revealed=false;el('mode').value='changes';el('split').value='';const row=pool[Math.floor(Math.random()*pool.length)];el('answer').value='';filtered(row.id);readerUI();}
+el('reader').onclick=()=>{if(!rows.length)return;reading=!reading;revealed=false;if(reading)nextReader();else{readerUI();update();}};
+el('another').onclick=nextReader;el('reveal').onclick=()=>{revealed=true;readerUI();};
