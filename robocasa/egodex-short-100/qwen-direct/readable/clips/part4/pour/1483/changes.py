@@ -5,28 +5,24 @@ up = np.array([0., 0., 1.])
 
 # Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.
 
-brace_center, _, _ = get_object_pose('cup')
+brace_center = get_object_pose('cup').center
 brace_xyz, brace_quat = sample_grasp_pose('cup', arm_name='arm0')
 goto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)
 close_gripper_arm0()
 goto_pose_arm0(brace_xyz + 0.04 * up, brace_quat)
 
-item_center, item_quat, item_size = get_object_pose('bottle', return_bbox_extent=True)
-item_axes = Rotation.from_quat(np.roll(item_quat, -1)).as_matrix()
-item_span = np.abs(item_axes) @ item_size
+item_pose = get_object_pose('bottle', return_bbox_extent=True)
 
 grip_xyz, grip_quat = sample_grasp_pose('bottle', arm_name='arm1')
 goto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)
 close_gripper_arm1()
-grip_offset = grip_xyz - item_center
+grip_offset = grip_xyz - item_pose.center
 
-cup_center, cup_quat, cup_size = get_object_pose('cup', return_bbox_extent=True)
-cup_axes = Rotation.from_quat(np.roll(cup_quat, -1)).as_matrix()
-cup_span = np.abs(cup_axes) @ cup_size
+cup_pose = get_object_pose('cup', return_bbox_extent=True)
 # Approximate the lip and opening by the tops of the two upright vessels.
-lip_from_grip = up * item_span[2] / 2 - grip_offset
-pivot = cup_center + up * (cup_span[2] / 2 + 0.045)
-direction = cup_center - item_center
+lip_from_grip = up * item_pose.span[2] / 2 - grip_offset
+pivot = cup_pose.center + up * (cup_pose.span[2] / 2 + 0.045)
+direction = cup_pose.center - item_pose.center
 axis = np.cross(up, direction)
 if np.linalg.norm(axis) < 0.001:
     raise ValueError("Cannot determine which way to tilt toward the receiver")

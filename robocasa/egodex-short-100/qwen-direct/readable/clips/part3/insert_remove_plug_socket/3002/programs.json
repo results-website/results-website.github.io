@@ -48,7 +48,7 @@
       "api_profile": "single",
       "evidence": {},
       "error": null,
-      "sha256": "dea9da03249c213f6a381ae8c6d67c9b6e7d4cb9e0a9e35e2a60048f9a7a1dbb",
+      "sha256": "52cf8a025b592805d66b0ad92e1f2254dd62afd7f2d596c5e3ab5c1e5575bd51",
       "layouts": [
         {
           "seed": 11,
@@ -502,7 +502,7 @@
         }
       }
     ],
-    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_center, item_quat, item_size = get_object_pose('plug', return_bbox_extent=True)\nitem_axes = Rotation.from_quat(np.roll(item_quat, -1)).as_matrix()\nitem_span = np.abs(item_axes) @ item_size\n\ngrip_xyz, grip_quat = sample_grasp_pose('plug')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_center\n\nfitting_center, fitting_quat, fitting_size = get_object_pose('socket on power strip', return_bbox_extent=True)\nfitting_axes = Rotation.from_quat(np.roll(fitting_quat, -1)).as_matrix()\nfitting_span = np.abs(fitting_axes) @ fitting_size\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_size)\nif fitting_size[thin] >= 0.85 * max(fitting_size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_axes[:, thin]\nhousing_center, _, _ = get_object_pose('power strip')\noutward = fitting_center - housing_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_axes.T @ axis), item_size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_size[thin])\ngoto_pose(grip_xyz, grip_quat)\n\n# The clip ends while this hand still holds the part.\n"
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('plug', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('plug')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('socket on power strip', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\nhousing_center = get_object_pose('power strip').center\noutward = fitting_pose.center - housing_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_pose.size[thin])\ngoto_pose(grip_xyz, grip_quat)\n\n# The clip ends while this hand still holds the part.\n"
   },
   "verified": {
     "result": {
@@ -528,7 +528,7 @@
       "api_profile": "single",
       "evidence": {},
       "error": null,
-      "sha256": "dea9da03249c213f6a381ae8c6d67c9b6e7d4cb9e0a9e35e2a60048f9a7a1dbb",
+      "sha256": "52cf8a025b592805d66b0ad92e1f2254dd62afd7f2d596c5e3ab5c1e5575bd51",
       "layouts": [
         {
           "seed": 11,
@@ -982,7 +982,7 @@
         }
       }
     ],
-    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_center, item_quat, item_size = get_object_pose('plug', return_bbox_extent=True)\nitem_axes = Rotation.from_quat(np.roll(item_quat, -1)).as_matrix()\nitem_span = np.abs(item_axes) @ item_size\n\ngrip_xyz, grip_quat = sample_grasp_pose('plug')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_center\n\nfitting_center, fitting_quat, fitting_size = get_object_pose('socket on power strip', return_bbox_extent=True)\nfitting_axes = Rotation.from_quat(np.roll(fitting_quat, -1)).as_matrix()\nfitting_span = np.abs(fitting_axes) @ fitting_size\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_size)\nif fitting_size[thin] >= 0.85 * max(fitting_size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_axes[:, thin]\nhousing_center, _, _ = get_object_pose('power strip')\noutward = fitting_center - housing_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_axes.T @ axis), item_size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_size[thin])\ngoto_pose(grip_xyz, grip_quat)\n\n# The clip ends while this hand still holds the part.\n"
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('plug', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('plug')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('socket on power strip', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\nhousing_center = get_object_pose('power strip').center\noutward = fitting_pose.center - housing_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_pose.size[thin])\ngoto_pose(grip_xyz, grip_quat)\n\n# The clip ends while this hand still holds the part.\n"
   },
   "changes": {
     "result": {
@@ -1008,7 +1008,7 @@
       "evidence": {},
       "status": "prefix",
       "error": null,
-      "sha256": "dea9da03249c213f6a381ae8c6d67c9b6e7d4cb9e0a9e35e2a60048f9a7a1dbb",
+      "sha256": "52cf8a025b592805d66b0ad92e1f2254dd62afd7f2d596c5e3ab5c1e5575bd51",
       "layouts": [
         {
           "seed": 11,
@@ -1462,7 +1462,7 @@
         }
       }
     ],
-    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_center, item_quat, item_size = get_object_pose('plug', return_bbox_extent=True)\nitem_axes = Rotation.from_quat(np.roll(item_quat, -1)).as_matrix()\nitem_span = np.abs(item_axes) @ item_size\n\ngrip_xyz, grip_quat = sample_grasp_pose('plug')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_center\n\nfitting_center, fitting_quat, fitting_size = get_object_pose('socket on power strip', return_bbox_extent=True)\nfitting_axes = Rotation.from_quat(np.roll(fitting_quat, -1)).as_matrix()\nfitting_span = np.abs(fitting_axes) @ fitting_size\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_size)\nif fitting_size[thin] >= 0.85 * max(fitting_size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_axes[:, thin]\nhousing_center, _, _ = get_object_pose('power strip')\noutward = fitting_center - housing_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_axes.T @ axis), item_size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_size[thin])\ngoto_pose(grip_xyz, grip_quat)\n\n# The clip ends while this hand still holds the part.\n",
-    "reading": "The robot grasps the plug, moves it to a position aligned with the socket on the power strip, and inserts it fully into the socket while still holding it. The plug is inserted along the thin axis of the socket\u2019s visible face, with the insertion depth calculated based on the plug\u2019s dimensions and the socket\u2019s opening. The robot leaves the plug in its hand after insertion."
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('plug', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('plug')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('socket on power strip', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\nhousing_center = get_object_pose('power strip').center\noutward = fitting_pose.center - housing_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_pose.size[thin])\ngoto_pose(grip_xyz, grip_quat)\n\n# The clip ends while this hand still holds the part.\n",
+    "reading": "The robot grasps the plug, then moves it to a position aligned with the socket on the power strip, inserting the plug\u2019s length plus the socket\u2019s thin dimension into the fitting. The plug remains in the gripper after insertion."
   }
 }

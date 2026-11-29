@@ -26,10 +26,24 @@
     }
   },
   "two_arm_registration": "Expose FrankaHandoverApi.sample_grasp_pose using FrankaHandoverWithGrasp.",
+  "pose_result": {
+    "profiles": [
+      "FrankaControlWithGeometry",
+      "FrankaHandoverWithGrasp"
+    ],
+    "tuple_fields": [
+      "center",
+      "quaternion_wxyz",
+      "size"
+    ],
+    "axes": "Columns of the box rotation matrix in the robot frame.",
+    "span": "Full dimensions along robot X, Y and Z in metres. Requires return_bbox_extent=True."
+  },
   "backend_hashes": {
-    "native_emit.py": "9fdded004050abcc1eac27cd77cce7d03429560cce61d78bd59cdfde8bc380c8",
-    "capx_contract.py": "5f01e06495422014bdf2c5412cfdfb4088b92f785cceb7d6ed8e6b421dc879bd",
-    "handover_profile.py": "9b203ddd4ce470afbc31e65fe493d374ac615333f2f776a2b75b71cdeaaac714",
+    "native_emit.py": "17cef2f89566d5a87c195d7654b1f3097838dd188f297978464de9ceee92ed37",
+    "capx_contract.py": "08a854b50c416ed8a3a5e521ff3a64a82618c6dcb6b824d7989c393089eb7868",
+    "handover_profile.py": "1d9faf00ae4f2e2a38399949ac8d278b7a066d539a2107e27b6e97105c4af617",
+    "pose_geometry.py": "79e833abb3271af7f5e018b8d8c569250edabbb175e1b0ff1c164e051b9ca208",
     "fastener_motion.py": "1cf7f2f62bc5f5bf58a146e3e1ccf2d75a81a3b7a76f2881bf515414b976f908"
   }
 }

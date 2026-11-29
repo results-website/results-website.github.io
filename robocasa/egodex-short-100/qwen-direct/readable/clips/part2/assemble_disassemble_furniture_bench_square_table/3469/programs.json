@@ -21,7 +21,7 @@
       "api_profile": "single",
       "evidence": {},
       "error": null,
-      "sha256": "87b73a3e17714a56fddae130d95bd746f9fd5ce731cb9530a5a87001cec12ed0",
+      "sha256": "4cfa3f0b000be9c649a551035f57e05b5a11f939551068fab98a00a42e44751f",
       "layouts": [
         {
           "seed": 11,
@@ -627,7 +627,7 @@
         }
       }
     ],
-    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_center, item_quat, item_size = get_object_pose('white block', return_bbox_extent=True)\nitem_axes = Rotation.from_quat(np.roll(item_quat, -1)).as_matrix()\nitem_span = np.abs(item_axes) @ item_size\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_center\n\ngoal_center, goal_quat, goal_size = get_object_pose('white tray', return_bbox_extent=True)\ngoal_axes = Rotation.from_quat(np.roll(goal_quat, -1)).as_matrix()\ngoal_span = np.abs(goal_axes) @ goal_size\nlanding = goal_center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (item_span[2] - goal_span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n"
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('white block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('white tray', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n"
   },
   "final": {
     "result": {

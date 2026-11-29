@@ -21,7 +21,7 @@
       "api_profile": "single",
       "evidence": {},
       "error": null,
-      "sha256": "99bf80cd34cf3a5f09e2a528e77174f3af219583c50edbfd7a03617348872c00",
+      "sha256": "b9496e27b328c032aa25667f53457c90137c915595a2a7e0d5c60793b2d515e9",
       "layouts": [
         {
           "seed": 11,
@@ -627,7 +627,7 @@
         }
       }
     ],
-    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_center, item_quat, item_size = get_object_pose('screwdriver', return_bbox_extent=True)\nitem_axes = Rotation.from_quat(np.roll(item_quat, -1)).as_matrix()\nitem_span = np.abs(item_axes) @ item_size\n\ngrip_xyz, grip_quat = sample_grasp_pose('screwdriver')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_center\n\ngoal_center, goal_quat, goal_size = get_object_pose('tray', return_bbox_extent=True)\ngoal_axes = Rotation.from_quat(np.roll(goal_quat, -1)).as_matrix()\ngoal_span = np.abs(goal_axes) @ goal_size\nlanding = goal_center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (item_span[2] - goal_span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('screwdriver', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('screwdriver')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('tray', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
     "physics": [
       {
         "seed": 11,
@@ -681,7 +681,7 @@
       "api_profile": "single",
       "evidence": {},
       "error": null,
-      "sha256": "d4df26243f48190f4e3103a19099a427005a3f39633fd65beb126ad704927692",
+      "sha256": "136dd0e7400405fab6d6f94f141462d215c69d53ecbccc7926d822c88563ddfd",
       "layouts": [
         {
           "seed": 11,
@@ -1287,7 +1287,7 @@
         }
       }
     ],
-    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_center, item_quat, item_size = get_object_pose('screwdriver', return_bbox_extent=True)\nitem_axes = Rotation.from_quat(np.roll(item_quat, -1)).as_matrix()\nitem_span = np.abs(item_axes) @ item_size\n\ngrip_xyz, grip_quat = sample_grasp_pose('screwdriver')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_center\n\ngoal_center, goal_quat, goal_size = get_object_pose('tray', return_bbox_extent=True)\ngoal_axes = Rotation.from_quat(np.roll(goal_quat, -1)).as_matrix()\ngoal_span = np.abs(goal_axes) @ goal_size\nlanding = goal_center.copy()\nlanding[2] += (goal_span[2] + item_span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('screwdriver', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('screwdriver')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('tray', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
     "physics": [
       {
         "seed": 11,
@@ -1344,7 +1344,7 @@
         "verified_candidate": "Object and receiver were checked in both video orders."
       },
       "error": null,
-      "sha256": "3b925c8023cc6cd4114ee6610c168a7d60e3abcafaec83cb522a90e40d9ecf19",
+      "sha256": "6a26b5e8de5c39f0c00b75169200d6a247c8e53b228e028c19bd11fd6bd5dd2f",
       "layouts": [
         {
           "seed": 11,
@@ -1950,7 +1950,7 @@
         }
       }
     ],
-    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_center, item_quat, item_size = get_object_pose('red screwdriver', return_bbox_extent=True)\nitem_axes = Rotation.from_quat(np.roll(item_quat, -1)).as_matrix()\nitem_span = np.abs(item_axes) @ item_size\n\ngrip_xyz, grip_quat = sample_grasp_pose('red screwdriver')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_center\n\ngoal_center, goal_quat, goal_size = get_object_pose('baking tray', return_bbox_extent=True)\ngoal_axes = Rotation.from_quat(np.roll(goal_quat, -1)).as_matrix()\ngoal_span = np.abs(goal_axes) @ goal_size\nlanding = goal_center.copy()\nlanding[2] += (goal_span[2] + item_span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('red screwdriver', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('red screwdriver')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('baking tray', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
     "physics": [
       {
         "seed": 11,
@@ -1980,7 +1980,7 @@
         "resting_in_receiver": false
       }
     ],
-    "cameraPrefix": "verified"
+    "cameraPrefix": "changes"
   },
   "changes": {
     "result": {
@@ -2007,7 +2007,7 @@
       },
       "status": "compiled",
       "error": null,
-      "sha256": "3b925c8023cc6cd4114ee6610c168a7d60e3abcafaec83cb522a90e40d9ecf19",
+      "sha256": "6a26b5e8de5c39f0c00b75169200d6a247c8e53b228e028c19bd11fd6bd5dd2f",
       "layouts": [
         {
           "seed": 11,
@@ -2613,8 +2613,8 @@
         }
       }
     ],
-    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_center, item_quat, item_size = get_object_pose('red screwdriver', return_bbox_extent=True)\nitem_axes = Rotation.from_quat(np.roll(item_quat, -1)).as_matrix()\nitem_span = np.abs(item_axes) @ item_size\n\ngrip_xyz, grip_quat = sample_grasp_pose('red screwdriver')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_center\n\ngoal_center, goal_quat, goal_size = get_object_pose('baking tray', return_bbox_extent=True)\ngoal_axes = Rotation.from_quat(np.roll(goal_quat, -1)).as_matrix()\ngoal_span = np.abs(goal_axes) @ goal_size\nlanding = goal_center.copy()\nlanding[2] += (goal_span[2] + item_span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
-    "reading": "The robot grasps the red screwdriver, lifts it to a transit height above the baking tray, moves it horizontally to a release position centered above the tray, and releases it while opening the gripper. The screwdriver is left in the hand after release.",
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('red screwdriver', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('red screwdriver')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('baking tray', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "reading": "The robot grasps the red screwdriver, lifts it to a transit height, transports it to the baking tray, and releases it above the tray\u2019s center. It leaves the screwdriver in the hand after release, with no further action to place it.",
     "physics": [
       {
         "seed": 11,

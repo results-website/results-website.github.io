@@ -1,36 +1,31 @@
 import numpy as np
-from scipy.spatial.transform import Rotation
 
 up = np.array([0., 0., 1.])
 
 # Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.
 
-brace_center, _, _ = get_object_pose('large white box')
+brace_center = get_object_pose('large white box').center
 brace_xyz, brace_quat = sample_grasp_pose('large white box', arm_name='arm0')
 goto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)
 close_gripper_arm0()
 
-item_center, item_quat, item_size = get_object_pose('small white box', return_bbox_extent=True)
-item_axes = Rotation.from_quat(np.roll(item_quat, -1)).as_matrix()
-item_span = np.abs(item_axes) @ item_size
+item_pose = get_object_pose('small white box', return_bbox_extent=True)
 
 grip_xyz, grip_quat = sample_grasp_pose('small white box', arm_name='arm1')
 goto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)
 close_gripper_arm1()
-grip_offset = grip_xyz - item_center
+grip_offset = grip_xyz - item_pose.center
 
-fitting_center, fitting_quat, fitting_size = get_object_pose('threaded neck on large white box', return_bbox_extent=True)
-fitting_axes = Rotation.from_quat(np.roll(fitting_quat, -1)).as_matrix()
-fitting_span = np.abs(fitting_axes) @ fitting_size
-axis = fitting_axes[:, np.argmax(fitting_size)]
-outward = item_center - fitting_center
+fitting_pose = get_object_pose('threaded neck on large white box', return_bbox_extent=True)
+axis = fitting_pose.axes[:, np.argmax(fitting_pose.size)]
+outward = item_pose.center - fitting_pose.center
 facing = np.dot(axis, outward)
 if abs(facing) < 0.002:
     raise ValueError("Cannot distinguish the outward side of the fitting")
 axis = -axis if facing < 0 else axis
-part_length = np.dot(np.abs(item_axes.T @ axis), item_size)
-rail_length = max(fitting_size)
-entry = fitting_center + axis * rail_length / 2 + grip_offset
+part_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)
+rail_length = max(fitting_pose.size)
+entry = fitting_pose.center + axis * rail_length / 2 + grip_offset
 goto_pose_arm1(grip_xyz + 0.065 * up, grip_quat)
 goto_pose_arm1(entry + 0.025 * axis, grip_quat)
 goto_pose_arm1(entry, grip_quat)

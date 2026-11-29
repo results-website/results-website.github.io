@@ -21,7 +21,7 @@
       "api_profile": "single",
       "evidence": {},
       "error": null,
-      "sha256": "c8c93f3cd6ec2c9496e3c5b3dd4c1c769336cc3ba8a2bf60ff7580d01c95eb5b",
+      "sha256": "77e7be2d15714189acd4b80736775d6643ac0f2ea7ebd61d83f2a51c0771ab7a",
       "layouts": [
         {
           "seed": 11,
@@ -781,7 +781,7 @@
         }
       }
     ],
-    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_center, item_quat, item_size = get_object_pose('purple block', return_bbox_extent=True)\nitem_axes = Rotation.from_quat(np.roll(item_quat, -1)).as_matrix()\nitem_span = np.abs(item_axes) @ item_size\n\ngrip_xyz, grip_quat = sample_grasp_pose('purple block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_center\n\ngoal_center, goal_quat, goal_size = get_object_pose('bowl', return_bbox_extent=True)\ngoal_axes = Rotation.from_quat(np.roll(goal_quat, -1)).as_matrix()\ngoal_span = np.abs(goal_axes) @ goal_size\nlanding = goal_center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (item_span[2] - goal_span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('purple block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('purple block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('bowl', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
     "physics": [
       {
         "seed": 11,
@@ -835,7 +835,7 @@
       "api_profile": "single",
       "evidence": {},
       "error": null,
-      "sha256": "d3b836b617441bfb94b1f47e19bb01be5d44dc8f6710b000efe57734a4e35bac",
+      "sha256": "263d1ad2c14dc742b9816838e28ea56bfa8fd065cbbdd3577e55170ed0dccdea",
       "layouts": [
         {
           "seed": 11,
@@ -1441,7 +1441,7 @@
         }
       }
     ],
-    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_center, item_quat, item_size = get_object_pose('purple block', return_bbox_extent=True)\nitem_axes = Rotation.from_quat(np.roll(item_quat, -1)).as_matrix()\nitem_span = np.abs(item_axes) @ item_size\n\ngrip_xyz, grip_quat = sample_grasp_pose('purple block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_center\n\ngoal_center, goal_quat, goal_size = get_object_pose('bowl', return_bbox_extent=True)\ngoal_axes = Rotation.from_quat(np.roll(goal_quat, -1)).as_matrix()\ngoal_span = np.abs(goal_axes) @ goal_size\ntable_center, table_quat, table_size = get_object_pose('tabletop', return_bbox_extent=True)\ntable_axes = Rotation.from_quat(np.roll(table_quat, -1)).as_matrix()\ntable_span = np.abs(table_axes) @ table_size\ntable_z = table_center[2] + table_span[2] / 2\nside_xy = np.array([-1, 0])  # near of the landmark\nlanding = goal_center.copy()\nlanding[:2] += side_xy * ((goal_span[:2] + item_span[:2]) / 2 + 0.025)\nlanding[2] = table_z + item_span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('purple block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('purple block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('bowl', return_bbox_extent=True)\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([-1, 0])  # near of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
     "physics": [
       {
         "seed": 11,
@@ -1471,7 +1471,7 @@
         "resting_in_receiver": false
       }
     ],
-    "cameraPrefix": "final"
+    "cameraPrefix": "changes"
   },
   "verified": {
     "result": {
@@ -1496,7 +1496,7 @@
       "api_profile": "single",
       "evidence": {},
       "error": null,
-      "sha256": "d3b836b617441bfb94b1f47e19bb01be5d44dc8f6710b000efe57734a4e35bac",
+      "sha256": "263d1ad2c14dc742b9816838e28ea56bfa8fd065cbbdd3577e55170ed0dccdea",
       "layouts": [
         {
           "seed": 11,
@@ -2102,7 +2102,7 @@
         }
       }
     ],
-    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_center, item_quat, item_size = get_object_pose('purple block', return_bbox_extent=True)\nitem_axes = Rotation.from_quat(np.roll(item_quat, -1)).as_matrix()\nitem_span = np.abs(item_axes) @ item_size\n\ngrip_xyz, grip_quat = sample_grasp_pose('purple block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_center\n\ngoal_center, goal_quat, goal_size = get_object_pose('bowl', return_bbox_extent=True)\ngoal_axes = Rotation.from_quat(np.roll(goal_quat, -1)).as_matrix()\ngoal_span = np.abs(goal_axes) @ goal_size\ntable_center, table_quat, table_size = get_object_pose('tabletop', return_bbox_extent=True)\ntable_axes = Rotation.from_quat(np.roll(table_quat, -1)).as_matrix()\ntable_span = np.abs(table_axes) @ table_size\ntable_z = table_center[2] + table_span[2] / 2\nside_xy = np.array([-1, 0])  # near of the landmark\nlanding = goal_center.copy()\nlanding[:2] += side_xy * ((goal_span[:2] + item_span[:2]) / 2 + 0.025)\nlanding[2] = table_z + item_span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('purple block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('purple block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('bowl', return_bbox_extent=True)\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([-1, 0])  # near of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
     "physics": [
       {
         "seed": 11,
@@ -2132,7 +2132,7 @@
         "resting_in_receiver": false
       }
     ],
-    "cameraPrefix": "verified"
+    "cameraPrefix": "changes"
   },
   "changes": {
     "result": {
@@ -2157,7 +2157,7 @@
       "evidence": {},
       "status": "compiled",
       "error": null,
-      "sha256": "d3b836b617441bfb94b1f47e19bb01be5d44dc8f6710b000efe57734a4e35bac",
+      "sha256": "263d1ad2c14dc742b9816838e28ea56bfa8fd065cbbdd3577e55170ed0dccdea",
       "layouts": [
         {
           "seed": 11,
@@ -2763,8 +2763,8 @@
         }
       }
     ],
-    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_center, item_quat, item_size = get_object_pose('purple block', return_bbox_extent=True)\nitem_axes = Rotation.from_quat(np.roll(item_quat, -1)).as_matrix()\nitem_span = np.abs(item_axes) @ item_size\n\ngrip_xyz, grip_quat = sample_grasp_pose('purple block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_center\n\ngoal_center, goal_quat, goal_size = get_object_pose('bowl', return_bbox_extent=True)\ngoal_axes = Rotation.from_quat(np.roll(goal_quat, -1)).as_matrix()\ngoal_span = np.abs(goal_axes) @ goal_size\ntable_center, table_quat, table_size = get_object_pose('tabletop', return_bbox_extent=True)\ntable_axes = Rotation.from_quat(np.roll(table_quat, -1)).as_matrix()\ntable_span = np.abs(table_axes) @ table_size\ntable_z = table_center[2] + table_span[2] / 2\nside_xy = np.array([-1, 0])  # near of the landmark\nlanding = goal_center.copy()\nlanding[:2] += side_xy * ((goal_span[:2] + item_span[:2]) / 2 + 0.025)\nlanding[2] = table_z + item_span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
-    "reading": "The robot grasps the purple block, lifts it to a transit height, moves it sideways to a calculated landing position above the tabletop, and releases it into the bowl. It leaves the part in the hand after release.",
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('purple block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('purple block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('bowl', return_bbox_extent=True)\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([-1, 0])  # near of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "reading": "The robot grasps the purple block, lifts it to a transit height, moves it sideways to the bowl\u2019s near side, releases it onto the tabletop at the bowl\u2019s side, and then lifts the gripper slightly above the release point. It leaves the block in the hand after release.",
     "physics": [
       {
         "seed": 11,
