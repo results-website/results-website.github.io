@@ -1,0 +1,531 @@
+{
+  "policy_error": null,
+  "completed": true,
+  "grasp_contact": true,
+  "final_hand_contact": true,
+  "lift_m": 0.0913,
+  "released": false,
+  "inside": true,
+  "support_contact": false,
+  "final_xy_error_m": 0.0529,
+  "support_gap_m": 0.0804,
+  "settle_drift_m": 0.0004,
+  "placed": false,
+  "success": false,
+  "duration_s": 33.36,
+  "program_result": null,
+  "wiping": {
+    "expected_cycles": 8,
+    "contact_cycles": 0,
+    "contact_travel_m": [
+      0.029,
+      -0.0578,
+      0.0108,
+      -0.046,
+      0.0051,
+      -0.0475,
+      0.0244,
+      -0.029,
+      0.0191,
+      -0.0396,
+      0.0214,
+      -0.0141,
+      0.0119,
+      -0.0057,
+      0.0106,
+      -0.0103
+    ],
+    "minimum_leg_m": [
+      0.0457,
+      0.0457,
+      0.0457,
+      0.0457,
+      0.0457,
+      0.0457,
+      0.0457,
+      0.0457,
+      0.0457,
+      0.0457,
+      0.0457,
+      0.0457,
+      0.0611,
+      0.0611,
+      0.0611,
+      0.0611
+    ]
+  },
+  "id": "original",
+  "clip": "part1/clean_surface/3516",
+  "instruction": "Scrub the surface while sitting with no tablecloth.",
+  "roles": {
+    "item": "sponge",
+    "target": "surface"
+  },
+  "negative": false,
+  "pass_test": false,
+  "decoy_peak_displacement_m": 0.0008,
+  "detections": [
+    "yellow sponge",
+    "green block",
+    "blue mat",
+    "purple plate"
+  ],
+  "source_sha256": "6a993182066d1b5c23cab5b549489f45e496668e3bacda9ebe4e0e2bd9107a71",
+  "commands": [
+    {
+      "api": "get_object_pose",
+      "t": 0.44,
+      "line": 7,
+      "label": "flat upper surface of the surface",
+      "center_xyz": [
+        0.4050082564353943,
+        0.11499205231666565,
+        0.13600003719329834
+      ],
+      "extent": [
+        0.1877802163362503,
+        0.09398826956748962,
+        0.0
+      ]
+    },
+    {
+      "api": "get_object_pose",
+      "t": 0.44,
+      "line": 9,
+      "label": "sponge",
+      "center_xyz": [
+        0.4701172709465027,
+        -0.14979982376098633,
+        0.15089062690734867
+      ],
+      "extent": [
+        0.061450663954019547,
+        0.03361440449953079,
+        0.041781229972839284
+      ]
+    },
+    {
+      "api": "sample_grasp_pose",
+      "t": 0.44,
+      "line": 10,
+      "label": "sponge",
+      "center_xyz": [
+        0.4701172709465027,
+        -0.14979982376098633,
+        0.15089062690734867
+      ],
+      "quaternion_wxyz": [
+        6.120478770414336e-17,
+        0.9995500375578742,
+        0.029995373277427625,
+        1.8366868936715897e-18
+      ]
+    },
+    {
+      "api": "open_gripper",
+      "t": 0.44,
+      "line": 29
+    },
+    {
+      "api": "goto_pose",
+      "t": 0.92,
+      "line": 30,
+      "target": [
+        0.470117,
+        -0.1498,
+        0.150891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.08,
+      "measured_endpoint_error_m": 0.00196
+    },
+    {
+      "api": "close_gripper",
+      "t": 5.9,
+      "line": 31
+    },
+    {
+      "api": "goto_pose",
+      "t": 6.38,
+      "line": 32,
+      "target": [
+        0.470117,
+        -0.1498,
+        0.230891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00187
+    },
+    {
+      "api": "goto_pose",
+      "t": 7.6,
+      "line": 35,
+      "target": [
+        0.346096,
+        0.114404,
+        0.233891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00194
+    },
+    {
+      "api": "goto_pose",
+      "t": 9.89,
+      "line": 36,
+      "target": [
+        0.346096,
+        0.114404,
+        0.153891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00198
+    },
+    {
+      "api": "goto_pose",
+      "t": 11.13,
+      "line": 38,
+      "target": [
+        0.429414,
+        0.111379,
+        0.153891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00192
+    },
+    {
+      "api": "goto_pose",
+      "t": 12.35,
+      "line": 39,
+      "target": [
+        0.346096,
+        0.114404,
+        0.153891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00187
+    },
+    {
+      "api": "goto_pose",
+      "t": 13.51,
+      "line": 38,
+      "target": [
+        0.429414,
+        0.111379,
+        0.153891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.0019
+    },
+    {
+      "api": "goto_pose",
+      "t": 14.73,
+      "line": 39,
+      "target": [
+        0.346096,
+        0.114404,
+        0.153891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00189
+    },
+    {
+      "api": "goto_pose",
+      "t": 15.89,
+      "line": 38,
+      "target": [
+        0.429414,
+        0.111379,
+        0.153891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00196
+    },
+    {
+      "api": "goto_pose",
+      "t": 17.11,
+      "line": 39,
+      "target": [
+        0.346096,
+        0.114404,
+        0.153891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00191
+    },
+    {
+      "api": "goto_pose",
+      "t": 18.27,
+      "line": 38,
+      "target": [
+        0.429414,
+        0.111379,
+        0.153891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00198
+    },
+    {
+      "api": "goto_pose",
+      "t": 19.49,
+      "line": 39,
+      "target": [
+        0.346096,
+        0.114404,
+        0.153891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00194
+    },
+    {
+      "api": "goto_pose",
+      "t": 20.65,
+      "line": 38,
+      "target": [
+        0.429414,
+        0.111379,
+        0.153891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00193
+    },
+    {
+      "api": "goto_pose",
+      "t": 21.89,
+      "line": 39,
+      "target": [
+        0.346096,
+        0.114404,
+        0.153891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00198
+    },
+    {
+      "api": "goto_pose",
+      "t": 23.05,
+      "line": 38,
+      "target": [
+        0.429414,
+        0.111379,
+        0.153891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00192
+    },
+    {
+      "api": "goto_pose",
+      "t": 24.31,
+      "line": 39,
+      "target": [
+        0.346096,
+        0.114404,
+        0.153891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.0019
+    },
+    {
+      "api": "goto_pose",
+      "t": 25.49,
+      "line": 42,
+      "target": [
+        0.352884,
+        0.111855,
+        0.153891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00186
+    },
+    {
+      "api": "goto_pose",
+      "t": 25.82,
+      "line": 44,
+      "target": [
+        0.463562,
+        0.122753,
+        0.153891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00196
+    },
+    {
+      "api": "goto_pose",
+      "t": 27.19,
+      "line": 45,
+      "target": [
+        0.352884,
+        0.111855,
+        0.153891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00198
+    },
+    {
+      "api": "goto_pose",
+      "t": 28.48,
+      "line": 44,
+      "target": [
+        0.463562,
+        0.122753,
+        0.153891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00189
+    },
+    {
+      "api": "goto_pose",
+      "t": 29.85,
+      "line": 45,
+      "target": [
+        0.352884,
+        0.111855,
+        0.153891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00199
+    },
+    {
+      "api": "goto_pose",
+      "t": 31.14,
+      "line": 46,
+      "target": [
+        0.352884,
+        0.111855,
+        0.233891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.99955,
+        0.029995,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00196
+    }
+  ]
+}

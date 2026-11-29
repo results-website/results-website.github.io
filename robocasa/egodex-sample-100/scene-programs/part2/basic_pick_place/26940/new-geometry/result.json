@@ -1,0 +1,191 @@
+{
+  "policy_error": null,
+  "completed": true,
+  "grasp_contact": true,
+  "final_hand_contact": false,
+  "lift_m": 0.0965,
+  "released": true,
+  "inside": true,
+  "support_contact": true,
+  "final_xy_error_m": 0.0036,
+  "support_gap_m": -0.0001,
+  "settle_drift_m": 0.0,
+  "placed": true,
+  "success": true,
+  "duration_s": 14.24,
+  "program_result": null,
+  "id": "new-geometry",
+  "clip": "part2/basic_pick_place/26940",
+  "instruction": "Put the red puck into the green tray.",
+  "roles": {
+    "item": "red puck",
+    "target": "green tray",
+    "relation": "in"
+  },
+  "negative": false,
+  "pass_test": true,
+  "decoy_peak_displacement_m": 0.0008,
+  "detections": [
+    "red puck",
+    "yellow block",
+    "green tray",
+    "purple plate"
+  ],
+  "source_sha256": "f6efe4f5c19dd11b0f60dcf7b793dc6d2b4c7a7a0996d8d9bf367cbcdeb450a9",
+  "commands": [
+    {
+      "api": "get_object_pose",
+      "t": 0.44,
+      "line": 10,
+      "label": "inside floor of the green tray",
+      "center_xyz": [
+        0.5949859619140625,
+        0.08000674098730087,
+        0.13600003719329834
+      ],
+      "extent": [
+        0.14998430013656616,
+        0.1079404279589653,
+        0.0
+      ]
+    },
+    {
+      "api": "get_object_pose",
+      "t": 0.44,
+      "line": 11,
+      "label": "red puck",
+      "center_xyz": [
+        0.5696574449539185,
+        -0.16414286196231842,
+        0.1489565455913544
+      ],
+      "extent": [
+        0.04118180274963379,
+        0.03965878486633301,
+        0.03791306734085076
+      ]
+    },
+    {
+      "api": "sample_grasp_pose",
+      "t": 0.44,
+      "line": 12,
+      "label": "red puck",
+      "center_xyz": [
+        0.5696574449539185,
+        -0.16414286196231842,
+        0.1489565455913544
+      ],
+      "quaternion_wxyz": [
+        6.123233995736766e-17,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "api": "open_gripper",
+      "t": 0.44,
+      "line": 18
+    },
+    {
+      "api": "goto_pose",
+      "t": 0.92,
+      "line": 19,
+      "target": [
+        0.569657,
+        -0.164143,
+        0.148957
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "approach": 0.09327476191009097,
+      "measured_endpoint_error_m": 0.0019
+    },
+    {
+      "api": "close_gripper",
+      "t": 6.36,
+      "line": 20
+    },
+    {
+      "api": "goto_pose",
+      "t": 6.84,
+      "line": 21,
+      "target": [
+        0.569657,
+        -0.164143,
+        0.242231
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00195
+    },
+    {
+      "api": "goto_pose",
+      "t": 8.12,
+      "line": 23,
+      "target": [
+        0.594986,
+        0.080007,
+        0.252231
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00187
+    },
+    {
+      "api": "goto_pose",
+      "t": 10.19,
+      "line": 24,
+      "target": [
+        0.594986,
+        0.080007,
+        0.158957
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00198
+    },
+    {
+      "api": "open_gripper",
+      "t": 11.53,
+      "line": 25
+    },
+    {
+      "api": "goto_pose",
+      "t": 12.01,
+      "line": 26,
+      "target": [
+        0.594986,
+        0.080007,
+        0.252231
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00191
+    }
+  ]
+}

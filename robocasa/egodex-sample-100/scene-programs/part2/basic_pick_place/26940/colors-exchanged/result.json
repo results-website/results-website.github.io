@@ -1,0 +1,192 @@
+{
+  "policy_error": null,
+  "completed": true,
+  "grasp_contact": true,
+  "final_hand_contact": false,
+  "lift_m": 0.1012,
+  "released": true,
+  "inside": true,
+  "support_contact": true,
+  "final_xy_error_m": 0.0036,
+  "support_gap_m": -0.0001,
+  "settle_drift_m": 0.0,
+  "placed": true,
+  "success": true,
+  "duration_s": 13.76,
+  "program_result": null,
+  "id": "colors-exchanged",
+  "clip": "part2/basic_pick_place/26940",
+  "instruction": "Pick up the yellow block from the table with the right hand and place it onto the blue plate.",
+  "roles": {
+    "item": "yellow block",
+    "source": "table",
+    "target": "blue plate",
+    "relation": "on"
+  },
+  "negative": false,
+  "pass_test": true,
+  "decoy_peak_displacement_m": 0.0008,
+  "detections": [
+    "yellow block",
+    "green block",
+    "blue plate",
+    "purple plate"
+  ],
+  "source_sha256": "f6efe4f5c19dd11b0f60dcf7b793dc6d2b4c7a7a0996d8d9bf367cbcdeb450a9",
+  "commands": [
+    {
+      "api": "get_object_pose",
+      "t": 0.44,
+      "line": 10,
+      "label": "flat upper surface of the blue plate",
+      "center_xyz": [
+        0.3851039409637451,
+        0.14480218291282654,
+        0.13600003719329834
+      ],
+      "extent": [
+        0.15278342366218567,
+        0.15050306916236877,
+        0.0
+      ]
+    },
+    {
+      "api": "get_object_pose",
+      "t": 0.44,
+      "line": 11,
+      "label": "yellow block at the table",
+      "center_xyz": [
+        0.38513243198394775,
+        -0.10997191071510315,
+        0.1488906526565552
+      ],
+      "extent": [
+        0.04777509346604347,
+        0.03584963455796242,
+        0.03778128147125237
+      ]
+    },
+    {
+      "api": "sample_grasp_pose",
+      "t": 0.44,
+      "line": 12,
+      "label": "yellow block at the table",
+      "center_xyz": [
+        0.38513243198394775,
+        -0.10997191071510315,
+        0.1488906526565552
+      ],
+      "quaternion_wxyz": [
+        6.01304090927613e-17,
+        0.9820041032994399,
+        -0.18885958038464226,
+        -1.156431403031822e-17
+      ]
+    },
+    {
+      "api": "open_gripper",
+      "t": 0.44,
+      "line": 18
+    },
+    {
+      "api": "goto_pose",
+      "t": 0.92,
+      "line": 19,
+      "target": [
+        0.385132,
+        -0.109972,
+        0.148891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.982004,
+        -0.18886,
+        -0.0
+      ],
+      "approach": 0.09681415618397415,
+      "measured_endpoint_error_m": 0.00187
+    },
+    {
+      "api": "close_gripper",
+      "t": 5.8,
+      "line": 20
+    },
+    {
+      "api": "goto_pose",
+      "t": 6.28,
+      "line": 21,
+      "target": [
+        0.385132,
+        -0.109972,
+        0.245705
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.982004,
+        -0.18886,
+        -0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00188
+    },
+    {
+      "api": "goto_pose",
+      "t": 7.61,
+      "line": 23,
+      "target": [
+        0.385104,
+        0.144802,
+        0.255705
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.982004,
+        -0.18886,
+        -0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00187
+    },
+    {
+      "api": "goto_pose",
+      "t": 9.72,
+      "line": 24,
+      "target": [
+        0.385104,
+        0.144802,
+        0.158891
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.982004,
+        -0.18886,
+        -0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00189
+    },
+    {
+      "api": "open_gripper",
+      "t": 10.97,
+      "line": 25
+    },
+    {
+      "api": "goto_pose",
+      "t": 11.45,
+      "line": 26,
+      "target": [
+        0.385104,
+        0.144802,
+        0.255705
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        0.982004,
+        -0.18886,
+        -0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00199
+    }
+  ]
+}

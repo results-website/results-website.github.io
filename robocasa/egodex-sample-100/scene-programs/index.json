@@ -1,0 +1,945 @@
+{
+  "clips": [
+    {
+      "clip": "part1/clean_surface/3516",
+      "instruction": "Scrub the surface while sitting with no tablecloth.",
+      "roles": {
+        "item": "sponge",
+        "target": "surface"
+      },
+      "evidence": {
+        "operation": "wipe",
+        "cycles": 8,
+        "hand": "left",
+        "observed_tool": "sponge",
+        "lanes": [
+          {
+            "cycles": 6,
+            "frames": [
+              13,
+              98
+            ],
+            "start": [
+              -1.0,
+              0.04
+            ],
+            "end": [
+              0.411,
+              -0.082
+            ]
+          },
+          {
+            "cycles": 2,
+            "frames": [
+              98,
+              128
+            ],
+            "start": [
+              -0.887,
+              -0.009
+            ],
+            "end": [
+              1.0,
+              0.082
+            ]
+          }
+        ]
+      },
+      "id": "part1/clean_surface/3516",
+      "title": "Surface wiping",
+      "trials": [
+        {
+          "policy_error": null,
+          "completed": true,
+          "grasp_contact": true,
+          "final_hand_contact": true,
+          "lift_m": 0.0913,
+          "released": false,
+          "inside": true,
+          "support_contact": false,
+          "final_xy_error_m": 0.0529,
+          "support_gap_m": 0.0804,
+          "settle_drift_m": 0.0004,
+          "placed": false,
+          "success": false,
+          "duration_s": 33.36,
+          "program_result": null,
+          "wiping": {
+            "expected_cycles": 8,
+            "contact_cycles": 0,
+            "contact_travel_m": [
+              0.029,
+              -0.0578,
+              0.0108,
+              -0.046,
+              0.0051,
+              -0.0475,
+              0.0244,
+              -0.029,
+              0.0191,
+              -0.0396,
+              0.0214,
+              -0.0141,
+              0.0119,
+              -0.0057,
+              0.0106,
+              -0.0103
+            ],
+            "minimum_leg_m": [
+              0.0457,
+              0.0457,
+              0.0457,
+              0.0457,
+              0.0457,
+              0.0457,
+              0.0457,
+              0.0457,
+              0.0457,
+              0.0457,
+              0.0457,
+              0.0457,
+              0.0611,
+              0.0611,
+              0.0611,
+              0.0611
+            ]
+          },
+          "id": "original",
+          "clip": "part1/clean_surface/3516",
+          "instruction": "Scrub the surface while sitting with no tablecloth.",
+          "roles": {
+            "item": "sponge",
+            "target": "surface"
+          },
+          "negative": false,
+          "pass_test": false,
+          "decoy_peak_displacement_m": 0.0008,
+          "detections": [
+            "yellow sponge",
+            "green block",
+            "blue mat",
+            "purple plate"
+          ],
+          "source_sha256": "6a993182066d1b5c23cab5b549489f45e496668e3bacda9ebe4e0e2bd9107a71",
+          "endpoints": [
+            [
+              "Grasp",
+              [
+                0.4701172709465027,
+                -0.14979982376098633,
+                0.15089062690734867
+              ]
+            ],
+            [
+              "A \u00b7 Stroke 1 start",
+              [
+                0.346096,
+                0.114404,
+                0.153891
+              ]
+            ],
+            [
+              "B \u00b7 Stroke 1 end",
+              [
+                0.429414,
+                0.111379,
+                0.153891
+              ]
+            ],
+            [
+              "C \u00b7 Stroke 2 start",
+              [
+                0.352884,
+                0.111855,
+                0.153891
+              ]
+            ],
+            [
+              "D \u00b7 Stroke 2 end",
+              [
+                0.463562,
+                0.122753,
+                0.153891
+              ]
+            ]
+          ],
+          "commands_reached": [
+            16,
+            16
+          ],
+          "path": "part1/clean_surface/3516/original",
+          "title": "Reference layout"
+        },
+        {
+          "policy_error": null,
+          "completed": true,
+          "grasp_contact": true,
+          "final_hand_contact": true,
+          "lift_m": 0.0837,
+          "released": false,
+          "inside": false,
+          "support_contact": false,
+          "final_xy_error_m": 0.0332,
+          "support_gap_m": 0.0765,
+          "settle_drift_m": 0.0006,
+          "placed": false,
+          "success": false,
+          "duration_s": 31.39,
+          "program_result": null,
+          "wiping": {
+            "expected_cycles": 8,
+            "contact_cycles": 0,
+            "contact_travel_m": [
+              0.0096,
+              -0.0266,
+              0.0018,
+              -0.0096,
+              0.0016,
+              -0.0154,
+              0.0017,
+              -0.012,
+              0.0016,
+              -0.0201,
+              0.0013,
+              -0.0238,
+              0.0023,
+              -0.054,
+              0.0016,
+              -0.0212
+            ],
+            "minimum_leg_m": [
+              0.0347,
+              0.0347,
+              0.0347,
+              0.0347,
+              0.0347,
+              0.0347,
+              0.0347,
+              0.0347,
+              0.0347,
+              0.0347,
+              0.0347,
+              0.0347,
+              0.0464,
+              0.0464,
+              0.0464,
+              0.0464
+            ]
+          },
+          "id": "relocated",
+          "clip": "part1/clean_surface/3516",
+          "instruction": "Scrub the surface while sitting with no tablecloth.",
+          "roles": {
+            "item": "sponge",
+            "target": "surface"
+          },
+          "negative": false,
+          "pass_test": false,
+          "decoy_peak_displacement_m": 0.0008,
+          "detections": [
+            "yellow sponge",
+            "green block",
+            "blue mat",
+            "purple plate"
+          ],
+          "source_sha256": "6a993182066d1b5c23cab5b549489f45e496668e3bacda9ebe4e0e2bd9107a71",
+          "endpoints": [
+            [
+              "Grasp",
+              [
+                0.5699629187583923,
+                -0.16491906344890594,
+                0.15089062690734867
+              ]
+            ],
+            [
+              "A \u00b7 Stroke 1 start",
+              [
+                0.556605,
+                0.056982,
+                0.153891
+              ]
+            ],
+            [
+              "B \u00b7 Stroke 1 end",
+              [
+                0.612381,
+                0.087001,
+                0.153891
+              ]
+            ],
+            [
+              "C \u00b7 Stroke 2 start",
+              [
+                0.562033,
+                0.057918,
+                0.153891
+              ]
+            ],
+            [
+              "D \u00b7 Stroke 2 end",
+              [
+                0.630396,
+                0.107573,
+                0.153891
+              ]
+            ]
+          ],
+          "commands_reached": [
+            16,
+            16
+          ],
+          "path": "part1/clean_surface/3516/relocated",
+          "title": "Both independently moved"
+        },
+        {
+          "policy_error": null,
+          "completed": true,
+          "grasp_contact": true,
+          "final_hand_contact": true,
+          "lift_m": 0.0837,
+          "released": false,
+          "inside": false,
+          "support_contact": false,
+          "final_xy_error_m": 0.0332,
+          "support_gap_m": 0.0765,
+          "settle_drift_m": 0.0006,
+          "placed": false,
+          "success": false,
+          "duration_s": 31.39,
+          "program_result": null,
+          "wiping": {
+            "expected_cycles": 8,
+            "contact_cycles": 0,
+            "contact_travel_m": [
+              0.0096,
+              -0.0266,
+              0.0018,
+              -0.0096,
+              0.0016,
+              -0.0154,
+              0.0017,
+              -0.012,
+              0.0016,
+              -0.0201,
+              0.0013,
+              -0.0238,
+              0.0023,
+              -0.054,
+              0.0016,
+              -0.0212
+            ],
+            "minimum_leg_m": [
+              0.0347,
+              0.0347,
+              0.0347,
+              0.0347,
+              0.0347,
+              0.0347,
+              0.0347,
+              0.0347,
+              0.0347,
+              0.0347,
+              0.0347,
+              0.0347,
+              0.0464,
+              0.0464,
+              0.0464,
+              0.0464
+            ]
+          },
+          "id": "new-instruction",
+          "clip": "part1/clean_surface/3516",
+          "instruction": "Wipe the green panel with the red sponge.",
+          "roles": {
+            "item": "red sponge",
+            "target": "green panel"
+          },
+          "negative": false,
+          "pass_test": false,
+          "decoy_peak_displacement_m": 0.0008,
+          "detections": [
+            "red sponge",
+            "yellow block",
+            "green mat",
+            "purple plate"
+          ],
+          "source_sha256": "6a993182066d1b5c23cab5b549489f45e496668e3bacda9ebe4e0e2bd9107a71",
+          "endpoints": [
+            [
+              "Grasp",
+              [
+                0.5699629187583923,
+                -0.16491906344890594,
+                0.15089062690734867
+              ]
+            ],
+            [
+              "A \u00b7 Stroke 1 start",
+              [
+                0.556605,
+                0.056982,
+                0.153891
+              ]
+            ],
+            [
+              "B \u00b7 Stroke 1 end",
+              [
+                0.612381,
+                0.087001,
+                0.153891
+              ]
+            ],
+            [
+              "C \u00b7 Stroke 2 start",
+              [
+                0.562033,
+                0.057918,
+                0.153891
+              ]
+            ],
+            [
+              "D \u00b7 Stroke 2 end",
+              [
+                0.630396,
+                0.107573,
+                0.153891
+              ]
+            ]
+          ],
+          "commands_reached": [
+            16,
+            16
+          ],
+          "path": "part1/clean_surface/3516/new-instruction",
+          "title": "New instruction"
+        }
+      ],
+      "default_scene": "relocated"
+    },
+    {
+      "clip": "part2/basic_pick_place/26940",
+      "instruction": "Pick up the yellow block from the table with the right hand and place it onto the blue plate.",
+      "roles": {
+        "item": "yellow block",
+        "source": "table",
+        "target": "blue plate",
+        "relation": "on"
+      },
+      "evidence": {
+        "operation": "place",
+        "carry_arch_ratio": 0.38,
+        "hand": "right"
+      },
+      "id": "part2/basic_pick_place/26940",
+      "title": "Block placement",
+      "trials": [
+        {
+          "policy_error": null,
+          "completed": true,
+          "grasp_contact": true,
+          "final_hand_contact": false,
+          "lift_m": 0.1079,
+          "released": true,
+          "inside": true,
+          "support_contact": true,
+          "final_xy_error_m": 0.0016,
+          "support_gap_m": -0.0001,
+          "settle_drift_m": 0.0,
+          "placed": true,
+          "success": true,
+          "duration_s": 14.25,
+          "program_result": null,
+          "id": "original",
+          "clip": "part2/basic_pick_place/26940",
+          "instruction": "Pick up the yellow block from the table with the right hand and place it onto the blue plate.",
+          "roles": {
+            "item": "yellow block",
+            "source": "table",
+            "target": "blue plate",
+            "relation": "on"
+          },
+          "negative": false,
+          "pass_test": true,
+          "decoy_peak_displacement_m": 0.0008,
+          "detections": [
+            "yellow block",
+            "green block",
+            "blue plate",
+            "purple plate"
+          ],
+          "source_sha256": "f6efe4f5c19dd11b0f60dcf7b793dc6d2b4c7a7a0996d8d9bf367cbcdeb450a9",
+          "endpoints": [
+            [
+              "Grasp",
+              [
+                0.4701678454875946,
+                -0.14977915585041046,
+                0.1488906526565552
+              ]
+            ],
+            [
+              "B \u00b7 Release",
+              [
+                0.404487,
+                0.115158,
+                0.158891
+              ]
+            ]
+          ],
+          "commands_reached": [
+            0,
+            0
+          ],
+          "path": "part2/basic_pick_place/26940/original",
+          "title": "Reference layout"
+        },
+        {
+          "policy_error": null,
+          "completed": true,
+          "grasp_contact": true,
+          "final_hand_contact": false,
+          "lift_m": 0.1274,
+          "released": true,
+          "inside": true,
+          "support_contact": true,
+          "final_xy_error_m": 0.002,
+          "support_gap_m": -0.0001,
+          "settle_drift_m": 0.0,
+          "placed": true,
+          "success": true,
+          "duration_s": 15.24,
+          "program_result": null,
+          "id": "item-only",
+          "clip": "part2/basic_pick_place/26940",
+          "instruction": "Pick up the yellow block from the table with the right hand and place it onto the blue plate.",
+          "roles": {
+            "item": "yellow block",
+            "source": "table",
+            "target": "blue plate",
+            "relation": "on"
+          },
+          "negative": false,
+          "pass_test": true,
+          "decoy_peak_displacement_m": 0.0008,
+          "detections": [
+            "yellow block",
+            "green block",
+            "blue plate",
+            "purple plate"
+          ],
+          "source_sha256": "f6efe4f5c19dd11b0f60dcf7b793dc6d2b4c7a7a0996d8d9bf367cbcdeb450a9",
+          "endpoints": [
+            [
+              "Grasp",
+              [
+                0.5699403882026672,
+                -0.1649198979139328,
+                0.1488906526565552
+              ]
+            ],
+            [
+              "B \u00b7 Release",
+              [
+                0.404487,
+                0.115158,
+                0.158891
+              ]
+            ]
+          ],
+          "commands_reached": [
+            0,
+            0
+          ],
+          "path": "part2/basic_pick_place/26940/item-only",
+          "title": "Only the source moved"
+        },
+        {
+          "policy_error": null,
+          "completed": true,
+          "grasp_contact": true,
+          "final_hand_contact": false,
+          "lift_m": 0.1055,
+          "released": true,
+          "inside": true,
+          "support_contact": true,
+          "final_xy_error_m": 0.0008,
+          "support_gap_m": -0.0001,
+          "settle_drift_m": 0.0,
+          "placed": true,
+          "success": true,
+          "duration_s": 14.09,
+          "program_result": null,
+          "id": "target-only",
+          "clip": "part2/basic_pick_place/26940",
+          "instruction": "Pick up the yellow block from the table with the right hand and place it onto the blue plate.",
+          "roles": {
+            "item": "yellow block",
+            "source": "table",
+            "target": "blue plate",
+            "relation": "on"
+          },
+          "negative": false,
+          "pass_test": true,
+          "decoy_peak_displacement_m": 0.0008,
+          "detections": [
+            "yellow block",
+            "green block",
+            "blue plate",
+            "purple plate"
+          ],
+          "source_sha256": "f6efe4f5c19dd11b0f60dcf7b793dc6d2b4c7a7a0996d8d9bf367cbcdeb450a9",
+          "endpoints": [
+            [
+              "Grasp",
+              [
+                0.4701678454875946,
+                -0.14977915585041046,
+                0.1488906526565552
+              ]
+            ],
+            [
+              "B \u00b7 Release",
+              [
+                0.594896,
+                0.079812,
+                0.158891
+              ]
+            ]
+          ],
+          "commands_reached": [
+            0,
+            0
+          ],
+          "path": "part2/basic_pick_place/26940/target-only",
+          "title": "Only the receivers moved"
+        },
+        {
+          "policy_error": null,
+          "completed": true,
+          "grasp_contact": true,
+          "final_hand_contact": false,
+          "lift_m": 0.0981,
+          "released": true,
+          "inside": true,
+          "support_contact": true,
+          "final_xy_error_m": 0.0018,
+          "support_gap_m": -0.0001,
+          "settle_drift_m": 0.0,
+          "placed": true,
+          "success": true,
+          "duration_s": 14.26,
+          "program_result": null,
+          "id": "relocated",
+          "clip": "part2/basic_pick_place/26940",
+          "instruction": "Pick up the yellow block from the table with the right hand and place it onto the blue plate.",
+          "roles": {
+            "item": "yellow block",
+            "source": "table",
+            "target": "blue plate",
+            "relation": "on"
+          },
+          "negative": false,
+          "pass_test": true,
+          "decoy_peak_displacement_m": 0.0008,
+          "detections": [
+            "yellow block",
+            "green block",
+            "blue plate",
+            "purple plate"
+          ],
+          "source_sha256": "f6efe4f5c19dd11b0f60dcf7b793dc6d2b4c7a7a0996d8d9bf367cbcdeb450a9",
+          "endpoints": [
+            [
+              "Grasp",
+              [
+                0.5699403882026672,
+                -0.1649198979139328,
+                0.1488906526565552
+              ]
+            ],
+            [
+              "B \u00b7 Release",
+              [
+                0.594896,
+                0.079812,
+                0.158891
+              ]
+            ]
+          ],
+          "commands_reached": [
+            0,
+            0
+          ],
+          "path": "part2/basic_pick_place/26940/relocated",
+          "title": "Both independently moved"
+        },
+        {
+          "policy_error": null,
+          "completed": true,
+          "grasp_contact": true,
+          "final_hand_contact": false,
+          "lift_m": 0.1012,
+          "released": true,
+          "inside": true,
+          "support_contact": true,
+          "final_xy_error_m": 0.0036,
+          "support_gap_m": -0.0001,
+          "settle_drift_m": 0.0,
+          "placed": true,
+          "success": true,
+          "duration_s": 13.76,
+          "program_result": null,
+          "id": "colors-exchanged",
+          "clip": "part2/basic_pick_place/26940",
+          "instruction": "Pick up the yellow block from the table with the right hand and place it onto the blue plate.",
+          "roles": {
+            "item": "yellow block",
+            "source": "table",
+            "target": "blue plate",
+            "relation": "on"
+          },
+          "negative": false,
+          "pass_test": true,
+          "decoy_peak_displacement_m": 0.0008,
+          "detections": [
+            "yellow block",
+            "green block",
+            "blue plate",
+            "purple plate"
+          ],
+          "source_sha256": "f6efe4f5c19dd11b0f60dcf7b793dc6d2b4c7a7a0996d8d9bf367cbcdeb450a9",
+          "endpoints": [
+            [
+              "Grasp",
+              [
+                0.38513243198394775,
+                -0.10997191071510315,
+                0.1488906526565552
+              ]
+            ],
+            [
+              "B \u00b7 Release",
+              [
+                0.385104,
+                0.144802,
+                0.158891
+              ]
+            ]
+          ],
+          "commands_reached": [
+            0,
+            0
+          ],
+          "path": "part2/basic_pick_place/26940/colors-exchanged",
+          "title": "Colors exchanged"
+        },
+        {
+          "policy_error": null,
+          "completed": true,
+          "grasp_contact": true,
+          "final_hand_contact": false,
+          "lift_m": 0.0981,
+          "released": true,
+          "inside": true,
+          "support_contact": true,
+          "final_xy_error_m": 0.0018,
+          "support_gap_m": -0.0001,
+          "settle_drift_m": 0.0,
+          "placed": true,
+          "success": true,
+          "duration_s": 14.26,
+          "program_result": null,
+          "id": "new-instruction",
+          "clip": "part2/basic_pick_place/26940",
+          "instruction": "Put the green block on the purple plate.",
+          "roles": {
+            "item": "green block",
+            "target": "purple plate",
+            "relation": "on"
+          },
+          "negative": false,
+          "pass_test": true,
+          "decoy_peak_displacement_m": 0.0008,
+          "detections": [
+            "yellow block",
+            "green block",
+            "blue plate",
+            "purple plate"
+          ],
+          "source_sha256": "f6efe4f5c19dd11b0f60dcf7b793dc6d2b4c7a7a0996d8d9bf367cbcdeb450a9",
+          "endpoints": [
+            [
+              "Grasp",
+              [
+                0.5699403882026672,
+                -0.1649198979139328,
+                0.1488906526565552
+              ]
+            ],
+            [
+              "B \u00b7 Release",
+              [
+                0.594896,
+                0.079812,
+                0.158891
+              ]
+            ]
+          ],
+          "commands_reached": [
+            0,
+            0
+          ],
+          "path": "part2/basic_pick_place/26940/new-instruction",
+          "title": "New instruction"
+        },
+        {
+          "policy_error": null,
+          "completed": true,
+          "grasp_contact": true,
+          "final_hand_contact": false,
+          "lift_m": 0.0965,
+          "released": true,
+          "inside": true,
+          "support_contact": true,
+          "final_xy_error_m": 0.0036,
+          "support_gap_m": -0.0001,
+          "settle_drift_m": 0.0,
+          "placed": true,
+          "success": true,
+          "duration_s": 14.24,
+          "program_result": null,
+          "id": "new-geometry",
+          "clip": "part2/basic_pick_place/26940",
+          "instruction": "Put the red puck into the green tray.",
+          "roles": {
+            "item": "red puck",
+            "target": "green tray",
+            "relation": "in"
+          },
+          "negative": false,
+          "pass_test": true,
+          "decoy_peak_displacement_m": 0.0008,
+          "detections": [
+            "red puck",
+            "yellow block",
+            "green tray",
+            "purple plate"
+          ],
+          "source_sha256": "f6efe4f5c19dd11b0f60dcf7b793dc6d2b4c7a7a0996d8d9bf367cbcdeb450a9",
+          "endpoints": [
+            [
+              "Grasp",
+              [
+                0.5696574449539185,
+                -0.16414286196231842,
+                0.1489565455913544
+              ]
+            ],
+            [
+              "B \u00b7 Release",
+              [
+                0.594986,
+                0.080007,
+                0.158957
+              ]
+            ]
+          ],
+          "commands_reached": [
+            0,
+            0
+          ],
+          "path": "part2/basic_pick_place/26940/new-geometry",
+          "title": "Puck into tray"
+        },
+        {
+          "policy_error": "Found 2 visual matches for 'yellow block at the table'.",
+          "completed": false,
+          "grasp_contact": false,
+          "final_hand_contact": false,
+          "lift_m": 0.0,
+          "released": false,
+          "inside": false,
+          "support_contact": false,
+          "final_xy_error_m": 0.2463,
+          "support_gap_m": -0.0062,
+          "settle_drift_m": 0.0,
+          "placed": false,
+          "success": false,
+          "duration_s": 1.44,
+          "program_result": null,
+          "id": "ambiguous",
+          "clip": "part2/basic_pick_place/26940",
+          "instruction": "Pick up the yellow block from the table with the right hand and place it onto the blue plate.",
+          "roles": {
+            "item": "yellow block",
+            "source": "table",
+            "target": "blue plate",
+            "relation": "on"
+          },
+          "negative": true,
+          "pass_test": true,
+          "decoy_peak_displacement_m": 0.0008,
+          "detections": [
+            "yellow block",
+            "yellow block",
+            "blue plate",
+            "purple plate"
+          ],
+          "source_sha256": "f6efe4f5c19dd11b0f60dcf7b793dc6d2b4c7a7a0996d8d9bf367cbcdeb450a9",
+          "endpoints": [],
+          "commands_reached": [
+            0,
+            0
+          ],
+          "path": "part2/basic_pick_place/26940/ambiguous",
+          "title": "Ambiguous source"
+        },
+        {
+          "policy_error": "Found 0 visual matches for 'flat upper surface of the red plate'.",
+          "completed": false,
+          "grasp_contact": false,
+          "final_hand_contact": false,
+          "lift_m": 0.0,
+          "released": false,
+          "inside": false,
+          "support_contact": false,
+          "final_xy_error_m": 0.2832,
+          "support_gap_m": -0.0062,
+          "settle_drift_m": 0.0,
+          "placed": false,
+          "success": false,
+          "duration_s": 1.44,
+          "program_result": null,
+          "id": "missing",
+          "clip": "part2/basic_pick_place/26940",
+          "instruction": "Put the green block on the red plate.",
+          "roles": {
+            "item": "green block",
+            "target": "red plate",
+            "relation": "on"
+          },
+          "negative": true,
+          "pass_test": true,
+          "decoy_peak_displacement_m": 0.0008,
+          "detections": [
+            "yellow block",
+            "green block",
+            "blue plate",
+            "purple plate"
+          ],
+          "source_sha256": "f6efe4f5c19dd11b0f60dcf7b793dc6d2b4c7a7a0996d8d9bf367cbcdeb450a9",
+          "endpoints": [],
+          "commands_reached": [
+            0,
+            0
+          ],
+          "path": "part2/basic_pick_place/26940/missing",
+          "title": "Missing color"
+        }
+      ],
+      "default_scene": "colors-exchanged"
+    }
+  ],
+  "scope": "Of the 100 sampled instructions, 12 compiled for these two operations. Two source demonstrations underwent changed-scene execution tests. The other instructions and their compiler decisions are listed below."
+}

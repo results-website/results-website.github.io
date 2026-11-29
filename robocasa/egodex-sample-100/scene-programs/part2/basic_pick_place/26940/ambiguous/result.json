@@ -1,0 +1,60 @@
+{
+  "policy_error": "Found 2 visual matches for 'yellow block at the table'.",
+  "completed": false,
+  "grasp_contact": false,
+  "final_hand_contact": false,
+  "lift_m": 0.0,
+  "released": false,
+  "inside": false,
+  "support_contact": false,
+  "final_xy_error_m": 0.2463,
+  "support_gap_m": -0.0062,
+  "settle_drift_m": 0.0,
+  "placed": false,
+  "success": false,
+  "duration_s": 1.44,
+  "program_result": null,
+  "id": "ambiguous",
+  "clip": "part2/basic_pick_place/26940",
+  "instruction": "Pick up the yellow block from the table with the right hand and place it onto the blue plate.",
+  "roles": {
+    "item": "yellow block",
+    "source": "table",
+    "target": "blue plate",
+    "relation": "on"
+  },
+  "negative": true,
+  "pass_test": true,
+  "decoy_peak_displacement_m": 0.0008,
+  "detections": [
+    "yellow block",
+    "yellow block",
+    "blue plate",
+    "purple plate"
+  ],
+  "source_sha256": "f6efe4f5c19dd11b0f60dcf7b793dc6d2b4c7a7a0996d8d9bf367cbcdeb450a9",
+  "commands": [
+    {
+      "api": "get_object_pose",
+      "t": 0.44,
+      "line": 10,
+      "label": "flat upper surface of the blue plate",
+      "center_xyz": [
+        0.5948960185050964,
+        0.0798121988773346,
+        0.13600003719329834
+      ],
+      "extent": [
+        0.1515703648328781,
+        0.15157034993171692,
+        0.0
+      ]
+    },
+    {
+      "api": "get_object_pose",
+      "t": 0.44,
+      "line": 11,
+      "label": "yellow block at the table"
+    }
+  ]
+}
