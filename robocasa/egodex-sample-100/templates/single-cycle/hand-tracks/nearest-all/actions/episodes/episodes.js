@@ -88,6 +88,7 @@ async function clip(){
   const [d,q,m,im]=await Promise.all([read(cid+'/plan.json'),read(cid+'/qwen.json'),read(cid+'/measurements.json'),new Promise((resolve,reject)=>{const x=new Image();x.onload=()=>resolve(x);x.onerror=reject;x.src=cid+'/observations.webp';})]);
   if(version!==loadId)return;
   data=d;execution=null;measures=m;photo=im;$('caption').textContent=d.caption||cid;$('human').src='../../../../../../clips/'+cid+'/human.mp4';
+  $('hand-only').href='hand-only/?clip='+encodeURIComponent(cid);
   $('atomic').href=cid.includes('/roll_ball/')?'../':'../?clip='+encodeURIComponent(cid);$('steps').replaceChildren();
   for(const [j,r] of d.phases.entries()){
     const li=document.createElement('li'),btn=document.createElement('button'),time=document.createElement('span'),label=document.createElement('span'),detail=document.createElement('small');
