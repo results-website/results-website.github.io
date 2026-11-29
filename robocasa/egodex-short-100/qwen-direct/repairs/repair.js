@@ -6,6 +6,7 @@ async function get(url,json=false){const r=await fetch(url);if(!r.ok)throw Error
 function node(tag,txt){const n=document.createElement(tag);n.textContent=txt;return n;}
 function camera(){const v=$('robot');v.pause();if(current?.physical?.video){v.src=dir+$('camera').value+'.mp4';v.hidden=false;}else{v.removeAttribute('src');v.load();v.hidden=true;}}
 async function load(){
+ setPanelCode($('before'),null);setPanelCode($('after'),null);
  const seq=++ver,id=$('clip').value,mode=$('mode').value,row=data.clips.find(r=>r.id===id);
  const q='?clip='+encodeURIComponent(id),base='clips/'+id+'/';dir=base+mode+'/';
  history.replaceState({},'',q+(mode==='rgb'?'&mode=rgb':''));
@@ -24,8 +25,8 @@ async function load(){
    const m=s.measure;$('measures').append(node('li',s.part+' · '+s.start.toFixed(2)+'–'+s.end.toFixed(2)+' s ('+(rec.result.timing_sources?.[i]||'estimated')+'). '+(mode==='rgb'?'RGB control.':m?.pinch_delta_cm?'Fingertip displacement [forward, left, up] '+m.pinch_delta_cm.join(', ')+' cm. Aperture '+m.aperture_range_cm.join('–')+' cm. Nearest measured mask gap '+(m.min_mask_gap_cm==null?'unavailable':m.min_mask_gap_cm+' cm')+'.':m?'Insufficient valid samples for a displacement estimate.':'The compiler rejected this candidate.')));}
  $('limits').textContent=rec.result.status!=='compiled'?rec.result.reason:rec.result.stages.some(s=>s.op!=='TRANSFER')?'Deployment requires a calibrated part-to-fixture pose and travel for the named connection.':'Placement uses the actual grasp offset and a localized support surface.';
  $('oldnote').textContent=row.review.original.note;$('outnote').textContent=rec.result.changes.join(' ')||rec.result.reason;
- const src='../clips/'+id+'/example/policy.py';const files=await Promise.all([get(src),rec.source?get(dir+'policy.py'):Promise.resolve('No executable program was emitted.')]);if(ver!==seq)return;
- $('before').textContent=files[0];$('after').textContent=files[1];$('py').hidden=!rec.source;$('py').href=dir+'policy.py';
+ const src='../clips/'+id+'/example/policy.py';const files=await Promise.all([get(src),rec.source?get(dir+'policy.py'):Promise.resolve(null)]);if(ver!==seq)return;
+ setPanelCode($('before'),files[0]);setPanelCode($('after'),files[1],'No executable program was emitted.');$('py').hidden=!rec.source;$('py').href=dir+'policy.py';
  $('phys').hidden=!rec.physical;$('phys').open=false;
  if(rec.physical){const t=rec.physical.trials;$('phystext').textContent=t.filter(x=>!x.disable_close&&x.success).length+'/2 layouts passed. Closing-disabled control '+(t.find(x=>x.disable_close).success?'passed.':'failed.');}
  camera();

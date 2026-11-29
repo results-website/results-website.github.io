@@ -80,10 +80,10 @@ async function loadClip(){
   const hand=clip.hand_motion;
   el('motion').textContent=valid?label(clip.hand)+' hand · '+hand.family+' · '+(hand.steps.map(s=>s.label?.replaceAll('_',' ')||s.kind).join(', ')||'named receiver')+'. '+(clip.both_fingers_near?'Both fingertips were within 3 cm for two consecutive samples. ':'')+(clip.co_motion?'Hand and masked surface moved together by at least 2 cm. ':'')+(clip.other_hand_near?'The other hand was also near the same object. ':'')+(clip.aperture_drop_cm!=null?'Measured aperture decrease around entry: '+Math.max(0,clip.aperture_drop_cm).toFixed(1)+' cm.':''):clip.reason;
   el('binding').hidden=!valid;el('binding').textContent=clip.mask_source==='text mask'?'Runtime name supplied as selected_object = '+JSON.stringify(clip.object)+'.':'The simulator binds selected_object to the proxy for the marked region. Deployment needs an instance handle or an object name.';
-  el('code').hidden=!valid;el('code').textContent='';el('py').hidden=!valid;el('trace').hidden=!valid;el('py').href=dir+'policy.py';el('trace').href=dir+'execution.json';el('raw').href=dir+'interaction.json';el('poses').href=dir+'poses.json';el('tracks3d').href=dir+'tracks3d.npz';
+  el('code').hidden=!valid;setPanelCode(el('code'),null);el('py').hidden=!valid;el('trace').hidden=!valid;el('py').href=dir+'policy.py';el('trace').href=dir+'execution.json';el('raw').href=dir+'interaction.json';el('poses').href=dir+'poses.json';el('tracks3d').href=dir+'tracks3d.npz';
   draw(); const img=new Image();img.onload=()=>{if(stamp===seq){depthImg=img;draw();}};img.src=dir+'depth.webp';
   const [poses,code]=await Promise.all([(await get(dir+'poses.json')).json(),valid?(await get(dir+'policy.py')).text():'']);
-  if(stamp===seq){tracks=poses;el('code').textContent=code;draw();}
+  if(stamp===seq){tracks=poses;setPanelCode(el('code'),code);draw();}
 }
 function fail(e){el('error').textContent=e.message;}
 async function start(){catalog=await(await get('index.json')).json();el('totals').textContent=catalog.summary;

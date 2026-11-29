@@ -32,7 +32,7 @@ function panel(row,key,dir,code){
   const steps=stepComments(code);
   if(steps.length){const body=tag('ol');for(const step of steps)body.append(tag('li',step));
     p.append(tag('h4','Step comments from the model'),body);}
-  const source=tag('details');source.open=!steps.length;source.append(tag('summary','Full model-written Python'),tag('pre',code));
+  const source=tag('details');source.open=!steps.length;const pre=tag('pre');pre.id='model-code-'+key;source.append(tag('summary','Full model-written Python'),pre);setPanelCode(pre,code);
   p.append(source,link('Python',dir+key+'/policy.py'),document.createTextNode(' · '),link('Raw response and prompt',dir+key+'/response.json'));
   if(row.transfer){
     const s=row.rollouts[key],d=tag('details'),summary=tag('summary','Robot transfer test');
@@ -56,13 +56,13 @@ async function update(){
   byId('task').textContent=id.split('/')[1].replaceAll('_',' ');byId('caption').textContent=row.caption;
   byId('reference').textContent=row.reference||'This recording is outside the 24-clip review sample. The video and sampled frames are available for inspection.';
   byId('events').replaceChildren(...row.events.map(ev=>{const b=tag('button',ev.time.toFixed(2)+' s · '+ev.event);b.onclick=()=>{const v=byId('human');v.pause();v.currentTime=Math.min(ev.time,v.duration||ev.time);};return b;}));
-  byId('models').replaceChildren();byId('plain-code').textContent='';byId('reverse').hidden=!row.reverse;byId('reverse').open=false;
+  byId('models').replaceChildren();setPanelCode(byId('plain-code'),null);setPanelCode(byId('reverse-code'),null);byId('reverse').hidden=!row.reverse;byId('reverse').open=false;
   const methods=['example','9b','plain',...(row.reverse?['reverse']:[])];
   const sources=await Promise.all(methods.map(k=>read(dir+k+'/policy.py')));
   if(token!==serial)return;
   byId('models').replaceChildren(...methods.slice(0,2).map((k,i)=>panel(row,k,dir,sources[i])));
-  byId('plain-code').textContent=sources[2];byId('plain-review').textContent=reviewedText(row.review?.plain);byId('plain-raw').href=dir+'plain/response.json';
-  if(row.reverse){byId('reverse-note').textContent=row.reverse;byId('reverse-code').textContent=sources[3];byId('reverse-raw').href=dir+'reverse/response.json';}
+  setPanelCode(byId('plain-code'),sources[2]);byId('plain-review').textContent=reviewedText(row.review?.plain);byId('plain-raw').href=dir+'plain/response.json';
+  if(row.reverse){byId('reverse-note').textContent=row.reverse;setPanelCode(byId('reverse-code'),sources[3]);byId('reverse-raw').href=dir+'reverse/response.json';}
 }
 function fail(e){byId('error').textContent=e.message;}
 async function init(){catalog=await read('index.json',true);
