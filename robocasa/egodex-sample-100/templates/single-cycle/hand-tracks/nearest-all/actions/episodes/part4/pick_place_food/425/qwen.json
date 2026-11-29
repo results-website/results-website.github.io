@@ -1,0 +1,139 @@
+{
+  "id": "part4/pick_place_food/425",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    4,
+    9,
+    13,
+    17,
+    21,
+    26,
+    30,
+    34,
+    39,
+    43,
+    47,
+    51,
+    56,
+    60,
+    64,
+    69,
+    73,
+    77,
+    81,
+    86,
+    90,
+    94,
+    99,
+    103,
+    107,
+    111,
+    116,
+    120,
+    124,
+    129,
+    133,
+    137,
+    142,
+    146,
+    150,
+    154,
+    159,
+    163,
+    167,
+    172,
+    176,
+    180,
+    184,
+    189,
+    193,
+    197,
+    202,
+    206,
+    210,
+    214,
+    219,
+    223,
+    227,
+    232,
+    236,
+    240,
+    244,
+    249,
+    253
+  ],
+  "raw": "0.0 | 1.5 | right | apple | plate | carry | Hand picks up an apple from a basket and places it on a plate.\n1.5 | 2.4 | right | lettuce | none | carry | Hand picks up some lettuce from a basket.\n2.4 | 3.5 | right | carrot | plate | carry | Hand picks up a carrot from a basket and places it on a plate.\n3.5 | 4.4 | right | banana | plate | carry | Hand picks up a banana from a basket and places it on a plate.\n4.4 | 5.8 | right | bread | plate | carry | Hand picks up a piece of bread from a basket and places it on a plate.\n5.8 | 6.7 | right | banana | plate | carry | Hand picks up another banana from a basket and places it on a plate.",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        1.5
+      ],
+      "hand": "right",
+      "object": "apple",
+      "target": "plate",
+      "kind": "carry",
+      "goal": "Hand picks up an apple from a basket and places it on a plate."
+    },
+    {
+      "seconds": [
+        1.5,
+        2.4
+      ],
+      "hand": "right",
+      "object": "lettuce",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Hand picks up some lettuce from a basket."
+    },
+    {
+      "seconds": [
+        2.4,
+        3.5
+      ],
+      "hand": "right",
+      "object": "carrot",
+      "target": "plate",
+      "kind": "carry",
+      "goal": "Hand picks up a carrot from a basket and places it on a plate."
+    },
+    {
+      "seconds": [
+        3.5,
+        4.4
+      ],
+      "hand": "right",
+      "object": "banana",
+      "target": "plate",
+      "kind": "carry",
+      "goal": "Hand picks up a banana from a basket and places it on a plate."
+    },
+    {
+      "seconds": [
+        4.4,
+        5.8
+      ],
+      "hand": "right",
+      "object": "bread",
+      "target": "plate",
+      "kind": "carry",
+      "goal": "Hand picks up a piece of bread from a basket and places it on a plate."
+    },
+    {
+      "seconds": [
+        5.8,
+        6.7
+      ],
+      "hand": "right",
+      "object": "banana",
+      "target": "plate",
+      "kind": "carry",
+      "goal": "Hand picks up another banana from a basket and places it on a plate."
+    }
+  ],
+  "unparsed": [],
+  "truncated": false
+}

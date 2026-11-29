@@ -1,0 +1,70 @@
+{
+  "id": "part2/assemble_disassemble_furniture_bench_drawer/607",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    19,
+    22,
+    25,
+    28,
+    31,
+    34,
+    37,
+    40,
+    43,
+    46,
+    49,
+    52,
+    56,
+    59,
+    62,
+    65,
+    68,
+    71
+  ],
+  "raw": "0.0 | 0.6 | both | cube | none | operate_fixture | Both hands press down on the cube to open it.\n0.6 | 1.4 | right | cube | none | carry | The right hand picks up the top part of the cube and moves it away.\n1.4 | 2.3 | right | cube | none | carry | The right hand places the top part of the cube on the bed.",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        0.6
+      ],
+      "hand": "both",
+      "object": "cube",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "Both hands press down on the cube to open it."
+    },
+    {
+      "seconds": [
+        0.6,
+        1.4
+      ],
+      "hand": "right",
+      "object": "cube",
+      "target": "none",
+      "kind": "carry",
+      "goal": "The right hand picks up the top part of the cube and moves it away."
+    },
+    {
+      "seconds": [
+        1.4,
+        2.3
+      ],
+      "hand": "right",
+      "object": "cube",
+      "target": "none",
+      "kind": "carry",
+      "goal": "The right hand places the top part of the cube on the bed."
+    }
+  ],
+  "unparsed": [],
+  "truncated": false
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compositional programs from EgoDex video</title>
+<link rel="stylesheet" href="../../../../../comparison.css"><link rel="stylesheet" href="../../../../cycle.css">
+<style>
+main{max-width:1160px;margin:auto;padding:1rem}h1{max-width:28ch}h2{margin-top:1.6rem}nav,.examples,.resources{display:flex;gap:1rem;flex-wrap:wrap}.controls label{min-width:0}select{max-width:100%}#clip{width:min(100%,42rem)}video{display:block;width:100%;aspect-ratio:16/9;background:#17241f}.row{align-items:start}.row>*{min-width:0}#steps{padding:0;list-style:none;margin:0;max-height:23rem;overflow:auto}#steps button{font:inherit;color:inherit;width:100%;padding:.6rem .75rem;border:0;border-bottom:1px solid #d2ded7;background:white;display:grid;grid-template-columns:4.5rem 1fr;gap:.6rem;text-align:left;cursor:pointer}#steps button[aria-pressed=true]{background:#e3f1e9;box-shadow:inset 3px 0 #237249}.time{color:#416250;font-variant-numeric:tabular-nums}#steps small{display:block;font-size:.85rem;color:#4d6358}#photo{width:100%;height:auto}pre{white-space:pre;overflow:auto;max-height:30rem;padding:1rem}#raw{white-space:pre-wrap}.explain{max-width:85ch}#summary{font-weight:600}#evidence-list, #scores{padding-left:1.25rem}#chart{width:100%;height:auto}#source{margin:.6rem 0}details{margin-top:1rem}#status{font-weight:600}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #147c56;outline-offset:2px}#mode{margin:.25rem 0}#robot-area[hidden]{display:none}
+</style><script src="episodes.js" defer></script></head>
+<body><main><nav><a id="atomic" href="../">Atomic action comparisons</a><a href="../../">Hand and object tracks</a></nav>
+<h1>Compositional programs from EgoDex video</h1>
+<p class="explain">Qwen proposes a sequence of goals from the video. Select a goal to see which hand approached which object, what motion the compiler recovered, and how far the generated Python ran in a shared scene.</p>
+<p id="summary"></p>
+<div class="controls"><label>Recording <select id="clip"></select></label></div>
+<p class="examples"><a href="?clip=part1/boil_serve_egg/283">Serving an egg</a><a href="?clip=part4/setup_cleanup_table/172">Clearing a table</a><a href="?clip=part4/roll_ball/651">Rolling a ball</a><a href="?clip=part1/clean_surface/3516">Wiping a surface</a></p>
+<h2 id="caption"></h2><div class="row"><article><h3>Human demonstration</h3><video id="human" playsinline controls preload="metadata"></video></article>
+<article><h3>Proposed goals in video order</h3><ol id="steps"></ol></article></div>
+<section><h2 id="goal"></h2><p id="status"></p><div class="row">
+<article><h3>Observed object and fingertips</h3><canvas id="photo" width="400" height="225"></canvas><p id="photo-note"></p></article>
+<article><h3>Hand-to-object distance</h3><canvas id="chart" width="560" height="170"></canvas><p id="distance-note"></p><ul id="evidence-list"></ul></article></div></section>
+<section><h2>Program and execution</h2><label>Program <select id="mode"></select></label><p id="scope"></p><p id="physical-note"></p><div class="row">
+<article><h3>Generated Python</h3><pre id="source"></pre><a id="python">Download Python</a></article>
+<article><h3>Franka fixture</h3><p id="empty"></p><div id="robot-area" hidden><label>View <select id="camera"><option value="external">External camera</option><option value="head">Registered head camera</option></select></label><video id="robot" controls playsinline preload="metadata"></video><ul id="scores"></ul><a id="trace">Execution trace</a></div></article></div></section>
+<details><summary>Raw Qwen response and evidence</summary><pre id="raw"></pre><p id="parse"></p><div class="resources"><a id="proposal">Model input frames, prompt and response</a><a id="measurement">Metric tracks</a><a id="plan">Compiler decisions</a></div></details>
+<details><summary>How the experiment works</summary><div class="explain">
+<p>Qwen3-VL-8B-Instruct saw timestamped RGB frames. The dataset caption is shown for reference. Masks come from SAM and distances from VGGT-Ω depth and EgoDex fingertips. For the egg and table examples, additional SAM 3 queries use the object names proposed by Qwen. SAM 2 follows the candidate selected nearest a fingertip in the proposed interval. The compiler uses no manually marked grasp or release times.</p>
+<p>Two successive observations within 3 cm support a contact interval. At 5 cm, or when depth is missing, the interval ends. A gripper transition requires a measured far-side observation. Nearness can also arise from touching or passing an object. The compiler can align a proposed object change to contact evidence within one second. It merges adjacent stroke or roll descriptions about the same object and estimates repetitions from motion reversals.</p>
+<p>The episode program keeps the gripper and all modeled objects in one MuJoCo scene. It stops at the first unresolved requirement. Some clips also have a contiguous motion-only excerpt with explicit entry conditions. A one-arm Franka can perform successive strokes from either side. Concurrent two-hand control, liquid transfer, deformation and device state require additional models.</p>
+<p>Each run executes the displayed Python on rigid proxies with a fixture-supplied grasp pose. Held-object checks use 3 cm position and 15° rotation tolerances and bilateral contact. A roll needs contact, at least 30° of sphere rotation, forward progress, and both local and cumulative endpoint errors within 5 cm. The disabled-motion control suppresses arm moves. A proposed receiver, fold, cleaning or cooking effect has no task-success score here.</p>
+</div></details>
+<p class="resources"><a href="index.json">Results for all clips</a><a href="reproduce.zip">Compiler and frozen inputs</a></p><p id="error" role="alert"></p></main></body></html>

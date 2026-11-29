@@ -1,0 +1,304 @@
+{
+  "id": "part5/thread_unthread_bead_necklace/2810",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    11,
+    23,
+    34,
+    45,
+    57,
+    68,
+    79,
+    91,
+    102,
+    114,
+    125,
+    136,
+    148,
+    159,
+    170,
+    182,
+    193,
+    204,
+    216,
+    227,
+    238,
+    250,
+    261,
+    273,
+    284,
+    295,
+    307,
+    318,
+    329,
+    341,
+    352,
+    363,
+    375,
+    386,
+    397,
+    409,
+    420,
+    432,
+    443,
+    454,
+    466,
+    477,
+    488,
+    500,
+    511,
+    522,
+    534,
+    545,
+    556,
+    568,
+    579,
+    591,
+    602,
+    613,
+    625,
+    636,
+    647,
+    659,
+    670
+  ],
+  "raw": "0.0 | 0.9 | both | string | none | carry | picks up string from tape dispenser\n0.9 | 2.5 | both | string | none | other | stretches string taut between hands\n2.5 | 3.5 | both | string | none | other | pulls string tight again\n3.5 | 4.5 | both | string | none | other | pulls string tight again\n4.5 | 5.5 | both | string | none | other | pulls string tight again\n5.5 | 6.5 | both | string | none | other | pulls string tight again\n6.5 | 7.5 | both | string | none | other | pulls string tight again\n7.5 | 8.5 | both | string | none | other | pulls string tight again\n8.5 | 9.5 | both | string | none | other | pulls string tight again\n9.5 | 10.5 | both | string | none | other | pulls string tight again\n10.5 | 11.5 | both | string | none | other | pulls string tight again\n11.5 | 12.5 | both | string | none | other | pulls string tight again\n12.5 | 13.5 | both | string | none | other | pulls string tight again\n13.5 | 14.5 | both | string | none | other | pulls string tight again\n14.5 | 15.5 | both | string | none | other | pulls string tight again\n15.5 | 16.5 | both | string | none | other | pulls string tight again\n16.5 | 17.5 | both | string | none | other | pulls string tight again\n17.5 | 18.5 | both | string | none | other | pulls string tight again\n18.5 | 19.5 | both | string | none | other | pulls string tight again\n19.5 | 20.5 | both | string | none | other | pulls string tight again\n20.5 | 21.5 | both | string | none | other | pulls string tight again",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        0.9
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "carry",
+      "goal": "picks up string from tape dispenser"
+    },
+    {
+      "seconds": [
+        0.9,
+        2.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "other",
+      "goal": "stretches string taut between hands"
+    },
+    {
+      "seconds": [
+        2.5,
+        3.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "other",
+      "goal": "pulls string tight again"
+    },
+    {
+      "seconds": [
+        3.5,
+        4.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "other",
+      "goal": "pulls string tight again"
+    },
+    {
+      "seconds": [
+        4.5,
+        5.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "other",
+      "goal": "pulls string tight again"
+    },
+    {
+      "seconds": [
+        5.5,
+        6.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "other",
+      "goal": "pulls string tight again"
+    },
+    {
+      "seconds": [
+        6.5,
+        7.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "other",
+      "goal": "pulls string tight again"
+    },
+    {
+      "seconds": [
+        7.5,
+        8.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "other",
+      "goal": "pulls string tight again"
+    },
+    {
+      "seconds": [
+        8.5,
+        9.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "other",
+      "goal": "pulls string tight again"
+    },
+    {
+      "seconds": [
+        9.5,
+        10.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "other",
+      "goal": "pulls string tight again"
+    },
+    {
+      "seconds": [
+        10.5,
+        11.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "other",
+      "goal": "pulls string tight again"
+    },
+    {
+      "seconds": [
+        11.5,
+        12.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "other",
+      "goal": "pulls string tight again"
+    },
+    {
+      "seconds": [
+        12.5,
+        13.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "other",
+      "goal": "pulls string tight again"
+    },
+    {
+      "seconds": [
+        13.5,
+        14.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "other",
+      "goal": "pulls string tight again"
+    },
+    {
+      "seconds": [
+        14.5,
+        15.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "other",
+      "goal": "pulls string tight again"
+    },
+    {
+      "seconds": [
+        15.5,
+        16.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "other",
+      "goal": "pulls string tight again"
+    },
+    {
+      "seconds": [
+        16.5,
+        17.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "other",
+      "goal": "pulls string tight again"
+    },
+    {
+      "seconds": [
+        17.5,
+        18.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "other",
+      "goal": "pulls string tight again"
+    },
+    {
+      "seconds": [
+        18.5,
+        19.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "other",
+      "goal": "pulls string tight again"
+    },
+    {
+      "seconds": [
+        19.5,
+        20.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "other",
+      "goal": "pulls string tight again"
+    },
+    {
+      "seconds": [
+        20.5,
+        21.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "other",
+      "goal": "pulls string tight again"
+    }
+  ],
+  "unparsed": [],
+  "truncated": false
+}

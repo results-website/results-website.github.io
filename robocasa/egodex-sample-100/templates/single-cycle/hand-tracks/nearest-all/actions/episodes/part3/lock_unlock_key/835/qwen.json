@@ -1,0 +1,177 @@
+{
+  "id": "part3/lock_unlock_key/835",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    42,
+    45,
+    48,
+    51,
+    54,
+    57,
+    60,
+    63,
+    66,
+    69,
+    72,
+    75,
+    78,
+    81,
+    84,
+    87,
+    90,
+    93,
+    96,
+    99,
+    102,
+    105,
+    108,
+    111,
+    114,
+    117,
+    120,
+    123,
+    126,
+    129,
+    132,
+    135,
+    138,
+    141,
+    144,
+    147,
+    150,
+    153,
+    156,
+    159
+  ],
+  "raw": "0.0 | 0.5 | both | padlock | none | carry | Both hands move toward the padlock and key on the bed.\n0.5 | 1.0 | right | key | padlock | carry | Right hand picks up the key.\n1.0 | 1.5 | both | padlock | none | carry | Left hand holds the padlock steady while right hand prepares to insert the key.\n1.5 | 2.0 | right | key | padlock | operate_fixture | Right hand inserts the key into the padlock.\n2.0 | 2.5 | right | key | padlock | operate_fixture | Right hand turns the key in the padlock.\n2.5 | 3.0 | right | key | padlock | operate_fixture | Right hand continues turning the key in the padlock.\n3.0 | 3.5 | right | key | padlock | operate_fixture | Right hand keeps turning the key in the padlock.\n3.5 | 4.0 | right | key | padlock | operate_fixture | Right hand continues turning the key in the padlock.\n4.0 | 4.5 | right | key | padlock | operate_fixture | Right hand keeps turning the key in the padlock.\n4.5 | 5.2 | both | padlock | none | carry | Both hands move away from the padlock and key on the bed.",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        0.5
+      ],
+      "hand": "both",
+      "object": "padlock",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move toward the padlock and key on the bed."
+    },
+    {
+      "seconds": [
+        0.5,
+        1.0
+      ],
+      "hand": "right",
+      "object": "key",
+      "target": "padlock",
+      "kind": "carry",
+      "goal": "Right hand picks up the key."
+    },
+    {
+      "seconds": [
+        1.0,
+        1.5
+      ],
+      "hand": "both",
+      "object": "padlock",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Left hand holds the padlock steady while right hand prepares to insert the key."
+    },
+    {
+      "seconds": [
+        1.5,
+        2.0
+      ],
+      "hand": "right",
+      "object": "key",
+      "target": "padlock",
+      "kind": "operate_fixture",
+      "goal": "Right hand inserts the key into the padlock."
+    },
+    {
+      "seconds": [
+        2.0,
+        2.5
+      ],
+      "hand": "right",
+      "object": "key",
+      "target": "padlock",
+      "kind": "operate_fixture",
+      "goal": "Right hand turns the key in the padlock."
+    },
+    {
+      "seconds": [
+        2.5,
+        3.0
+      ],
+      "hand": "right",
+      "object": "key",
+      "target": "padlock",
+      "kind": "operate_fixture",
+      "goal": "Right hand continues turning the key in the padlock."
+    },
+    {
+      "seconds": [
+        3.0,
+        3.5
+      ],
+      "hand": "right",
+      "object": "key",
+      "target": "padlock",
+      "kind": "operate_fixture",
+      "goal": "Right hand keeps turning the key in the padlock."
+    },
+    {
+      "seconds": [
+        3.5,
+        4.0
+      ],
+      "hand": "right",
+      "object": "key",
+      "target": "padlock",
+      "kind": "operate_fixture",
+      "goal": "Right hand continues turning the key in the padlock."
+    },
+    {
+      "seconds": [
+        4.0,
+        4.5
+      ],
+      "hand": "right",
+      "object": "key",
+      "target": "padlock",
+      "kind": "operate_fixture",
+      "goal": "Right hand keeps turning the key in the padlock."
+    },
+    {
+      "seconds": [
+        4.5,
+        5.2
+      ],
+      "hand": "both",
+      "object": "padlock",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move away from the padlock and key on the bed."
+    }
+  ],
+  "unparsed": [],
+  "truncated": false
+}

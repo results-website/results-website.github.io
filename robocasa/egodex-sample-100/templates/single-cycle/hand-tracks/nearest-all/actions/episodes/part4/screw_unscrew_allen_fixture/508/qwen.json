@@ -1,0 +1,128 @@
+{
+  "id": "part4/screw_unscrew_allen_fixture/508",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    13,
+    26,
+    39,
+    52,
+    66,
+    79,
+    92,
+    105,
+    118,
+    131,
+    144,
+    157,
+    170,
+    183,
+    197,
+    210,
+    223,
+    236,
+    249,
+    262,
+    275,
+    288,
+    301,
+    314,
+    328,
+    341,
+    354,
+    367,
+    380,
+    393,
+    406,
+    419,
+    432,
+    445,
+    459,
+    472,
+    485,
+    498,
+    511,
+    524,
+    537,
+    550,
+    563,
+    576,
+    590,
+    603,
+    616,
+    629,
+    642,
+    655,
+    668,
+    681,
+    694,
+    707,
+    721,
+    734,
+    747,
+    760,
+    773
+  ],
+  "raw": "0.0 | 1.0 | right | screwdriver | none | use_tool | picks up the screwdriver\n1.0 | 12.0 | right | screwdriver | none | use_tool | uses the screwdriver to unscrew the bolt\n12.0 | 13.0 | right | bolt | none | carry | removes the bolt from the device\n13.0 | 24.0 | right | bolt | none | carry | places the bolt on the table\n24.0 | 25.0 | right | device | none | carry | lifts the device off the table",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        1.0
+      ],
+      "hand": "right",
+      "object": "screwdriver",
+      "target": "none",
+      "kind": "use_tool",
+      "goal": "picks up the screwdriver"
+    },
+    {
+      "seconds": [
+        1.0,
+        12.0
+      ],
+      "hand": "right",
+      "object": "screwdriver",
+      "target": "none",
+      "kind": "use_tool",
+      "goal": "uses the screwdriver to unscrew the bolt"
+    },
+    {
+      "seconds": [
+        12.0,
+        13.0
+      ],
+      "hand": "right",
+      "object": "bolt",
+      "target": "none",
+      "kind": "carry",
+      "goal": "removes the bolt from the device"
+    },
+    {
+      "seconds": [
+        13.0,
+        24.0
+      ],
+      "hand": "right",
+      "object": "bolt",
+      "target": "none",
+      "kind": "carry",
+      "goal": "places the bolt on the table"
+    },
+    {
+      "seconds": [
+        24.0,
+        25.0
+      ],
+      "hand": "right",
+      "object": "device",
+      "target": "none",
+      "kind": "carry",
+      "goal": "lifts the device off the table"
+    }
+  ],
+  "unparsed": [],
+  "truncated": false
+}

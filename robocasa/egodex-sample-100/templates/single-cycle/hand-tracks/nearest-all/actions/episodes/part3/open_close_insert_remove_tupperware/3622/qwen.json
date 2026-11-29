@@ -1,0 +1,139 @@
+{
+  "id": "part3/open_close_insert_remove_tupperware/3622",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    4,
+    7,
+    11,
+    14,
+    18,
+    22,
+    25,
+    29,
+    32,
+    36,
+    40,
+    43,
+    47,
+    51,
+    54,
+    58,
+    61,
+    65,
+    69,
+    72,
+    76,
+    79,
+    83,
+    87,
+    90,
+    94,
+    97,
+    101,
+    105,
+    108,
+    112,
+    116,
+    119,
+    123,
+    126,
+    130,
+    134,
+    137,
+    141,
+    144,
+    148,
+    152,
+    155,
+    159,
+    162,
+    166,
+    170,
+    173,
+    177,
+    181,
+    184,
+    188,
+    191,
+    195,
+    199,
+    202,
+    206,
+    209,
+    213
+  ],
+  "raw": "0.0 | 0.8 | both | container | none | carry | picks up container and rotates it slightly\n0.8 | 3.4 | both | container | none | operate_fixture | opens the container lid\n3.4 | 4.3 | right | rubber duck | none | other | removes yellow rubber duck from container\n4.3 | 5.7 | right | rubber duck | none | other | moves yellow rubber duck on table\n5.7 | 6.8 | right | rubber duck | none | other | removes pink rubber duck from container\n6.8 | 7.0 | right | rubber duck | none | other | moves pink rubber duck on table",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        0.8
+      ],
+      "hand": "both",
+      "object": "container",
+      "target": "none",
+      "kind": "carry",
+      "goal": "picks up container and rotates it slightly"
+    },
+    {
+      "seconds": [
+        0.8,
+        3.4
+      ],
+      "hand": "both",
+      "object": "container",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "opens the container lid"
+    },
+    {
+      "seconds": [
+        3.4,
+        4.3
+      ],
+      "hand": "right",
+      "object": "rubber duck",
+      "target": "none",
+      "kind": "other",
+      "goal": "removes yellow rubber duck from container"
+    },
+    {
+      "seconds": [
+        4.3,
+        5.7
+      ],
+      "hand": "right",
+      "object": "rubber duck",
+      "target": "none",
+      "kind": "other",
+      "goal": "moves yellow rubber duck on table"
+    },
+    {
+      "seconds": [
+        5.7,
+        6.8
+      ],
+      "hand": "right",
+      "object": "rubber duck",
+      "target": "none",
+      "kind": "other",
+      "goal": "removes pink rubber duck from container"
+    },
+    {
+      "seconds": [
+        6.8,
+        7.0
+      ],
+      "hand": "right",
+      "object": "rubber duck",
+      "target": "none",
+      "kind": "other",
+      "goal": "moves pink rubber duck on table"
+    }
+  ],
+  "unparsed": [],
+  "truncated": false
+}

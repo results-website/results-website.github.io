@@ -1,0 +1,238 @@
+{
+  "id": "part4/point_and_click_remote/522",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    41,
+    46,
+    51,
+    56,
+    61,
+    66,
+    71,
+    76,
+    81,
+    86,
+    91,
+    96,
+    101,
+    106,
+    111,
+    117,
+    122,
+    127,
+    132,
+    137,
+    142,
+    147,
+    152,
+    157,
+    162,
+    167,
+    172,
+    177,
+    182,
+    188,
+    193,
+    198,
+    203,
+    208,
+    213,
+    218,
+    223,
+    228,
+    233,
+    238,
+    243,
+    248,
+    253,
+    258,
+    264,
+    269,
+    274,
+    279,
+    284,
+    289,
+    294,
+    299
+  ],
+  "raw": "0.0 | 0.4 | left | remote control | none | carry | Hand picks up the remote control.\n0.4 | 1.1 | left | remote control | none | operate_fixture | Hand presses buttons on the remote control.\n1.1 | 1.8 | left | remote control | none | carry | Hand puts down the remote control.\n1.8 | 2.5 | left | remote control | none | operate_fixture | Hand presses buttons on the remote control.\n2.5 | 3.2 | left | remote control | none | carry | Hand puts down the remote control.\n3.2 | 3.9 | left | remote control | none | operate_fixture | Hand presses buttons on the remote control.\n3.9 | 4.6 | left | remote control | none | carry | Hand puts down the remote control.\n4.6 | 5.3 | left | remote control | none | operate_fixture | Hand presses buttons on the remote control.\n5.3 | 6.0 | left | remote control | none | carry | Hand puts down the remote control.\n6.0 | 6.7 | left | remote control | none | operate_fixture | Hand presses buttons on the remote control.\n6.7 | 7.4 | left | remote control | none | carry | Hand puts down the remote control.\n7.4 | 8.1 | left | remote control | none | operate_fixture | Hand presses buttons on the remote control.\n8.1 | 8.8 | left | remote control | none | carry | Hand puts down the remote control.\n8.8 | 9.5 | left | remote control | none | operate_fixture | Hand presses buttons on the remote control.\n9.5 | 9.9 | left | remote control | none | carry | Hand puts down the remote control.",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        0.4
+      ],
+      "hand": "left",
+      "object": "remote control",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Hand picks up the remote control."
+    },
+    {
+      "seconds": [
+        0.4,
+        1.1
+      ],
+      "hand": "left",
+      "object": "remote control",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "Hand presses buttons on the remote control."
+    },
+    {
+      "seconds": [
+        1.1,
+        1.8
+      ],
+      "hand": "left",
+      "object": "remote control",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Hand puts down the remote control."
+    },
+    {
+      "seconds": [
+        1.8,
+        2.5
+      ],
+      "hand": "left",
+      "object": "remote control",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "Hand presses buttons on the remote control."
+    },
+    {
+      "seconds": [
+        2.5,
+        3.2
+      ],
+      "hand": "left",
+      "object": "remote control",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Hand puts down the remote control."
+    },
+    {
+      "seconds": [
+        3.2,
+        3.9
+      ],
+      "hand": "left",
+      "object": "remote control",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "Hand presses buttons on the remote control."
+    },
+    {
+      "seconds": [
+        3.9,
+        4.6
+      ],
+      "hand": "left",
+      "object": "remote control",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Hand puts down the remote control."
+    },
+    {
+      "seconds": [
+        4.6,
+        5.3
+      ],
+      "hand": "left",
+      "object": "remote control",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "Hand presses buttons on the remote control."
+    },
+    {
+      "seconds": [
+        5.3,
+        6.0
+      ],
+      "hand": "left",
+      "object": "remote control",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Hand puts down the remote control."
+    },
+    {
+      "seconds": [
+        6.0,
+        6.7
+      ],
+      "hand": "left",
+      "object": "remote control",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "Hand presses buttons on the remote control."
+    },
+    {
+      "seconds": [
+        6.7,
+        7.4
+      ],
+      "hand": "left",
+      "object": "remote control",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Hand puts down the remote control."
+    },
+    {
+      "seconds": [
+        7.4,
+        8.1
+      ],
+      "hand": "left",
+      "object": "remote control",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "Hand presses buttons on the remote control."
+    },
+    {
+      "seconds": [
+        8.1,
+        8.8
+      ],
+      "hand": "left",
+      "object": "remote control",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Hand puts down the remote control."
+    },
+    {
+      "seconds": [
+        8.8,
+        9.5
+      ],
+      "hand": "left",
+      "object": "remote control",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "Hand presses buttons on the remote control."
+    },
+    {
+      "seconds": [
+        9.5,
+        9.9
+      ],
+      "hand": "left",
+      "object": "remote control",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Hand puts down the remote control."
+    }
+  ],
+  "unparsed": [],
+  "truncated": false
+}

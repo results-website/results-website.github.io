@@ -1,0 +1,447 @@
+{
+  "id": "part3/knead_slime/28",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    41,
+    46,
+    51,
+    56,
+    61,
+    66,
+    71,
+    76,
+    81,
+    86,
+    91,
+    96,
+    101,
+    106,
+    111,
+    117,
+    122,
+    127,
+    132,
+    137,
+    142,
+    147,
+    152,
+    157,
+    162,
+    167,
+    172,
+    177,
+    182,
+    188,
+    193,
+    198,
+    203,
+    208,
+    213,
+    218,
+    223,
+    228,
+    233,
+    238,
+    243,
+    248,
+    253,
+    258,
+    264,
+    269,
+    274,
+    279,
+    284,
+    289,
+    294,
+    299
+  ],
+  "raw": "0.0 | 0.3 | both | tissue | none | other | left hand picks up a piece of tissue from the table\n0.3 | 0.7 | both | tissue | none | other | left hand places the tissue on the table\n0.7 | 1.1 | both | tissue | none | other | left hand picks up a piece of tissue from the table\n1.1 | 1.5 | both | tissue | none | other | left hand places the tissue on the table\n1.5 | 2.0 | both | tissue | none | other | left hand picks up a piece of tissue from the table\n2.0 | 2.4 | both | tissue | none | other | left hand places the tissue on the table\n2.4 | 2.8 | both | tissue | none | other | left hand picks up a piece of tissue from the table\n2.8 | 3.2 | both | tissue | none | other | left hand places the tissue on the table\n3.2 | 3.6 | both | tissue | none | other | left hand picks up a piece of tissue from the table\n3.6 | 4.0 | both | tissue | none | other | left hand places the tissue on the table\n4.0 | 4.4 | both | tissue | none | other | left hand picks up a piece of tissue from the table\n4.4 | 4.8 | both | tissue | none | other | left hand places the tissue on the table\n4.8 | 5.2 | both | tissue | none | other | left hand picks up a piece of tissue from the table\n5.2 | 5.6 | both | tissue | none | other | left hand places the tissue on the right side of the table\n5.6 | 6.0 | both | tissue | none | other | left hand picks up a piece of tissue from the table\n6.0 | 6.4 | both | tissue | none | other | left hand places the tissue on the table\n6.4 | 6.8 | both | tissue | none | other | left hand picks up a piece of tissue from the table\n6.8 | 7.2 | both | tissue | none | other | left hand places the tissue on the table\n7.2 | 7.6 | both | tissue | none | other | left hand picks up a piece of tissue from the table\n7.6 | 8.0 | both | tissue | none | other | left hand places the tissue on the table\n8.0 | 8.4 | both | tissue | none | other | left hand picks up a piece of tissue from the table\n8.4 | 8.8 | both | tissue | none | other | left hand places the tissue on the table\n8.8 | 9.2 | both | tissue | none | other | left hand picks up a piece of tissue from the table\n9.2 | 9.6 | both | tissue | none | other | left hand places the tissue on the table\n9.6 | 10.0 | both | tissue | none | other | left hand picks up a piece of tissue from the table\n10.0 | 10.4 | both | tissue | none | other | left hand places the tissue on the table\n10.4 | 10.8 | both | tissue | none | other | left hand picks up a piece of tissue from the table\n10.8 | 11.2 | both | tissue | none | other | left hand places the tissue on the table\n11.2 | 11.6 | both | tissue | none | other | left hand picks up a piece of tissue from the table\n11.6 | 12.0 | both | tissue | none | other | left hand places the tissue on the table\n12.0 | 12.4 | both | tissue | none | other | left hand picks up a piece of tissue from the table\n12.4 | 12.8 | both | tissue | none | other | left hand places the tissue on the table\n12.8 | 13.2 | both | tissue | none | other | left hand picks up a piece of tissue from the table\n13.2 | 13.6 | both | tissue | none | other | left",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        0.3
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand picks up a piece of tissue from the table"
+    },
+    {
+      "seconds": [
+        0.3,
+        0.7
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand places the tissue on the table"
+    },
+    {
+      "seconds": [
+        0.7,
+        1.1
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand picks up a piece of tissue from the table"
+    },
+    {
+      "seconds": [
+        1.1,
+        1.5
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand places the tissue on the table"
+    },
+    {
+      "seconds": [
+        1.5,
+        2.0
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand picks up a piece of tissue from the table"
+    },
+    {
+      "seconds": [
+        2.0,
+        2.4
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand places the tissue on the table"
+    },
+    {
+      "seconds": [
+        2.4,
+        2.8
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand picks up a piece of tissue from the table"
+    },
+    {
+      "seconds": [
+        2.8,
+        3.2
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand places the tissue on the table"
+    },
+    {
+      "seconds": [
+        3.2,
+        3.6
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand picks up a piece of tissue from the table"
+    },
+    {
+      "seconds": [
+        3.6,
+        4.0
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand places the tissue on the table"
+    },
+    {
+      "seconds": [
+        4.0,
+        4.4
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand picks up a piece of tissue from the table"
+    },
+    {
+      "seconds": [
+        4.4,
+        4.8
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand places the tissue on the table"
+    },
+    {
+      "seconds": [
+        4.8,
+        5.2
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand picks up a piece of tissue from the table"
+    },
+    {
+      "seconds": [
+        5.2,
+        5.6
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand places the tissue on the right side of the table"
+    },
+    {
+      "seconds": [
+        5.6,
+        6.0
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand picks up a piece of tissue from the table"
+    },
+    {
+      "seconds": [
+        6.0,
+        6.4
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand places the tissue on the table"
+    },
+    {
+      "seconds": [
+        6.4,
+        6.8
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand picks up a piece of tissue from the table"
+    },
+    {
+      "seconds": [
+        6.8,
+        7.2
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand places the tissue on the table"
+    },
+    {
+      "seconds": [
+        7.2,
+        7.6
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand picks up a piece of tissue from the table"
+    },
+    {
+      "seconds": [
+        7.6,
+        8.0
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand places the tissue on the table"
+    },
+    {
+      "seconds": [
+        8.0,
+        8.4
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand picks up a piece of tissue from the table"
+    },
+    {
+      "seconds": [
+        8.4,
+        8.8
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand places the tissue on the table"
+    },
+    {
+      "seconds": [
+        8.8,
+        9.2
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand picks up a piece of tissue from the table"
+    },
+    {
+      "seconds": [
+        9.2,
+        9.6
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand places the tissue on the table"
+    },
+    {
+      "seconds": [
+        9.6,
+        10.0
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand picks up a piece of tissue from the table"
+    },
+    {
+      "seconds": [
+        10.0,
+        10.4
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand places the tissue on the table"
+    },
+    {
+      "seconds": [
+        10.4,
+        10.8
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand picks up a piece of tissue from the table"
+    },
+    {
+      "seconds": [
+        10.8,
+        11.2
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand places the tissue on the table"
+    },
+    {
+      "seconds": [
+        11.2,
+        11.6
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand picks up a piece of tissue from the table"
+    },
+    {
+      "seconds": [
+        11.6,
+        12.0
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand places the tissue on the table"
+    },
+    {
+      "seconds": [
+        12.0,
+        12.4
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand picks up a piece of tissue from the table"
+    },
+    {
+      "seconds": [
+        12.4,
+        12.8
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand places the tissue on the table"
+    },
+    {
+      "seconds": [
+        12.8,
+        13.2
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left hand picks up a piece of tissue from the table"
+    },
+    {
+      "seconds": [
+        13.2,
+        13.6
+      ],
+      "hand": "both",
+      "object": "tissue",
+      "target": "none",
+      "kind": "other",
+      "goal": "left"
+    }
+  ],
+  "unparsed": [],
+  "truncated": true
+}

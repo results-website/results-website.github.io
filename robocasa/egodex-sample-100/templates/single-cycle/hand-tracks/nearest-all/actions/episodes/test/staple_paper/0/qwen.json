@@ -1,0 +1,414 @@
+{
+  "id": "test/staple_paper/0",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    18,
+    37,
+    55,
+    74,
+    92,
+    111,
+    129,
+    148,
+    166,
+    185,
+    203,
+    222,
+    240,
+    259,
+    277,
+    296,
+    314,
+    333,
+    351,
+    370,
+    388,
+    407,
+    425,
+    444,
+    462,
+    481,
+    499,
+    518,
+    536,
+    555,
+    573,
+    592,
+    610,
+    629,
+    647,
+    666,
+    684,
+    703,
+    721,
+    740,
+    758,
+    777,
+    795,
+    814,
+    832,
+    851,
+    869,
+    888,
+    906,
+    925,
+    943,
+    962,
+    980,
+    999,
+    1017,
+    1036,
+    1054,
+    1073,
+    1091
+  ],
+  "raw": "0.0 | 0.3 | both | paper | none | carry | Both hands pick up two sheets of paper from the table.\n0.3 | 1.5 | both | paper | none | carry | Both hands move the papers to the right side of the table.\n1.5 | 2.0 | both | paper | none | carry | Both hands move the papers to the left side of the table.\n2.0 | 2.5 | both | paper | none | carry | Both hands move the papers to the right side of the table.\n2.5 | 3.0 | both | paper | none | carry | Both hands move the papers to the left side of the table.\n3.0 | 3.5 | both | paper | none | carry | Both hands move the papers to the right side of the table.\n3.5 | 4.0 | both | paper | none | carry | Both hands move the papers to the left side of the table.\n4.0 | 4.5 | both | paper | none | carry | Both hands move the papers to the right side of the table.\n4.5 | 5.0 | both | paper | none | carry | Both hands move the papers to the left side of the table.\n5.0 | 5.5 | both | paper | none | carry | Both hands move the papers to the right side of the table.\n5.5 | 6.0 | both | paper | none | carry | Both hands move the papers to the left side of the table.\n6.0 | 6.5 | both | paper | none | carry | Both hands move the papers to the right side of the table.\n6.5 | 7.0 | both | paper | none | carry | Both hands move the papers to the left side of the table.\n7.0 | 7.5 | both | paper | none | carry | Both hands move the papers to the right side of the table.\n7.5 | 8.0 | both | paper | none | carry | Both hands move the papers to the left side of the table.\n8.0 | 8.5 | both | paper | none | carry | Both hands move the papers to the right side of the table.\n8.5 | 9.0 | both | paper | none | carry | Both hands move the papers to the left side of the table.\n9.0 | 9.5 | both | paper | none | carry | Both hands move the papers to the right side of the table.\n9.5 | 10.0 | both | paper | none | carry | Both hands move the papers to the left side of the table.\n10.0 | 10.5 | both | paper | none | carry | Both hands move the papers to the right side of the table.\n10.5 | 11.0 | both | paper | none | carry | Both hands move the papers to the left side of the table.\n11.0 | 11.5 | both | paper | none | carry | Both hands move the papers to the right side of the table.\n11.5 | 12.0 | both | paper | none | carry | Both hands move the papers to the left side of the table.\n12.0 | 12.5 | both | paper | none | carry | Both hands move the papers to the right side of the table.\n12.5 | 13.0 | both | paper | none | carry | Both hands move the papers to the left side of the table.\n13.0 | 13.5 | both | paper | none | carry | Both hands move the papers to the right side of the table.\n13.5 | 14.0 | both | paper | none | carry | Both hands move the papers to the left side of the table.\n14.0 | 14.5 | both | paper | none | carry | Both hands move the papers to the right side of the table.\n14.5 | 15.0 | both | paper | none | carry | Both hands move the papers to the left side of the table.\n15.0 | 15.5 | both | paper | none | carry | Both hands move the papers to the right side of the table.\n15.5 | 16.0 | both | paper | none | carry | Both hands move the papers to the left side",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        0.3
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands pick up two sheets of paper from the table."
+    },
+    {
+      "seconds": [
+        0.3,
+        1.5
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the right side of the table."
+    },
+    {
+      "seconds": [
+        1.5,
+        2.0
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the left side of the table."
+    },
+    {
+      "seconds": [
+        2.0,
+        2.5
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the right side of the table."
+    },
+    {
+      "seconds": [
+        2.5,
+        3.0
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the left side of the table."
+    },
+    {
+      "seconds": [
+        3.0,
+        3.5
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the right side of the table."
+    },
+    {
+      "seconds": [
+        3.5,
+        4.0
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the left side of the table."
+    },
+    {
+      "seconds": [
+        4.0,
+        4.5
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the right side of the table."
+    },
+    {
+      "seconds": [
+        4.5,
+        5.0
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the left side of the table."
+    },
+    {
+      "seconds": [
+        5.0,
+        5.5
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the right side of the table."
+    },
+    {
+      "seconds": [
+        5.5,
+        6.0
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the left side of the table."
+    },
+    {
+      "seconds": [
+        6.0,
+        6.5
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the right side of the table."
+    },
+    {
+      "seconds": [
+        6.5,
+        7.0
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the left side of the table."
+    },
+    {
+      "seconds": [
+        7.0,
+        7.5
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the right side of the table."
+    },
+    {
+      "seconds": [
+        7.5,
+        8.0
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the left side of the table."
+    },
+    {
+      "seconds": [
+        8.0,
+        8.5
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the right side of the table."
+    },
+    {
+      "seconds": [
+        8.5,
+        9.0
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the left side of the table."
+    },
+    {
+      "seconds": [
+        9.0,
+        9.5
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the right side of the table."
+    },
+    {
+      "seconds": [
+        9.5,
+        10.0
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the left side of the table."
+    },
+    {
+      "seconds": [
+        10.0,
+        10.5
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the right side of the table."
+    },
+    {
+      "seconds": [
+        10.5,
+        11.0
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the left side of the table."
+    },
+    {
+      "seconds": [
+        11.0,
+        11.5
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the right side of the table."
+    },
+    {
+      "seconds": [
+        11.5,
+        12.0
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the left side of the table."
+    },
+    {
+      "seconds": [
+        12.0,
+        12.5
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the right side of the table."
+    },
+    {
+      "seconds": [
+        12.5,
+        13.0
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the left side of the table."
+    },
+    {
+      "seconds": [
+        13.0,
+        13.5
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the right side of the table."
+    },
+    {
+      "seconds": [
+        13.5,
+        14.0
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the left side of the table."
+    },
+    {
+      "seconds": [
+        14.0,
+        14.5
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the right side of the table."
+    },
+    {
+      "seconds": [
+        14.5,
+        15.0
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the left side of the table."
+    },
+    {
+      "seconds": [
+        15.0,
+        15.5
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the right side of the table."
+    },
+    {
+      "seconds": [
+        15.5,
+        16.0
+      ],
+      "hand": "both",
+      "object": "paper",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move the papers to the left side"
+    }
+  ],
+  "unparsed": [],
+  "truncated": true
+}

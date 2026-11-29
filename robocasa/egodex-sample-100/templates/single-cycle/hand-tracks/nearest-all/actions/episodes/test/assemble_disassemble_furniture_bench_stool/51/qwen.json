@@ -1,0 +1,103 @@
+{
+  "id": "test/assemble_disassemble_furniture_bench_stool/51",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    42,
+    45,
+    48,
+    51,
+    54,
+    57,
+    60,
+    63,
+    66,
+    69,
+    72,
+    75,
+    78,
+    81,
+    84,
+    87,
+    90,
+    93,
+    96,
+    99,
+    102,
+    105,
+    108,
+    111,
+    114,
+    117,
+    120,
+    123,
+    126,
+    129
+  ],
+  "raw": "0.0 | 0.6 | both | cup | none | carry | Both hands move toward objects on bed.\n0.6 | 1.2 | right | cup | none | carry | Right hand picks up the cup.\n1.2 | 2.7 | both | cup | none | turn | Cup is rotated to show its features.\n2.7 | 3.0 | right | cup | none | place | Cup is placed upright on the base.\n3.0 | 4.2 | both | cup | none | other | Hands rest beside the placed cup.",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        0.6
+      ],
+      "hand": "both",
+      "object": "cup",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Both hands move toward objects on bed."
+    },
+    {
+      "seconds": [
+        0.6,
+        1.2
+      ],
+      "hand": "right",
+      "object": "cup",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Right hand picks up the cup."
+    },
+    {
+      "seconds": [
+        1.2,
+        2.7
+      ],
+      "hand": "both",
+      "object": "cup",
+      "target": "none",
+      "kind": "turn",
+      "goal": "Cup is rotated to show its features."
+    },
+    {
+      "seconds": [
+        3.0,
+        4.2
+      ],
+      "hand": "both",
+      "object": "cup",
+      "target": "none",
+      "kind": "other",
+      "goal": "Hands rest beside the placed cup."
+    }
+  ],
+  "unparsed": [
+    "2.7 | 3.0 | right | cup | none | place | Cup is placed upright on the base."
+  ],
+  "truncated": false
+}

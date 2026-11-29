@@ -1,0 +1,128 @@
+{
+  "id": "part5/wrap_unwrap_food/1658",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    4,
+    9,
+    13,
+    18,
+    22,
+    27,
+    31,
+    36,
+    40,
+    44,
+    49,
+    53,
+    58,
+    62,
+    67,
+    71,
+    75,
+    80,
+    84,
+    89,
+    93,
+    98,
+    102,
+    107,
+    111,
+    115,
+    120,
+    124,
+    129,
+    133,
+    138,
+    142,
+    147,
+    151,
+    155,
+    160,
+    164,
+    169,
+    173,
+    178,
+    182,
+    187,
+    191,
+    195,
+    200,
+    204,
+    209,
+    213,
+    218,
+    222,
+    226,
+    231,
+    235,
+    240,
+    244,
+    249,
+    253,
+    258,
+    262
+  ],
+  "raw": "0.0 | 1.5 | both | foil packet | none | other | adjust position of foil packet on bed\n1.5 | 2.7 | both | foil packet | none | other | open top of foil packet\n2.7 | 6.0 | both | foil packet | none | other | remove contents from foil packet\n6.0 | 7.8 | both | toy burger | blue plate | carry | lift toy burger from foil and place on blue plate\n7.8 | 8.7 | right | toy burger | none | other | hold toy burger above blue plate",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        1.5
+      ],
+      "hand": "both",
+      "object": "foil packet",
+      "target": "none",
+      "kind": "other",
+      "goal": "adjust position of foil packet on bed"
+    },
+    {
+      "seconds": [
+        1.5,
+        2.7
+      ],
+      "hand": "both",
+      "object": "foil packet",
+      "target": "none",
+      "kind": "other",
+      "goal": "open top of foil packet"
+    },
+    {
+      "seconds": [
+        2.7,
+        6.0
+      ],
+      "hand": "both",
+      "object": "foil packet",
+      "target": "none",
+      "kind": "other",
+      "goal": "remove contents from foil packet"
+    },
+    {
+      "seconds": [
+        6.0,
+        7.8
+      ],
+      "hand": "both",
+      "object": "toy burger",
+      "target": "blue plate",
+      "kind": "carry",
+      "goal": "lift toy burger from foil and place on blue plate"
+    },
+    {
+      "seconds": [
+        7.8,
+        8.7
+      ],
+      "hand": "right",
+      "object": "toy burger",
+      "target": "none",
+      "kind": "other",
+      "goal": "hold toy burger above blue plate"
+    }
+  ],
+  "unparsed": [],
+  "truncated": false
+}

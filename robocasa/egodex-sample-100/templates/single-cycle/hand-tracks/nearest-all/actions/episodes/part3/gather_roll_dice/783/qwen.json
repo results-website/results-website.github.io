@@ -1,0 +1,449 @@
+{
+  "id": "part3/gather_roll_dice/783",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    3,
+    7,
+    10,
+    13,
+    17,
+    20,
+    23,
+    27,
+    30,
+    33,
+    37,
+    40,
+    43,
+    47,
+    50,
+    53,
+    57,
+    60,
+    63,
+    67,
+    70,
+    73,
+    77,
+    80,
+    83,
+    87,
+    90,
+    93,
+    97,
+    100,
+    104,
+    107,
+    110,
+    114,
+    117,
+    120,
+    124,
+    127,
+    130,
+    134,
+    137,
+    140,
+    144,
+    147,
+    150,
+    154,
+    157,
+    160,
+    164,
+    167,
+    170,
+    174,
+    177,
+    180,
+    184,
+    187,
+    190,
+    194,
+    197
+  ],
+  "raw": "0.0 | 0.5 | right | dice | none | carry | right hand picks up a die from the bed\n0.5 | 1.0 | right | dice | none | carry | right hand carries the die towards the brown curtain\n1.0 | 1.5 | right | dice | none | other | right hand places the die on the brown curtain\n1.5 | 2.0 | right | dice | none | carry | right hand picks up the die from the brown curtain\n2.0 | 2.5 | right | dice | none | carry | right hand carries the die towards the bed\n2.5 | 3.0 | right | dice | none | other | right hand places the die on the bed\n3.0 | 3.5 | right | dice | none | carry | right hand picks up the die from the bed\n3.5 | 4.0 | right | dice | none | carry | right hand carries the die towards the brown curtain\n4.0 | 4.5 | right | dice | none | other | right hand places the die on the brown curtain\n4.5 | 5.0 | right | dice | none | carry | right hand picks up the die from the brown curtain\n5.0 | 5.5 | right | dice | none | carry | right hand carries the die towards the bed\n5.5 | 6.0 | right | dice | none | other | right hand places the die on the bed\n6.0 | 6.5 | right | dice | none | carry | right hand picks up the die from the bed\n6.5 | 7.0 | right | dice | none | carry | right hand carries the die towards the brown curtain\n7.0 | 7.5 | right | dice | none | other | right hand places the die on the brown curtain\n7.5 | 8.0 | right | dice | none | carry | right hand picks up the die from the brown curtain\n8.0 | 8.5 | right | dice | none | carry | right hand carries the die towards the bed\n8.5 | 9.0 | right | dice | none | other | right hand places the die on the bed\n9.0 | 9.5 | right | dice | none | carry | right hand picks up the die from the bed\n9.5 | 10.0 | right | dice | none | carry | right hand carries the die towards the brown curtain\n10.0 | 10.5 | right | dice | none | other | right hand places the die on the brown curtain\n10.5 | 11.0 | right | dice | none | carry | right hand picks up the die from the brown curtain\n11.0 | 11.5 | right | dice | none | carry | right hand carries the die towards the bed\n11.5 | 12.0 | right | dice | none | other | right hand places the die on the bed\n12.0 | 12.5 | right | dice | none | carry | right hand picks up the die from the bed\n12.5 | 13.0 | right | dice | none | carry | right hand carries the die towards the brown curtain\n13.0 | 13.5 | right | dice | none | other | right hand places the die on the brown curtain\n13.5 | 14.0 | right | dice | none | carry | right hand picks up the die from the brown curtain\n14.0 | 14.5 | right | dice | none | carry | right hand carries the die towards the bed\n14.5 | 15.0 | right | dice | none | other | right hand places the die on the bed\n15.0 | 15.5 | right | dice | none | carry | right hand picks up the die from the bed\n15.5 | 16.0 | right | dice | none | carry | right hand carries the die towards the brown curtain\n16.0 | 16.5 | right | dice | none | other | right hand places the die on the brown curtain\n16.5 | 17.0 | right | dice | none | carry | right hand picks up the die from the brown curtain\n17.0 | 1",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        0.5
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand picks up a die from the bed"
+    },
+    {
+      "seconds": [
+        0.5,
+        1.0
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand carries the die towards the brown curtain"
+    },
+    {
+      "seconds": [
+        1.0,
+        1.5
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "other",
+      "goal": "right hand places the die on the brown curtain"
+    },
+    {
+      "seconds": [
+        1.5,
+        2.0
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand picks up the die from the brown curtain"
+    },
+    {
+      "seconds": [
+        2.0,
+        2.5
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand carries the die towards the bed"
+    },
+    {
+      "seconds": [
+        2.5,
+        3.0
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "other",
+      "goal": "right hand places the die on the bed"
+    },
+    {
+      "seconds": [
+        3.0,
+        3.5
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand picks up the die from the bed"
+    },
+    {
+      "seconds": [
+        3.5,
+        4.0
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand carries the die towards the brown curtain"
+    },
+    {
+      "seconds": [
+        4.0,
+        4.5
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "other",
+      "goal": "right hand places the die on the brown curtain"
+    },
+    {
+      "seconds": [
+        4.5,
+        5.0
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand picks up the die from the brown curtain"
+    },
+    {
+      "seconds": [
+        5.0,
+        5.5
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand carries the die towards the bed"
+    },
+    {
+      "seconds": [
+        5.5,
+        6.0
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "other",
+      "goal": "right hand places the die on the bed"
+    },
+    {
+      "seconds": [
+        6.0,
+        6.5
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand picks up the die from the bed"
+    },
+    {
+      "seconds": [
+        6.5,
+        7.0
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand carries the die towards the brown curtain"
+    },
+    {
+      "seconds": [
+        7.0,
+        7.5
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "other",
+      "goal": "right hand places the die on the brown curtain"
+    },
+    {
+      "seconds": [
+        7.5,
+        8.0
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand picks up the die from the brown curtain"
+    },
+    {
+      "seconds": [
+        8.0,
+        8.5
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand carries the die towards the bed"
+    },
+    {
+      "seconds": [
+        8.5,
+        9.0
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "other",
+      "goal": "right hand places the die on the bed"
+    },
+    {
+      "seconds": [
+        9.0,
+        9.5
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand picks up the die from the bed"
+    },
+    {
+      "seconds": [
+        9.5,
+        10.0
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand carries the die towards the brown curtain"
+    },
+    {
+      "seconds": [
+        10.0,
+        10.5
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "other",
+      "goal": "right hand places the die on the brown curtain"
+    },
+    {
+      "seconds": [
+        10.5,
+        11.0
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand picks up the die from the brown curtain"
+    },
+    {
+      "seconds": [
+        11.0,
+        11.5
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand carries the die towards the bed"
+    },
+    {
+      "seconds": [
+        11.5,
+        12.0
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "other",
+      "goal": "right hand places the die on the bed"
+    },
+    {
+      "seconds": [
+        12.0,
+        12.5
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand picks up the die from the bed"
+    },
+    {
+      "seconds": [
+        12.5,
+        13.0
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand carries the die towards the brown curtain"
+    },
+    {
+      "seconds": [
+        13.0,
+        13.5
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "other",
+      "goal": "right hand places the die on the brown curtain"
+    },
+    {
+      "seconds": [
+        13.5,
+        14.0
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand picks up the die from the brown curtain"
+    },
+    {
+      "seconds": [
+        14.0,
+        14.5
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand carries the die towards the bed"
+    },
+    {
+      "seconds": [
+        14.5,
+        15.0
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "other",
+      "goal": "right hand places the die on the bed"
+    },
+    {
+      "seconds": [
+        15.0,
+        15.5
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand picks up the die from the bed"
+    },
+    {
+      "seconds": [
+        15.5,
+        16.0
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand carries the die towards the brown curtain"
+    },
+    {
+      "seconds": [
+        16.0,
+        16.5
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "other",
+      "goal": "right hand places the die on the brown curtain"
+    },
+    {
+      "seconds": [
+        16.5,
+        17.0
+      ],
+      "hand": "right",
+      "object": "dice",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand picks up the die from the brown curtain"
+    }
+  ],
+  "unparsed": [
+    "17.0 | 1"
+  ],
+  "truncated": true
+}

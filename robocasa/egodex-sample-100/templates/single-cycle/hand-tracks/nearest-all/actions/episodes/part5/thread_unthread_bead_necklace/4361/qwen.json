@@ -1,0 +1,117 @@
+{
+  "id": "part5/thread_unthread_bead_necklace/4361",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    41,
+    46,
+    51,
+    56,
+    61,
+    66,
+    71,
+    76,
+    81,
+    86,
+    91,
+    96,
+    101,
+    106,
+    111,
+    117,
+    122,
+    127,
+    132,
+    137,
+    142,
+    147,
+    152,
+    157,
+    162,
+    167,
+    172,
+    177,
+    182,
+    188,
+    193,
+    198,
+    203,
+    208,
+    213,
+    218,
+    223,
+    228,
+    233,
+    238,
+    243,
+    248,
+    253,
+    258,
+    264,
+    269,
+    274,
+    279,
+    284,
+    289,
+    294,
+    299
+  ],
+  "raw": "0.0 | 2.5 | both | string | none | carry | Person carries string across bed to right side.\n2.5 | 3.5 | both | string | none | carry | Person carries string across bed to left side.\n3.5 | 7.5 | left | tape dispenser | none | operate_fixture | Person presses down on tape dispenser to dispense tape.\n7.5 | 9.9 | unknown | none | none | other | Camera pans away from person's hands.",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        2.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Person carries string across bed to right side."
+    },
+    {
+      "seconds": [
+        2.5,
+        3.5
+      ],
+      "hand": "both",
+      "object": "string",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Person carries string across bed to left side."
+    },
+    {
+      "seconds": [
+        3.5,
+        7.5
+      ],
+      "hand": "left",
+      "object": "tape dispenser",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "Person presses down on tape dispenser to dispense tape."
+    },
+    {
+      "seconds": [
+        7.5,
+        9.9
+      ],
+      "hand": "unknown",
+      "object": "none",
+      "target": "none",
+      "kind": "other",
+      "goal": "Camera pans away from person's hands."
+    }
+  ],
+  "unparsed": [],
+  "truncated": false
+}

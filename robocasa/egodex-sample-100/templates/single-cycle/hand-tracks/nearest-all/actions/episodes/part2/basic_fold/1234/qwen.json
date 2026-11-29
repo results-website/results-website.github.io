@@ -1,0 +1,139 @@
+{
+  "id": "part2/basic_fold/1234",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    7,
+    15,
+    22,
+    29,
+    36,
+    44,
+    51,
+    58,
+    66,
+    73,
+    80,
+    87,
+    95,
+    102,
+    109,
+    117,
+    124,
+    131,
+    138,
+    146,
+    153,
+    160,
+    168,
+    175,
+    182,
+    189,
+    197,
+    204,
+    211,
+    219,
+    226,
+    233,
+    241,
+    248,
+    255,
+    262,
+    270,
+    277,
+    284,
+    292,
+    299,
+    306,
+    313,
+    321,
+    328,
+    335,
+    343,
+    350,
+    357,
+    364,
+    372,
+    379,
+    386,
+    394,
+    401,
+    408,
+    415,
+    423,
+    430
+  ],
+  "raw": "0.0 | 1.1 | both | t-shirt | none | carry | picks up the t-shirt from the bed\n1.1 | 2.5 | both | t-shirt | none | other | unfolds the t-shirt\n2.5 | 6.4 | both | t-shirt | none | other | spreads out the t-shirt on the bed\n6.4 | 8.9 | both | t-shirt | none | other | folds the t-shirt lengthwise\n8.9 | 11.8 | both | t-shirt | none | other | folds the t-shirt widthwise\n11.8 | 14.2 | both | t-shirt | none | other | adjusts the folded t-shirt on the bed",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        1.1
+      ],
+      "hand": "both",
+      "object": "t-shirt",
+      "target": "none",
+      "kind": "carry",
+      "goal": "picks up the t-shirt from the bed"
+    },
+    {
+      "seconds": [
+        1.1,
+        2.5
+      ],
+      "hand": "both",
+      "object": "t-shirt",
+      "target": "none",
+      "kind": "other",
+      "goal": "unfolds the t-shirt"
+    },
+    {
+      "seconds": [
+        2.5,
+        6.4
+      ],
+      "hand": "both",
+      "object": "t-shirt",
+      "target": "none",
+      "kind": "other",
+      "goal": "spreads out the t-shirt on the bed"
+    },
+    {
+      "seconds": [
+        6.4,
+        8.9
+      ],
+      "hand": "both",
+      "object": "t-shirt",
+      "target": "none",
+      "kind": "other",
+      "goal": "folds the t-shirt lengthwise"
+    },
+    {
+      "seconds": [
+        8.9,
+        11.8
+      ],
+      "hand": "both",
+      "object": "t-shirt",
+      "target": "none",
+      "kind": "other",
+      "goal": "folds the t-shirt widthwise"
+    },
+    {
+      "seconds": [
+        11.8,
+        14.2
+      ],
+      "hand": "both",
+      "object": "t-shirt",
+      "target": "none",
+      "kind": "other",
+      "goal": "adjusts the folded t-shirt on the bed"
+    }
+  ],
+  "unparsed": [],
+  "truncated": false
+}

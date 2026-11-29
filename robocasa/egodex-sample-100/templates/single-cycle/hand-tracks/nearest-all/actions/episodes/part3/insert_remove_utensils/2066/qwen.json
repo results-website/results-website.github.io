@@ -1,0 +1,482 @@
+{
+  "id": "part3/insert_remove_utensils/2066",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    9,
+    18,
+    27,
+    36,
+    45,
+    54,
+    63,
+    72,
+    81,
+    90,
+    99,
+    108,
+    117,
+    126,
+    135,
+    144,
+    153,
+    162,
+    171,
+    180,
+    189,
+    198,
+    207,
+    216,
+    225,
+    234,
+    243,
+    252,
+    261,
+    270,
+    279,
+    288,
+    297,
+    306,
+    315,
+    324,
+    333,
+    342,
+    351,
+    360,
+    369,
+    378,
+    387,
+    396,
+    405,
+    414,
+    423,
+    432,
+    441,
+    450,
+    459,
+    468,
+    477,
+    486,
+    495,
+    504,
+    513,
+    522,
+    531
+  ],
+  "raw": "0.0 | 1.0 | right | plastic fork | none | other | picks up yellow plastic fork\n1.0 | 2.0 | right | plastic spoon | none | other | picks up blue plastic spoon\n2.0 | 3.0 | right | plastic knife | none | other | picks up green plastic knife\n3.0 | 4.0 | right | plastic fork | none | other | picks up red plastic fork\n4.0 | 5.0 | right | plastic spoon | none | other | picks up blue plastic spoon\n5.0 | 6.0 | right | plastic knife | none | other | picks up green plastic knife\n6.0 | 7.0 | right | plastic fork | none | other | picks up red plastic fork\n7.0 | 8.0 | right | plastic spoon | none | other | picks up blue plastic spoon\n8.0 | 9.0 | right | plastic knife | none | other | picks up green plastic knife\n9.0 | 10.0 | right | plastic fork | none | other | picks up red plastic fork\n10.0 | 11.0 | right | plastic spoon | none | other | picks up blue plastic spoon\n11.0 | 12.0 | right | plastic knife | none | other | picks up green plastic knife\n12.0 | 13.0 | right | plastic fork | none | other | picks up red plastic fork\n13.0 | 14.0 | right | plastic spoon | none | other | picks up blue plastic spoon\n14.0 | 15.0 | right | plastic knife | none | other | picks up green plastic knife\n15.0 | 16.0 | right | plastic fork | none | other | picks up red plastic fork\n16.0 | 17.0 | right | plastic spoon | none | other | picks up blue plastic spoon\n17.0 | 18.0 | right | plastic knife | none | other | picks up green plastic knife\n18.0 | 19.0 | right | plastic fork | none | other | picks up red plastic fork\n19.0 | 20.0 | right | plastic spoon | none | other | picks up blue plastic spoon\n20.0 | 21.0 | right | plastic knife | none | other | picks up green plastic knife\n21.0 | 22.0 | right | plastic fork | none | other | picks up red plastic fork\n22.0 | 23.0 | right | plastic spoon | none | other | picks up blue plastic spoon\n23.0 | 24.0 | right | plastic knife | none | other | picks up green plastic knife\n24.0 | 25.0 | right | plastic fork | none | other | picks up red plastic fork\n25.0 | 26.0 | right | plastic spoon | none | other | picks up blue plastic spoon\n26.0 | 27.0 | right | plastic knife | none | other | picks up green plastic knife\n27.0 | 28.0 | right | plastic fork | none | other | picks up red plastic fork\n28.0 | 29.0 | right | plastic spoon | none | other | picks up blue plastic spoon\n29.0 | 30.0 | right | plastic knife | none | other | picks up green plastic knife\n30.0 | 31.0 | right | plastic fork | none | other | picks up red plastic fork\n31.0 | 32.0 | right | plastic spoon | none | other | picks up blue plastic spoon\n32.0 | 33.0 | right | plastic knife | none | other | picks up green plastic knife\n33.0 | 34.0 | right | plastic fork | none | other | picks up red plastic fork\n34.0 | 35.0 | right | plastic spoon | none | other | picks up blue plastic spoon\n35.0 | 36.0 | right | plastic knife | none | other | picks up green plastic knife\n36.0 | 37.0 | right | plastic fork | none | other | picks up red plastic fork\n37.0 | 3",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        1.0
+      ],
+      "hand": "right",
+      "object": "plastic fork",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up yellow plastic fork"
+    },
+    {
+      "seconds": [
+        1.0,
+        2.0
+      ],
+      "hand": "right",
+      "object": "plastic spoon",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up blue plastic spoon"
+    },
+    {
+      "seconds": [
+        2.0,
+        3.0
+      ],
+      "hand": "right",
+      "object": "plastic knife",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up green plastic knife"
+    },
+    {
+      "seconds": [
+        3.0,
+        4.0
+      ],
+      "hand": "right",
+      "object": "plastic fork",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up red plastic fork"
+    },
+    {
+      "seconds": [
+        4.0,
+        5.0
+      ],
+      "hand": "right",
+      "object": "plastic spoon",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up blue plastic spoon"
+    },
+    {
+      "seconds": [
+        5.0,
+        6.0
+      ],
+      "hand": "right",
+      "object": "plastic knife",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up green plastic knife"
+    },
+    {
+      "seconds": [
+        6.0,
+        7.0
+      ],
+      "hand": "right",
+      "object": "plastic fork",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up red plastic fork"
+    },
+    {
+      "seconds": [
+        7.0,
+        8.0
+      ],
+      "hand": "right",
+      "object": "plastic spoon",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up blue plastic spoon"
+    },
+    {
+      "seconds": [
+        8.0,
+        9.0
+      ],
+      "hand": "right",
+      "object": "plastic knife",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up green plastic knife"
+    },
+    {
+      "seconds": [
+        9.0,
+        10.0
+      ],
+      "hand": "right",
+      "object": "plastic fork",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up red plastic fork"
+    },
+    {
+      "seconds": [
+        10.0,
+        11.0
+      ],
+      "hand": "right",
+      "object": "plastic spoon",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up blue plastic spoon"
+    },
+    {
+      "seconds": [
+        11.0,
+        12.0
+      ],
+      "hand": "right",
+      "object": "plastic knife",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up green plastic knife"
+    },
+    {
+      "seconds": [
+        12.0,
+        13.0
+      ],
+      "hand": "right",
+      "object": "plastic fork",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up red plastic fork"
+    },
+    {
+      "seconds": [
+        13.0,
+        14.0
+      ],
+      "hand": "right",
+      "object": "plastic spoon",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up blue plastic spoon"
+    },
+    {
+      "seconds": [
+        14.0,
+        15.0
+      ],
+      "hand": "right",
+      "object": "plastic knife",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up green plastic knife"
+    },
+    {
+      "seconds": [
+        15.0,
+        16.0
+      ],
+      "hand": "right",
+      "object": "plastic fork",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up red plastic fork"
+    },
+    {
+      "seconds": [
+        16.0,
+        17.0
+      ],
+      "hand": "right",
+      "object": "plastic spoon",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up blue plastic spoon"
+    },
+    {
+      "seconds": [
+        17.0,
+        18.0
+      ],
+      "hand": "right",
+      "object": "plastic knife",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up green plastic knife"
+    },
+    {
+      "seconds": [
+        18.0,
+        19.0
+      ],
+      "hand": "right",
+      "object": "plastic fork",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up red plastic fork"
+    },
+    {
+      "seconds": [
+        19.0,
+        20.0
+      ],
+      "hand": "right",
+      "object": "plastic spoon",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up blue plastic spoon"
+    },
+    {
+      "seconds": [
+        20.0,
+        21.0
+      ],
+      "hand": "right",
+      "object": "plastic knife",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up green plastic knife"
+    },
+    {
+      "seconds": [
+        21.0,
+        22.0
+      ],
+      "hand": "right",
+      "object": "plastic fork",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up red plastic fork"
+    },
+    {
+      "seconds": [
+        22.0,
+        23.0
+      ],
+      "hand": "right",
+      "object": "plastic spoon",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up blue plastic spoon"
+    },
+    {
+      "seconds": [
+        23.0,
+        24.0
+      ],
+      "hand": "right",
+      "object": "plastic knife",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up green plastic knife"
+    },
+    {
+      "seconds": [
+        24.0,
+        25.0
+      ],
+      "hand": "right",
+      "object": "plastic fork",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up red plastic fork"
+    },
+    {
+      "seconds": [
+        25.0,
+        26.0
+      ],
+      "hand": "right",
+      "object": "plastic spoon",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up blue plastic spoon"
+    },
+    {
+      "seconds": [
+        26.0,
+        27.0
+      ],
+      "hand": "right",
+      "object": "plastic knife",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up green plastic knife"
+    },
+    {
+      "seconds": [
+        27.0,
+        28.0
+      ],
+      "hand": "right",
+      "object": "plastic fork",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up red plastic fork"
+    },
+    {
+      "seconds": [
+        28.0,
+        29.0
+      ],
+      "hand": "right",
+      "object": "plastic spoon",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up blue plastic spoon"
+    },
+    {
+      "seconds": [
+        29.0,
+        30.0
+      ],
+      "hand": "right",
+      "object": "plastic knife",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up green plastic knife"
+    },
+    {
+      "seconds": [
+        30.0,
+        31.0
+      ],
+      "hand": "right",
+      "object": "plastic fork",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up red plastic fork"
+    },
+    {
+      "seconds": [
+        31.0,
+        32.0
+      ],
+      "hand": "right",
+      "object": "plastic spoon",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up blue plastic spoon"
+    },
+    {
+      "seconds": [
+        32.0,
+        33.0
+      ],
+      "hand": "right",
+      "object": "plastic knife",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up green plastic knife"
+    },
+    {
+      "seconds": [
+        33.0,
+        34.0
+      ],
+      "hand": "right",
+      "object": "plastic fork",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up red plastic fork"
+    },
+    {
+      "seconds": [
+        34.0,
+        35.0
+      ],
+      "hand": "right",
+      "object": "plastic spoon",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up blue plastic spoon"
+    },
+    {
+      "seconds": [
+        35.0,
+        36.0
+      ],
+      "hand": "right",
+      "object": "plastic knife",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up green plastic knife"
+    },
+    {
+      "seconds": [
+        36.0,
+        37.0
+      ],
+      "hand": "right",
+      "object": "plastic fork",
+      "target": "none",
+      "kind": "other",
+      "goal": "picks up red plastic fork"
+    }
+  ],
+  "unparsed": [
+    "37.0 | 3"
+  ],
+  "truncated": true
+}

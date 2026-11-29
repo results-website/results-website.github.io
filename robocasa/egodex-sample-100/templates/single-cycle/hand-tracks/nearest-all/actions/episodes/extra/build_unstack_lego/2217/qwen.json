@@ -1,0 +1,126 @@
+{
+  "id": "extra/build_unstack_lego/2217",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    42,
+    45,
+    48,
+    51,
+    54,
+    57,
+    60,
+    63,
+    66,
+    69,
+    72,
+    75,
+    78,
+    81,
+    84,
+    87,
+    90,
+    93,
+    96,
+    99,
+    102,
+    105
+  ],
+  "raw": "0.0 | 0.5 | both | lego block | none | other | hands reach towards stack of lego blocks\n0.5 | 1.2 | both | lego block | none | other | hands pull apart top two lego blocks\n1.2 | 1.6 | both | lego block | none | other | hands place green lego block on table\n1.6 | 2.0 | both | lego block | none | other | hands place yellow lego block on table\n2.0 | 2.5 | both | lego block | none | other | hands disassemble blue and white lego blocks\n2.5 | 3.0 | both | lego block | none | other | hands place blue lego block on table\n3.0 | 3.5 | both | lego block | none | other | hands place green lego block on table",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        0.5
+      ],
+      "hand": "both",
+      "object": "lego block",
+      "target": "none",
+      "kind": "other",
+      "goal": "hands reach towards stack of lego blocks"
+    },
+    {
+      "seconds": [
+        0.5,
+        1.2
+      ],
+      "hand": "both",
+      "object": "lego block",
+      "target": "none",
+      "kind": "other",
+      "goal": "hands pull apart top two lego blocks"
+    },
+    {
+      "seconds": [
+        1.2,
+        1.6
+      ],
+      "hand": "both",
+      "object": "lego block",
+      "target": "none",
+      "kind": "other",
+      "goal": "hands place green lego block on table"
+    },
+    {
+      "seconds": [
+        1.6,
+        2.0
+      ],
+      "hand": "both",
+      "object": "lego block",
+      "target": "none",
+      "kind": "other",
+      "goal": "hands place yellow lego block on table"
+    },
+    {
+      "seconds": [
+        2.0,
+        2.5
+      ],
+      "hand": "both",
+      "object": "lego block",
+      "target": "none",
+      "kind": "other",
+      "goal": "hands disassemble blue and white lego blocks"
+    },
+    {
+      "seconds": [
+        2.5,
+        3.0
+      ],
+      "hand": "both",
+      "object": "lego block",
+      "target": "none",
+      "kind": "other",
+      "goal": "hands place blue lego block on table"
+    },
+    {
+      "seconds": [
+        3.0,
+        3.5
+      ],
+      "hand": "both",
+      "object": "lego block",
+      "target": "none",
+      "kind": "other",
+      "goal": "hands place green lego block on table"
+    }
+  ],
+  "unparsed": [],
+  "truncated": false
+}

@@ -1,0 +1,93 @@
+{
+  "id": "part5/vertical_pick_place/6355",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    42,
+    45,
+    48,
+    51,
+    54,
+    57,
+    60,
+    63,
+    66,
+    69,
+    72,
+    75,
+    78,
+    81,
+    84,
+    87,
+    90,
+    93,
+    96,
+    99,
+    102,
+    105
+  ],
+  "raw": "0.0 | 0.9 | both | coffee lid | none | other | hands hover over objects on table\n0.9 | 1.9 | right | coffee lid | none | carry | right hand picks up coffee lid\n1.9 | 2.7 | right | coffee lid | container | carry | right hand carries coffee lid to container\n2.7 | 3.5 | right | coffee lid | container | other | right hand puts coffee lid inside container",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        0.9
+      ],
+      "hand": "both",
+      "object": "coffee lid",
+      "target": "none",
+      "kind": "other",
+      "goal": "hands hover over objects on table"
+    },
+    {
+      "seconds": [
+        0.9,
+        1.9
+      ],
+      "hand": "right",
+      "object": "coffee lid",
+      "target": "none",
+      "kind": "carry",
+      "goal": "right hand picks up coffee lid"
+    },
+    {
+      "seconds": [
+        1.9,
+        2.7
+      ],
+      "hand": "right",
+      "object": "coffee lid",
+      "target": "container",
+      "kind": "carry",
+      "goal": "right hand carries coffee lid to container"
+    },
+    {
+      "seconds": [
+        2.7,
+        3.5
+      ],
+      "hand": "right",
+      "object": "coffee lid",
+      "target": "container",
+      "kind": "other",
+      "goal": "right hand puts coffee lid inside container"
+    }
+  ],
+  "unparsed": [],
+  "truncated": false
+}

@@ -1,0 +1,216 @@
+{
+  "id": "part1/braid_unbraid/773",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    7,
+    14,
+    20,
+    27,
+    34,
+    41,
+    47,
+    54,
+    61,
+    68,
+    75,
+    81,
+    88,
+    95,
+    102,
+    108,
+    115,
+    122,
+    129,
+    136,
+    142,
+    149,
+    156,
+    163,
+    169,
+    176,
+    183,
+    190,
+    197,
+    203,
+    210,
+    217,
+    224,
+    231,
+    237,
+    244,
+    251,
+    258,
+    264,
+    271,
+    278,
+    285,
+    292,
+    298,
+    305,
+    312,
+    319,
+    325,
+    332,
+    339,
+    346,
+    353,
+    359,
+    366,
+    373,
+    380,
+    386,
+    393,
+    400
+  ],
+  "raw": "0.0 | 1.0 | both | red string | none | other | adjust position of red string on table\n1.0 | 2.0 | both | red string | none | other | pull apart strands of red string\n2.0 | 3.0 | both | red string | none | other | gather strands of red string together\n3.0 | 4.0 | both | red string | none | other | spread out strands of red string\n4.0 | 5.0 | both | red string | none | other | gather strands of red string together\n5.0 | 6.0 | both | red string | none | other | spread out strands of red string\n6.0 | 7.0 | both | red string | none | other | gather strands of red string together\n7.0 | 8.0 | both | red string | none | other | spread out strands of red string\n8.0 | 9.0 | both | red string | none | other | gather strands of red string together\n9.0 | 10.0 | both | red string | none | other | spread out strands of red string\n10.0 | 11.0 | both | red string | none | other | gather strands of red string together\n11.0 | 12.0 | both | red string | none | other | spread out strands of red string\n12.0 | 13.0 | both | red string | none | other | gather strands of red string together",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        1.0
+      ],
+      "hand": "both",
+      "object": "red string",
+      "target": "none",
+      "kind": "other",
+      "goal": "adjust position of red string on table"
+    },
+    {
+      "seconds": [
+        1.0,
+        2.0
+      ],
+      "hand": "both",
+      "object": "red string",
+      "target": "none",
+      "kind": "other",
+      "goal": "pull apart strands of red string"
+    },
+    {
+      "seconds": [
+        2.0,
+        3.0
+      ],
+      "hand": "both",
+      "object": "red string",
+      "target": "none",
+      "kind": "other",
+      "goal": "gather strands of red string together"
+    },
+    {
+      "seconds": [
+        3.0,
+        4.0
+      ],
+      "hand": "both",
+      "object": "red string",
+      "target": "none",
+      "kind": "other",
+      "goal": "spread out strands of red string"
+    },
+    {
+      "seconds": [
+        4.0,
+        5.0
+      ],
+      "hand": "both",
+      "object": "red string",
+      "target": "none",
+      "kind": "other",
+      "goal": "gather strands of red string together"
+    },
+    {
+      "seconds": [
+        5.0,
+        6.0
+      ],
+      "hand": "both",
+      "object": "red string",
+      "target": "none",
+      "kind": "other",
+      "goal": "spread out strands of red string"
+    },
+    {
+      "seconds": [
+        6.0,
+        7.0
+      ],
+      "hand": "both",
+      "object": "red string",
+      "target": "none",
+      "kind": "other",
+      "goal": "gather strands of red string together"
+    },
+    {
+      "seconds": [
+        7.0,
+        8.0
+      ],
+      "hand": "both",
+      "object": "red string",
+      "target": "none",
+      "kind": "other",
+      "goal": "spread out strands of red string"
+    },
+    {
+      "seconds": [
+        8.0,
+        9.0
+      ],
+      "hand": "both",
+      "object": "red string",
+      "target": "none",
+      "kind": "other",
+      "goal": "gather strands of red string together"
+    },
+    {
+      "seconds": [
+        9.0,
+        10.0
+      ],
+      "hand": "both",
+      "object": "red string",
+      "target": "none",
+      "kind": "other",
+      "goal": "spread out strands of red string"
+    },
+    {
+      "seconds": [
+        10.0,
+        11.0
+      ],
+      "hand": "both",
+      "object": "red string",
+      "target": "none",
+      "kind": "other",
+      "goal": "gather strands of red string together"
+    },
+    {
+      "seconds": [
+        11.0,
+        12.0
+      ],
+      "hand": "both",
+      "object": "red string",
+      "target": "none",
+      "kind": "other",
+      "goal": "spread out strands of red string"
+    },
+    {
+      "seconds": [
+        12.0,
+        13.0
+      ],
+      "hand": "both",
+      "object": "red string",
+      "target": "none",
+      "kind": "other",
+      "goal": "gather strands of red string together"
+    }
+  ],
+  "unparsed": [],
+  "truncated": false
+}

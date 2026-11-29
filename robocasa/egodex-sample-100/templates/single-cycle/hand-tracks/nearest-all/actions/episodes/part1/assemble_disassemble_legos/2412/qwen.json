@@ -1,0 +1,183 @@
+{
+  "id": "part1/assemble_disassemble_legos/2412",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    4,
+    7,
+    11,
+    15,
+    19,
+    22,
+    26,
+    30,
+    34,
+    37,
+    41,
+    45,
+    48,
+    52,
+    56,
+    60,
+    63,
+    67,
+    71,
+    75,
+    78,
+    82,
+    86,
+    89,
+    93,
+    97,
+    101,
+    104,
+    108,
+    112,
+    116,
+    119,
+    123,
+    127,
+    131,
+    134,
+    138,
+    142,
+    145,
+    149,
+    153,
+    157,
+    160,
+    164,
+    168,
+    172,
+    175,
+    179,
+    183,
+    186,
+    190,
+    194,
+    198,
+    201,
+    205,
+    209,
+    213,
+    216,
+    220
+  ],
+  "raw": "0.0 | 0.6 | both | Lego block | none | carry | Person picks up the Lego block with both hands.\n0.6 | 1.3 | right | Lego block | none | carry | Person holds the Lego block with their right hand.\n1.3 | 1.8 | right | Lego block | none | carry | Person carries the Lego block with their right hand.\n1.8 | 2.5 | right | Lego block | none | carry | Person carries the Lego block with their right hand.\n2.5 | 3.8 | right | Lego block | none | carry | Person carries the Lego block with their right hand.\n3.8 | 4.5 | right | Lego block | none | carry | Person carries the Lego block with their right hand.\n4.5 | 5.3 | right | Lego block | none | carry | Person carries the Lego block with their right hand.\n5.3 | 6.0 | right | Lego block | none | carry | Person carries the Lego block with their right hand.\n6.0 | 6.8 | right | Lego block | none | carry | Person carries the Lego block with their right hand.\n6.8 | 7.3 | both | Lego blocks | none | carry | Person carries the Lego blocks with both hands.",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        0.6
+      ],
+      "hand": "both",
+      "object": "Lego block",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Person picks up the Lego block with both hands."
+    },
+    {
+      "seconds": [
+        0.6,
+        1.3
+      ],
+      "hand": "right",
+      "object": "Lego block",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Person holds the Lego block with their right hand."
+    },
+    {
+      "seconds": [
+        1.3,
+        1.8
+      ],
+      "hand": "right",
+      "object": "Lego block",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Person carries the Lego block with their right hand."
+    },
+    {
+      "seconds": [
+        1.8,
+        2.5
+      ],
+      "hand": "right",
+      "object": "Lego block",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Person carries the Lego block with their right hand."
+    },
+    {
+      "seconds": [
+        2.5,
+        3.8
+      ],
+      "hand": "right",
+      "object": "Lego block",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Person carries the Lego block with their right hand."
+    },
+    {
+      "seconds": [
+        3.8,
+        4.5
+      ],
+      "hand": "right",
+      "object": "Lego block",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Person carries the Lego block with their right hand."
+    },
+    {
+      "seconds": [
+        4.5,
+        5.3
+      ],
+      "hand": "right",
+      "object": "Lego block",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Person carries the Lego block with their right hand."
+    },
+    {
+      "seconds": [
+        5.3,
+        6.0
+      ],
+      "hand": "right",
+      "object": "Lego block",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Person carries the Lego block with their right hand."
+    },
+    {
+      "seconds": [
+        6.0,
+        6.8
+      ],
+      "hand": "right",
+      "object": "Lego block",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Person carries the Lego block with their right hand."
+    },
+    {
+      "seconds": [
+        6.8,
+        7.3
+      ],
+      "hand": "both",
+      "object": "Lego blocks",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Person carries the Lego blocks with both hands."
+    }
+  ],
+  "unparsed": [],
+  "truncated": false
+}

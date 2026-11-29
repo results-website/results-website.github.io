@@ -1,0 +1,139 @@
+{
+  "id": "part3/insert_remove_bookshelf/1237",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    7,
+    13,
+    20,
+    27,
+    33,
+    40,
+    47,
+    53,
+    60,
+    66,
+    73,
+    80,
+    86,
+    93,
+    100,
+    106,
+    113,
+    120,
+    126,
+    133,
+    140,
+    146,
+    153,
+    159,
+    166,
+    173,
+    179,
+    186,
+    193,
+    199,
+    206,
+    213,
+    219,
+    226,
+    233,
+    239,
+    246,
+    252,
+    259,
+    266,
+    272,
+    279,
+    286,
+    292,
+    299,
+    306,
+    312,
+    319,
+    326,
+    332,
+    339,
+    345,
+    352,
+    359,
+    365,
+    372,
+    379,
+    385,
+    392
+  ],
+  "raw": "0.0 | 2.0 | right | book | none | carry | Hand picks up blue book and rotates it to show spine.\n2.0 | 4.0 | right | book | none | carry | Hand places blue book upright on shelf.\n4.0 | 6.0 | right | book | none | carry | Hand picks up red book and rotates it to show spine.\n6.0 | 8.0 | right | book | none | carry | Hand places red book upright next to blue book.\n8.0 | 10.0 | right | book | none | carry | Hand picks up green book and rotates it to show spine.\n10.0 | 12.9 | right | book | none | carry | Hand places green book upright next to red and blue books.",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        2.0
+      ],
+      "hand": "right",
+      "object": "book",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Hand picks up blue book and rotates it to show spine."
+    },
+    {
+      "seconds": [
+        2.0,
+        4.0
+      ],
+      "hand": "right",
+      "object": "book",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Hand places blue book upright on shelf."
+    },
+    {
+      "seconds": [
+        4.0,
+        6.0
+      ],
+      "hand": "right",
+      "object": "book",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Hand picks up red book and rotates it to show spine."
+    },
+    {
+      "seconds": [
+        6.0,
+        8.0
+      ],
+      "hand": "right",
+      "object": "book",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Hand places red book upright next to blue book."
+    },
+    {
+      "seconds": [
+        8.0,
+        10.0
+      ],
+      "hand": "right",
+      "object": "book",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Hand picks up green book and rotates it to show spine."
+    },
+    {
+      "seconds": [
+        10.0,
+        12.9
+      ],
+      "hand": "right",
+      "object": "book",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Hand places green book upright next to red and blue books."
+    }
+  ],
+  "unparsed": [],
+  "truncated": false
+}

@@ -1,0 +1,117 @@
+{
+  "id": "part1/dry_hands/1222",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    41,
+    46,
+    51,
+    56,
+    61,
+    66,
+    71,
+    76,
+    81,
+    86,
+    91,
+    96,
+    101,
+    106,
+    111,
+    117,
+    122,
+    127,
+    132,
+    137,
+    142,
+    147,
+    152,
+    157,
+    162,
+    167,
+    172,
+    177,
+    182,
+    188,
+    193,
+    198,
+    203,
+    208,
+    213,
+    218,
+    223,
+    228,
+    233,
+    238,
+    243,
+    248,
+    253,
+    258,
+    264,
+    269,
+    274,
+    279,
+    284,
+    289,
+    294,
+    299
+  ],
+  "raw": "0.0 | 1.0 | both | cloth | none | other | person holds yellow cloth with both hands, slightly adjusting grip\n1.0 | 2.1 | both | cloth | none | other | person begins to twist cloth between hands\n2.1 | 7.8 | both | cloth | none | other | person continues twisting cloth, applying pressure\n7.8 | 9.9 | both | cloth | none | other | person releases twist, adjusts grip on cloth again",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        1.0
+      ],
+      "hand": "both",
+      "object": "cloth",
+      "target": "none",
+      "kind": "other",
+      "goal": "person holds yellow cloth with both hands, slightly adjusting grip"
+    },
+    {
+      "seconds": [
+        1.0,
+        2.1
+      ],
+      "hand": "both",
+      "object": "cloth",
+      "target": "none",
+      "kind": "other",
+      "goal": "person begins to twist cloth between hands"
+    },
+    {
+      "seconds": [
+        2.1,
+        7.8
+      ],
+      "hand": "both",
+      "object": "cloth",
+      "target": "none",
+      "kind": "other",
+      "goal": "person continues twisting cloth, applying pressure"
+    },
+    {
+      "seconds": [
+        7.8,
+        9.9
+      ],
+      "hand": "both",
+      "object": "cloth",
+      "target": "none",
+      "kind": "other",
+      "goal": "person releases twist, adjusts grip on cloth again"
+    }
+  ],
+  "unparsed": [],
+  "truncated": false
+}

@@ -1,0 +1,117 @@
+{
+  "id": "part3/insert_remove_usb/696",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    4,
+    8,
+    13,
+    17,
+    21,
+    25,
+    29,
+    34,
+    38,
+    42,
+    46,
+    50,
+    55,
+    59,
+    63,
+    67,
+    71,
+    76,
+    80,
+    84,
+    88,
+    92,
+    97,
+    101,
+    105,
+    109,
+    113,
+    118,
+    122,
+    126,
+    130,
+    135,
+    139,
+    143,
+    147,
+    151,
+    156,
+    160,
+    164,
+    168,
+    172,
+    177,
+    181,
+    185,
+    189,
+    193,
+    198,
+    202,
+    206,
+    210,
+    214,
+    219,
+    223,
+    227,
+    231,
+    235,
+    240,
+    244,
+    248
+  ],
+  "raw": "0.0 | 0.6 | both | power strip | none | other | hands move toward power strip\n0.6 | 1.8 | both | power strip | none | other | plug black cord into power strip\n1.8 | 4.0 | both | power strip | none | other | adjust position of power strip\n4.0 | 7.9 | both | white cable | power strip | other | plug white cable into power strip",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        0.6
+      ],
+      "hand": "both",
+      "object": "power strip",
+      "target": "none",
+      "kind": "other",
+      "goal": "hands move toward power strip"
+    },
+    {
+      "seconds": [
+        0.6,
+        1.8
+      ],
+      "hand": "both",
+      "object": "power strip",
+      "target": "none",
+      "kind": "other",
+      "goal": "plug black cord into power strip"
+    },
+    {
+      "seconds": [
+        1.8,
+        4.0
+      ],
+      "hand": "both",
+      "object": "power strip",
+      "target": "none",
+      "kind": "other",
+      "goal": "adjust position of power strip"
+    },
+    {
+      "seconds": [
+        4.0,
+        7.9
+      ],
+      "hand": "both",
+      "object": "white cable",
+      "target": "power strip",
+      "kind": "other",
+      "goal": "plug white cable into power strip"
+    }
+  ],
+  "unparsed": [],
+  "truncated": false
+}

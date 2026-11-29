@@ -1,0 +1,183 @@
+{
+  "id": "part1/boil_serve_egg/283",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    16,
+    33,
+    49,
+    66,
+    82,
+    98,
+    115,
+    131,
+    148,
+    164,
+    180,
+    197,
+    213,
+    229,
+    246,
+    262,
+    279,
+    295,
+    311,
+    328,
+    344,
+    361,
+    377,
+    393,
+    410,
+    426,
+    443,
+    459,
+    475,
+    492,
+    508,
+    524,
+    541,
+    557,
+    574,
+    590,
+    606,
+    623,
+    639,
+    656,
+    672,
+    688,
+    705,
+    721,
+    738,
+    754,
+    770,
+    787,
+    803,
+    819,
+    836,
+    852,
+    869,
+    885,
+    901,
+    918,
+    934,
+    951,
+    967
+  ],
+  "raw": "0.0 | 2.0 | right | pot | none | carry | picks up pot from hanging rack\n2.0 | 6.0 | both | pot | sink | use_tool | fills pot with water from faucet\n6.0 | 7.0 | right | pot | stove | carry | places pot on stove burner\n7.0 | 10.0 | right | knob | stove | operate_fixture | turns stove knob to heat pot\n10.0 | 14.0 | right | drawer | oven | operate_fixture | opens oven drawer\n14.0 | 16.0 | right | egg | pot | carry | retrieves egg from drawer\n16.0 | 19.0 | right | knob | stove | operate_fixture | turns stove knob to adjust heat\n19.0 | 22.0 | left | bowl | counter | carry | picks up bowl from counter\n22.0 | 26.0 | both | ladle | pot | use_tool | scoops liquid from pot into bowl\n26.0 | 32.0 | left | bowl | counter | carry | carries bowl away from stove",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        2.0
+      ],
+      "hand": "right",
+      "object": "pot",
+      "target": "none",
+      "kind": "carry",
+      "goal": "picks up pot from hanging rack"
+    },
+    {
+      "seconds": [
+        2.0,
+        6.0
+      ],
+      "hand": "both",
+      "object": "pot",
+      "target": "sink",
+      "kind": "use_tool",
+      "goal": "fills pot with water from faucet"
+    },
+    {
+      "seconds": [
+        6.0,
+        7.0
+      ],
+      "hand": "right",
+      "object": "pot",
+      "target": "stove",
+      "kind": "carry",
+      "goal": "places pot on stove burner"
+    },
+    {
+      "seconds": [
+        7.0,
+        10.0
+      ],
+      "hand": "right",
+      "object": "knob",
+      "target": "stove",
+      "kind": "operate_fixture",
+      "goal": "turns stove knob to heat pot"
+    },
+    {
+      "seconds": [
+        10.0,
+        14.0
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "oven",
+      "kind": "operate_fixture",
+      "goal": "opens oven drawer"
+    },
+    {
+      "seconds": [
+        14.0,
+        16.0
+      ],
+      "hand": "right",
+      "object": "egg",
+      "target": "pot",
+      "kind": "carry",
+      "goal": "retrieves egg from drawer"
+    },
+    {
+      "seconds": [
+        16.0,
+        19.0
+      ],
+      "hand": "right",
+      "object": "knob",
+      "target": "stove",
+      "kind": "operate_fixture",
+      "goal": "turns stove knob to adjust heat"
+    },
+    {
+      "seconds": [
+        19.0,
+        22.0
+      ],
+      "hand": "left",
+      "object": "bowl",
+      "target": "counter",
+      "kind": "carry",
+      "goal": "picks up bowl from counter"
+    },
+    {
+      "seconds": [
+        22.0,
+        26.0
+      ],
+      "hand": "both",
+      "object": "ladle",
+      "target": "pot",
+      "kind": "use_tool",
+      "goal": "scoops liquid from pot into bowl"
+    },
+    {
+      "seconds": [
+        26.0,
+        32.0
+      ],
+      "hand": "left",
+      "object": "bowl",
+      "target": "counter",
+      "kind": "carry",
+      "goal": "carries bowl away from stove"
+    }
+  ],
+  "unparsed": [],
+  "truncated": false
+}

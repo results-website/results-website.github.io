@@ -1,0 +1,504 @@
+{
+  "id": "part3/knead_slime/217",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    86,
+    172,
+    259,
+    345,
+    431,
+    517,
+    604,
+    690,
+    776,
+    862,
+    948,
+    1035,
+    1121,
+    1207,
+    1293,
+    1380,
+    1466,
+    1552,
+    1638,
+    1724,
+    1811,
+    1897,
+    1983,
+    2069,
+    2156,
+    2242,
+    2328,
+    2414,
+    2500,
+    2587,
+    2673,
+    2759,
+    2845,
+    2931,
+    3018,
+    3104,
+    3190,
+    3276,
+    3363,
+    3449,
+    3535,
+    3621,
+    3707,
+    3794,
+    3880,
+    3966,
+    4052,
+    4139,
+    4225,
+    4311,
+    4397,
+    4483,
+    4570,
+    4656,
+    4742,
+    4828,
+    4915,
+    5001,
+    5087
+  ],
+  "raw": "0.0 | 1.4 | both | slime | none | carry | picks up slime from table\n1.4 | 10.0 | both | slime | none | roll | rolls slime between palms\n10.0 | 12.0 | both | slime | none | roll | rolls slime between palms\n12.0 | 13.0 | both | slime | none | roll | rolls slime between palms\n13.0 | 14.0 | both | slime | none | roll | rolls slime between palms\n14.0 | 15.0 | both | slime | none | roll | rolls slime between palms\n15.0 | 16.0 | both | slime | none | roll | rolls slime between palms\n16.0 | 17.0 | both | slime | none | roll | rolls slime between palms\n17.0 | 18.0 | both | slime | none | roll | rolls slime between palms\n18.0 | 19.0 | both | slime | none | roll | rolls slime between palms\n19.0 | 20.0 | both | slime | none | roll | rolls slime between palms\n20.0 | 21.0 | both | slime | none | roll | rolls slime between palms\n21.0 | 22.0 | both | slime | none | roll | rolls slime between palms\n22.0 | 23.0 | both | slime | none | roll | rolls slime between palms\n23.0 | 24.0 | both | slime | none | roll | rolls slime between palms\n24.0 | 25.0 | both | slime | none | roll | rolls slime between palms\n25.0 | 26.0 | both | slime | none | roll | rolls slime between palms\n26.0 | 27.0 | both | slime | none | roll | rolls slime between palms\n27.0 | 28.0 | both | slime | none | roll | rolls slime between palms\n28.0 | 29.0 | both | slime | none | roll | rolls slime between palms\n29.0 | 30.0 | both | slime | none | roll | rolls slime between palms\n30.0 | 31.0 | both | slime | none | roll | rolls slime between palms\n31.0 | 32.0 | both | slime | none | roll | rolls slime between palms\n32.0 | 33.0 | both | slime | none | roll | rolls slime between palms\n33.0 | 34.0 | both | slime | none | roll | rolls slime between palms\n34.0 | 35.0 | both | slime | none | roll | rolls slime between palms\n35.0 | 36.0 | both | slime | none | roll | rolls slime between palms\n36.0 | 37.0 | both | slime | none | roll | rolls slime between palms\n37.0 | 38.0 | both | slime | none | roll | rolls slime between palms\n38.0 | 39.0 | both | slime | none | roll | rolls slime between palms\n39.0 | 40.0 | both | slime | none | roll | rolls slime between palms\n40.0 | 41.0 | both | slime | none | roll | rolls slime between palms\n41.0 | 42.0 | both | slime | none | roll | rolls slime between palms\n42.0 | 43.0 | both | slime | none | roll | rolls slime between palms\n43.0 | 44.0 | both | slime | none | roll | rolls slime between palms\n44.0 | 45.0 | both | slime | none | roll | rolls slime between palms\n45.0 | 46.0 | both | slime | none | roll | rolls slime between palms\n46.0 | 47.0 | both | slime | none | roll | rolls slime between palms\n47.0 | 48.0 | both | slime | none | roll | rolls slime between palms\n48.0 | 49.0 | both | slime | none",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        1.4
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "carry",
+      "goal": "picks up slime from table"
+    },
+    {
+      "seconds": [
+        1.4,
+        10.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        10.0,
+        12.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        12.0,
+        13.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        13.0,
+        14.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        14.0,
+        15.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        15.0,
+        16.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        16.0,
+        17.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        17.0,
+        18.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        18.0,
+        19.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        19.0,
+        20.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        20.0,
+        21.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        21.0,
+        22.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        22.0,
+        23.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        23.0,
+        24.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        24.0,
+        25.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        25.0,
+        26.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        26.0,
+        27.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        27.0,
+        28.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        28.0,
+        29.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        29.0,
+        30.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        30.0,
+        31.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        31.0,
+        32.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        32.0,
+        33.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        33.0,
+        34.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        34.0,
+        35.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        35.0,
+        36.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        36.0,
+        37.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        37.0,
+        38.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        38.0,
+        39.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        39.0,
+        40.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        40.0,
+        41.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        41.0,
+        42.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        42.0,
+        43.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        43.0,
+        44.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        44.0,
+        45.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        45.0,
+        46.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        46.0,
+        47.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    },
+    {
+      "seconds": [
+        47.0,
+        48.0
+      ],
+      "hand": "both",
+      "object": "slime",
+      "target": "none",
+      "kind": "roll",
+      "goal": "rolls slime between palms"
+    }
+  ],
+  "unparsed": [
+    "48.0 | 49.0 | both | slime | none"
+  ],
+  "truncated": true
+}

@@ -1,0 +1,457 @@
+{
+  "id": "part3/insert_remove_drawer/1103",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    28,
+    31,
+    34,
+    37,
+    40,
+    43,
+    46,
+    49,
+    52,
+    55,
+    58,
+    61,
+    64,
+    67,
+    70,
+    73,
+    76,
+    79,
+    82,
+    86,
+    89,
+    92,
+    95,
+    98,
+    101,
+    104,
+    107,
+    110
+  ],
+  "raw": "0.0 | 0.4 | right | drawer | none | operate_fixture | right hand pulls out bottom drawer\n0.4 | 0.8 | right | drawer | none | operate_fixture | right hand pushes drawer back in\n0.8 | 1.2 | right | drawer | none | operate_fixture | right hand pulls out middle drawer\n1.2 | 1.6 | right | drawer | none | operate_fixture | right hand pushes drawer back in\n1.6 | 2.0 | right | drawer | none | operate_fixture | right hand pulls out top drawer\n2.0 | 2.4 | right | drawer | none | operate_fixture | right hand pushes drawer back in\n2.4 | 2.8 | right | drawer | none | operate_fixture | right hand pulls out bottom drawer\n2.8 | 3.2 | right | drawer | none | operate_fixture | right hand pushes drawer back in\n3.2 | 3.6 | right | drawer | none | operate_fixture | right hand pulls out middle drawer\n3.6 | 4.0 | right | drawer | none | operate_fixture | right hand pushes drawer back in\n4.0 | 4.4 | right | drawer | none | operate_fixture | right hand pulls out top drawer\n4.4 | 4.8 | right | drawer | none | operate_fixture | right hand pushes drawer back in\n4.8 | 5.2 | right | drawer | none | operate_fixture | right hand pulls out bottom drawer\n5.2 | 5.6 | right | drawer | none | operate_fixture | right hand pushes drawer back in\n5.6 | 6.0 | right | drawer | none | operate_fixture | right hand pulls out middle drawer\n6.0 | 6.4 | right | drawer | none | operate_fixture | right hand pushes drawer back in\n6.4 | 6.8 | right | drawer | none | operate_fixture | right hand pulls out top drawer\n6.8 | 7.2 | right | drawer | none | operate_fixture | right hand pushes drawer back in\n7.2 | 7.6 | right | drawer | none | operate_fixture | right hand pulls out bottom drawer\n7.6 | 8.0 | right | drawer | none | operate_fixture | right hand pushes drawer back in\n8.0 | 8.4 | right | drawer | none | operate_fixture | right hand pulls out middle drawer\n8.4 | 8.8 | right | drawer | none | operate_fixture | right hand pushes drawer back in\n8.8 | 9.2 | right | drawer | none | operate_fixture | right hand pulls out top drawer\n9.2 | 9.6 | right | drawer | none | operate_fixture | right hand pushes drawer back in\n9.6 | 10.0 | right | drawer | none | operate_fixture | right hand pulls out bottom drawer\n10.0 | 10.4 | right | drawer | none | operate_fixture | right hand pushes drawer back in\n10.4 | 10.8 | right | drawer | none | operate_fixture | right hand pulls out middle drawer\n10.8 | 11.2 | right | drawer | none | operate_fixture | right hand pushes drawer back in\n11.2 | 11.6 | right | drawer | none | operate_fixture | right hand pulls out top drawer\n11.6 | 12.0 | right | drawer | none | operate_fixture | right hand pushes drawer back in\n12.0 | 12.4 | right | drawer | none | operate_fixture | right hand pulls out bottom drawer\n12.4 | 12.8 | right | drawer | none | operate_fixture | right hand pushes drawer back in\n12.8 | 13.2 | right | drawer | none | operate_fixture | right hand pulls out middle drawer\n13.2 | 13.6 | right | drawer | none | operate_fixture | right hand pushes drawer back in\n13.6 | 14.0 | right | drawer | none | operate_fixture | right hand pulls out top drawer\n14.0 | 14.4 | right | drawer | none | operate_fixture | right hand pushes drawer back in\n14.4 | 14.8 | right | drawer | none | operate_fixture | right hand pulls out bottom drawer\n",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        0.4
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pulls out bottom drawer"
+    },
+    {
+      "seconds": [
+        0.4,
+        0.8
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pushes drawer back in"
+    },
+    {
+      "seconds": [
+        0.8,
+        1.2
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pulls out middle drawer"
+    },
+    {
+      "seconds": [
+        1.2,
+        1.6
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pushes drawer back in"
+    },
+    {
+      "seconds": [
+        1.6,
+        2.0
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pulls out top drawer"
+    },
+    {
+      "seconds": [
+        2.0,
+        2.4
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pushes drawer back in"
+    },
+    {
+      "seconds": [
+        2.4,
+        2.8
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pulls out bottom drawer"
+    },
+    {
+      "seconds": [
+        2.8,
+        3.2
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pushes drawer back in"
+    },
+    {
+      "seconds": [
+        3.2,
+        3.6
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pulls out middle drawer"
+    },
+    {
+      "seconds": [
+        3.6,
+        4.0
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pushes drawer back in"
+    },
+    {
+      "seconds": [
+        4.0,
+        4.4
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pulls out top drawer"
+    },
+    {
+      "seconds": [
+        4.4,
+        4.8
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pushes drawer back in"
+    },
+    {
+      "seconds": [
+        4.8,
+        5.2
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pulls out bottom drawer"
+    },
+    {
+      "seconds": [
+        5.2,
+        5.6
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pushes drawer back in"
+    },
+    {
+      "seconds": [
+        5.6,
+        6.0
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pulls out middle drawer"
+    },
+    {
+      "seconds": [
+        6.0,
+        6.4
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pushes drawer back in"
+    },
+    {
+      "seconds": [
+        6.4,
+        6.8
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pulls out top drawer"
+    },
+    {
+      "seconds": [
+        6.8,
+        7.2
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pushes drawer back in"
+    },
+    {
+      "seconds": [
+        7.2,
+        7.6
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pulls out bottom drawer"
+    },
+    {
+      "seconds": [
+        7.6,
+        8.0
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pushes drawer back in"
+    },
+    {
+      "seconds": [
+        8.0,
+        8.4
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pulls out middle drawer"
+    },
+    {
+      "seconds": [
+        8.4,
+        8.8
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pushes drawer back in"
+    },
+    {
+      "seconds": [
+        8.8,
+        9.2
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pulls out top drawer"
+    },
+    {
+      "seconds": [
+        9.2,
+        9.6
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pushes drawer back in"
+    },
+    {
+      "seconds": [
+        9.6,
+        10.0
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pulls out bottom drawer"
+    },
+    {
+      "seconds": [
+        10.0,
+        10.4
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pushes drawer back in"
+    },
+    {
+      "seconds": [
+        10.4,
+        10.8
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pulls out middle drawer"
+    },
+    {
+      "seconds": [
+        10.8,
+        11.2
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pushes drawer back in"
+    },
+    {
+      "seconds": [
+        11.2,
+        11.6
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pulls out top drawer"
+    },
+    {
+      "seconds": [
+        11.6,
+        12.0
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pushes drawer back in"
+    },
+    {
+      "seconds": [
+        12.0,
+        12.4
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pulls out bottom drawer"
+    },
+    {
+      "seconds": [
+        12.4,
+        12.8
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pushes drawer back in"
+    },
+    {
+      "seconds": [
+        12.8,
+        13.2
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pulls out middle drawer"
+    },
+    {
+      "seconds": [
+        13.2,
+        13.6
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pushes drawer back in"
+    },
+    {
+      "seconds": [
+        13.6,
+        14.0
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pulls out top drawer"
+    },
+    {
+      "seconds": [
+        14.0,
+        14.4
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pushes drawer back in"
+    },
+    {
+      "seconds": [
+        14.4,
+        14.8
+      ],
+      "hand": "right",
+      "object": "drawer",
+      "target": "none",
+      "kind": "operate_fixture",
+      "goal": "right hand pulls out bottom drawer"
+    }
+  ],
+  "unparsed": [],
+  "truncated": true
+}

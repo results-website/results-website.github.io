@@ -1,0 +1,238 @@
+{
+  "id": "part5/throw_collect_objects/520",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    7,
+    14,
+    22,
+    29,
+    36,
+    43,
+    50,
+    58,
+    65,
+    72,
+    79,
+    86,
+    94,
+    101,
+    108,
+    115,
+    122,
+    130,
+    137,
+    144,
+    151,
+    158,
+    166,
+    173,
+    180,
+    187,
+    194,
+    202,
+    209,
+    216,
+    223,
+    231,
+    238,
+    245,
+    252,
+    259,
+    267,
+    274,
+    281,
+    288,
+    295,
+    303,
+    310,
+    317,
+    324,
+    331,
+    339,
+    346,
+    353,
+    360,
+    367,
+    375,
+    382,
+    389,
+    396,
+    403,
+    411,
+    418,
+    425
+  ],
+  "raw": "0.0 | 0.6 | right | rubber duck | none | carry | picks up rubber duck\n0.6 | 1.6 | right | rubber duck | none | other | turns rubber duck\n1.6 | 2.5 | left | marker | none | carry | picks up marker\n2.5 | 3.5 | left | blue ice cube tray | none | carry | picks up blue ice cube tray\n3.5 | 4.5 | left | lemon | none | carry | picks up lemon\n4.5 | 5.5 | right | rubber duck | none | other | turns rubber duck\n5.5 | 6.5 | right | rubber duck | none | other | turns rubber duck\n6.5 | 7.5 | right | rubber duck | none | other | turns rubber duck\n7.5 | 8.5 | right | lemon | none | carry | picks up lemon\n8.5 | 9.5 | right | lemon | none | other | turns lemon\n9.5 | 10.5 | right | tube | none | carry | picks up tube\n10.5 | 11.5 | right | tube | none | use_tool | squeezes tube\n11.5 | 12.5 | right | rubber duck | none | other | turns rubber duck\n12.5 | 13.5 | right | rubber duck | none | carry | picks up rubber duck\n13.5 | 14.2 | right | none | none | other | lets go of rubber duck",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        0.6
+      ],
+      "hand": "right",
+      "object": "rubber duck",
+      "target": "none",
+      "kind": "carry",
+      "goal": "picks up rubber duck"
+    },
+    {
+      "seconds": [
+        0.6,
+        1.6
+      ],
+      "hand": "right",
+      "object": "rubber duck",
+      "target": "none",
+      "kind": "other",
+      "goal": "turns rubber duck"
+    },
+    {
+      "seconds": [
+        1.6,
+        2.5
+      ],
+      "hand": "left",
+      "object": "marker",
+      "target": "none",
+      "kind": "carry",
+      "goal": "picks up marker"
+    },
+    {
+      "seconds": [
+        2.5,
+        3.5
+      ],
+      "hand": "left",
+      "object": "blue ice cube tray",
+      "target": "none",
+      "kind": "carry",
+      "goal": "picks up blue ice cube tray"
+    },
+    {
+      "seconds": [
+        3.5,
+        4.5
+      ],
+      "hand": "left",
+      "object": "lemon",
+      "target": "none",
+      "kind": "carry",
+      "goal": "picks up lemon"
+    },
+    {
+      "seconds": [
+        4.5,
+        5.5
+      ],
+      "hand": "right",
+      "object": "rubber duck",
+      "target": "none",
+      "kind": "other",
+      "goal": "turns rubber duck"
+    },
+    {
+      "seconds": [
+        5.5,
+        6.5
+      ],
+      "hand": "right",
+      "object": "rubber duck",
+      "target": "none",
+      "kind": "other",
+      "goal": "turns rubber duck"
+    },
+    {
+      "seconds": [
+        6.5,
+        7.5
+      ],
+      "hand": "right",
+      "object": "rubber duck",
+      "target": "none",
+      "kind": "other",
+      "goal": "turns rubber duck"
+    },
+    {
+      "seconds": [
+        7.5,
+        8.5
+      ],
+      "hand": "right",
+      "object": "lemon",
+      "target": "none",
+      "kind": "carry",
+      "goal": "picks up lemon"
+    },
+    {
+      "seconds": [
+        8.5,
+        9.5
+      ],
+      "hand": "right",
+      "object": "lemon",
+      "target": "none",
+      "kind": "other",
+      "goal": "turns lemon"
+    },
+    {
+      "seconds": [
+        9.5,
+        10.5
+      ],
+      "hand": "right",
+      "object": "tube",
+      "target": "none",
+      "kind": "carry",
+      "goal": "picks up tube"
+    },
+    {
+      "seconds": [
+        10.5,
+        11.5
+      ],
+      "hand": "right",
+      "object": "tube",
+      "target": "none",
+      "kind": "use_tool",
+      "goal": "squeezes tube"
+    },
+    {
+      "seconds": [
+        11.5,
+        12.5
+      ],
+      "hand": "right",
+      "object": "rubber duck",
+      "target": "none",
+      "kind": "other",
+      "goal": "turns rubber duck"
+    },
+    {
+      "seconds": [
+        12.5,
+        13.5
+      ],
+      "hand": "right",
+      "object": "rubber duck",
+      "target": "none",
+      "kind": "carry",
+      "goal": "picks up rubber duck"
+    },
+    {
+      "seconds": [
+        13.5,
+        14.2
+      ],
+      "hand": "right",
+      "object": "none",
+      "target": "none",
+      "kind": "other",
+      "goal": "lets go of rubber duck"
+    }
+  ],
+  "unparsed": [],
+  "truncated": false
+}

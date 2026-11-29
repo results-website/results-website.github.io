@@ -1,0 +1,84 @@
+{
+  "id": "part5/stack_unstack_plates/3222",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch the entire first-person video. Divide it into distinct visible interaction goals in chronological order. A phase generally starts when a hand takes up a new object or changes what it is doing with the same object. Keep the approach, grasp, manipulation and letting go together when they serve one goal. Keep uninterrupted back-and-forth strokes or repeated rolls together in one phase. If there are truly different goals for the same object (for example fetching a tool and then using it), give them separate lines. Describe the whole visible sequence. Do not fill in plausible but unseen steps or infer hidden device states. Name the object that the active hand directly touches, distinguishing it from a receiver, surface or tool target. Mention the other hand if it is actively supporting the work. Use both only if both hands participate.\n\nOne line per phase, no preamble, seven fields separated by |:\nstart in seconds | end in seconds | left/right/both/unknown | directly manipulated object (short noun) | receiver or target (short noun or none) | kind | concise description of visible goal\nKind is carry, turn, strokes, push, roll, use_tool, operate_fixture, or other. Use carry for moving a held object, strokes for repeated rubbing, roll for rolling with free contact. Use the actual video timestamps. Do not invent a repetition count.",
+  "frames": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    40,
+    43,
+    46,
+    49,
+    52,
+    55,
+    58,
+    61,
+    64,
+    67,
+    70,
+    73,
+    76,
+    79
+  ],
+  "raw": "0.0 | 0.6 | right | plate | none | carry | Hand picks up blue plate and places it on the bed.\n0.6 | 1.1 | right | plate | none | carry | Hand picks up green plate and places it on the bed.\n1.1 | 1.7 | right | plate | none | carry | Hand picks up red plate and places it on the bed.\n1.7 | 2.6 | right | plate | none | carry | Hand picks up yellow plate and places it on the bed.",
+  "phases": [
+    {
+      "seconds": [
+        0.0,
+        0.6
+      ],
+      "hand": "right",
+      "object": "plate",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Hand picks up blue plate and places it on the bed."
+    },
+    {
+      "seconds": [
+        0.6,
+        1.1
+      ],
+      "hand": "right",
+      "object": "plate",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Hand picks up green plate and places it on the bed."
+    },
+    {
+      "seconds": [
+        1.1,
+        1.7
+      ],
+      "hand": "right",
+      "object": "plate",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Hand picks up red plate and places it on the bed."
+    },
+    {
+      "seconds": [
+        1.7,
+        2.6
+      ],
+      "hand": "right",
+      "object": "plate",
+      "target": "none",
+      "kind": "carry",
+      "goal": "Hand picks up yellow plate and places it on the bed."
+    }
+  ],
+  "unparsed": [],
+  "truncated": false
+}
