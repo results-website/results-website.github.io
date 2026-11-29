@@ -1,0 +1,190 @@
+{
+  "result": {
+    "id": "part2/assemble_disassemble_furniture_bench_drawer/3400",
+    "condition": "measured",
+    "status": "compiled",
+    "stages": [
+      {
+        "op": "EXTRACT",
+        "part": "white cube drawer front",
+        "fixture": "drawer body",
+        "dest": "drawer body",
+        "relation": "LEFT",
+        "hand": "right",
+        "brace": "drawer body",
+        "start": 0,
+        "end": 1.3,
+        "measure": {
+          "clearance": 0.043,
+          "spacing": 0.02,
+          "min_mask_gap_cm": 0.12,
+          "samples": 9,
+          "pinch_delta_cm": [
+            -6.71,
+            -3.22,
+            -1.8
+          ],
+          "aperture_range_cm": [
+            2.21,
+            7.63
+          ]
+        }
+      }
+    ],
+    "changes": [
+      "Recovered a missing typed field from the operation signature or a matching named goal."
+    ],
+    "timing_sources": [
+      "ordered partition"
+    ],
+    "reason": "Object-level goal reconstructed from typed operations.",
+    "sha256": "0871e9854411b8ca048374a96c8387d6a1887b3255e699a279216d112b297136",
+    "layouts": [
+      {
+        "seed": 11,
+        "ok": true,
+        "error": null,
+        "goals": [
+          {
+            "part": "white cube drawer front",
+            "relation": "EXTRACT path",
+            "ok": true
+          },
+          {
+            "part": "white cube drawer front",
+            "relation": "LEFT",
+            "ok": true
+          }
+        ],
+        "gripper_events": [
+          [
+            "close",
+            "left",
+            "drawer body"
+          ],
+          [
+            "close",
+            "right",
+            "white cube drawer front"
+          ],
+          [
+            "open",
+            "right",
+            "white cube drawer front"
+          ],
+          [
+            "open",
+            "left",
+            "drawer body"
+          ]
+        ]
+      },
+      {
+        "seed": 29,
+        "ok": true,
+        "error": null,
+        "goals": [
+          {
+            "part": "white cube drawer front",
+            "relation": "EXTRACT path",
+            "ok": true
+          },
+          {
+            "part": "white cube drawer front",
+            "relation": "LEFT",
+            "ok": true
+          }
+        ],
+        "gripper_events": [
+          [
+            "close",
+            "left",
+            "drawer body"
+          ],
+          [
+            "close",
+            "right",
+            "white cube drawer front"
+          ],
+          [
+            "open",
+            "right",
+            "white cube drawer front"
+          ],
+          [
+            "open",
+            "left",
+            "drawer body"
+          ]
+        ]
+      }
+    ]
+  },
+  "source": true,
+  "physical": null,
+  "original_diagnostics": {
+    "sha256": "c900f2e9bd075d641eb88a48a7787665e085d98883a168ffd26343fe81d453d7",
+    "events": [
+      "close",
+      "open",
+      "close",
+      "close",
+      "close",
+      "open",
+      "open"
+    ],
+    "violations": [
+      "close while closed",
+      "close while closed",
+      "open while open"
+    ],
+    "error": null
+  },
+  "model_outputs": {
+    "observation": {
+      "raw": "0.00 | 0.33 | left hand | white cube | stationary on bed | lifted and moved to right side | hand lifts cube and moves it rightward  \n0.33 | 0.63 | right hand | white cube | stationary on bed | lifted and moved to left side | hand lifts cube and moves it leftward  \n0.63 | 1.27 | left hand | white cube | held by right hand | placed on bed | hand places cube down on bed  \n0.63 | 1.27 | right hand | white cube | held by left hand | placed on bed | hand places cube down on bed  \n\nUncertainty: The exact sequence of hand movements and object transfers is ambiguous due to overlapping hand motions and unclear object positioning in the video frames.",
+      "prompt": "Study the beginning, middle and final visible scene of this short manipulation. Describe the resulting physical changes. Follow the HANDS, especially where the pinched fingers actually go, and what remains stationary. Name the specific movable part, its starting support or attachment and its final support or attachment. Identify support by the other hand. Preserve distinct transfers in order and the color order, if discernible. A stationary bottom item is not a transfer. A handful that travels together is one transfer. Distinguish putting together from pulling apart by comparing BEFORE with AFTER. Do not guess an entire task from the type of object. For each transfer or manipulation write one line: start seconds | end seconds | moving hand | moving object or part | before | after | what motion you see. Finish with one sentence giving any uncertainty. Use ordinary words.\nCyan circle is left thumb/index midpoint, magenta right, thin green line one candidate mask. Ignore misplaced overlays.\nTracked mask query: white cube. Metric fingertip-to-mask gap is only evidence for this one noisy mask. Depth calibration held-out error (cm): 2.471388039456871.\nleft hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 7.1 7.18\n0.17 [0, 0, 0] 7.1 6.96\n0.33 [3, 1, 8] 6.9 5.94\n0.47 [8, 3, 14] 6.2 5.25\n0.63 [11, 3, 12] 7.5 1.76\n0.80 [11, 2, 10] 6.9 1.96\n0.93 [11, 3, 9] 7.0 3.34\n1.10 [10, 3, 11] 8.1 5.44\n1.27 [9, 6, 7] 8.8 6.61\nright hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 4.2 6.49\n0.17 [1, -1, 2] 7.6 6.52\n0.33 [4, -1, 1] 6.4 4.12\n0.47 [8, 1, 2] 6.7 2.37\n0.63 [9, 1, 0] 3.2 1.59\n0.80 [8, 0, 0] 2.2 0.79\n0.93 [4, 0, 0] 2.7 0.62\n1.10 [-2, -2, 0] 2.4 1.81\n1.27 [-7, -3, -2] 2.3 0.12",
+      "frames": [
+        0,
+        5,
+        10,
+        14,
+        19,
+        24,
+        28,
+        33,
+        38
+      ],
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+    },
+    "proposal": {
+      "raw": "STATUS | UNCERTAIN | The video shows hands moving white cubes on a bed, but there is no visible drawer or furniture bench as described in the caption. The objects being manipulated are not clearly identifiable as drawer parts, and the actions do not align with disassembling a drawer. The scene lacks the necessary context to confirm the intended goal.",
+      "prompt": "You are repairing a proposed robot program. Provide a typed goal, not Python. The independent video observations and observed state changes are evidence; the draft may be entirely wrong. Resolve which tangible object or subpart is grasped and its destination relative to a visible landmark. A named support or opening must let an operator find it. Encode sufficient operations to achieve the intended goal. Count only distinct changes: one row for an object until it is released. Do not repeat a transfer for a support that stays in place. A group moved as one object is a single row. When a cap is twisted off and set down, that is one row including its subsequent resting place. If an object is put on another and a third object is then put on top, name the new top for the next row. Loose parts, sockets, surfaces, covers and handles can be named specifically. Express placement relative to visible entities, not absolute coordinates or an unknown 'new position'.\nCompare the caption with the physical goal visible. If they explicitly request incompatible objects or opposite final states, use CONFLICT and explain. A broad caption plus a visible subgoal is COMPATIBLE. If the target or direction cannot be identified use UNCERTAIN. Otherwise use COMPATIBLE. Do not turn an insertion caption into a removal robot execution in a conflicting scene.\nOutput one status line then interaction rows ONLY:\nSTATUS | COMPATIBLE or CONFLICT or UNCERTAIN | concise goal or reason\nACT | start seconds | end seconds | left or right | verb | graspable part | fixture feature | destination landmark | relation | brace\nVerb is exactly TRANSFER, EXTRACT, UNSCREW, INSERT, FASTEN or PULL_DRAWER. TRANSFER moves a loose object. EXTRACT unplugs or separates, UNSCREW twists then separates, INSERT fits a part into a feature, FASTEN twists a part into a feature, PULL_DRAWER pulls a drawer forward. Fixture feature is the specific mating port, threaded neck, mount, or drawer housing; use - for a loose transfer. Destination landmark is a visible named object for ON/IN, or a named stationary landmark for a clear free tabletop placement RIGHT/LEFT/FRONT/BACK. Use HELD with destination - if the object ends held, or SEATED with the fixture as destination for INSERT/FASTEN. Use relation ON, IN, RIGHT, LEFT, FRONT, BACK, SEATED or HELD. Brace is the name of a thing steadied by the other hand only if needed, else -. Name objects by appearance, location and role; avoid abstract words ('object', 'new location', 'piece1'). Use the same names for recurring items. Give no extra hypothetical actions.\nOriginal caption: Disassemble the drawer from furniture bench on a blue tablecloth with a pink background while sitting.\nObserved clip transitions:\n0.00 | 0.33 | left hand | white cube | stationary on bed | lifted and moved to right side | hand lifts cube and moves it rightward  \n0.33 | 0.63 | right hand | white cube | stationary on bed | lifted and moved to left side | hand lifts cube and moves it leftward  \n0.63 | 1.27 | left hand | white cube | held by right hand | placed on bed | hand places cube down on bed  \n0.63 | 1.27 | right hand | white cube | held by left hand | placed on bed | hand places cube down on bed  \n\nUncertainty: The exact sequence of hand movements and object transfers is ambiguous due to overlapping hand motions and unclear object positioning in the video frames.\nOriginal fallible program:\n# Disassemble the drawer from furniture bench on a blue tablecloth with a pink background while sitting.\n# The robot will open the drawer and separate the two parts.\n\np, q = sample_grasp_pose(\"drawer\")\ngoto_pose(p, q, z_approach=0.06)\nclose_gripper()\n# Grasp the drawer and lift it slightly to separate the two parts\ngoto_pose(p + np.array([0, 0, 0.05]), q, z_approach=0.0)\nopen_gripper()\n# Release the drawer and let it fall back onto the table\ngoto_pose(p, q, z_approach=0.06)\nclose_gripper()\n# Grasp the top part of the drawer\np_top, q_top = sample_grasp_pose(\"drawer_top\")\ngoto_pose(p_top, q_top, z_approach=0.06)\nclose_gripper()\n# Grasp the bottom part of the drawer\np_bottom, q_bottom = sample_grasp_pose(\"drawer_bottom\")\ngoto_pose(p_bottom, q_bottom, z_approach=0.06)\nclose_gripper()\n# Separate the two parts of the drawer\ngoto_pose(p_top + np.array([0, 0, 0.05]), q_top, z_approach=0.0)\nopen_gripper()\ngoto_pose(p_bottom + np.array([0, 0, 0.05]), q_bottom, z_approach=0.0)\nopen_gripper()\nTrack measurements:\nTracked mask query: white cube. Metric fingertip-to-mask gap is only evidence for this one noisy mask. Depth calibration held-out error (cm): 2.471388039456871.\nleft hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 7.1 7.18\n0.17 [0, 0, 0] 7.1 6.96\n0.33 [3, 1, 8] 6.9 5.94\n0.47 [8, 3, 14] 6.2 5.25\n0.63 [11, 3, 12] 7.5 1.76\n0.80 [11, 2, 10] 6.9 1.96\n0.93 [11, 3, 9] 7.0 3.34\n1.10 [10, 3, 11] 8.1 5.44\n1.27 [9, 6, 7] 8.8 6.61\nright hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 4.2 6.49\n0.17 [1, -1, 2] 7.6 6.52\n0.33 [4, -1, 1] 6.4 4.12\n0.47 [8, 1, 2] 6.7 2.37\n0.63 [9, 1, 0] 3.2 1.59\n0.80 [8, 0, 0] 2.2 0.79\n0.93 [4, 0, 0] 2.7 0.62\n1.10 [-2, -2, 0] 2.4 1.81\n1.27 [-7, -3, -2] 2.3 0.12",
+      "frames": [
+        0,
+        5,
+        10,
+        14,
+        19,
+        24,
+        28,
+        33,
+        38
+      ],
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+    },
+    "normal": {
+      "raw": "OK | Disassemble the drawer from furniture bench on a blue tablecloth with a pink background while sitting.\nPULL_DRAWER | drawer front | - | blue tablecloth | ON | left hand | right hand braces | 0.00 | 0.80\n",
+      "prompt": "Act as a program repair compiler. Recover the SHORTEST object-level plan which achieves the assigned task, supported by visible changes. Read one image: first and last wide view above; seven chronological detail views below. The proposed actions may hallucinate repetitions. One row per independently grasped part, NOT per frame. A hand grasping several utensils together is one payload. Leave stationary supports in place. A broad caption (e.g. assembling furniture) can map to installing the one part shown. If caption and actual scene specify opposite or unrelated goals, output CONFLICT. If you cannot tell what to grasp or where to put it, output UNCERTAIN. Otherwise output OK. Do not invent additional objects, destinations, actions beyond the observed goal, or an imaginary second cycle. Make named landmarks usable in a different scene. For stacked objects list each MOVED object's final supporting object or where it rests, not the last plate left behind. If the same object is held from extraction through placement, make that one row. Use the hand holding the movable piece as active; a necessary brace from the other hand is an additional name on the same row.\nFirst line: OK or CONFLICT or UNCERTAIN, then | then one sentence explaining the goal.\nFollowing lines: op | part to grasp | mating feature or - | final landmark or - | end relation | active hand | other hand braces or - | start s | end s\nThe exact ops are TRANSFER (loose part), EXTRACT (pull from socket or mount), UNSCREW (twist off), INSERT, FASTEN (twist in) and PULL_DRAWER. The exact end relations are ON, IN, RIGHT, LEFT, FRONT, BACK, SEATED and HELD. RIGHT/LEFT/FRONT/BACK mean on the tabletop beside the named landmark. For these directions give a localized object, NOT the whole tabletop. Use HELD only if it finishes in hand. For INSERT/FASTEN use SEATED, name the feature (which hole, port, post etc) and use the same feature as final landmark. For EXTRACT/UNSCREW/PULL_DRAWER name the original attachment feature. Use specific visual names. Include no commentary after the table, no header, no code fences. If CONFLICT or UNCERTAIN, stop after the first line.\nASSIGNED CAPTION: Disassemble the drawer from furniture bench on a blue tablecloth with a pink background while sitting.\nOriginal fallible code:\n# Disassemble the drawer from furniture bench on a blue tablecloth with a pink background while sitting.\n# The robot will open the drawer and separate the two parts.\n\np, q = sample_grasp_pose(\"drawer\")\ngoto_pose(p, q, z_approach=0.06)\nclose_gripper()\n# Grasp the drawer and lift it slightly to separate the two parts\ngoto_pose(p + np.array([0, 0, 0.05]), q, z_approach=0.0)\nopen_gripper()\n# Release the drawer and let it fall back onto the table\ngoto_pose(p, q, z_approach=0.06)\nclose_gripper()\n# Grasp the top part of the drawer\np_top, q_top = sample_grasp_pose(\"drawer_top\")\ngoto_pose(p_top, q_top, z_approach=0.06)\nclose_gripper()\n# Grasp the bottom part of the drawer\np_bottom, q_bottom = sample_grasp_pose(\"drawer_bottom\")\ngoto_pose(p_bottom, q_bottom, z_approach=0.06)\nclose_gripper()\n# Separate the two parts of the drawer\ngoto_pose(p_top + np.array([0, 0, 0.05]), q_top, z_approach=0.0)\nopen_gripper()\ngoto_pose(p_bottom + np.array([0, 0, 0.05]), q_bottom, z_approach=0.0)\nopen_gripper()\nFallible candidate stages:\nSTATUS | UNCERTAIN | The video shows hands moving white cubes on a bed, but there is no visible drawer or furniture bench as described in the caption. The objects being manipulated are not clearly identifiable as drawer parts, and the actions do not align with disassembling a drawer. The scene lacks the necessary context to confirm the intended goal.\nMeasured tracks (cyan left / magenta right):\nTracked mask query: white cube. Metric fingertip-to-mask gap is only evidence for this one noisy mask. Depth calibration held-out error (cm): 2.471388039456871.\nleft hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 7.1 7.18\n0.17 [0, 0, 0] 7.1 6.96\n0.33 [3, 1, 8] 6.9 5.94\n0.47 [8, 3, 14] 6.2 5.25\n0.63 [11, 3, 12] 7.5 1.76\n0.80 [11, 2, 10] 6.9 1.96\n0.93 [11, 3, 9] 7.0 3.34\n1.10 [10, 3, 11] 8.1 5.44\n1.27 [9, 6, 7] 8.8 6.61\nright hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 4.2 6.49\n0.17 [1, -1, 2] 7.6 6.52\n0.33 [4, -1, 1] 6.4 4.12\n0.47 [8, 1, 2] 6.7 2.37\n0.63 [9, 1, 0] 3.2 1.59\n0.80 [8, 0, 0] 2.2 0.79\n0.93 [4, 0, 0] 2.7 0.62\n1.10 [-2, -2, 0] 2.4 1.81\n1.27 [-7, -3, -2] 2.3 0.12",
+      "model": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    },
+    "final": {
+      "raw": "OK | EXTRACT | white cube drawer front | drawer body | LEFT | right | drawer body\n",
+      "prompt": "You are a robot task-goal editor. The image shows the first and last view and then seven chronological views. Decide which part must end up attached, detached or placed where. Preserve the TASK GOAL when correcting the source program. The clip can clarify a broad caption. If the named objects are absent, or the demonstrated change is the reverse of the explicit request, reply CONFLICT with a reason. If a specific movable part and supporting reference cannot be identified, reply UNCERTAIN with a reason. Otherwise write the **minimal** goal operations below. Do not report a repetition for every visible frame. A single bundle transferred together is one operation. Only the moved plates or bricks get operations. Ignore hand withdrawal, reaches, and cosmetic movements. There is no need to copy the faulty timing or extra actions in the draft.\nYour first line is exactly 'OK | short goal', 'UNCERTAIN | reason' or 'CONFLICT | reason'. After OK use one line per object movement with exactly seven fields:\nOP | graspable named part | mating feature or - | named destination or - | RELATION | active hand | supporting OBJECT or -\nOP=TRANSFER, EXTRACT, UNSCREW, INSERT, FASTEN, or PULL_DRAWER.\nRELATION=ON, IN, LEFT, RIGHT, FRONT, BACK, SEATED or HELD. Relative sides mean a free spot on the tabletop beside a NAMED object. ON/IN require an identifiable support or container. Never place on 'the table' without locating where. A fixture is the specific region, post, port, hole, drawer housing, or threaded connection that the moving part detaches from or joins. Only TRANSFER can have '-' for fixture. EXTRACT and UNSCREW cannot end SEATED. INSERT and FASTEN end SEATED at the named fixture. The support column names the OBJECT braced by the OTHER hand. Never write 'right', 'left' or 'hand' there. If it is not needed, use '-'. Do not invent a second arm to transport loose objects.\nExamples of the format from unrelated scenarios:\nTRANSFER | brass coin | - | shallow blue dish | IN | right | -\nUNSCREW | purple lid of jar | threaded neck of jar | jar body | LEFT | right | jar body\nEXTRACT | silver pin | pin hole on hinge | - | HELD | left | hinge body\nINSERT | brass key | keyway on latch | keyway on latch | SEATED | right | latch housing\nFor an unstack, give successive moved items and their separate landing spots relative to the stationary bottom item. For a stack, give each moved item's final supporting object. A screw-tight attachment needs a fastening operation, not dropping a piece on top. Do not copy these examples' names. Return only the disposition and operation rows.\nTask: Disassemble the drawer from furniture bench on a blue tablecloth with a pink background while sitting.\nDraft intent (fallible):\n# Disassemble the drawer from furniture bench on a blue tablecloth with a pink background while sitting.\n# The robot will open the drawer and separate the two parts.\n# Grasp the drawer and lift it slightly to separate the two parts\n# Release the drawer and let it fall back onto the table\n# Grasp the top part of the drawer\n# Grasp the bottom part of the drawer\n# Separate the two parts of the drawer\nPrevious pass diagnostic: Missing mating feature for drawer front\nMeasured fingertip overlays: cyan is left, magenta right. One depth-tracked candidate is white cube. Treat that name as uncertain. left fingertip range along forward/left/up in centimetres: [11, 6, 14]. right fingertip range along forward/left/up in centimetres: [16, 5, 4]. ",
+      "diagnostic": "Missing mating feature for drawer front",
+      "torch": "2.7.1+cu128",
+      "device": "NVIDIA GeForce RTX 3090"
+    }
+  }
+}

@@ -1,0 +1,506 @@
+{
+  "default": "part2/basic_pick_place/9183",
+  "counts": {
+    "measured": {
+      "usable": 7,
+      "partial": 7,
+      "conflict": 2,
+      "abstain": 7,
+      "wrong": 1
+    },
+    "rgb": {
+      "usable": 7,
+      "abstain": 9,
+      "partial": 5,
+      "conflict": 2,
+      "wrong": 1
+    },
+    "original": {
+      "partial": 15,
+      "wrong": 8,
+      "conflict": 1
+    }
+  },
+  "clips": [
+    {
+      "id": "part4/screw_unscrew_bottle_cap/1577",
+      "caption": "Unscrew the cap from the coke bottle placed on a wooden table while sitting against a white background.",
+      "duration": 3.2666666666666666,
+      "reference": "One hand steadies and tilts a soda bottle. The other removes the red cap. The bottle returns upright and the cap is set down separately to its right.",
+      "review": {
+        "original": {
+          "rating": "partial",
+          "note": "Reaches the bottle and cap, but closes twice with one arm; no unscrewing or placement follows."
+        },
+        "rgb": {
+          "rating": "usable",
+          "note": "One hand steadies the bottle. The other samples a cap grasp, unscrews along the calibrated thread, and sets the cap to the bottle's right."
+        },
+        "measured": {
+          "rating": "usable",
+          "note": "One hand steadies the bottle. The other samples a cap grasp, unscrews along the calibrated thread, and sets the cap to the bottle's right."
+        }
+      }
+    },
+    {
+      "id": "part3/insert_remove_usb/2227",
+      "caption": "Remove the white USB from the port while sitting at a table with a green tablecloth and blue background.",
+      "duration": 3.3666666666666667,
+      "reference": "One hand holds a black hub or strip while the other pulls a small white connector and attached lead away. The connector ends loose on the table.",
+      "review": {
+        "original": {
+          "rating": "wrong",
+          "note": "The gripper closes three times while moving between cable and strip; the connector is never pulled clear."
+        },
+        "rgb": {
+          "rating": "abstain",
+          "note": "The white connector comes out of the hub. The model reads the direction in reverse and declines a compatible removal goal."
+        },
+        "measured": {
+          "rating": "usable",
+          "note": "Specifies the white connector, the hub port, a brace and an axial pull. Ending with the connector in hand meets the requested removal. The demonstration also sets it down."
+        }
+      }
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_chair/2406",
+      "caption": "Assemble a chair while sitting at a table with a blue tablecloth and pink background.",
+      "duration": 2.8,
+      "reference": "The left hand braces the white frame. The right hand carries a small loose white piece from the foreground to a joint near the upper end of the frame and works it into place.",
+      "review": {
+        "original": {
+          "rating": "partial",
+          "note": "Grasps the loose piece and moves it to the frame, but does not target or attach it at the joint."
+        },
+        "rgb": {
+          "rating": "partial",
+          "note": "Picks a loose white component and fastens it, but \u201cconnection point on main chair frame\u201d leaves the operator to choose the joint."
+        },
+        "measured": {
+          "rating": "partial",
+          "note": "Localizes the upper rear corner and proposes fastening. Several white components are visible, and \u201csmall white cube\u201d does not reliably select the demonstrated one."
+        }
+      }
+    },
+    {
+      "id": "part2/insert_remove_furniture_bench_round_table/1065",
+      "caption": "Remove the round table from the wooden table while sitting against a white background.",
+      "duration": 3.2,
+      "reference": "One hand steadies the round white base. The other loosens and lifts the cross-shaped white assembly off its central mount and sets it beside the base.",
+      "review": {
+        "original": {
+          "rating": "partial",
+          "note": "Identifies the cross-shaped part, but opens at its starting pose without separating it."
+        },
+        "measured": {
+          "rating": "conflict",
+          "note": "The literal caption requests removal of the round table from the wooden table. The round base stays there while the cross-shaped assembly comes off it. The compiler flags that difference."
+        },
+        "rgb": {
+          "rating": "conflict",
+          "note": "The literal caption requests removal of the round table from the wooden table. The round base stays there while the cross-shaped assembly comes off it. The compiler flags that difference."
+        }
+      }
+    },
+    {
+      "id": "part3/insert_remove_utensils/1008",
+      "caption": "Insert utensils into a container on a green tablecloth while sitting against a white background.",
+      "duration": 3.6333333333333333,
+      "reference": "A single hand gathers the loose colored utensils together, lifts the bundle, and lowers it into the metal holder beside the rack. The hand withdraws.",
+      "review": {
+        "original": {
+          "rating": "partial",
+          "note": "Moves the bundle once. The release targets a grasp on the holder, which does not identify its interior."
+        },
+        "rgb": {
+          "rating": "partial",
+          "note": "Identifies the utensil bundle and the receiving container. The code preserves the bundle's original orientation. Fitting the long utensils into the narrow upright holder needs a turn the program omits."
+        },
+        "measured": {
+          "rating": "partial",
+          "note": "Identifies the utensil bundle and the receiving container. The code preserves the bundle's original orientation. Fitting the long utensils into the narrow upright holder needs a turn the program omits."
+        }
+      }
+    },
+    {
+      "id": "extra/build_unstack_lego/116",
+      "caption": "Stake four lego bricks together on a wooden tablecloth to build freely in any form.",
+      "duration": 6.566666666666666,
+      "reference": "Stack the pink block on the green base, then the yellow-green block on the pink, then the pale block on top. The other hand steadies the growing stack.",
+      "review": {
+        "original": {
+          "rating": "partial",
+          "note": "Names the correct stack order but keeps the fingers closed as it switches bricks."
+        },
+        "measured": {
+          "rating": "partial",
+          "note": "The three transfers and releases build the correct color order. Placing centers above one another leaves stud alignment and engagement unspecified."
+        },
+        "rgb": {
+          "rating": "partial",
+          "note": "The three transfers and releases build the correct color order. Placing centers above one another leaves stud alignment and engagement unspecified."
+        }
+      }
+    },
+    {
+      "id": "part3/insert_remove_plug_socket/3189",
+      "caption": "Insert own plug into socket on a blue tablecloth with a pink background while sitting.",
+      "duration": 2.8666666666666667,
+      "reference": "The left hand holds a black power strip. The right picks up a loose black plug, aligns it above a socket, and presses it into the strip.",
+      "review": {
+        "original": {
+          "rating": "wrong",
+          "note": "Grasps the power strip, closes again on the plug and releases at the strip rather than seating the plug in the socket."
+        },
+        "measured": {
+          "rating": "usable",
+          "note": "Braces the power strip and seats the free plug in a compatible socket along its mating axis. This requires the named socket's calibrated geometry at runtime."
+        },
+        "rgb": {
+          "rating": "usable",
+          "note": "Braces the power strip and seats the free plug in a compatible socket along its mating axis. This requires the named socket's calibrated geometry at runtime."
+        }
+      }
+    },
+    {
+      "id": "part1/charge_uncharge_airpods/5427",
+      "caption": "Uncharge the AirPods by disconnecting the lightning connector while sitting at a pink tablecloth with a lavender background.",
+      "duration": 1.4,
+      "reference": "Hold the small white case and separate the small white cable connector from it. The case and the connector are apart at the end. Contact is partly hidden.",
+      "review": {
+        "original": {
+          "rating": "partial",
+          "note": "Names the connector, but drops the lifted case and pulls along a fixed vertical direction instead of the port axis."
+        },
+        "measured": {
+          "rating": "partial",
+          "note": "Braces the case and retracts along its port. Asking for a grasp on the cable could select flexible wire instead of the connector body."
+        },
+        "rgb": {
+          "rating": "usable",
+          "note": "Specifically grasps the Lightning connector, steadies the case, and pulls along the charging port axis. This accomplishes the disconnection."
+        }
+      }
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_desk/1083",
+      "caption": "Disassemble the desk while sitting at a table with a green tablecloth and white background.",
+      "duration": 5.2,
+      "reference": "One hand steadies the inverted white frame. The other loosens a front leg, takes it off, and lays the detached leg beside the frame.",
+      "review": {
+        "original": {
+          "rating": "wrong",
+          "note": "Closes and opens on the same white block without changing the attachment."
+        },
+        "rgb": {
+          "rating": "abstain",
+          "note": "A proposed transfer has no usable destination or typed end relation. No program detaches the leg."
+        },
+        "measured": {
+          "rating": "abstain",
+          "note": "The model reads leg removal as assembly and declines the task."
+        }
+      }
+    },
+    {
+      "id": "part5/stack_unstack_plates/4785",
+      "caption": "Unstack four plates on a green tablecloth while sitting against a brown background.",
+      "duration": 4.333333333333333,
+      "reference": "Unstack the plates one at a time. Move the green plate to the right, move the exposed blue plate to the left, then move the yellow plate forward to expose the red plate.",
+      "review": {
+        "original": {
+          "rating": "partial",
+          "note": "Recognizes several plates, but gives four closes, no releases and no destinations."
+        },
+        "rgb": {
+          "rating": "abstain",
+          "note": "The model reverses unstacking and stacking even though more individual plate surfaces become visible."
+        },
+        "measured": {
+          "rating": "abstain",
+          "note": "The candidate would put the plates on other plates. The task check rejects it."
+        }
+      }
+    },
+    {
+      "id": "part5/stack/7347",
+      "caption": "Stack the box on top of the tape on the red tablecloth.",
+      "duration": 3.033333333333333,
+      "reference": "Pick up the small light-colored rectangular package in front of the brown box. Set it on top of the closed box and withdraw the hand.",
+      "review": {
+        "original": {
+          "rating": "wrong",
+          "note": "Alternates between tape and box and repeats the transfer; the lower support stays in place in the clip."
+        },
+        "measured": {
+          "rating": "abstain",
+          "note": "The proposed receiver is the entire tablecloth. The package belongs on top of the stationary box."
+        },
+        "rgb": {
+          "rating": "abstain",
+          "note": "The proposed receiver is the tablecloth and there is no supported placement relation. The required top-of-box transfer is missing."
+        }
+      }
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_chair/7169",
+      "caption": "Assemble a chair while sitting at a table with a blue tablecloth and pink background.",
+      "duration": 2.7666666666666666,
+      "reference": "One hand supports the white frame. The other takes a small white piece from near the lower edge of the frame, then aligns and turns it at an upper mounting point.",
+      "review": {
+        "original": {
+          "rating": "partial",
+          "note": "Carries a piece to the main assembly but omits attachment and picks up an extra piece."
+        },
+        "measured": {
+          "rating": "partial",
+          "note": "The plan braces the frame and brings a white part to it. The whole chair body is named as a mating feature, leaving the specific upper mounting point unresolved. It also only pushes the part in."
+        },
+        "rgb": {
+          "rating": "partial",
+          "note": "The plan braces the frame and brings a white part to it. The whole chair body is named as a mating feature, leaving the specific upper mounting point unresolved. It also only pushes the part in."
+        }
+      }
+    },
+    {
+      "id": "part3/insert_remove_plug_socket/3002",
+      "caption": "Insert own plug into socket on a blue tablecloth with a pink background while sitting.",
+      "duration": 4.566666666666666,
+      "reference": "The strip is shifted within reach. One hand braces it while the other pulls the black plug out and away. The plug ends free.",
+      "review": {
+        "original": {
+          "rating": "wrong",
+          "note": "Grasps the strip and moves it to the socket. It neither inserts a held plug nor flags the visible unplugging."
+        },
+        "rgb": {
+          "rating": "wrong",
+          "note": "This would seat a loose plug as the caption asks. In this recording the plug starts seated and is pulled free. A calibrated runtime can reject the precondition, but the repair fails to flag the contradiction."
+        },
+        "measured": {
+          "rating": "wrong",
+          "note": "This would seat a loose plug as the caption asks. In this recording the plug starts seated and is pulled free. A calibrated runtime can reject the precondition, but the repair fails to flag the contradiction."
+        }
+      }
+    },
+    {
+      "id": "part5/stack/6837",
+      "caption": "Place the Creamer on top of the box on a red tablecloth with a lilac background.",
+      "duration": 2.533333333333333,
+      "reference": "Pick up the small loose creamer on the left, carry it over the brown box, place it on top, and withdraw.",
+      "review": {
+        "original": {
+          "rating": "partial",
+          "note": "Names both objects but uses a grasp on the box as the release location without finding its top."
+        },
+        "measured": {
+          "rating": "usable",
+          "note": "Locates the creamer, grasps it, finds the box's upper surface, and releases it there."
+        },
+        "rgb": {
+          "rating": "usable",
+          "note": "Locates the creamer, grasps it, finds the box's upper surface, and releases it there."
+        }
+      }
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_desk/549",
+      "caption": "Disassemble a desk while sitting at a table with a green tablecloth and white background.",
+      "duration": 4.666666666666667,
+      "reference": "Stabilize the upturned frame, loosen one white leg, detach it, and set it down to the left.",
+      "review": {
+        "original": {
+          "rating": "wrong",
+          "note": "Grasps an unspecified white object and opens in place; the leg stays attached."
+        },
+        "measured": {
+          "rating": "partial",
+          "note": "Proposes detaching a white component. Neither the front leg nor its mount is identified precisely, and the program finishes holding it."
+        },
+        "rgb": {
+          "rating": "partial",
+          "note": "Identifies a mounting slot and a left-side landing, but targets a bracket rather than a desk leg and omits the loosening motion."
+        }
+      }
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_square_table/2138",
+      "caption": "Disassemble the square table while sitting at a green tablecloth-covered table with a white background.",
+      "duration": 1.8,
+      "reference": "Stabilize the white frame with one hand. The other repeatedly turns a leg on the right side and removes it from its socket.",
+      "review": {
+        "original": {
+          "rating": "partial",
+          "note": "Tries to remove three supports with vertical translations. Only one leg is loosened and the program supplies no joint-specific detachment."
+        },
+        "rgb": {
+          "rating": "abstain",
+          "note": "The model interprets the miniature furniture as unrelated blocks and declines the requested leg removal."
+        },
+        "measured": {
+          "rating": "abstain",
+          "note": "The model interprets the miniature furniture as unrelated blocks and declines the requested leg removal."
+        }
+      }
+    },
+    {
+      "id": "part5/stack_unstack_plates/3911",
+      "caption": "Unstack four plates on a green tablecloth while sitting against a brown background.",
+      "duration": 2.1666666666666665,
+      "reference": "Unstack the plates. Move the yellow plate right, the red plate left, then move the green plate forward to reveal blue underneath.",
+      "review": {
+        "original": {
+          "rating": "partial",
+          "note": "Approaches four numbered plates without releasing or identifying a separate landing spot."
+        },
+        "rgb": {
+          "rating": "abstain",
+          "note": "All four plates would go onto the same unspecified tablecloth. There is no separate landing for the three moving plates, and the bottom plate should stay."
+        },
+        "measured": {
+          "rating": "abstain",
+          "note": "The candidate supplies a tablecloth and no specific landing for the first transfer. No unstacking code is emitted."
+        }
+      }
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_desk/2471",
+      "caption": "Disassemble a square table on a wooden table while sitting with a brown background.",
+      "duration": 4.3,
+      "reference": "Hold the white frame steady, work one upright leg loose, pull it away from the frame, and bring the detached piece toward the person.",
+      "review": {
+        "original": {
+          "rating": "wrong",
+          "note": "Grasps the entire table and releases it in place. No leg is detached."
+        },
+        "measured": {
+          "rating": "abstain",
+          "note": "The model reports a conflict over the miniature furniture and misses the demonstrated leg removal."
+        },
+        "rgb": {
+          "rating": "abstain",
+          "note": "The model reports a conflict over the miniature furniture and misses the demonstrated leg removal."
+        }
+      }
+    },
+    {
+      "id": "part4/pick_place_food/2100",
+      "caption": "Pick the food item from the plate and place it back into the food basket.",
+      "duration": 2.3666666666666667,
+      "reference": "Pick up the round burger-like food item from the plate, move it left to the basket, and release it inside. The banana stays on the plate.",
+      "review": {
+        "original": {
+          "rating": "partial",
+          "note": "Picks the burger and finds the basket, but the basket grasp pose does not locate its interior."
+        },
+        "rgb": {
+          "rating": "usable",
+          "note": "Grasps the burger, leaves the banana in place, and releases the burger over the floor inside the food basket."
+        },
+        "measured": {
+          "rating": "usable",
+          "note": "Grasps the burger, leaves the banana in place, and releases the burger over the floor inside the food basket."
+        }
+      }
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_drawer/3400",
+      "caption": "Disassemble the drawer from furniture bench on a blue tablecloth with a pink background while sitting.",
+      "duration": 1.3,
+      "reference": "Brace the small white drawer cabinet, grip a drawer front, and pull the drawer completely out toward the person.",
+      "review": {
+        "original": {
+          "rating": "wrong",
+          "note": "Lifts and drops the drawer and invents top and bottom pieces instead of pulling the drawer from its guides."
+        },
+        "rgb": {
+          "rating": "abstain",
+          "note": "The model describes stacked blocks and declines the drawer-removal task."
+        },
+        "measured": {
+          "rating": "partial",
+          "note": "Proposes pulling something out of the cabinet, but binds the drawer front as the payload and the entire drawer body as the mating feature. It does not identify the whole drawer on its guides."
+        }
+      }
+    },
+    {
+      "id": "part2/basic_pick_place/9183",
+      "caption": "Pick up the yellow duck from the table with the right hand and place it in the white dustpan.",
+      "duration": 2.6333333333333333,
+      "reference": "Pick up the small yellow duck-like object from the table and put it in the white handled scoop. The other small objects stay on the table.",
+      "review": {
+        "original": {
+          "rating": "partial",
+          "note": "Identifies the duck and dustpan. It releases at the dustpan grasp pose, which may be on its rim or handle."
+        },
+        "measured": {
+          "rating": "usable",
+          "note": "Samples a grasp on the yellow duck and places it inside the white dustpan, using the interior as the landing surface."
+        },
+        "rgb": {
+          "rating": "usable",
+          "note": "Samples a grasp on the yellow duck and places it inside the white dustpan, using the interior as the landing surface."
+        }
+      }
+    },
+    {
+      "id": "part2/basic_pick_place/21780",
+      "caption": "Pick up a red screwdriver from the metal table and place it on the baking tray.",
+      "duration": 4.633333333333334,
+      "reference": "Pick up the red-handled screwdriver from the bare tabletop and place it in the rectangular tray. The surrounding tools stay in place.",
+      "review": {
+        "original": {
+          "rating": "partial",
+          "note": "Identifies the screwdriver and tray. It releases at a tray grasp pose without locating the receiving surface."
+        },
+        "rgb": {
+          "rating": "usable",
+          "note": "Samples a grasp on the screwdriver and places it on the baking tray's receiving surface, as the caption requests."
+        },
+        "measured": {
+          "rating": "usable",
+          "note": "Samples a grasp on the screwdriver and places it on the baking tray's receiving surface, as the caption requests."
+        }
+      }
+    },
+    {
+      "id": "part3/open_close_insert_remove_tupperware/3432",
+      "caption": "Open the medium-sized tupperware, remove the bread, and close the tupperware on a green tablecloth with a brown background while sitting.",
+      "duration": 4.733333333333333,
+      "reference": "Hold the dark remote, remove its compartment cover and set it aside, then remove the batteries from the exposed compartment. Both slots are empty at the end.",
+      "review": {
+        "original": {
+          "rating": "conflict",
+          "note": "Identifies the remote and battery and explicitly flags the incompatible bread-and-container instruction."
+        },
+        "rgb": {
+          "rating": "conflict",
+          "note": "The clip shows a remote and its battery compartment. The assigned goal mentions a food container and bread. The repair flags the mismatch and emits no motions."
+        },
+        "measured": {
+          "rating": "conflict",
+          "note": "The clip shows a remote and its battery compartment. The assigned goal mentions a food container and bread. The repair flags the mismatch and emits no motions."
+        }
+      }
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_stool/2624",
+      "caption": "Disassemble a furniture bench stool while sitting at a table with a green tablecloth and a blue background, involving a shade object.",
+      "duration": 3.8666666666666667,
+      "reference": "Steady the white lamp base and lift the cylindrical shade off to expose the bulb. Set the shade on the table to the right.",
+      "review": {
+        "original": {
+          "rating": "partial",
+          "note": "Identifies the cup-shaped shade, but carries it to a fixed offset and simply opens there without locating where it will be supported."
+        },
+        "measured": {
+          "rating": "abstain",
+          "note": "The proposed transfer ends at an unspecified spot on the tablecloth. No executable shade-removal program is produced."
+        },
+        "rgb": {
+          "rating": "abstain",
+          "note": "A side relation is proposed but the action row omits required fields. The compiler cannot bind a complete shade removal."
+        }
+      }
+    }
+  ]
+}

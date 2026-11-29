@@ -1,0 +1,297 @@
+{
+  "result": {
+    "id": "extra/build_unstack_lego/116",
+    "condition": "measured",
+    "status": "compiled",
+    "stages": [
+      {
+        "op": "TRANSFER",
+        "part": "pink lego brick",
+        "fixture": null,
+        "dest": "green lego brick",
+        "relation": "ON",
+        "hand": "left",
+        "brace": null,
+        "start": 0,
+        "end": 2.189,
+        "measure": {
+          "clearance": 0.064,
+          "spacing": 0.025,
+          "min_mask_gap_cm": 5.11,
+          "samples": 10,
+          "pinch_delta_cm": [
+            -8.37,
+            -12.47,
+            -0.65
+          ],
+          "aperture_range_cm": [
+            4.37,
+            6.6
+          ]
+        }
+      },
+      {
+        "op": "TRANSFER",
+        "part": "yellow lego brick",
+        "fixture": null,
+        "dest": "pink lego brick",
+        "relation": "ON",
+        "hand": "right",
+        "brace": null,
+        "start": 2.189,
+        "end": 4.378,
+        "measure": {
+          "clearance": 0.045,
+          "spacing": 0.025,
+          "min_mask_gap_cm": 0.2,
+          "samples": 10,
+          "pinch_delta_cm": [
+            -1.84,
+            5.02,
+            3.48
+          ],
+          "aperture_range_cm": [
+            4.36,
+            7.1
+          ]
+        }
+      },
+      {
+        "op": "TRANSFER",
+        "part": "white lego brick",
+        "fixture": null,
+        "dest": "yellow lego brick",
+        "relation": "ON",
+        "hand": "right",
+        "brace": null,
+        "start": 4.378,
+        "end": 6.566666666666666,
+        "measure": {
+          "clearance": 0.055,
+          "spacing": 0.025,
+          "min_mask_gap_cm": 2.15,
+          "samples": 10,
+          "pinch_delta_cm": [
+            0.57,
+            1.43,
+            1.0
+          ],
+          "aperture_range_cm": [
+            4.33,
+            8.91
+          ]
+        }
+      }
+    ],
+    "changes": [
+      "Used the resting receiver as support for a loose placement, leaving its receiving surface clear.",
+      "Used the resting receiver as support for a loose placement, leaving its receiving surface clear.",
+      "Used the resting receiver as support for a loose placement, leaving its receiving surface clear."
+    ],
+    "timing_sources": [
+      "ordered partition",
+      "ordered partition",
+      "ordered partition"
+    ],
+    "reason": "Object-level goal reconstructed from typed operations.",
+    "sha256": "4621177c20f5212c440d600b65763ab12b84fa29233aaeeeaf2b4b97ee5d8c66",
+    "layouts": [
+      {
+        "seed": 11,
+        "ok": true,
+        "error": null,
+        "goals": [
+          {
+            "part": "pink lego brick",
+            "relation": "ON",
+            "ok": true
+          },
+          {
+            "part": "yellow lego brick",
+            "relation": "ON",
+            "ok": true
+          },
+          {
+            "part": "white lego brick",
+            "relation": "ON",
+            "ok": true
+          }
+        ],
+        "gripper_events": [
+          [
+            "close",
+            "left",
+            "pink lego brick"
+          ],
+          [
+            "open",
+            "left",
+            "pink lego brick"
+          ],
+          [
+            "close",
+            "right",
+            "yellow lego brick"
+          ],
+          [
+            "open",
+            "right",
+            "yellow lego brick"
+          ],
+          [
+            "close",
+            "right",
+            "white lego brick"
+          ],
+          [
+            "open",
+            "right",
+            "white lego brick"
+          ]
+        ]
+      },
+      {
+        "seed": 29,
+        "ok": true,
+        "error": null,
+        "goals": [
+          {
+            "part": "pink lego brick",
+            "relation": "ON",
+            "ok": true
+          },
+          {
+            "part": "yellow lego brick",
+            "relation": "ON",
+            "ok": true
+          },
+          {
+            "part": "white lego brick",
+            "relation": "ON",
+            "ok": true
+          }
+        ],
+        "gripper_events": [
+          [
+            "close",
+            "left",
+            "pink lego brick"
+          ],
+          [
+            "open",
+            "left",
+            "pink lego brick"
+          ],
+          [
+            "close",
+            "right",
+            "yellow lego brick"
+          ],
+          [
+            "open",
+            "right",
+            "yellow lego brick"
+          ],
+          [
+            "close",
+            "right",
+            "white lego brick"
+          ],
+          [
+            "open",
+            "right",
+            "white lego brick"
+          ]
+        ]
+      }
+    ]
+  },
+  "source": true,
+  "physical": null,
+  "original_diagnostics": {
+    "sha256": "bbe015a1eb6ca4604ff4dd23588c790a9919a3cb63c198901ed2d7a4d3ab8bfe",
+    "events": [
+      "open",
+      "close",
+      "close",
+      "close",
+      "close"
+    ],
+    "violations": [
+      "open while open",
+      "close while closed",
+      "close while closed",
+      "close while closed"
+    ],
+    "error": null
+  },
+  "model_outputs": {
+    "observation": {
+      "raw": "0.00 | 0.67 | left hand | pink brick | on table | on green brick | lifts and places pink brick on green brick\n0.67 | 1.37 | left hand | pink brick | on green brick | on green brick | holds pink brick steady\n1.37 | 2.27 | left hand | pink brick | on green brick | on green brick | holds pink brick steady\n2.27 | 2.93 | left hand | pink brick | on green brick | on green brick | holds pink brick steady\n2.93 | 3.60 | left hand | pink brick | on green brick | on green brick | holds pink brick steady\n3.60 | 4.27 | left hand | pink brick | on green brick | on green brick | holds pink brick steady\n4.27 | 5.17 | left hand | pink brick | on green brick | on green brick | holds pink brick steady\n5.17 | 5.87 | left hand | pink brick | on green brick | on green brick | holds pink brick steady\n5.87 | 6.53 | left hand | pink brick | on green brick | on green brick | holds pink brick steady\n0.00 | 0.67 | right hand | white brick | on table | on table | holds white brick steady\n0.67 | 1.37 | right hand | white brick | on table | on table | holds white brick steady\n1.37 | 2.27 | right hand | white brick | on table | on table | holds white brick steady\n2.27 | 2.93 | right hand | white brick | on table | on table | holds white brick steady\n2.93 | 3.60 | right hand | white brick | on table | on table | holds white brick steady\n3.60 | 4",
+      "prompt": "Study the beginning, middle and final visible scene of this short manipulation. Describe the resulting physical changes. Follow the HANDS, especially where the pinched fingers actually go, and what remains stationary. Name the specific movable part, its starting support or attachment and its final support or attachment. Identify support by the other hand. Preserve distinct transfers in order and the color order, if discernible. A stationary bottom item is not a transfer. A handful that travels together is one transfer. Distinguish putting together from pulling apart by comparing BEFORE with AFTER. Do not guess an entire task from the type of object. For each transfer or manipulation write one line: start seconds | end seconds | moving hand | moving object or part | before | after | what motion you see. Finish with one sentence giving any uncertainty. Use ordinary words.\nCyan circle is left thumb/index midpoint, magenta right, thin green line one candidate mask. Ignore misplaced overlays.\nTracked mask query: green brick. Metric fingertip-to-mask gap is only evidence for this one noisy mask. Depth calibration held-out error (cm): 3.499427202379973.\nleft hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 5.5 20.13\n0.67 [-10, -11, 4] 5.0 7.39\n1.37 [-9, -13, 0] 4.5 5.24\n2.27 [-8, -12, -1] 9.2 5.46\n2.93 [-16, -18, -2] 8.4 5.05\n3.60 [-17, -18, -2] 8.3 4.07\n4.27 [-17, -19, -2] 8.4 4.17\n5.17 [-16, -18, 2] 8.4 2.39\n5.87 [-17, -18, 2] 6.6 2.46\n6.53 [-18, -17, 0] 4.7 2.06\nright hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 2.8 3.92\n0.67 [0, 0, 0] 2.6 3.79\n1.37 [0, 0, 0] 2.5 3.76\n2.27 [0, 1, 1] 5.0 2.86\n2.93 [-2, 3, 6] 7.1 2.59\n3.60 [-2, 6, 5] 6.4 2.85\n4.27 [-2, 6, 4] 4.4 2.49\n5.17 [6, -9, -1] 8.9 10.78\n5.87 [-1, 5, 9] 5.7 5.73\n6.53 [-1, 8, 6] 4.3 3.84",
+      "frames": [
+        0,
+        14,
+        20,
+        34,
+        41,
+        54,
+        61,
+        74,
+        81,
+        95,
+        101,
+        115,
+        122,
+        135,
+        142,
+        155,
+        162,
+        176,
+        182,
+        196
+      ],
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+    },
+    "proposal": {
+      "raw": "STATUS | COMPATIBLE | Build a tower by stacking lego bricks: pink on green, then yellow on pink-green, then white on yellow-pink-green.\nACT | 0.00 | 0.67 | left | TRANSFER | pink brick | - | green brick | ON | -\nACT | 0.67 | 1.37 | left | HOLD | pink brick | green brick | green brick | ON | -\nACT | 1.37 | 2.27 | left | HOLD | pink brick | green brick | green brick | ON | -\nACT | 2.27 | 2.93 | left | HOLD | pink brick | green brick | green brick | ON | -\nACT | 2.93 | 3.60 | left | HOLD | pink brick | green brick | green brick | ON | -\nACT | 3.60 | 4.27 | left | HOLD | pink brick | green brick | green brick | ON | -\nACT | 4.27 | 5.17 | left | HOLD | pink brick | green brick | green brick | ON | -\nACT | 5.17 | 5.87 | left | HOLD | pink brick | green brick | green brick | ON | -\nACT | 5.87 | 6.53 | left | HOLD | pink brick | green brick | green brick | ON | -\nACT | 0.00 | 0.67 | right | TRANSFER | white brick | - | table | ON | -\nACT | 0.67 | 1.37 | right | HOLD | white brick | table | table | ON | -\nACT | 1.37 | 2.27 | right | HOLD | white brick | table | table | ON | -\nACT | 2.27 | 2.93 | right | HOLD | white brick | table | table | ON | -\nACT | 2.93 | 3.60 | right | HOLD | white brick | table | table | ON | -\nACT | 3.60 | 4.27 | right | HOLD | white brick | table | table | ON | -\nACT | 4.27 | 5.17 | right | HOLD | white brick | table | table | ON | -\nACT | 5.17 | 5.87 | right | HOLD | white brick | table | table | ON | -\nACT | 5.87 | 6.53 | right | HOLD | white brick | table | table | ON | -",
+      "prompt": "You are repairing a proposed robot program. Provide a typed goal, not Python. The independent video observations and observed state changes are evidence; the draft may be entirely wrong. Resolve which tangible object or subpart is grasped and its destination relative to a visible landmark. A named support or opening must let an operator find it. Encode sufficient operations to achieve the intended goal. Count only distinct changes: one row for an object until it is released. Do not repeat a transfer for a support that stays in place. A group moved as one object is a single row. When a cap is twisted off and set down, that is one row including its subsequent resting place. If an object is put on another and a third object is then put on top, name the new top for the next row. Loose parts, sockets, surfaces, covers and handles can be named specifically. Express placement relative to visible entities, not absolute coordinates or an unknown 'new position'.\nCompare the caption with the physical goal visible. If they explicitly request incompatible objects or opposite final states, use CONFLICT and explain. A broad caption plus a visible subgoal is COMPATIBLE. If the target or direction cannot be identified use UNCERTAIN. Otherwise use COMPATIBLE. Do not turn an insertion caption into a removal robot execution in a conflicting scene.\nOutput one status line then interaction rows ONLY:\nSTATUS | COMPATIBLE or CONFLICT or UNCERTAIN | concise goal or reason\nACT | start seconds | end seconds | left or right | verb | graspable part | fixture feature | destination landmark | relation | brace\nVerb is exactly TRANSFER, EXTRACT, UNSCREW, INSERT, FASTEN or PULL_DRAWER. TRANSFER moves a loose object. EXTRACT unplugs or separates, UNSCREW twists then separates, INSERT fits a part into a feature, FASTEN twists a part into a feature, PULL_DRAWER pulls a drawer forward. Fixture feature is the specific mating port, threaded neck, mount, or drawer housing; use - for a loose transfer. Destination landmark is a visible named object for ON/IN, or a named stationary landmark for a clear free tabletop placement RIGHT/LEFT/FRONT/BACK. Use HELD with destination - if the object ends held, or SEATED with the fixture as destination for INSERT/FASTEN. Use relation ON, IN, RIGHT, LEFT, FRONT, BACK, SEATED or HELD. Brace is the name of a thing steadied by the other hand only if needed, else -. Name objects by appearance, location and role; avoid abstract words ('object', 'new location', 'piece1'). Use the same names for recurring items. Give no extra hypothetical actions.\nOriginal caption: Stake four lego bricks together on a wooden tablecloth to build freely in any form.\nObserved clip transitions:\n0.00 | 0.67 | left hand | pink brick | on table | on green brick | lifts and places pink brick on green brick\n0.67 | 1.37 | left hand | pink brick | on green brick | on green brick | holds pink brick steady\n1.37 | 2.27 | left hand | pink brick | on green brick | on green brick | holds pink brick steady\n2.27 | 2.93 | left hand | pink brick | on green brick | on green brick | holds pink brick steady\n2.93 | 3.60 | left hand | pink brick | on green brick | on green brick | holds pink brick steady\n3.60 | 4.27 | left hand | pink brick | on green brick | on green brick | holds pink brick steady\n4.27 | 5.17 | left hand | pink brick | on green brick | on green brick | holds pink brick steady\n5.17 | 5.87 | left hand | pink brick | on green brick | on green brick | holds pink brick steady\n5.87 | 6.53 | left hand | pink brick | on green brick | on green brick | holds pink brick steady\n0.00 | 0.67 | right hand | white brick | on table | on table | holds white brick steady\n0.67 | 1.37 | right hand | white brick | on table | on table | holds white brick steady\n1.37 | 2.27 | right hand | white brick | on table | on table | holds white brick steady\n2.27 | 2.93 | right hand | white brick | on table | on table | holds white brick steady\n2.93 | 3.60 | right hand | white brick | on table | on table | holds white brick steady\n3.60 | 4\nOriginal fallible program:\n# Build a tower by stacking lego bricks\np1, q1 = sample_grasp_pose(\"pink_lego\")\np2, q2 = sample_grasp_pose(\"green_lego\")\np3, q3 = sample_grasp_pose(\"yellow_lego\")\np4, q4 = sample_grasp_pose(\"white_lego\")\n\n# Grasp the pink lego\nopen_gripper()\ngoto_pose(p1, q1, z_approach=0.06)\nclose_gripper()\n\n# Stack the pink lego on the green lego\ngoto_pose(p2, q2, z_approach=0.06)\nclose_gripper()\n\n# Stack the yellow lego on top\ngoto_pose(p3, q3, z_approach=0.06)\nclose_gripper()\n\n# Stack the white lego on top\ngoto_pose(p4, q4, z_approach=0.06)\nclose_gripper()\nTrack measurements:\nTracked mask query: green brick. Metric fingertip-to-mask gap is only evidence for this one noisy mask. Depth calibration held-out error (cm): 3.499427202379973.\nleft hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 5.5 20.13\n0.67 [-10, -11, 4] 5.0 7.39\n1.37 [-9, -13, 0] 4.5 5.24\n2.27 [-8, -12, -1] 9.2 5.46\n2.93 [-16, -18, -2] 8.4 5.05\n3.60 [-17, -18, -2] 8.3 4.07\n4.27 [-17, -19, -2] 8.4 4.17\n5.17 [-16, -18, 2] 8.4 2.39\n5.87 [-17, -18, 2] 6.6 2.46\n6.53 [-18, -17, 0] 4.7 2.06\nright hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 2.8 3.92\n0.67 [0, 0, 0] 2.6 3.79\n1.37 [0, 0, 0] 2.5 3.76\n2.27 [0, 1, 1] 5.0 2.86\n2.93 [-2, 3, 6] 7.1 2.59\n3.60 [-2, 6, 5] 6.4 2.85\n4.27 [-2, 6, 4] 4.4 2.49\n5.17 [6, -9, -1] 8.9 10.78\n5.87 [-1, 5, 9] 5.7 5.73\n6.53 [-1, 8, 6] 4.3 3.84",
+      "frames": [
+        0,
+        14,
+        20,
+        34,
+        41,
+        54,
+        61,
+        74,
+        81,
+        95,
+        101,
+        115,
+        122,
+        135,
+        142,
+        155,
+        162,
+        176,
+        182,
+        196
+      ],
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+    },
+    "normal": {
+      "raw": "OK | Build a tower by stacking lego bricks: pink on green, then yellow on pink-green, then white on yellow-pink-green.\nTRANSFER | pink brick | - | green brick | ON | left | - | 0.00 | 0.67\nINSERT | yellow brick | - | pink brick | ON | left | - | 2.27 | 2.93\nINSERT | white brick | - | yellow brick | ON | left | - | 4.27 | 5.17\n",
+      "prompt": "Act as a program repair compiler. Recover the SHORTEST object-level plan which achieves the assigned task, supported by visible changes. Read one image: first and last wide view above; seven chronological detail views below. The proposed actions may hallucinate repetitions. One row per independently grasped part, NOT per frame. A hand grasping several utensils together is one payload. Leave stationary supports in place. A broad caption (e.g. assembling furniture) can map to installing the one part shown. If caption and actual scene specify opposite or unrelated goals, output CONFLICT. If you cannot tell what to grasp or where to put it, output UNCERTAIN. Otherwise output OK. Do not invent additional objects, destinations, actions beyond the observed goal, or an imaginary second cycle. Make named landmarks usable in a different scene. For stacked objects list each MOVED object's final supporting object or where it rests, not the last plate left behind. If the same object is held from extraction through placement, make that one row. Use the hand holding the movable piece as active; a necessary brace from the other hand is an additional name on the same row.\nFirst line: OK or CONFLICT or UNCERTAIN, then | then one sentence explaining the goal.\nFollowing lines: op | part to grasp | mating feature or - | final landmark or - | end relation | active hand | other hand braces or - | start s | end s\nThe exact ops are TRANSFER (loose part), EXTRACT (pull from socket or mount), UNSCREW (twist off), INSERT, FASTEN (twist in) and PULL_DRAWER. The exact end relations are ON, IN, RIGHT, LEFT, FRONT, BACK, SEATED and HELD. RIGHT/LEFT/FRONT/BACK mean on the tabletop beside the named landmark. For these directions give a localized object, NOT the whole tabletop. Use HELD only if it finishes in hand. For INSERT/FASTEN use SEATED, name the feature (which hole, port, post etc) and use the same feature as final landmark. For EXTRACT/UNSCREW/PULL_DRAWER name the original attachment feature. Use specific visual names. Include no commentary after the table, no header, no code fences. If CONFLICT or UNCERTAIN, stop after the first line.\nASSIGNED CAPTION: Stake four lego bricks together on a wooden tablecloth to build freely in any form.\nOriginal fallible code:\n# Build a tower by stacking lego bricks\np1, q1 = sample_grasp_pose(\"pink_lego\")\np2, q2 = sample_grasp_pose(\"green_lego\")\np3, q3 = sample_grasp_pose(\"yellow_lego\")\np4, q4 = sample_grasp_pose(\"white_lego\")\n\n# Grasp the pink lego\nopen_gripper()\ngoto_pose(p1, q1, z_approach=0.06)\nclose_gripper()\n\n# Stack the pink lego on the green lego\ngoto_pose(p2, q2, z_approach=0.06)\nclose_gripper()\n\n# Stack the yellow lego on top\ngoto_pose(p3, q3, z_approach=0.06)\nclose_gripper()\n\n# Stack the white lego on top\ngoto_pose(p4, q4, z_approach=0.06)\nclose_gripper()\nFallible candidate stages:\nSTATUS | COMPATIBLE | Build a tower by stacking lego bricks: pink on green, then yellow on pink-green, then white on yellow-pink-green.\nACT | 0.00 | 0.67 | left | TRANSFER | pink brick | - | green brick | ON | -\nACT | 0.67 | 1.37 | left | HOLD | pink brick | green brick | green brick | ON | -\nACT | 1.37 | 2.27 | left | HOLD | pink brick | green brick | green brick | ON | -\nACT | 2.27 | 2.93 | left | HOLD | pink brick | green brick | green brick | ON | -\nACT | 2.93 | 3.60 | left | HOLD | pink brick | green brick | green brick | ON | -\nACT | 3.60 | 4.27 | left | HOLD | pink brick | green brick | green brick | ON | -\nACT | 4.27 | 5.17 | left | HOLD | pink brick | green brick | green brick | ON | -\nACT | 5.17 | 5.87 | left | HOLD | pink brick | green brick | green brick | ON | -\nACT | 5.87 | 6.53 | left | HOLD | pink brick | green brick | green brick | ON | -\nACT | 0.00 | 0.67 | right | TRANSFER | white brick | - | table | ON | -\nACT | 0.67 | 1.37 | right | HOLD | white brick | table | table | ON | -\nACT | 1.37 | 2.27 | right | HOLD | white brick | table | table | ON | -\nACT | 2.27 | 2.93 | right | HOLD | white brick | table | table | ON | -\nACT | 2.93 | 3.60 | right | HOLD | white brick | table | table | ON | -\nACT | 3.60 | 4.27 | right | HOLD | white brick | table | table | ON | -\nACT | 4.27 | 5.17 | right | HOLD | white brick | table | table | ON | -\nACT | 5.17 | 5.87 | right | HOLD | white brick | table | table | ON | -\nACT | 5.87 | 6.53 | right | HOLD | white brick | table | table | ON | -\nMeasured tracks (cyan left / magenta right):\nTracked mask query: green brick. Metric fingertip-to-mask gap is only evidence for this one noisy mask. Depth calibration held-out error (cm): 3.499427202379973.\nleft hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 5.5 20.13\n0.67 [-10, -11, 4] 5.0 7.39\n1.37 [-9, -13, 0] 4.5 5.24\n2.27 [-8, -12, -1] 9.2 5.46\n2.93 [-16, -18, -2] 8.4 5.05\n3.60 [-17, -18, -2] 8.3 4.07\n4.27 [-17, -19, -2] 8.4 4.17\n5.17 [-16, -18, 2] 8.4 2.39\n5.87 [-17, -18, 2] 6.6 2.46\n6.53 [-18, -17, 0] 4.7 2.06\nright hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 2.8 3.92\n0.67 [0, 0, 0] 2.6 3.79\n1.37 [0, 0, 0] 2.5 3.76\n2.27 [0, 1, 1] 5.0 2.86\n2.93 [-2, 3, 6] 7.1 2.59\n3.60 [-2, 6, 5] 6.4 2.85\n4.27 [-2, 6, 4] 4.4 2.49\n5.17 [6, -9, -1] 8.9 10.78\n5.87 [-1, 5, 9] 5.7 5.73\n6.53 [-1, 8, 6] 4.3 3.84",
+      "model": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    },
+    "final": {
+      "raw": "OK |\nTRANSFER | pink lego brick | - | green lego brick | ON | left | green lego brick\nTRANSFER | yellow lego brick | - | pink lego brick | ON | right | pink lego brick\nTRANSFER | white lego brick | - | yellow lego brick | ON | right | yellow lego brick\n",
+      "prompt": "You are a robot task-goal editor. The image shows the first and last view and then seven chronological views. Decide which part must end up attached, detached or placed where. Preserve the TASK GOAL when correcting the source program. The clip can clarify a broad caption. If the named objects are absent, or the demonstrated change is the reverse of the explicit request, reply CONFLICT with a reason. If a specific movable part and supporting reference cannot be identified, reply UNCERTAIN with a reason. Otherwise write the **minimal** goal operations below. Do not report a repetition for every visible frame. A single bundle transferred together is one operation. Only the moved plates or bricks get operations. Ignore hand withdrawal, reaches, and cosmetic movements. There is no need to copy the faulty timing or extra actions in the draft.\nYour first line is exactly 'OK | short goal', 'UNCERTAIN | reason' or 'CONFLICT | reason'. After OK use one line per object movement with exactly seven fields:\nOP | graspable named part | mating feature or - | named destination or - | RELATION | active hand | supporting OBJECT or -\nOP=TRANSFER, EXTRACT, UNSCREW, INSERT, FASTEN, or PULL_DRAWER.\nRELATION=ON, IN, LEFT, RIGHT, FRONT, BACK, SEATED or HELD. Relative sides mean a free spot on the tabletop beside a NAMED object. ON/IN require an identifiable support or container. Never place on 'the table' without locating where. A fixture is the specific region, post, port, hole, drawer housing, or threaded connection that the moving part detaches from or joins. Only TRANSFER can have '-' for fixture. EXTRACT and UNSCREW cannot end SEATED. INSERT and FASTEN end SEATED at the named fixture. The support column names the OBJECT braced by the OTHER hand. Never write 'right', 'left' or 'hand' there. If it is not needed, use '-'. Do not invent a second arm to transport loose objects.\nExamples of the format from unrelated scenarios:\nTRANSFER | brass coin | - | shallow blue dish | IN | right | -\nUNSCREW | purple lid of jar | threaded neck of jar | jar body | LEFT | right | jar body\nEXTRACT | silver pin | pin hole on hinge | - | HELD | left | hinge body\nINSERT | brass key | keyway on latch | keyway on latch | SEATED | right | latch housing\nFor an unstack, give successive moved items and their separate landing spots relative to the stationary bottom item. For a stack, give each moved item's final supporting object. A screw-tight attachment needs a fastening operation, not dropping a piece on top. Do not copy these examples' names. Return only the disposition and operation rows.\nTask: Stake four lego bricks together on a wooden tablecloth to build freely in any form.\nDraft intent (fallible):\n# Build a tower by stacking lego bricks\n# Grasp the pink lego\n# Stack the pink lego on the green lego\n# Stack the yellow lego on top\n# Stack the white lego on top\nPrevious pass diagnostic: Missing mating feature for yellow brick\nMeasured fingertip overlays: cyan is left, magenta right. One depth-tracked candidate is green brick. Treat that name as uncertain. left fingertip range along forward/left/up in centimetres: [19, 19, 7]. right fingertip range along forward/left/up in centimetres: [9, 18, 11]. ",
+      "diagnostic": "Missing mating feature for yellow brick",
+      "torch": "2.7.1+cu128",
+      "device": "NVIDIA GeForce RTX 3090"
+    }
+  }
+}

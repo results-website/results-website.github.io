@@ -1,0 +1,734 @@
+{
+  "result": {
+    "id": "part2/basic_pick_place/9183",
+    "condition": "measured",
+    "status": "compiled",
+    "stages": [
+      {
+        "op": "TRANSFER",
+        "part": "yellow duck",
+        "fixture": null,
+        "dest": "white dustpan",
+        "relation": "IN",
+        "hand": "right",
+        "brace": null,
+        "start": 0,
+        "end": 2.633,
+        "measure": {
+          "clearance": 0.045,
+          "spacing": 0.025,
+          "min_mask_gap_cm": 0.74,
+          "samples": 16,
+          "pinch_delta_cm": [
+            -0.87,
+            5.23,
+            -4.28
+          ],
+          "aperture_range_cm": [
+            2.32,
+            3.85
+          ]
+        }
+      }
+    ],
+    "changes": [
+      "Recovered a missing typed field from the operation signature or a matching named goal.",
+      "Used the resting receiver as support for a loose placement, leaving its receiving surface clear."
+    ],
+    "timing_sources": [
+      "ordered partition"
+    ],
+    "reason": "Object-level goal reconstructed from typed operations.",
+    "sha256": "4c8a8f5bb6b3822f46e4a23ebc489dbcb6f323d34ccb4c7cc1d183452c38b4e5",
+    "layouts": [
+      {
+        "seed": 11,
+        "ok": true,
+        "error": null,
+        "goals": [
+          {
+            "part": "yellow duck",
+            "relation": "IN",
+            "ok": true
+          }
+        ],
+        "gripper_events": [
+          [
+            "close",
+            "right",
+            "yellow duck"
+          ],
+          [
+            "open",
+            "right",
+            "yellow duck"
+          ]
+        ]
+      },
+      {
+        "seed": 29,
+        "ok": true,
+        "error": null,
+        "goals": [
+          {
+            "part": "yellow duck",
+            "relation": "IN",
+            "ok": true
+          }
+        ],
+        "gripper_events": [
+          [
+            "close",
+            "right",
+            "yellow duck"
+          ],
+          [
+            "open",
+            "right",
+            "yellow duck"
+          ]
+        ]
+      }
+    ]
+  },
+  "source": true,
+  "physical": {
+    "sha256": "4c8a8f5bb6b3822f46e4a23ebc489dbcb6f323d34ccb4c7cc1d183452c38b4e5",
+    "trials": [
+      {
+        "seed": 11,
+        "disable_close": false,
+        "error": null,
+        "success": true,
+        "lift_m": 0.0723,
+        "contact": true,
+        "resting_in_receiver": true,
+        "commands": [
+          {
+            "api": "sample_grasp_pose",
+            "t": 0.44,
+            "line": null,
+            "label": "the yellow duck"
+          },
+          {
+            "api": "get_object_pose",
+            "t": 0.44,
+            "line": null,
+            "label": "the yellow duck",
+            "center_xyz": [
+              0.4114285,
+              -0.1300361,
+              0.1457813
+            ],
+            "quaternion_wxyz": [
+              0.9979926,
+              0.0,
+              -0.0,
+              -0.0633309
+            ],
+            "extent_xyz": [
+              0.052,
+              0.036,
+              0.032
+            ]
+          },
+          {
+            "api": "goto_pose",
+            "t": 0.44,
+            "line": null,
+            "target": [
+              0.411429,
+              -0.130036,
+              0.145781
+            ],
+            "quaternion_wxyz": [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "approach": 0.06,
+            "measured_endpoint_error_m": 0.00198
+          },
+          {
+            "api": "close_gripper",
+            "t": 3.71,
+            "line": null
+          },
+          {
+            "api": "get_object_pose",
+            "t": 4.19,
+            "line": null,
+            "label": "the yellow duck",
+            "center_xyz": [
+              0.4114083,
+              -0.1300487,
+              0.1455978
+            ],
+            "quaternion_wxyz": [
+              0.9986703,
+              3.51e-05,
+              4.92e-05,
+              -0.0515516
+            ],
+            "extent_xyz": [
+              0.052,
+              0.036,
+              0.032
+            ]
+          },
+          {
+            "api": "get_object_pose",
+            "t": 4.19,
+            "line": null,
+            "label": "the white dustpan",
+            "center_xyz": [
+              0.4971049,
+              0.1070082,
+              0.145
+            ],
+            "quaternion_wxyz": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "extent_xyz": [
+              0.166,
+              0.128,
+              0.03
+            ]
+          },
+          {
+            "api": "get_object_pose",
+            "t": 4.19,
+            "line": null,
+            "label": "inside floor of the the white dustpan",
+            "center_xyz": [
+              0.4971049,
+              0.1070082,
+              0.136
+            ],
+            "quaternion_wxyz": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "extent_xyz": [
+              0.1494,
+              0.1152,
+              0.0
+            ]
+          },
+          {
+            "api": "goto_pose",
+            "t": 4.19,
+            "line": null,
+            "target": [
+              0.411408,
+              -0.130049,
+              0.221004
+            ],
+            "quaternion_wxyz": [
+              -3.8e-05,
+              0.99993,
+              0.011799,
+              -4.7e-05
+            ],
+            "approach": 0.0,
+            "measured_endpoint_error_m": 0.00199
+          },
+          {
+            "api": "goto_pose",
+            "t": 5.36,
+            "line": null,
+            "target": [
+              0.497105,
+              0.107008,
+              0.221004
+            ],
+            "quaternion_wxyz": [
+              -3.8e-05,
+              0.99993,
+              0.011799,
+              -4.7e-05
+            ],
+            "approach": 0.0,
+            "measured_endpoint_error_m": 0.00188
+          },
+          {
+            "api": "goto_pose",
+            "t": 7.47,
+            "line": null,
+            "target": [
+              0.497105,
+              0.107008,
+              0.154004
+            ],
+            "quaternion_wxyz": [
+              -3.8e-05,
+              0.99993,
+              0.011799,
+              -4.7e-05
+            ],
+            "approach": 0.0,
+            "measured_endpoint_error_m": 0.00193
+          },
+          {
+            "api": "open_gripper",
+            "t": 8.65,
+            "line": null
+          }
+        ]
+      },
+      {
+        "seed": 29,
+        "disable_close": false,
+        "error": null,
+        "success": true,
+        "lift_m": 0.0723,
+        "contact": true,
+        "resting_in_receiver": true,
+        "commands": [
+          {
+            "api": "sample_grasp_pose",
+            "t": 0.44,
+            "line": null,
+            "label": "the yellow duck"
+          },
+          {
+            "api": "get_object_pose",
+            "t": 0.44,
+            "line": null,
+            "label": "the yellow duck",
+            "center_xyz": [
+              0.4075023,
+              -0.1296839,
+              0.1457813
+            ],
+            "quaternion_wxyz": [
+              0.9977737,
+              0.0,
+              -0.0,
+              -0.0666906
+            ],
+            "extent_xyz": [
+              0.052,
+              0.036,
+              0.032
+            ]
+          },
+          {
+            "api": "goto_pose",
+            "t": 0.44,
+            "line": null,
+            "target": [
+              0.407502,
+              -0.129684,
+              0.145781
+            ],
+            "quaternion_wxyz": [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "approach": 0.06,
+            "measured_endpoint_error_m": 0.00198
+          },
+          {
+            "api": "close_gripper",
+            "t": 3.71,
+            "line": null
+          },
+          {
+            "api": "get_object_pose",
+            "t": 4.19,
+            "line": null,
+            "label": "the yellow duck",
+            "center_xyz": [
+              0.4074811,
+              -0.1296973,
+              0.1455984
+            ],
+            "quaternion_wxyz": [
+              0.998524,
+              3.5e-05,
+              5.16e-05,
+              -0.0543114
+            ],
+            "extent_xyz": [
+              0.052,
+              0.036,
+              0.032
+            ]
+          },
+          {
+            "api": "get_object_pose",
+            "t": 4.19,
+            "line": null,
+            "label": "the white dustpan",
+            "center_xyz": [
+              0.4913464,
+              0.1235642,
+              0.145
+            ],
+            "quaternion_wxyz": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "extent_xyz": [
+              0.166,
+              0.128,
+              0.03
+            ]
+          },
+          {
+            "api": "get_object_pose",
+            "t": 4.19,
+            "line": null,
+            "label": "inside floor of the the white dustpan",
+            "center_xyz": [
+              0.4913464,
+              0.1235642,
+              0.136
+            ],
+            "quaternion_wxyz": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "extent_xyz": [
+              0.1494,
+              0.1152,
+              0.0
+            ]
+          },
+          {
+            "api": "goto_pose",
+            "t": 4.19,
+            "line": null,
+            "target": [
+              0.407481,
+              -0.129697,
+              0.221004
+            ],
+            "quaternion_wxyz": [
+              -3.8e-05,
+              0.999923,
+              0.012402,
+              -4.9e-05
+            ],
+            "approach": 0.0,
+            "measured_endpoint_error_m": 0.00199
+          },
+          {
+            "api": "goto_pose",
+            "t": 5.36,
+            "line": null,
+            "target": [
+              0.491346,
+              0.123564,
+              0.221004
+            ],
+            "quaternion_wxyz": [
+              -3.8e-05,
+              0.999923,
+              0.012402,
+              -4.9e-05
+            ],
+            "approach": 0.0,
+            "measured_endpoint_error_m": 0.0019
+          },
+          {
+            "api": "goto_pose",
+            "t": 7.53,
+            "line": null,
+            "target": [
+              0.491346,
+              0.123564,
+              0.154004
+            ],
+            "quaternion_wxyz": [
+              -3.8e-05,
+              0.999923,
+              0.012402,
+              -4.9e-05
+            ],
+            "approach": 0.0,
+            "measured_endpoint_error_m": 0.00194
+          },
+          {
+            "api": "open_gripper",
+            "t": 8.71,
+            "line": null
+          }
+        ]
+      },
+      {
+        "seed": 11,
+        "disable_close": true,
+        "error": null,
+        "success": false,
+        "lift_m": 0.0,
+        "contact": false,
+        "resting_in_receiver": false,
+        "commands": [
+          {
+            "api": "sample_grasp_pose",
+            "t": 0.44,
+            "line": null,
+            "label": "the yellow duck"
+          },
+          {
+            "api": "get_object_pose",
+            "t": 0.44,
+            "line": null,
+            "label": "the yellow duck",
+            "center_xyz": [
+              0.4114285,
+              -0.1300361,
+              0.1457813
+            ],
+            "quaternion_wxyz": [
+              0.9979926,
+              0.0,
+              -0.0,
+              -0.0633309
+            ],
+            "extent_xyz": [
+              0.052,
+              0.036,
+              0.032
+            ]
+          },
+          {
+            "api": "goto_pose",
+            "t": 0.44,
+            "line": null,
+            "target": [
+              0.411429,
+              -0.130036,
+              0.145781
+            ],
+            "quaternion_wxyz": [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "approach": 0.06,
+            "measured_endpoint_error_m": 0.00198
+          },
+          {
+            "api": "close_disabled",
+            "t": 3.71,
+            "line": null
+          },
+          {
+            "api": "get_object_pose",
+            "t": 4.19,
+            "line": null,
+            "label": "the yellow duck",
+            "center_xyz": [
+              0.4114285,
+              -0.1300361,
+              0.1457845
+            ],
+            "quaternion_wxyz": [
+              0.9979926,
+              0.0,
+              0.0,
+              -0.0633309
+            ],
+            "extent_xyz": [
+              0.052,
+              0.036,
+              0.032
+            ]
+          },
+          {
+            "api": "get_object_pose",
+            "t": 4.19,
+            "line": null,
+            "label": "the white dustpan",
+            "center_xyz": [
+              0.4971049,
+              0.1070082,
+              0.145
+            ],
+            "quaternion_wxyz": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "extent_xyz": [
+              0.166,
+              0.128,
+              0.03
+            ]
+          },
+          {
+            "api": "get_object_pose",
+            "t": 4.19,
+            "line": null,
+            "label": "inside floor of the the white dustpan",
+            "center_xyz": [
+              0.4971049,
+              0.1070082,
+              0.136
+            ],
+            "quaternion_wxyz": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "extent_xyz": [
+              0.1494,
+              0.1152,
+              0.0
+            ]
+          },
+          {
+            "api": "goto_pose",
+            "t": 4.19,
+            "line": null,
+            "target": [
+              0.411429,
+              -0.130036,
+              0.221
+            ],
+            "quaternion_wxyz": [
+              -0.0,
+              1.0,
+              -0.0,
+              -0.0
+            ],
+            "approach": 0.0,
+            "measured_endpoint_error_m": 0.00187
+          },
+          {
+            "api": "goto_pose",
+            "t": 5.36,
+            "line": null,
+            "target": [
+              0.497105,
+              0.107008,
+              0.221
+            ],
+            "quaternion_wxyz": [
+              -0.0,
+              1.0,
+              -0.0,
+              -0.0
+            ],
+            "approach": 0.0,
+            "measured_endpoint_error_m": 0.00186
+          },
+          {
+            "api": "goto_pose",
+            "t": 7.47,
+            "line": null,
+            "target": [
+              0.497105,
+              0.107008,
+              0.154
+            ],
+            "quaternion_wxyz": [
+              -0.0,
+              1.0,
+              -0.0,
+              -0.0
+            ],
+            "approach": 0.0,
+            "measured_endpoint_error_m": 0.00188
+          },
+          {
+            "api": "open_gripper",
+            "t": 8.59,
+            "line": null
+          }
+        ]
+      }
+    ],
+    "video": true
+  },
+  "original_diagnostics": {
+    "sha256": "04c938896741705135c88a4f8af508be6507174abbd16e6ef6ba369a6c458d28",
+    "events": [
+      "close",
+      "open"
+    ],
+    "violations": [],
+    "error": null
+  },
+  "model_outputs": {
+    "observation": {
+      "raw": "0.0 | 0.3 | right hand | yellow duck | on red bed | being lifted toward white dustpan | hand pinches duck between thumb and index finger, lifting it slightly off the bed\n0.3 | 0.5 | right hand | yellow duck | being lifted toward white dustpan | being moved closer to the dustpan | hand continues to pinch duck, moving it toward the dustpan\n0.5 | 0.8 | right hand | yellow duck | being moved toward white dustpan | being moved closer to the dustpan | hand continues to pinch duck, moving it toward the dustpan\n0.8 | 1.1 | right hand | yellow duck | being moved toward white dustpan | being moved closer to the dustpan | hand continues to pinch duck, moving it toward the dustpan\n1.1 | 1.4 | right hand | yellow duck | being moved toward white dustpan | being moved closer to the dustpan | hand continues to pinch duck, moving it toward the dustpan\n1.4 | 1.8 | right hand | yellow duck | being moved toward white dustpan | being moved closer to the dustpan | hand continues to pinch duck, moving it toward the dustpan\n1.8 | 2.1 | right hand | yellow duck | being moved toward white dustpan | being moved closer to the dustpan | hand continues to pinch duck, moving it toward the dustpan\n2.1 | 2.2 | right hand | yellow duck | being moved toward white dustpan | being moved closer to the dustpan | hand continues to pinch duck, moving it toward the dustpan\n2.2 | 2.6 | right hand | yellow duck | being moved toward white dustpan | being moved closer to the dustpan | hand continues to pinch duck, moving it toward the dustpan\n\nThe yellow duck is being moved by the right hand from the red bed toward the white dustpan, with the hand pinching the duck between the thumb and index finger",
+      "prompt": "Study the beginning, middle and final visible scene of this short manipulation. Describe the resulting physical changes. Follow the HANDS, especially where the pinched fingers actually go, and what remains stationary. Name the specific movable part, its starting support or attachment and its final support or attachment. Identify support by the other hand. Preserve distinct transfers in order and the color order, if discernible. A stationary bottom item is not a transfer. A handful that travels together is one transfer. Distinguish putting together from pulling apart by comparing BEFORE with AFTER. Do not guess an entire task from the type of object. For each transfer or manipulation write one line: start seconds | end seconds | moving hand | moving object or part | before | after | what motion you see. Finish with one sentence giving any uncertainty. Use ordinary words.\nCyan circle is left thumb/index midpoint, magenta right, thin green line one candidate mask. Ignore misplaced overlays.\nTracked mask query: yellow duck. Metric fingertip-to-mask gap is only evidence for this one noisy mask. Depth calibration held-out error (cm): 3.1656299073892393.\nright hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 3.6 13.07\n0.33 [-1, -1, 0] 2.9 13.35\n0.50 [-4, 3, 2] 2.9 11.34\n0.80 [-10, 11, -1] 3.8 6.82\n1.13 [-10, 12, -5] 3.6 2.96\n1.47 [-11, 12, -6] 2.3 2.08\n1.80 [-9, 11, -2] 3.0 3.16\n2.10 [-3, 6, -1] 3.2 0.93\n2.27 [-1, 5, -3] 3.2 0.74\n2.60 [-1, 5, -4] 2.9 1.42",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        24,
+        29,
+        34,
+        39,
+        44,
+        49,
+        54,
+        58,
+        63,
+        68,
+        73,
+        78
+      ],
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+    },
+    "proposal": {
+      "raw": "STATUS | COMPATIBLE | The yellow duck is being grasped and moved toward the white dustpan, which is a visible landmark on the red bed. The duck is being transferred to the dustpan as intended.\nACT | 0.0 | 0.3 | right | TRANSFER | yellow duck | - | white dustpan | ON | -",
+      "prompt": "You are repairing a proposed robot program. Provide a typed goal, not Python. The independent video observations and observed state changes are evidence; the draft may be entirely wrong. Resolve which tangible object or subpart is grasped and its destination relative to a visible landmark. A named support or opening must let an operator find it. Encode sufficient operations to achieve the intended goal. Count only distinct changes: one row for an object until it is released. Do not repeat a transfer for a support that stays in place. A group moved as one object is a single row. When a cap is twisted off and set down, that is one row including its subsequent resting place. If an object is put on another and a third object is then put on top, name the new top for the next row. Loose parts, sockets, surfaces, covers and handles can be named specifically. Express placement relative to visible entities, not absolute coordinates or an unknown 'new position'.\nCompare the caption with the physical goal visible. If they explicitly request incompatible objects or opposite final states, use CONFLICT and explain. A broad caption plus a visible subgoal is COMPATIBLE. If the target or direction cannot be identified use UNCERTAIN. Otherwise use COMPATIBLE. Do not turn an insertion caption into a removal robot execution in a conflicting scene.\nOutput one status line then interaction rows ONLY:\nSTATUS | COMPATIBLE or CONFLICT or UNCERTAIN | concise goal or reason\nACT | start seconds | end seconds | left or right | verb | graspable part | fixture feature | destination landmark | relation | brace\nVerb is exactly TRANSFER, EXTRACT, UNSCREW, INSERT, FASTEN or PULL_DRAWER. TRANSFER moves a loose object. EXTRACT unplugs or separates, UNSCREW twists then separates, INSERT fits a part into a feature, FASTEN twists a part into a feature, PULL_DRAWER pulls a drawer forward. Fixture feature is the specific mating port, threaded neck, mount, or drawer housing; use - for a loose transfer. Destination landmark is a visible named object for ON/IN, or a named stationary landmark for a clear free tabletop placement RIGHT/LEFT/FRONT/BACK. Use HELD with destination - if the object ends held, or SEATED with the fixture as destination for INSERT/FASTEN. Use relation ON, IN, RIGHT, LEFT, FRONT, BACK, SEATED or HELD. Brace is the name of a thing steadied by the other hand only if needed, else -. Name objects by appearance, location and role; avoid abstract words ('object', 'new location', 'piece1'). Use the same names for recurring items. Give no extra hypothetical actions.\nOriginal caption: Pick up the yellow duck from the table with the right hand and place it in the white dustpan.\nObserved clip transitions:\n0.0 | 0.3 | right hand | yellow duck | on red bed | being lifted toward white dustpan | hand pinches duck between thumb and index finger, lifting it slightly off the bed\n0.3 | 0.5 | right hand | yellow duck | being lifted toward white dustpan | being moved closer to the dustpan | hand continues to pinch duck, moving it toward the dustpan\n0.5 | 0.8 | right hand | yellow duck | being moved toward white dustpan | being moved closer to the dustpan | hand continues to pinch duck, moving it toward the dustpan\n0.8 | 1.1 | right hand | yellow duck | being moved toward white dustpan | being moved closer to the dustpan | hand continues to pinch duck, moving it toward the dustpan\n1.1 | 1.4 | right hand | yellow duck | being moved toward white dustpan | being moved closer to the dustpan | hand continues to pinch duck, moving it toward the dustpan\n1.4 | 1.8 | right hand | yellow duck | being moved toward white dustpan | being moved closer to the dustpan | hand continues to pinch duck, moving it toward the dustpan\n1.8 | 2.1 | right hand | yellow duck | being moved toward white dustpan | being moved closer to the dustpan | hand continues to pinch duck, moving it toward the dustpan\n2.1 | 2.2 | right hand | yellow duck | being moved toward white dustpan | being moved closer to the dustpan | hand continues to pinch duck, moving it toward the dustpan\n2.2 | 2.6 | right hand | yellow duck | being moved toward white dustpan | being moved closer to the dustpan | hand continues to pinch duck, moving it toward the dustpan\n\nThe yellow duck is being moved by the right hand from the red bed toward the white dustpan, with the hand pinching the duck between the thumb and index finger\nOriginal fallible program:\np, q = sample_grasp_pose(\"yellow duck\")\ngoto_pose(p, q, z_approach=0.06)\nclose_gripper()\np, q = sample_grasp_pose(\"white dustpan\")\ngoto_pose(p, q, z_approach=0.06)\nopen_gripper()\nTrack measurements:\nTracked mask query: yellow duck. Metric fingertip-to-mask gap is only evidence for this one noisy mask. Depth calibration held-out error (cm): 3.1656299073892393.\nright hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 3.6 13.07\n0.33 [-1, -1, 0] 2.9 13.35\n0.50 [-4, 3, 2] 2.9 11.34\n0.80 [-10, 11, -1] 3.8 6.82\n1.13 [-10, 12, -5] 3.6 2.96\n1.47 [-11, 12, -6] 2.3 2.08\n1.80 [-9, 11, -2] 3.0 3.16\n2.10 [-3, 6, -1] 3.2 0.93\n2.27 [-1, 5, -3] 3.2 0.74\n2.60 [-1, 5, -4] 2.9 1.42",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        24,
+        29,
+        34,
+        39,
+        44,
+        49,
+        54,
+        58,
+        63,
+        68,
+        73,
+        78
+      ],
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+    },
+    "normal": {
+      "raw": "OK | Transfer yellow duck into white dustpan | - | white dustpan | ON | right | - | 0.00 | 2.60\n",
+      "prompt": "Act as a program repair compiler. Recover the SHORTEST object-level plan which achieves the assigned task, supported by visible changes. Read one image: first and last wide view above; seven chronological detail views below. The proposed actions may hallucinate repetitions. One row per independently grasped part, NOT per frame. A hand grasping several utensils together is one payload. Leave stationary supports in place. A broad caption (e.g. assembling furniture) can map to installing the one part shown. If caption and actual scene specify opposite or unrelated goals, output CONFLICT. If you cannot tell what to grasp or where to put it, output UNCERTAIN. Otherwise output OK. Do not invent additional objects, destinations, actions beyond the observed goal, or an imaginary second cycle. Make named landmarks usable in a different scene. For stacked objects list each MOVED object's final supporting object or where it rests, not the last plate left behind. If the same object is held from extraction through placement, make that one row. Use the hand holding the movable piece as active; a necessary brace from the other hand is an additional name on the same row.\nFirst line: OK or CONFLICT or UNCERTAIN, then | then one sentence explaining the goal.\nFollowing lines: op | part to grasp | mating feature or - | final landmark or - | end relation | active hand | other hand braces or - | start s | end s\nThe exact ops are TRANSFER (loose part), EXTRACT (pull from socket or mount), UNSCREW (twist off), INSERT, FASTEN (twist in) and PULL_DRAWER. The exact end relations are ON, IN, RIGHT, LEFT, FRONT, BACK, SEATED and HELD. RIGHT/LEFT/FRONT/BACK mean on the tabletop beside the named landmark. For these directions give a localized object, NOT the whole tabletop. Use HELD only if it finishes in hand. For INSERT/FASTEN use SEATED, name the feature (which hole, port, post etc) and use the same feature as final landmark. For EXTRACT/UNSCREW/PULL_DRAWER name the original attachment feature. Use specific visual names. Include no commentary after the table, no header, no code fences. If CONFLICT or UNCERTAIN, stop after the first line.\nASSIGNED CAPTION: Pick up the yellow duck from the table with the right hand and place it in the white dustpan.\nOriginal fallible code:\np, q = sample_grasp_pose(\"yellow duck\")\ngoto_pose(p, q, z_approach=0.06)\nclose_gripper()\np, q = sample_grasp_pose(\"white dustpan\")\ngoto_pose(p, q, z_approach=0.06)\nopen_gripper()\nFallible candidate stages:\nSTATUS | COMPATIBLE | The yellow duck is being grasped and moved toward the white dustpan, which is a visible landmark on the red bed. The duck is being transferred to the dustpan as intended.\nACT | 0.0 | 0.3 | right | TRANSFER | yellow duck | - | white dustpan | ON | -\nMeasured tracks (cyan left / magenta right):\nTracked mask query: yellow duck. Metric fingertip-to-mask gap is only evidence for this one noisy mask. Depth calibration held-out error (cm): 3.1656299073892393.\nright hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 3.6 13.07\n0.33 [-1, -1, 0] 2.9 13.35\n0.50 [-4, 3, 2] 2.9 11.34\n0.80 [-10, 11, -1] 3.8 6.82\n1.13 [-10, 12, -5] 3.6 2.96\n1.47 [-11, 12, -6] 2.3 2.08\n1.80 [-9, 11, -2] 3.0 3.16\n2.10 [-3, 6, -1] 3.2 0.93\n2.27 [-1, 5, -3] 3.2 0.74\n2.60 [-1, 5, -4] 2.9 1.42",
+      "model": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    },
+    "final": {
+      "raw": "OK | TRANSFER | yellow duck | - | IN | right | white dustpan\n",
+      "prompt": "You are a robot task-goal editor. The image shows the first and last view and then seven chronological views. Decide which part must end up attached, detached or placed where. Preserve the TASK GOAL when correcting the source program. The clip can clarify a broad caption. If the named objects are absent, or the demonstrated change is the reverse of the explicit request, reply CONFLICT with a reason. If a specific movable part and supporting reference cannot be identified, reply UNCERTAIN with a reason. Otherwise write the **minimal** goal operations below. Do not report a repetition for every visible frame. A single bundle transferred together is one operation. Only the moved plates or bricks get operations. Ignore hand withdrawal, reaches, and cosmetic movements. There is no need to copy the faulty timing or extra actions in the draft.\nYour first line is exactly 'OK | short goal', 'UNCERTAIN | reason' or 'CONFLICT | reason'. After OK use one line per object movement with exactly seven fields:\nOP | graspable named part | mating feature or - | named destination or - | RELATION | active hand | supporting OBJECT or -\nOP=TRANSFER, EXTRACT, UNSCREW, INSERT, FASTEN, or PULL_DRAWER.\nRELATION=ON, IN, LEFT, RIGHT, FRONT, BACK, SEATED or HELD. Relative sides mean a free spot on the tabletop beside a NAMED object. ON/IN require an identifiable support or container. Never place on 'the table' without locating where. A fixture is the specific region, post, port, hole, drawer housing, or threaded connection that the moving part detaches from or joins. Only TRANSFER can have '-' for fixture. EXTRACT and UNSCREW cannot end SEATED. INSERT and FASTEN end SEATED at the named fixture. The support column names the OBJECT braced by the OTHER hand. Never write 'right', 'left' or 'hand' there. If it is not needed, use '-'. Do not invent a second arm to transport loose objects.\nExamples of the format from unrelated scenarios:\nTRANSFER | brass coin | - | shallow blue dish | IN | right | -\nUNSCREW | purple lid of jar | threaded neck of jar | jar body | LEFT | right | jar body\nEXTRACT | silver pin | pin hole on hinge | - | HELD | left | hinge body\nINSERT | brass key | keyway on latch | keyway on latch | SEATED | right | latch housing\nFor an unstack, give successive moved items and their separate landing spots relative to the stationary bottom item. For a stack, give each moved item's final supporting object. A screw-tight attachment needs a fastening operation, not dropping a piece on top. Do not copy these examples' names. Return only the disposition and operation rows.\nTask: Pick up the yellow duck from the table with the right hand and place it in the white dustpan.\nDraft intent (fallible):\np, q = sample_grasp_pose(\"yellow duck\")\ngoto_pose(p, q, z_approach=0.06)\nclose_gripper()\np, q = sample_grasp_pose(\"white dustpan\")\ngoto_pose(p, q, z_approach=0.06)\nopen_gripper()\nPrevious pass diagnostic: Expected one to twelve distinct interactions\nMeasured fingertip overlays: cyan is left, magenta right. One depth-tracked candidate is yellow duck. Treat that name as uncertain. right fingertip range along forward/left/up in centimetres: [11, 13, 8]. ",
+      "diagnostic": "Expected one to twelve distinct interactions",
+      "torch": "2.7.1+cu128",
+      "device": "NVIDIA GeForce RTX 3090"
+    }
+  }
+}

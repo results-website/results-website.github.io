@@ -1,0 +1,165 @@
+{
+  "result": {
+    "id": "part5/stack/6837",
+    "condition": "measured",
+    "status": "compiled",
+    "stages": [
+      {
+        "op": "TRANSFER",
+        "part": "creamer",
+        "fixture": null,
+        "dest": "box",
+        "relation": "ON",
+        "hand": "right",
+        "brace": null,
+        "start": 0,
+        "end": 0.83,
+        "measure": {
+          "clearance": 0.123,
+          "spacing": 0.025,
+          "min_mask_gap_cm": 0.23,
+          "samples": 6,
+          "pinch_delta_cm": [
+            2.26,
+            24.04,
+            3.95
+          ],
+          "aperture_range_cm": [
+            2.09,
+            3.44
+          ]
+        }
+      }
+    ],
+    "changes": [
+      "Recovered a missing typed field from the operation signature or a matching named goal."
+    ],
+    "timing_sources": [
+      "proposal"
+    ],
+    "reason": "Object-level goal reconstructed from typed operations.",
+    "sha256": "23f72b6a2df7e0071328967aac329ae9c236a90224077b24ce6857d787b5186e",
+    "layouts": [
+      {
+        "seed": 11,
+        "ok": true,
+        "error": null,
+        "goals": [
+          {
+            "part": "creamer",
+            "relation": "ON",
+            "ok": true
+          }
+        ],
+        "gripper_events": [
+          [
+            "close",
+            "right",
+            "creamer"
+          ],
+          [
+            "open",
+            "right",
+            "creamer"
+          ]
+        ]
+      },
+      {
+        "seed": 29,
+        "ok": true,
+        "error": null,
+        "goals": [
+          {
+            "part": "creamer",
+            "relation": "ON",
+            "ok": true
+          }
+        ],
+        "gripper_events": [
+          [
+            "close",
+            "right",
+            "creamer"
+          ],
+          [
+            "open",
+            "right",
+            "creamer"
+          ]
+        ]
+      }
+    ]
+  },
+  "source": true,
+  "physical": null,
+  "original_diagnostics": {
+    "sha256": "d196a7cd4d69c686bdc043f5db8e019e80dfa84280172828394c95805d8eac97",
+    "events": [
+      "close",
+      "open"
+    ],
+    "violations": [],
+    "error": null
+  },
+  "model_outputs": {
+    "observation": {
+      "raw": "0.0 | 0.3 | right hand | small object | on red surface | lifted toward box | hand moves upward and forward to pick up object  \n0.3 | 0.8 | right hand | small object | lifted toward box | placed on top of box | hand moves downward and slightly left to place object on box  \n0.8 | 1.3 | right hand | small object | on top of box | lifted off box | hand moves upward and right to lift object  \n1.3 | 2.0 | right hand | small object | lifted off box | placed back on red surface | hand moves downward and left to place object back on surface  \n2.0 | 2.5 | right hand | small object | on red surface | lifted toward box | hand moves upward and forward to pick up object again  \n\nUncertainty: The exact nature of the small object and its intended use is unclear, but the manipulation appears to involve repeatedly picking up and placing down the object near the box.",
+      "prompt": "Study the beginning, middle and final visible scene of this short manipulation. Describe the resulting physical changes. Follow the HANDS, especially where the pinched fingers actually go, and what remains stationary. Name the specific movable part, its starting support or attachment and its final support or attachment. Identify support by the other hand. Preserve distinct transfers in order and the color order, if discernible. A stationary bottom item is not a transfer. A handful that travels together is one transfer. Distinguish putting together from pulling apart by comparing BEFORE with AFTER. Do not guess an entire task from the type of object. For each transfer or manipulation write one line: start seconds | end seconds | moving hand | moving object or part | before | after | what motion you see. Finish with one sentence giving any uncertainty. Use ordinary words.\nCyan circle is left thumb/index midpoint, magenta right, thin green line one candidate mask. Ignore misplaced overlays.\nTracked mask query: nearest visual region. Metric fingertip-to-mask gap is only evidence for this one noisy mask. Depth calibration held-out error (cm): 2.9302602700003897.\nleft hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 2.1 31.63\n0.33 [0, 0, 0] 1.9 31.81\n0.50 [0, 0, 0] 1.6 24.62\n0.83 [-1, 0, 0] 1.6 8.66\n1.17 [-1, -1, 0] 1.7 4.68\n1.33 [-1, -1, 0] 1.7 4.12\n1.67 [-1, -1, 0] 1.6 16.18\n2.00 [-1, -1, 0] 1.6 19.13\n2.17 [-1, -1, 0] 1.6 21.42\n2.50 [-1, -2, -1] 1.6 28.06\nright hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 2.1 0.23\n0.33 [1, 1, 7] 3.4 0.54\n0.50 [3, 9, 14] 2.8 0.59\n0.83 [2, 24, 4] 2.2 1.09\n1.17 [1, 27, -7] 4.3 1.51\n1.33 [2, 27, -5] 4.2 1.77\n1.67 [4, 16, 4] 3.9 0.51\n2.00 [4, 11, -1] 4.2 0.67\n2.17 [4, 10, 3] 4.7 2.47\n2.50 [1, 4, 6] 4.0 2.05",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75
+      ],
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+    },
+    "proposal": {
+      "raw": "STATUS | COMPATIBLE | Place the small object on top of the box, then return it to the red surface, and repeat the transfer.\nACT | 0.0 | 0.3 | right | TRANSFER | small object | - | box | ON\nACT | 0.3 | 0.8 | right | TRANSFER | small object | - | red surface | ON\nACT | 0.8 | 1.3 | right | TRANSFER | small object | - | box | ON\nACT | 1.3 | 2.0 | right | TRANSFER | small object | - | red surface | ON\nACT | 2.0 | 2.5 | right | TRANSFER | small object | - | box | ON",
+      "prompt": "You are repairing a proposed robot program. Provide a typed goal, not Python. The independent video observations and observed state changes are evidence; the draft may be entirely wrong. Resolve which tangible object or subpart is grasped and its destination relative to a visible landmark. A named support or opening must let an operator find it. Encode sufficient operations to achieve the intended goal. Count only distinct changes: one row for an object until it is released. Do not repeat a transfer for a support that stays in place. A group moved as one object is a single row. When a cap is twisted off and set down, that is one row including its subsequent resting place. If an object is put on another and a third object is then put on top, name the new top for the next row. Loose parts, sockets, surfaces, covers and handles can be named specifically. Express placement relative to visible entities, not absolute coordinates or an unknown 'new position'.\nCompare the caption with the physical goal visible. If they explicitly request incompatible objects or opposite final states, use CONFLICT and explain. A broad caption plus a visible subgoal is COMPATIBLE. If the target or direction cannot be identified use UNCERTAIN. Otherwise use COMPATIBLE. Do not turn an insertion caption into a removal robot execution in a conflicting scene.\nOutput one status line then interaction rows ONLY:\nSTATUS | COMPATIBLE or CONFLICT or UNCERTAIN | concise goal or reason\nACT | start seconds | end seconds | left or right | verb | graspable part | fixture feature | destination landmark | relation | brace\nVerb is exactly TRANSFER, EXTRACT, UNSCREW, INSERT, FASTEN or PULL_DRAWER. TRANSFER moves a loose object. EXTRACT unplugs or separates, UNSCREW twists then separates, INSERT fits a part into a feature, FASTEN twists a part into a feature, PULL_DRAWER pulls a drawer forward. Fixture feature is the specific mating port, threaded neck, mount, or drawer housing; use - for a loose transfer. Destination landmark is a visible named object for ON/IN, or a named stationary landmark for a clear free tabletop placement RIGHT/LEFT/FRONT/BACK. Use HELD with destination - if the object ends held, or SEATED with the fixture as destination for INSERT/FASTEN. Use relation ON, IN, RIGHT, LEFT, FRONT, BACK, SEATED or HELD. Brace is the name of a thing steadied by the other hand only if needed, else -. Name objects by appearance, location and role; avoid abstract words ('object', 'new location', 'piece1'). Use the same names for recurring items. Give no extra hypothetical actions.\nOriginal caption: Place the Creamer on top of the box on a red tablecloth with a lilac background.\nObserved clip transitions:\n0.0 | 0.3 | right hand | small object | on red surface | lifted toward box | hand moves upward and forward to pick up object  \n0.3 | 0.8 | right hand | small object | lifted toward box | placed on top of box | hand moves downward and slightly left to place object on box  \n0.8 | 1.3 | right hand | small object | on top of box | lifted off box | hand moves upward and right to lift object  \n1.3 | 2.0 | right hand | small object | lifted off box | placed back on red surface | hand moves downward and left to place object back on surface  \n2.0 | 2.5 | right hand | small object | on red surface | lifted toward box | hand moves upward and forward to pick up object again  \n\nUncertainty: The exact nature of the small object and its intended use is unclear, but the manipulation appears to involve repeatedly picking up and placing down the object near the box.\nOriginal fallible program:\np, q = sample_grasp_pose(\"creamer\")\ngoto_pose(p, q, z_approach=0.06)\nclose_gripper()\np, q = sample_grasp_pose(\"box\")\ngoto_pose(p, q, z_approach=0.06)\nopen_gripper()\nTrack measurements:\nTracked mask query: nearest visual region. Metric fingertip-to-mask gap is only evidence for this one noisy mask. Depth calibration held-out error (cm): 2.9302602700003897.\nleft hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 2.1 31.63\n0.33 [0, 0, 0] 1.9 31.81\n0.50 [0, 0, 0] 1.6 24.62\n0.83 [-1, 0, 0] 1.6 8.66\n1.17 [-1, -1, 0] 1.7 4.68\n1.33 [-1, -1, 0] 1.7 4.12\n1.67 [-1, -1, 0] 1.6 16.18\n2.00 [-1, -1, 0] 1.6 19.13\n2.17 [-1, -1, 0] 1.6 21.42\n2.50 [-1, -2, -1] 1.6 28.06\nright hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 2.1 0.23\n0.33 [1, 1, 7] 3.4 0.54\n0.50 [3, 9, 14] 2.8 0.59\n0.83 [2, 24, 4] 2.2 1.09\n1.17 [1, 27, -7] 4.3 1.51\n1.33 [2, 27, -5] 4.2 1.77\n1.67 [4, 16, 4] 3.9 0.51\n2.00 [4, 11, -1] 4.2 0.67\n2.17 [4, 10, 3] 4.7 2.47\n2.50 [1, 4, 6] 4.0 2.05",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75
+      ],
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+    },
+    "normal": {
+      "raw": "OK | Place the creamer on top of the box on a red tablecloth with a lilac background.\nTRANSFER | creamer | - | box | ON | right | - | 0.0 | 0.83\n",
+      "prompt": "Act as a program repair compiler. Recover the SHORTEST object-level plan which achieves the assigned task, supported by visible changes. Read one image: first and last wide view above; seven chronological detail views below. The proposed actions may hallucinate repetitions. One row per independently grasped part, NOT per frame. A hand grasping several utensils together is one payload. Leave stationary supports in place. A broad caption (e.g. assembling furniture) can map to installing the one part shown. If caption and actual scene specify opposite or unrelated goals, output CONFLICT. If you cannot tell what to grasp or where to put it, output UNCERTAIN. Otherwise output OK. Do not invent additional objects, destinations, actions beyond the observed goal, or an imaginary second cycle. Make named landmarks usable in a different scene. For stacked objects list each MOVED object's final supporting object or where it rests, not the last plate left behind. If the same object is held from extraction through placement, make that one row. Use the hand holding the movable piece as active; a necessary brace from the other hand is an additional name on the same row.\nFirst line: OK or CONFLICT or UNCERTAIN, then | then one sentence explaining the goal.\nFollowing lines: op | part to grasp | mating feature or - | final landmark or - | end relation | active hand | other hand braces or - | start s | end s\nThe exact ops are TRANSFER (loose part), EXTRACT (pull from socket or mount), UNSCREW (twist off), INSERT, FASTEN (twist in) and PULL_DRAWER. The exact end relations are ON, IN, RIGHT, LEFT, FRONT, BACK, SEATED and HELD. RIGHT/LEFT/FRONT/BACK mean on the tabletop beside the named landmark. For these directions give a localized object, NOT the whole tabletop. Use HELD only if it finishes in hand. For INSERT/FASTEN use SEATED, name the feature (which hole, port, post etc) and use the same feature as final landmark. For EXTRACT/UNSCREW/PULL_DRAWER name the original attachment feature. Use specific visual names. Include no commentary after the table, no header, no code fences. If CONFLICT or UNCERTAIN, stop after the first line.\nASSIGNED CAPTION: Place the Creamer on top of the box on a red tablecloth with a lilac background.\nOriginal fallible code:\np, q = sample_grasp_pose(\"creamer\")\ngoto_pose(p, q, z_approach=0.06)\nclose_gripper()\np, q = sample_grasp_pose(\"box\")\ngoto_pose(p, q, z_approach=0.06)\nopen_gripper()\nFallible candidate stages:\nSTATUS | COMPATIBLE | Place the small object on top of the box, then return it to the red surface, and repeat the transfer.\nACT | 0.0 | 0.3 | right | TRANSFER | small object | - | box | ON\nACT | 0.3 | 0.8 | right | TRANSFER | small object | - | red surface | ON\nACT | 0.8 | 1.3 | right | TRANSFER | small object | - | box | ON\nACT | 1.3 | 2.0 | right | TRANSFER | small object | - | red surface | ON\nACT | 2.0 | 2.5 | right | TRANSFER | small object | - | box | ON\nMeasured tracks (cyan left / magenta right):\nTracked mask query: nearest visual region. Metric fingertip-to-mask gap is only evidence for this one noisy mask. Depth calibration held-out error (cm): 2.9302602700003897.\nleft hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 2.1 31.63\n0.33 [0, 0, 0] 1.9 31.81\n0.50 [0, 0, 0] 1.6 24.62\n0.83 [-1, 0, 0] 1.6 8.66\n1.17 [-1, -1, 0] 1.7 4.68\n1.33 [-1, -1, 0] 1.7 4.12\n1.67 [-1, -1, 0] 1.6 16.18\n2.00 [-1, -1, 0] 1.6 19.13\n2.17 [-1, -1, 0] 1.6 21.42\n2.50 [-1, -2, -1] 1.6 28.06\nright hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 2.1 0.23\n0.33 [1, 1, 7] 3.4 0.54\n0.50 [3, 9, 14] 2.8 0.59\n0.83 [2, 24, 4] 2.2 1.09\n1.17 [1, 27, -7] 4.3 1.51\n1.33 [2, 27, -5] 4.2 1.77\n1.67 [4, 16, 4] 3.9 0.51\n2.00 [4, 11, -1] 4.2 0.67\n2.17 [4, 10, 3] 4.7 2.47\n2.50 [1, 4, 6] 4.0 2.05",
+      "model": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    },
+    "final": {
+      "raw": "OK | TRANSFER | creamer | - | box | right | -\n",
+      "prompt": "You are a robot task-goal editor. The image shows the first and last view and then seven chronological views. Decide which part must end up attached, detached or placed where. Preserve the TASK GOAL when correcting the source program. The clip can clarify a broad caption. If the named objects are absent, or the demonstrated change is the reverse of the explicit request, reply CONFLICT with a reason. If a specific movable part and supporting reference cannot be identified, reply UNCERTAIN with a reason. Otherwise write the **minimal** goal operations below. Do not report a repetition for every visible frame. A single bundle transferred together is one operation. Only the moved plates or bricks get operations. Ignore hand withdrawal, reaches, and cosmetic movements. There is no need to copy the faulty timing or extra actions in the draft.\nYour first line is exactly 'OK | short goal', 'UNCERTAIN | reason' or 'CONFLICT | reason'. After OK use one line per object movement with exactly seven fields:\nOP | graspable named part | mating feature or - | named destination or - | RELATION | active hand | supporting OBJECT or -\nOP=TRANSFER, EXTRACT, UNSCREW, INSERT, FASTEN, or PULL_DRAWER.\nRELATION=ON, IN, LEFT, RIGHT, FRONT, BACK, SEATED or HELD. Relative sides mean a free spot on the tabletop beside a NAMED object. ON/IN require an identifiable support or container. Never place on 'the table' without locating where. A fixture is the specific region, post, port, hole, drawer housing, or threaded connection that the moving part detaches from or joins. Only TRANSFER can have '-' for fixture. EXTRACT and UNSCREW cannot end SEATED. INSERT and FASTEN end SEATED at the named fixture. The support column names the OBJECT braced by the OTHER hand. Never write 'right', 'left' or 'hand' there. If it is not needed, use '-'. Do not invent a second arm to transport loose objects.\nExamples of the format from unrelated scenarios:\nTRANSFER | brass coin | - | shallow blue dish | IN | right | -\nUNSCREW | purple lid of jar | threaded neck of jar | jar body | LEFT | right | jar body\nEXTRACT | silver pin | pin hole on hinge | - | HELD | left | hinge body\nINSERT | brass key | keyway on latch | keyway on latch | SEATED | right | latch housing\nFor an unstack, give successive moved items and their separate landing spots relative to the stationary bottom item. For a stack, give each moved item's final supporting object. A screw-tight attachment needs a fastening operation, not dropping a piece on top. Do not copy these examples' names. Return only the disposition and operation rows.\nTask: Place the Creamer on top of the box on a red tablecloth with a lilac background.\nDraft intent (fallible):\np, q = sample_grasp_pose(\"creamer\")\ngoto_pose(p, q, z_approach=0.06)\nclose_gripper()\np, q = sample_grasp_pose(\"box\")\ngoto_pose(p, q, z_approach=0.06)\nopen_gripper()\nPrevious pass diagnostic: Verify each named grasp, end relation, action count and polarity against the before/after images.\nMeasured fingertip overlays: cyan is left, magenta right. One depth-tracked candidate is nearest visual region. Treat that name as uncertain. left fingertip range along forward/left/up in centimetres: [1, 2, 1]. right fingertip range along forward/left/up in centimetres: [4, 27, 21]. ",
+      "diagnostic": "Verify each named grasp, end relation, action count and polarity against the before/after images.",
+      "torch": "2.7.1+cu128",
+      "device": "NVIDIA GeForce RTX 3090"
+    }
+  }
+}

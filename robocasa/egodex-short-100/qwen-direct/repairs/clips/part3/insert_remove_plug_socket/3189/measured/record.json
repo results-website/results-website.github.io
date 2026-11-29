@@ -1,0 +1,202 @@
+{
+  "result": {
+    "id": "part3/insert_remove_plug_socket/3189",
+    "condition": "measured",
+    "status": "compiled",
+    "stages": [
+      {
+        "op": "INSERT",
+        "part": "plug",
+        "fixture": "socket on power strip",
+        "dest": "socket on power strip",
+        "relation": "SEATED",
+        "hand": "right",
+        "brace": "power strip",
+        "start": 0,
+        "end": 2.8666666666666667,
+        "measure": {
+          "clearance": 0.04,
+          "spacing": 0.025,
+          "min_mask_gap_cm": 0.46,
+          "samples": 16,
+          "pinch_delta_cm": [
+            7.13,
+            13.81,
+            -11.36
+          ],
+          "aperture_range_cm": [
+            2.64,
+            8.45
+          ]
+        }
+      }
+    ],
+    "changes": [
+      "Recovered a missing typed field from the operation signature or a matching named goal."
+    ],
+    "timing_sources": [
+      "ordered partition"
+    ],
+    "reason": "Object-level goal reconstructed from typed operations.",
+    "sha256": "6b2f10da52f07f2ec5105bbf794bcadaaa90e64c09773bf45c437e7fff90aa5c",
+    "layouts": [
+      {
+        "seed": 11,
+        "ok": true,
+        "error": null,
+        "goals": [
+          {
+            "part": "plug",
+            "relation": "INSERT path",
+            "ok": true
+          },
+          {
+            "part": "plug",
+            "relation": "SEATED",
+            "ok": true
+          }
+        ],
+        "gripper_events": [
+          [
+            "close",
+            "left",
+            "power strip"
+          ],
+          [
+            "close",
+            "right",
+            "plug"
+          ],
+          [
+            "open",
+            "right",
+            "plug"
+          ],
+          [
+            "open",
+            "left",
+            "power strip"
+          ]
+        ]
+      },
+      {
+        "seed": 29,
+        "ok": true,
+        "error": null,
+        "goals": [
+          {
+            "part": "plug",
+            "relation": "INSERT path",
+            "ok": true
+          },
+          {
+            "part": "plug",
+            "relation": "SEATED",
+            "ok": true
+          }
+        ],
+        "gripper_events": [
+          [
+            "close",
+            "left",
+            "power strip"
+          ],
+          [
+            "close",
+            "right",
+            "plug"
+          ],
+          [
+            "open",
+            "right",
+            "plug"
+          ],
+          [
+            "open",
+            "left",
+            "power strip"
+          ]
+        ]
+      }
+    ]
+  },
+  "source": true,
+  "physical": null,
+  "original_diagnostics": {
+    "sha256": "53b385908c117293125e4450bcec6cac1234bfb03a99926b6aa4ec3d516b2f95",
+    "events": [
+      "close",
+      "close",
+      "open"
+    ],
+    "violations": [
+      "close while closed"
+    ],
+    "error": null
+  },
+  "model_outputs": {
+    "observation": {
+      "raw": "0.00 | 0.33 | right hand | USB plug | held by right hand | moved toward left hand | reaches for and grasps the USB plug\n0.33 | 0.67 | right hand | USB plug | held by right hand | moved toward left hand | continues to move the USB plug toward the left hand\n0.67 | 1.00 | right hand | USB plug | held by right hand | moved toward left hand | continues to move the USB plug toward the left hand\n1.00 | 1.33 | right hand | USB plug | held by right hand | moved toward left hand | continues to move the USB plug toward the left hand\n1.33 | 1.67 | right hand | USB plug | held by right hand | moved toward left hand | continues to move the USB plug toward the left hand\n1.67 | 2.00 | right hand | USB plug | held by right hand | moved toward left hand | continues to move the USB plug toward the left hand\n2.00 | 2.33 | right hand | USB plug | held by right hand | moved toward left hand | continues to move the USB plug toward the left hand\n2.33 | 2.67 | right hand | USB plug | held by right hand | moved toward left hand | continues to move the USB plug toward the left hand\n2.67 | 3.00 | right hand | USB plug | held by right hand | moved toward left hand | continues to move the USB plug toward the left hand\n2.83 | 3.17 | right hand | USB plug | held by right hand | moved toward left hand | continues to move the USB plug toward the left hand\n3.17 | 3.50 | right hand | USB plug | held by right hand | moved toward left hand | continues to move the USB plug toward the left hand\n3.50",
+      "prompt": "Study the beginning, middle and final visible scene of this short manipulation. Describe the resulting physical changes. Follow the HANDS, especially where the pinched fingers actually go, and what remains stationary. Name the specific movable part, its starting support or attachment and its final support or attachment. Identify support by the other hand. Preserve distinct transfers in order and the color order, if discernible. A stationary bottom item is not a transfer. A handful that travels together is one transfer. Distinguish putting together from pulling apart by comparing BEFORE with AFTER. Do not guess an entire task from the type of object. For each transfer or manipulation write one line: start seconds | end seconds | moving hand | moving object or part | before | after | what motion you see. Finish with one sentence giving any uncertainty. Use ordinary words.\nCyan circle is left thumb/index midpoint, magenta right, thin green line one candidate mask. Ignore misplaced overlays.\nTracked mask query: nearest visual region. Metric fingertip-to-mask gap is only evidence for this one noisy mask. Depth calibration held-out error (cm): 4.289399363435997.\nleft hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 7.1 0.19\n0.33 [0, 0, 0] 7.1 0.12\n0.67 [0, 0, 0] 7.1 0.24\n1.00 [0, 0, 0] 7.1 0.36\n1.33 [0, 0, 0] 7.2 0.44\n1.50 [0, 0, 0] 7.2 0.64\n1.83 [0, 0, 0] 7.2 0.63\n2.17 [0, 0, 0] 7.2 0.67\n2.50 [0, 0, 0] 7.2 0.5\n2.83 [0, 0, 0] 7.3 0.1\nright hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 4.8 12.5\n0.33 [5, -1, -9] 6.8 1.33\n0.50 [6, 0, -9] 7.5 0.7\n0.83 [9, 4, -5] 5.1 4.44\n1.17 [18, 17, -13] 3.9 6.87\n1.33 [18, 15, -6] 2.9 8.62\n1.67 [11, 16, -3] 2.6 7.89\n2.00 [9, 17, -6] 2.8 3.94\n2.17 [9, 16, -8] 2.6 2.24\n2.83 [7, 14, -11] 4.2 0.71",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85
+      ],
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+    },
+    "proposal": {
+      "raw": "STATUS | UNCERTAIN | The USB plug is being moved toward the left hand but not inserted into any socket or fixture. The original caption requests inserting a plug into a socket, which is not observed. The power strip is visible but not interacted with in a way that matches the goal. The plug is held and moved, but no insertion into a socket occurs. The destination landmark (socket) is not clearly identified or reached. The action does not match the caption's request for insertion into a socket.",
+      "prompt": "You are repairing a proposed robot program. Provide a typed goal, not Python. The independent video observations and observed state changes are evidence; the draft may be entirely wrong. Resolve which tangible object or subpart is grasped and its destination relative to a visible landmark. A named support or opening must let an operator find it. Encode sufficient operations to achieve the intended goal. Count only distinct changes: one row for an object until it is released. Do not repeat a transfer for a support that stays in place. A group moved as one object is a single row. When a cap is twisted off and set down, that is one row including its subsequent resting place. If an object is put on another and a third object is then put on top, name the new top for the next row. Loose parts, sockets, surfaces, covers and handles can be named specifically. Express placement relative to visible entities, not absolute coordinates or an unknown 'new position'.\nCompare the caption with the physical goal visible. If they explicitly request incompatible objects or opposite final states, use CONFLICT and explain. A broad caption plus a visible subgoal is COMPATIBLE. If the target or direction cannot be identified use UNCERTAIN. Otherwise use COMPATIBLE. Do not turn an insertion caption into a removal robot execution in a conflicting scene.\nOutput one status line then interaction rows ONLY:\nSTATUS | COMPATIBLE or CONFLICT or UNCERTAIN | concise goal or reason\nACT | start seconds | end seconds | left or right | verb | graspable part | fixture feature | destination landmark | relation | brace\nVerb is exactly TRANSFER, EXTRACT, UNSCREW, INSERT, FASTEN or PULL_DRAWER. TRANSFER moves a loose object. EXTRACT unplugs or separates, UNSCREW twists then separates, INSERT fits a part into a feature, FASTEN twists a part into a feature, PULL_DRAWER pulls a drawer forward. Fixture feature is the specific mating port, threaded neck, mount, or drawer housing; use - for a loose transfer. Destination landmark is a visible named object for ON/IN, or a named stationary landmark for a clear free tabletop placement RIGHT/LEFT/FRONT/BACK. Use HELD with destination - if the object ends held, or SEATED with the fixture as destination for INSERT/FASTEN. Use relation ON, IN, RIGHT, LEFT, FRONT, BACK, SEATED or HELD. Brace is the name of a thing steadied by the other hand only if needed, else -. Name objects by appearance, location and role; avoid abstract words ('object', 'new location', 'piece1'). Use the same names for recurring items. Give no extra hypothetical actions.\nOriginal caption: Insert own plug into socket on a blue tablecloth with a pink background while sitting.\nObserved clip transitions:\n0.00 | 0.33 | right hand | USB plug | held by right hand | moved toward left hand | reaches for and grasps the USB plug\n0.33 | 0.67 | right hand | USB plug | held by right hand | moved toward left hand | continues to move the USB plug toward the left hand\n0.67 | 1.00 | right hand | USB plug | held by right hand | moved toward left hand | continues to move the USB plug toward the left hand\n1.00 | 1.33 | right hand | USB plug | held by right hand | moved toward left hand | continues to move the USB plug toward the left hand\n1.33 | 1.67 | right hand | USB plug | held by right hand | moved toward left hand | continues to move the USB plug toward the left hand\n1.67 | 2.00 | right hand | USB plug | held by right hand | moved toward left hand | continues to move the USB plug toward the left hand\n2.00 | 2.33 | right hand | USB plug | held by right hand | moved toward left hand | continues to move the USB plug toward the left hand\n2.33 | 2.67 | right hand | USB plug | held by right hand | moved toward left hand | continues to move the USB plug toward the left hand\n2.67 | 3.00 | right hand | USB plug | held by right hand | moved toward left hand | continues to move the USB plug toward the left hand\n2.83 | 3.17 | right hand | USB plug | held by right hand | moved toward left hand | continues to move the USB plug toward the left hand\n3.17 | 3.50 | right hand | USB plug | held by right hand | moved toward left hand | continues to move the USB plug toward the left hand\n3.50\nOriginal fallible program:\n# Move to the power strip and plug\np, q = sample_grasp_pose(\"power strip\")\ngoto_pose(p, q, z_approach=0.06)\nclose_gripper()\n\n# Move to the plug and grasp it\np, q = sample_grasp_pose(\"plug\")\ngoto_pose(p, q, z_approach=0.06)\nclose_gripper()\n\n# Insert the plug into the power strip\np, q = sample_grasp_pose(\"power strip\")\ngoto_pose(p, q, z_approach=0.06)\nopen_gripper()\nTrack measurements:\nTracked mask query: nearest visual region. Metric fingertip-to-mask gap is only evidence for this one noisy mask. Depth calibration held-out error (cm): 4.289399363435997.\nleft hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 7.1 0.19\n0.33 [0, 0, 0] 7.1 0.12\n0.67 [0, 0, 0] 7.1 0.24\n1.00 [0, 0, 0] 7.1 0.36\n1.33 [0, 0, 0] 7.2 0.44\n1.50 [0, 0, 0] 7.2 0.64\n1.83 [0, 0, 0] 7.2 0.63\n2.17 [0, 0, 0] 7.2 0.67\n2.50 [0, 0, 0] 7.2 0.5\n2.83 [0, 0, 0] 7.3 0.1\nright hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 4.8 12.5\n0.33 [5, -1, -9] 6.8 1.33\n0.50 [6, 0, -9] 7.5 0.7\n0.83 [9, 4, -5] 5.1 4.44\n1.17 [18, 17, -13] 3.9 6.87\n1.33 [18, 15, -6] 2.9 8.62\n1.67 [11, 16, -3] 2.6 7.89\n2.00 [9, 17, -6] 2.8 3.94\n2.17 [9, 16, -8] 2.6 2.24\n2.83 [7, 14, -11] 4.2 0.71",
+      "frames": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85
+      ],
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+    },
+    "normal": {
+      "raw": "OK | Insert USB plug into rightmost socket on power strip | rightmost socket | ON | right hand | left hand braces | 0.00 | 2.83\n",
+      "prompt": "Act as a program repair compiler. Recover the SHORTEST object-level plan which achieves the assigned task, supported by visible changes. Read one image: first and last wide view above; seven chronological detail views below. The proposed actions may hallucinate repetitions. One row per independently grasped part, NOT per frame. A hand grasping several utensils together is one payload. Leave stationary supports in place. A broad caption (e.g. assembling furniture) can map to installing the one part shown. If caption and actual scene specify opposite or unrelated goals, output CONFLICT. If you cannot tell what to grasp or where to put it, output UNCERTAIN. Otherwise output OK. Do not invent additional objects, destinations, actions beyond the observed goal, or an imaginary second cycle. Make named landmarks usable in a different scene. For stacked objects list each MOVED object's final supporting object or where it rests, not the last plate left behind. If the same object is held from extraction through placement, make that one row. Use the hand holding the movable piece as active; a necessary brace from the other hand is an additional name on the same row.\nFirst line: OK or CONFLICT or UNCERTAIN, then | then one sentence explaining the goal.\nFollowing lines: op | part to grasp | mating feature or - | final landmark or - | end relation | active hand | other hand braces or - | start s | end s\nThe exact ops are TRANSFER (loose part), EXTRACT (pull from socket or mount), UNSCREW (twist off), INSERT, FASTEN (twist in) and PULL_DRAWER. The exact end relations are ON, IN, RIGHT, LEFT, FRONT, BACK, SEATED and HELD. RIGHT/LEFT/FRONT/BACK mean on the tabletop beside the named landmark. For these directions give a localized object, NOT the whole tabletop. Use HELD only if it finishes in hand. For INSERT/FASTEN use SEATED, name the feature (which hole, port, post etc) and use the same feature as final landmark. For EXTRACT/UNSCREW/PULL_DRAWER name the original attachment feature. Use specific visual names. Include no commentary after the table, no header, no code fences. If CONFLICT or UNCERTAIN, stop after the first line.\nASSIGNED CAPTION: Insert own plug into socket on a blue tablecloth with a pink background while sitting.\nOriginal fallible code:\n# Move to the power strip and plug\np, q = sample_grasp_pose(\"power strip\")\ngoto_pose(p, q, z_approach=0.06)\nclose_gripper()\n\n# Move to the plug and grasp it\np, q = sample_grasp_pose(\"plug\")\ngoto_pose(p, q, z_approach=0.06)\nclose_gripper()\n\n# Insert the plug into the power strip\np, q = sample_grasp_pose(\"power strip\")\ngoto_pose(p, q, z_approach=0.06)\nopen_gripper()\nFallible candidate stages:\nSTATUS | UNCERTAIN | The USB plug is being moved toward the left hand but not inserted into any socket or fixture. The original caption requests inserting a plug into a socket, which is not observed. The power strip is visible but not interacted with in a way that matches the goal. The plug is held and moved, but no insertion into a socket occurs. The destination landmark (socket) is not clearly identified or reached. The action does not match the caption's request for insertion into a socket.\nMeasured tracks (cyan left / magenta right):\nTracked mask query: nearest visual region. Metric fingertip-to-mask gap is only evidence for this one noisy mask. Depth calibration held-out error (cm): 4.289399363435997.\nleft hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 7.1 0.19\n0.33 [0, 0, 0] 7.1 0.12\n0.67 [0, 0, 0] 7.1 0.24\n1.00 [0, 0, 0] 7.1 0.36\n1.33 [0, 0, 0] 7.2 0.44\n1.50 [0, 0, 0] 7.2 0.64\n1.83 [0, 0, 0] 7.2 0.63\n2.17 [0, 0, 0] 7.2 0.67\n2.50 [0, 0, 0] 7.2 0.5\n2.83 [0, 0, 0] 7.3 0.1\nright hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 4.8 12.5\n0.33 [5, -1, -9] 6.8 1.33\n0.50 [6, 0, -9] 7.5 0.7\n0.83 [9, 4, -5] 5.1 4.44\n1.17 [18, 17, -13] 3.9 6.87\n1.33 [18, 15, -6] 2.9 8.62\n1.67 [11, 16, -3] 2.6 7.89\n2.00 [9, 17, -6] 2.8 3.94\n2.17 [9, 16, -8] 2.6 2.24\n2.83 [7, 14, -11] 4.2 0.71",
+      "model": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    },
+    "final": {
+      "raw": "OK | INSERT | plug | socket on power strip | SEATED | right | power strip\n",
+      "prompt": "You are a robot task-goal editor. The image shows the first and last view and then seven chronological views. Decide which part must end up attached, detached or placed where. Preserve the TASK GOAL when correcting the source program. The clip can clarify a broad caption. If the named objects are absent, or the demonstrated change is the reverse of the explicit request, reply CONFLICT with a reason. If a specific movable part and supporting reference cannot be identified, reply UNCERTAIN with a reason. Otherwise write the **minimal** goal operations below. Do not report a repetition for every visible frame. A single bundle transferred together is one operation. Only the moved plates or bricks get operations. Ignore hand withdrawal, reaches, and cosmetic movements. There is no need to copy the faulty timing or extra actions in the draft.\nYour first line is exactly 'OK | short goal', 'UNCERTAIN | reason' or 'CONFLICT | reason'. After OK use one line per object movement with exactly seven fields:\nOP | graspable named part | mating feature or - | named destination or - | RELATION | active hand | supporting OBJECT or -\nOP=TRANSFER, EXTRACT, UNSCREW, INSERT, FASTEN, or PULL_DRAWER.\nRELATION=ON, IN, LEFT, RIGHT, FRONT, BACK, SEATED or HELD. Relative sides mean a free spot on the tabletop beside a NAMED object. ON/IN require an identifiable support or container. Never place on 'the table' without locating where. A fixture is the specific region, post, port, hole, drawer housing, or threaded connection that the moving part detaches from or joins. Only TRANSFER can have '-' for fixture. EXTRACT and UNSCREW cannot end SEATED. INSERT and FASTEN end SEATED at the named fixture. The support column names the OBJECT braced by the OTHER hand. Never write 'right', 'left' or 'hand' there. If it is not needed, use '-'. Do not invent a second arm to transport loose objects.\nExamples of the format from unrelated scenarios:\nTRANSFER | brass coin | - | shallow blue dish | IN | right | -\nUNSCREW | purple lid of jar | threaded neck of jar | jar body | LEFT | right | jar body\nEXTRACT | silver pin | pin hole on hinge | - | HELD | left | hinge body\nINSERT | brass key | keyway on latch | keyway on latch | SEATED | right | latch housing\nFor an unstack, give successive moved items and their separate landing spots relative to the stationary bottom item. For a stack, give each moved item's final supporting object. A screw-tight attachment needs a fastening operation, not dropping a piece on top. Do not copy these examples' names. Return only the disposition and operation rows.\nTask: Insert own plug into socket on a blue tablecloth with a pink background while sitting.\nDraft intent (fallible):\n# Move to the power strip and plug\n# Move to the plug and grasp it\n# Insert the plug into the power strip\nPrevious pass diagnostic: Expected one to twelve distinct interactions\nMeasured fingertip overlays: cyan is left, magenta right. One depth-tracked candidate is nearest visual region. Treat that name as uncertain. left fingertip range along forward/left/up in centimetres: [0, 0, 0]. right fingertip range along forward/left/up in centimetres: [18, 18, 13]. ",
+      "diagnostic": "Expected one to twelve distinct interactions",
+      "torch": "2.7.1+cu128",
+      "device": "NVIDIA GeForce RTX 3090"
+    }
+  }
+}

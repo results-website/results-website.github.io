@@ -1,0 +1,200 @@
+{
+  "result": {
+    "id": "part2/assemble_disassemble_furniture_bench_chair/7169",
+    "condition": "measured",
+    "status": "compiled",
+    "stages": [
+      {
+        "op": "INSERT",
+        "part": "white plastic chair piece",
+        "fixture": "main white chair body",
+        "dest": "main white chair body",
+        "relation": "SEATED",
+        "hand": "right",
+        "brace": "main body",
+        "start": 0,
+        "end": 2.7666666666666666,
+        "measure": {
+          "clearance": 0.04,
+          "spacing": 0.025,
+          "min_mask_gap_cm": 0.67,
+          "samples": 18,
+          "pinch_delta_cm": [
+            17.46,
+            0.56,
+            1.07
+          ],
+          "aperture_range_cm": [
+            2.84,
+            8.48
+          ]
+        }
+      }
+    ],
+    "changes": [
+      "Recovered a missing typed field from the operation signature or a matching named goal."
+    ],
+    "timing_sources": [
+      "ordered partition"
+    ],
+    "reason": "Object-level goal reconstructed from typed operations.",
+    "sha256": "c24724c032999cf9ca185d96652dc7f2a09e53f70fe59e3c73b06a61b1625bb0",
+    "layouts": [
+      {
+        "seed": 11,
+        "ok": true,
+        "error": null,
+        "goals": [
+          {
+            "part": "white plastic chair piece",
+            "relation": "INSERT path",
+            "ok": true
+          },
+          {
+            "part": "white plastic chair piece",
+            "relation": "SEATED",
+            "ok": true
+          }
+        ],
+        "gripper_events": [
+          [
+            "close",
+            "left",
+            "main body"
+          ],
+          [
+            "close",
+            "right",
+            "white plastic chair piece"
+          ],
+          [
+            "open",
+            "right",
+            "white plastic chair piece"
+          ],
+          [
+            "open",
+            "left",
+            "main body"
+          ]
+        ]
+      },
+      {
+        "seed": 29,
+        "ok": true,
+        "error": null,
+        "goals": [
+          {
+            "part": "white plastic chair piece",
+            "relation": "INSERT path",
+            "ok": true
+          },
+          {
+            "part": "white plastic chair piece",
+            "relation": "SEATED",
+            "ok": true
+          }
+        ],
+        "gripper_events": [
+          [
+            "close",
+            "left",
+            "main body"
+          ],
+          [
+            "close",
+            "right",
+            "white plastic chair piece"
+          ],
+          [
+            "open",
+            "right",
+            "white plastic chair piece"
+          ],
+          [
+            "open",
+            "left",
+            "main body"
+          ]
+        ]
+      }
+    ]
+  },
+  "source": true,
+  "physical": null,
+  "original_diagnostics": {
+    "sha256": "74882d337e8249aa99b93f97d4aa552b1ab2c924f3b077feee788b53c94abef0",
+    "events": [
+      "close",
+      "open",
+      "close"
+    ],
+    "violations": [],
+    "error": null
+  },
+  "model_outputs": {
+    "observation": {
+      "raw": "0.00 | 0.33 | right hand | small white cube | held above the plane | placed onto the top of the plane's wing | moving hand lifts and places the cube on the wing\n\n0.33 | 0.63 | right hand | small white cube | on the wing | moved to the side of the plane | hand moves the cube sideways\n\n0.63 | 0.97 | right hand | small white cube | on the side of the plane | moved to the top of the plane's wing | hand lifts and places the cube on the wing\n\n0.97 | 1.30 | right hand | small white cube | on the wing | moved to the side of the plane | hand moves the cube sideways\n\n1.30 | 1.43 | right hand | small white cube | on the side of the plane | moved to the top of the plane's wing | hand lifts and places the cube on the wing\n\n1.43 | 1.77 | right hand | small white cube | on the wing | moved to the side of the plane | hand moves the cube sideways\n\n1.77 | 2.10 | right hand | small white cube | on the side of the plane | moved to the top of the plane's wing | hand lifts and places the cube on the wing\n\n2.10 | 2.40 | right hand | small white cube | on the wing | moved to the side of the plane | hand moves the cube sideways\n\n2.40 | 2.73 | right hand | small white cube | on the side of the plane | moved to the top of the plane's wing | hand lifts and places the cube on the wing\n\nUncertainty: The exact nature of the object being manipulated and its intended use is unclear, but it appears to be a small white plastic piece being attached to a larger white plastic structure resembling a plane.",
+      "prompt": "Study the beginning, middle and final visible scene of this short manipulation. Describe the resulting physical changes. Follow the HANDS, especially where the pinched fingers actually go, and what remains stationary. Name the specific movable part, its starting support or attachment and its final support or attachment. Identify support by the other hand. Preserve distinct transfers in order and the color order, if discernible. A stationary bottom item is not a transfer. A handful that travels together is one transfer. Distinguish putting together from pulling apart by comparing BEFORE with AFTER. Do not guess an entire task from the type of object. For each transfer or manipulation write one line: start seconds | end seconds | moving hand | moving object or part | before | after | what motion you see. Finish with one sentence giving any uncertainty. Use ordinary words.\nCyan circle is left thumb/index midpoint, magenta right, thin green line one candidate mask. Ignore misplaced overlays.\nTracked mask query: white plastic chair piece. Metric fingertip-to-mask gap is only evidence for this one noisy mask. Depth calibration held-out error (cm): 5.077977523844659.\nleft hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 4.1 1.09\n0.33 [0, 0, 0] 4.2 0.82\n0.63 [0, 0, 0] 4.2 1.26\n0.97 [0, 0, 0] 4.2 0.77\n1.30 [0, 0, 0] 4.2 0.78\n1.43 [0, 0, 0] 4.2 0.74\n1.77 [0, 0, 0] 4.2 0.64\n2.10 [0, 0, 0] 4.1 0.58\n2.40 [0, 0, 0] 4.0 0.93\n2.73 [0, 0, 0] 4.0 1.17\nright hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 3.1 11.23\n0.33 [0, 3, -11] 3.5 9.53\n0.63 [5, 3, 3] 4.5 3.73\n0.97 [17, -1, 1] 4.3 2.59\n1.30 [16, 0, 0] 3.6 0.67\n1.43 [18, 1, 0] 5.8 1.64\n1.77 [16, -1, 2] 3.2 2.41\n2.10 [16, 0, 1] 3.2 1.56\n2.40 [18, 1, 0] 3.9 0.77\n2.73 [17, 1, 1] 5.2 2.63",
+      "frames": [
+        0,
+        5,
+        10,
+        14,
+        19,
+        24,
+        29,
+        34,
+        39,
+        43,
+        48,
+        53,
+        58,
+        63,
+        68,
+        72,
+        77,
+        82
+      ],
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+    },
+    "proposal": {
+      "raw": "STATUS | COMPATIBLE | Assemble a white plastic structure resembling a plane by attaching small white cubes to its wing and side, using the blue surface as a work area and the pink background as a reference.\nACT | 0.00 | 0.33 | right | TRANSFER | small white cube | - | top of the plane's wing | ON | -\nACT | 0.33 | 0.63 | right | TRANSFER | small white cube | - | side of the plane | ON | -\nACT | 0.63 | 0.97 | right | TRANSFER | small white cube | - | top of the plane's wing | ON | -\nACT | 0.97 | 1.30 | right | TRANSFER | small white cube | - | side of the plane | ON | -\nACT | 1.30 | 1.43 | right | TRANSFER | small white cube | - | top of the plane's wing | ON | -\nACT | 1.43 | 1.77 | right | TRANSFER | small white cube | - | side of the plane | ON | -\nACT | 1.77 | 2.10 | right | TRANSFER | small white cube | - | top of the plane's wing | ON | -\nACT | 2.10 | 2.40 | right | TRANSFER | small white cube | - | side of the plane | ON | -\nACT | 2.40 | 2.73 | right | TRANSFER | small white cube | - | top of the plane's wing | ON | -",
+      "prompt": "You are repairing a proposed robot program. Provide a typed goal, not Python. The independent video observations and observed state changes are evidence; the draft may be entirely wrong. Resolve which tangible object or subpart is grasped and its destination relative to a visible landmark. A named support or opening must let an operator find it. Encode sufficient operations to achieve the intended goal. Count only distinct changes: one row for an object until it is released. Do not repeat a transfer for a support that stays in place. A group moved as one object is a single row. When a cap is twisted off and set down, that is one row including its subsequent resting place. If an object is put on another and a third object is then put on top, name the new top for the next row. Loose parts, sockets, surfaces, covers and handles can be named specifically. Express placement relative to visible entities, not absolute coordinates or an unknown 'new position'.\nCompare the caption with the physical goal visible. If they explicitly request incompatible objects or opposite final states, use CONFLICT and explain. A broad caption plus a visible subgoal is COMPATIBLE. If the target or direction cannot be identified use UNCERTAIN. Otherwise use COMPATIBLE. Do not turn an insertion caption into a removal robot execution in a conflicting scene.\nOutput one status line then interaction rows ONLY:\nSTATUS | COMPATIBLE or CONFLICT or UNCERTAIN | concise goal or reason\nACT | start seconds | end seconds | left or right | verb | graspable part | fixture feature | destination landmark | relation | brace\nVerb is exactly TRANSFER, EXTRACT, UNSCREW, INSERT, FASTEN or PULL_DRAWER. TRANSFER moves a loose object. EXTRACT unplugs or separates, UNSCREW twists then separates, INSERT fits a part into a feature, FASTEN twists a part into a feature, PULL_DRAWER pulls a drawer forward. Fixture feature is the specific mating port, threaded neck, mount, or drawer housing; use - for a loose transfer. Destination landmark is a visible named object for ON/IN, or a named stationary landmark for a clear free tabletop placement RIGHT/LEFT/FRONT/BACK. Use HELD with destination - if the object ends held, or SEATED with the fixture as destination for INSERT/FASTEN. Use relation ON, IN, RIGHT, LEFT, FRONT, BACK, SEATED or HELD. Brace is the name of a thing steadied by the other hand only if needed, else -. Name objects by appearance, location and role; avoid abstract words ('object', 'new location', 'piece1'). Use the same names for recurring items. Give no extra hypothetical actions.\nOriginal caption: Assemble a chair while sitting at a table with a blue tablecloth and pink background.\nObserved clip transitions:\n0.00 | 0.33 | right hand | small white cube | held above the plane | placed onto the top of the plane's wing | moving hand lifts and places the cube on the wing\n\n0.33 | 0.63 | right hand | small white cube | on the wing | moved to the side of the plane | hand moves the cube sideways\n\n0.63 | 0.97 | right hand | small white cube | on the side of the plane | moved to the top of the plane's wing | hand lifts and places the cube on the wing\n\n0.97 | 1.30 | right hand | small white cube | on the wing | moved to the side of the plane | hand moves the cube sideways\n\n1.30 | 1.43 | right hand | small white cube | on the side of the plane | moved to the top of the plane's wing | hand lifts and places the cube on the wing\n\n1.43 | 1.77 | right hand | small white cube | on the wing | moved to the side of the plane | hand moves the cube sideways\n\n1.77 | 2.10 | right hand | small white cube | on the side of the plane | moved to the top of the plane's wing | hand lifts and places the cube on the wing\n\n2.10 | 2.40 | right hand | small white cube | on the wing | moved to the side of the plane | hand moves the cube sideways\n\n2.40 | 2.73 | right hand | small white cube | on the side of the plane | moved to the top of the plane's wing | hand lifts and places the cube on the wing\n\nUncertainty: The exact nature of the object being manipulated and its intended use is unclear, but it appears to be a small white plastic piece being attached to a larger white plastic structure resembling a plane.\nOriginal fallible program:\n# Assemble chair by attaching small white pieces to main white piece\np1, q1 = sample_grasp_pose(\"small white piece 1\")\ngoto_pose(p1, q1, z_approach=0.06)\nclose_gripper()\np2, q2 = sample_grasp_pose(\"main white piece\")\ngoto_pose(p2, q2, z_approach=0.06)\nopen_gripper()\np3, q3 = sample_grasp_pose(\"small white piece 2\")\ngoto_pose(p3, q3, z_approach=0.06)\nclose_gripper()\nTrack measurements:\nTracked mask query: white plastic chair piece. Metric fingertip-to-mask gap is only evidence for this one noisy mask. Depth calibration held-out error (cm): 5.077977523844659.\nleft hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 4.1 1.09\n0.33 [0, 0, 0] 4.2 0.82\n0.63 [0, 0, 0] 4.2 1.26\n0.97 [0, 0, 0] 4.2 0.77\n1.30 [0, 0, 0] 4.2 0.78\n1.43 [0, 0, 0] 4.2 0.74\n1.77 [0, 0, 0] 4.2 0.64\n2.10 [0, 0, 0] 4.1 0.58\n2.40 [0, 0, 0] 4.0 0.93\n2.73 [0, 0, 0] 4.0 1.17\nright hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 3.1 11.23\n0.33 [0, 3, -11] 3.5 9.53\n0.63 [5, 3, 3] 4.5 3.73\n0.97 [17, -1, 1] 4.3 2.59\n1.30 [16, 0, 0] 3.6 0.67\n1.43 [18, 1, 0] 5.8 1.64\n1.77 [16, -1, 2] 3.2 2.41\n2.10 [16, 0, 1] 3.2 1.56\n2.40 [18, 1, 0] 3.9 0.77\n2.73 [17, 1, 1] 5.2 2.63",
+      "frames": [
+        0,
+        5,
+        10,
+        14,
+        19,
+        24,
+        29,
+        34,
+        39,
+        43,
+        48,
+        53,
+        58,
+        63,
+        68,
+        72,
+        77,
+        82
+      ],
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+    },
+    "normal": {
+      "raw": "OK | Assemble a white plastic structure resembling a plane by attaching small white cubes to its wing and side, using the blue surface as a work area and the pink background as a reference.\nop | part to grasp | mating feature or - | final landmark or - | end relation | active hand | other hand braces or - | start s | end s\nTRANSFER | small white cube | - | top of the plane's wing | ON | right | left | 0.00 | 0.33\nTRANSFER | small white cube | - | side of the plane | ON | right | left | 0.33 | 0.63\nTRANSFER | small white cube | - | top of the plane's wing | ON | right | left | 0.63 | 0.97\nTRANSFER | small white cube | - | side of the plane | ON | right | left | 0.97 | 1.30\nTRANSFER | small white cube | - | top of the plane's wing | ON | right | left | 1.30 | 1.77\nTRANSFER | small white cube | - | side of the plane | ON | right | left | 1.77 | 2.10\nTRANSFER | small white cube | - | top of the plane's wing | ON | right | left | 2.10 | 2.40\nTRANSFER | small white cube | - | side of the plane | ON | right | left | 2.40 | 2.73\n",
+      "prompt": "Act as a program repair compiler. Recover the SHORTEST object-level plan which achieves the assigned task, supported by visible changes. Read one image: first and last wide view above; seven chronological detail views below. The proposed actions may hallucinate repetitions. One row per independently grasped part, NOT per frame. A hand grasping several utensils together is one payload. Leave stationary supports in place. A broad caption (e.g. assembling furniture) can map to installing the one part shown. If caption and actual scene specify opposite or unrelated goals, output CONFLICT. If you cannot tell what to grasp or where to put it, output UNCERTAIN. Otherwise output OK. Do not invent additional objects, destinations, actions beyond the observed goal, or an imaginary second cycle. Make named landmarks usable in a different scene. For stacked objects list each MOVED object's final supporting object or where it rests, not the last plate left behind. If the same object is held from extraction through placement, make that one row. Use the hand holding the movable piece as active; a necessary brace from the other hand is an additional name on the same row.\nFirst line: OK or CONFLICT or UNCERTAIN, then | then one sentence explaining the goal.\nFollowing lines: op | part to grasp | mating feature or - | final landmark or - | end relation | active hand | other hand braces or - | start s | end s\nThe exact ops are TRANSFER (loose part), EXTRACT (pull from socket or mount), UNSCREW (twist off), INSERT, FASTEN (twist in) and PULL_DRAWER. The exact end relations are ON, IN, RIGHT, LEFT, FRONT, BACK, SEATED and HELD. RIGHT/LEFT/FRONT/BACK mean on the tabletop beside the named landmark. For these directions give a localized object, NOT the whole tabletop. Use HELD only if it finishes in hand. For INSERT/FASTEN use SEATED, name the feature (which hole, port, post etc) and use the same feature as final landmark. For EXTRACT/UNSCREW/PULL_DRAWER name the original attachment feature. Use specific visual names. Include no commentary after the table, no header, no code fences. If CONFLICT or UNCERTAIN, stop after the first line.\nASSIGNED CAPTION: Assemble a chair while sitting at a table with a blue tablecloth and pink background.\nOriginal fallible code:\n# Assemble chair by attaching small white pieces to main white piece\np1, q1 = sample_grasp_pose(\"small white piece 1\")\ngoto_pose(p1, q1, z_approach=0.06)\nclose_gripper()\np2, q2 = sample_grasp_pose(\"main white piece\")\ngoto_pose(p2, q2, z_approach=0.06)\nopen_gripper()\np3, q3 = sample_grasp_pose(\"small white piece 2\")\ngoto_pose(p3, q3, z_approach=0.06)\nclose_gripper()\nFallible candidate stages:\nSTATUS | COMPATIBLE | Assemble a white plastic structure resembling a plane by attaching small white cubes to its wing and side, using the blue surface as a work area and the pink background as a reference.\nACT | 0.00 | 0.33 | right | TRANSFER | small white cube | - | top of the plane's wing | ON | -\nACT | 0.33 | 0.63 | right | TRANSFER | small white cube | - | side of the plane | ON | -\nACT | 0.63 | 0.97 | right | TRANSFER | small white cube | - | top of the plane's wing | ON | -\nACT | 0.97 | 1.30 | right | TRANSFER | small white cube | - | side of the plane | ON | -\nACT | 1.30 | 1.43 | right | TRANSFER | small white cube | - | top of the plane's wing | ON | -\nACT | 1.43 | 1.77 | right | TRANSFER | small white cube | - | side of the plane | ON | -\nACT | 1.77 | 2.10 | right | TRANSFER | small white cube | - | top of the plane's wing | ON | -\nACT | 2.10 | 2.40 | right | TRANSFER | small white cube | - | side of the plane | ON | -\nACT | 2.40 | 2.73 | right | TRANSFER | small white cube | - | top of the plane's wing | ON | -\nMeasured tracks (cyan left / magenta right):\nTracked mask query: white plastic chair piece. Metric fingertip-to-mask gap is only evidence for this one noisy mask. Depth calibration held-out error (cm): 5.077977523844659.\nleft hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 4.1 1.09\n0.33 [0, 0, 0] 4.2 0.82\n0.63 [0, 0, 0] 4.2 1.26\n0.97 [0, 0, 0] 4.2 0.77\n1.30 [0, 0, 0] 4.2 0.78\n1.43 [0, 0, 0] 4.2 0.74\n1.77 [0, 0, 0] 4.2 0.64\n2.10 [0, 0, 0] 4.1 0.58\n2.40 [0, 0, 0] 4.0 0.93\n2.73 [0, 0, 0] 4.0 1.17\nright hand: t(seconds) / fingertip midpoint displacement cm (forward,left,up) / aperture cm / mask gap cm\n0.00 [0, 0, 0] 3.1 11.23\n0.33 [0, 3, -11] 3.5 9.53\n0.63 [5, 3, 3] 4.5 3.73\n0.97 [17, -1, 1] 4.3 2.59\n1.30 [16, 0, 0] 3.6 0.67\n1.43 [18, 1, 0] 5.8 1.64\n1.77 [16, -1, 2] 3.2 2.41\n2.10 [16, 0, 1] 3.2 1.56\n2.40 [18, 1, 0] 3.9 0.77\n2.73 [17, 1, 1] 5.2 2.63",
+      "model": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    },
+    "final": {
+      "raw": "OK | INSERT | white plastic chair piece | main white chair body | SEATED | right | left hand holding main body\n",
+      "prompt": "You are a robot task-goal editor. The image shows the first and last view and then seven chronological views. Decide which part must end up attached, detached or placed where. Preserve the TASK GOAL when correcting the source program. The clip can clarify a broad caption. If the named objects are absent, or the demonstrated change is the reverse of the explicit request, reply CONFLICT with a reason. If a specific movable part and supporting reference cannot be identified, reply UNCERTAIN with a reason. Otherwise write the **minimal** goal operations below. Do not report a repetition for every visible frame. A single bundle transferred together is one operation. Only the moved plates or bricks get operations. Ignore hand withdrawal, reaches, and cosmetic movements. There is no need to copy the faulty timing or extra actions in the draft.\nYour first line is exactly 'OK | short goal', 'UNCERTAIN | reason' or 'CONFLICT | reason'. After OK use one line per object movement with exactly seven fields:\nOP | graspable named part | mating feature or - | named destination or - | RELATION | active hand | supporting OBJECT or -\nOP=TRANSFER, EXTRACT, UNSCREW, INSERT, FASTEN, or PULL_DRAWER.\nRELATION=ON, IN, LEFT, RIGHT, FRONT, BACK, SEATED or HELD. Relative sides mean a free spot on the tabletop beside a NAMED object. ON/IN require an identifiable support or container. Never place on 'the table' without locating where. A fixture is the specific region, post, port, hole, drawer housing, or threaded connection that the moving part detaches from or joins. Only TRANSFER can have '-' for fixture. EXTRACT and UNSCREW cannot end SEATED. INSERT and FASTEN end SEATED at the named fixture. The support column names the OBJECT braced by the OTHER hand. Never write 'right', 'left' or 'hand' there. If it is not needed, use '-'. Do not invent a second arm to transport loose objects.\nExamples of the format from unrelated scenarios:\nTRANSFER | brass coin | - | shallow blue dish | IN | right | -\nUNSCREW | purple lid of jar | threaded neck of jar | jar body | LEFT | right | jar body\nEXTRACT | silver pin | pin hole on hinge | - | HELD | left | hinge body\nINSERT | brass key | keyway on latch | keyway on latch | SEATED | right | latch housing\nFor an unstack, give successive moved items and their separate landing spots relative to the stationary bottom item. For a stack, give each moved item's final supporting object. A screw-tight attachment needs a fastening operation, not dropping a piece on top. Do not copy these examples' names. Return only the disposition and operation rows.\nTask: Assemble a chair while sitting at a table with a blue tablecloth and pink background.\nDraft intent (fallible):\n# Assemble chair by attaching small white pieces to main white piece\nPrevious pass diagnostic: Ambiguous supporting grasp\nMeasured fingertip overlays: cyan is left, magenta right. One depth-tracked candidate is white plastic chair piece. Treat that name as uncertain. left fingertip range along forward/left/up in centimetres: [0, 0, 0]. right fingertip range along forward/left/up in centimetres: [20, 6, 13]. ",
+      "diagnostic": "Ambiguous supporting grasp",
+      "torch": "2.7.1+cu128",
+      "device": "NVIDIA GeForce RTX 3090"
+    }
+  }
+}
