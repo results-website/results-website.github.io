@@ -1,0 +1,6 @@
+p, q = sample_grasp_pose("green dice")
+goto_pose(p, q, z_approach=0.06)
+close_gripper()
+p, q = sample_grasp_pose("blue plate")
+goto_pose(p, q, z_approach=0.06)
+open_gripper()

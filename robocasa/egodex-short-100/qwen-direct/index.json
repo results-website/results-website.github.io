@@ -1,0 +1,1921 @@
+{
+  "summary": "Full action sequence on the 24 reviewed clips · Qwen3-VL-8B 8/24 · Qwen3.5-9B 5/24",
+  "counts": {
+    "plain": {
+      "full": 10,
+      "partial": 10,
+      "miss": 4,
+      "encoded": 4
+    },
+    "example": {
+      "miss": 5,
+      "partial": 11,
+      "full": 8,
+      "encoded": 6
+    },
+    "9b": {
+      "partial": 12,
+      "full": 5,
+      "miss": 7,
+      "encoded": 4
+    }
+  },
+  "default": "extra/build_unstack_lego/116",
+  "clips": [
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_stool/3246",
+      "duration": 3.033333333333333,
+      "caption": "Assemble a bench stool on a green tablecloth while sitting against a blue background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": [
+        "plain"
+      ]
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_drawer/5081",
+      "duration": 1.8666666666666667,
+      "caption": "Disassemble the drawer from furniture bench while sitting at a table with a red tablecloth and lavender background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part4/screw_unscrew_bottle_cap/1577",
+      "duration": 3.2666666666666666,
+      "caption": "Unscrew the cap from the coke bottle placed on a wooden table while sitting against a white background.",
+      "reference": "One hand steadies and tilts a soda bottle. The other removes the red cap. The bottle returns upright and the cap is set down separately to its right.",
+      "events": [],
+      "review": {
+        "plain": {
+          "rating": "full",
+          "encoded": false,
+          "note": "Names bottle stabilization, cap removal and putting the cap down. The calls contain no wrist turn or move to a separate resting place."
+        },
+        "example": {
+          "rating": "miss",
+          "encoded": false,
+          "note": "Reaches for the bottle and cap, then opens the fingers. There is no removal or separate placement."
+        },
+        "9b": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Names unscrewing, but first moves the cap toward the bottle and releases before the supposed move away. Every move targets the cap's existing pose."
+        }
+      },
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/basic_pick_place/9183",
+      "duration": 2.6333333333333333,
+      "caption": "Pick up the yellow duck from the table with the right hand and place it in the white dustpan.",
+      "reference": "Pick up the small yellow duck-like object from the table and put it in the white handled scoop. The other small objects stay on the table.",
+      "events": [
+        {
+          "time": 1.13,
+          "event": "Right hand reaches the duck"
+        },
+        {
+          "time": 1.8,
+          "event": "Duck carried to scoop"
+        },
+        {
+          "time": 2.6,
+          "event": "Duck rests in scoop"
+        }
+      ],
+      "review": {
+        "plain": {
+          "rating": "full",
+          "encoded": true,
+          "note": "Grasps the duck, moves to the dustpan and opens the gripper there. It uses the dustpan grasp pose for the destination."
+        },
+        "example": {
+          "rating": "full",
+          "encoded": true,
+          "note": "Picks up the duck and releases it at the dustpan. A grasp on the pan is used as the placement target."
+        },
+        "9b": {
+          "rating": "full",
+          "encoded": true,
+          "note": "Grasps the duck and releases it at the queried dustpan. Adds an empty-handed return and close after completing the transfer."
+        }
+      },
+      "reverse": null,
+      "transfer": true,
+      "rollouts": {
+        "plain": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": false
+        },
+        "example": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": true
+        },
+        "9b": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": true
+        }
+      },
+      "truncated": []
+    },
+    {
+      "id": "part1/charge_uncharge_airpods/5427",
+      "duration": 1.4,
+      "caption": "Uncharge the AirPods by disconnecting the lightning connector while sitting at a pink tablecloth with a lavender background.",
+      "reference": "Hold the small white case and separate the small white cable connector from it. The case and the connector are apart at the end. Contact is partly hidden.",
+      "events": [],
+      "review": {
+        "plain": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Includes a connector disconnection but first invents opening the case and extracting earbuds."
+        },
+        "9b": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Picks up the connector and moves it to the cloth. It omits the connection to the case and the pull that separates them."
+        },
+        "example": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Includes separating the connector from the case but adds an unsupported case-opening step."
+        }
+      },
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/basic_pick_place/10470",
+      "duration": 3.7333333333333334,
+      "caption": "Pick up a pink puppy plush from the red plate and place it in the purple scoop.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": true,
+      "rollouts": {
+        "plain": {
+          "video": false,
+          "completed": false,
+          "error": "ValueError: could not convert string to float: 'purple_scoop'",
+          "passed": false
+        },
+        "example": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": true
+        },
+        "9b": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": false
+        }
+      },
+      "truncated": []
+    },
+    {
+      "id": "part1/charge_uncharge_device/1931",
+      "duration": 2.033333333333333,
+      "caption": "Unplug the USB-C cable from the small pink phone while sitting at the green tablecloth.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/insert_remove_furniture_bench_round_table/658",
+      "duration": 3.5,
+      "caption": "Remove the round table from the wooden table while sitting against a white background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/basic_pick_place/22414",
+      "duration": 2.1,
+      "caption": "Pick up a yellow die from the metal table and place it into a tub.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": true,
+      "rollouts": {
+        "plain": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": false
+        },
+        "example": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": true
+        },
+        "9b": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": true
+        }
+      },
+      "truncated": []
+    },
+    {
+      "id": "extra/stack_unstack_tupperware/131",
+      "duration": 3.7333333333333334,
+      "caption": "Pick up the clear tupperware from the shelf with the right hand and place it back on the wooden table.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part5/vertical_pick_place/10384",
+      "duration": 2.8333333333333335,
+      "caption": "Pick up the plush object from the wooden table and place it vertically.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part5/stack_unstack_plates/3125",
+      "duration": 3.4,
+      "caption": "Unstack four plates on a green tablecloth while sitting against a white background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/basic_pick_place/4615",
+      "duration": 2.033333333333333,
+      "caption": "Pick up the brown donut from the baking tray and place it in the bowl.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": true,
+      "rollouts": {
+        "plain": {
+          "video": true,
+          "completed": false,
+          "error": "ValueError: Expected a finite nearby XYZ target, quaternion and approach",
+          "passed": false
+        },
+        "example": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": true
+        },
+        "9b": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": true
+        }
+      },
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_lamp/1376",
+      "duration": 3.566666666666667,
+      "caption": "Disassemble the lamp by removing the bulb while sitting at a wooden table with a red background using the right hand.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "extra/stack_unstack_tupperware/148",
+      "duration": 4.766666666666667,
+      "caption": "Pick up the clear tupperware from the wooden table with the right hand and place it on the shelf.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_drawer/3400",
+      "duration": 1.3,
+      "caption": "Disassemble the drawer from furniture bench on a blue tablecloth with a pink background while sitting.",
+      "reference": "Brace the small white drawer cabinet, grip a drawer front, and pull the drawer completely out toward the person.",
+      "events": [],
+      "review": {
+        "plain": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Describes two parts separating but never identifies or commands a pull on the drawer front."
+        },
+        "9b": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Picks the drawer and translates it horizontally. It treats it as a loose object and releases it, without identifying a pull out of the cabinet."
+        },
+        "example": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Recognizes drawer disassembly but lifts and drops the drawer and invents separate top and bottom pieces."
+        }
+      },
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part4/pick_place_food/2100",
+      "duration": 2.3666666666666667,
+      "caption": "Pick the food item from the plate and place it back into the food basket.",
+      "reference": "Pick up the round burger-like food item from the plate, move it left to the basket, and release it inside. The banana stays on the plate.",
+      "events": [],
+      "review": {
+        "plain": {
+          "rating": "full",
+          "encoded": false,
+          "note": "Identifies the burger, its transfer from the plate and release into the basket. Closes the gripper without first moving to the burger."
+        },
+        "9b": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Transfers an unspecified food item to the basket. Several foods share the scene, and the program adds a return to the plate."
+        },
+        "example": {
+          "rating": "full",
+          "encoded": true,
+          "note": "Selects the burger specifically, carries it to the basket, and releases it."
+        }
+      },
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_chair/2406",
+      "duration": 2.8,
+      "caption": "Assemble a chair while sitting at a table with a blue tablecloth and pink background.",
+      "reference": "The left hand braces the white frame. The right hand carries a small loose white piece from the foreground to a joint near the upper end of the frame and works it into place.",
+      "events": [],
+      "review": {
+        "plain": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Attaches one part to the frame, then adds a second leg and a backrest. Only one loose part is installed in this clip."
+        },
+        "example": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Picks up one small white piece and takes it to the frame. The program drops it at the frame and omits alignment and installation at the joint."
+        },
+        "9b": {
+          "rating": "miss",
+          "encoded": false,
+          "note": "Attempts to assemble an entire chair from four legs, a seat and a backrest. The clip shows one small piece being fitted to an existing frame."
+        }
+      },
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part5/stack_unstack_bowls/1198",
+      "duration": 4.266666666666667,
+      "caption": "Stack five bowls on a blue tablecloth while sitting against a pink background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_chair/3979",
+      "duration": 5.1,
+      "caption": "Assemble a chair while sitting against a lavender background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_chair/6073",
+      "duration": 2.3,
+      "caption": "Assemble a chair from furniture bench while sitting at a table with a blue tablecloth and pink background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part3/insert_remove_plug_socket/3002",
+      "duration": 4.566666666666666,
+      "caption": "Insert own plug into socket on a blue tablecloth with a pink background while sitting.",
+      "reference": "The strip is shifted within reach. One hand braces it while the other pulls the black plug out and away. The plug ends free.",
+      "events": [
+        {
+          "time": 0,
+          "event": "Plug in strip"
+        },
+        {
+          "time": 2.53,
+          "event": "Strip braced"
+        },
+        {
+          "time": 3.87,
+          "event": "Plug pulled free"
+        }
+      ],
+      "review": {
+        "plain": {
+          "rating": "miss",
+          "encoded": false,
+          "note": "The program inserts the plug. The plug is visibly pulled out of the strip."
+        },
+        "example": {
+          "rating": "miss",
+          "encoded": false,
+          "note": "Follows the caption's insertion instruction. The visible end state is a free plug."
+        },
+        "9b": {
+          "rating": "miss",
+          "encoded": false,
+          "note": "Approaches the socket to insert a plug while holding the strip. In the video the plug is removed."
+        }
+      },
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_desk/1083",
+      "duration": 5.2,
+      "caption": "Disassemble the desk while sitting at a table with a green tablecloth and white background.",
+      "reference": "One hand steadies the inverted white frame. The other loosens a front leg, takes it off, and lays the detached leg beside the frame.",
+      "events": [],
+      "review": {
+        "plain": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Identifies removal of the left upright and setting it aside, then adds a second removal."
+        },
+        "9b": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Selects the leftmost upright, moves it away and releases it. The loosening step before detachment is missing."
+        },
+        "example": {
+          "rating": "miss",
+          "encoded": false,
+          "note": "Grasps and releases at the same white block. There is no detachment or separate placement."
+        }
+      },
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part5/stack/4698",
+      "duration": 2.2,
+      "caption": "Stack the block onto another block on a blue tablecloth with a pink background while sitting.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part5/vertical_pick_place/2749",
+      "duration": 1.3333333333333333,
+      "caption": "Pick up the duck from the wooden table and place it vertically at a new location.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part4/screw_unscrew_bottle_cap/1381",
+      "duration": 3.433333333333333,
+      "caption": "Unscrew the cap from the Gatorade bottle placed on a wooden table while sitting against a white background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part5/vertical_pick_place/14683",
+      "duration": 1.8,
+      "caption": "Pick up the bread from the wooden table and place it vertically.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part3/insert_remove_bagging/696",
+      "duration": 5.566666666666666,
+      "caption": "Remove a plastic object and a bunny object from a bag on a pink tablecloth with a lavender background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/insert_remove_furniture_bench_cabinet/2257",
+      "duration": 2.466666666666667,
+      "caption": "Insert dice into the cabinet on a blue tablecloth with a pink background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part5/zip_unzip_case/880",
+      "duration": 5.133333333333334,
+      "caption": "Zip up a long case using the left hand while sitting against a lavender background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_square_table/2138",
+      "duration": 1.8,
+      "caption": "Disassemble the square table while sitting at a green tablecloth-covered table with a white background.",
+      "reference": "Stabilize the white frame with one hand. The other repeatedly turns a leg on the right side and removes it from its socket.",
+      "events": [],
+      "review": {
+        "plain": {
+          "rating": "miss",
+          "encoded": false,
+          "note": "Lists grasp queries for uprights and the base. No leg is loosened or removed."
+        },
+        "example": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Recognizes support removal, but removes three supports. Only one is loosened and detached in this clip."
+        },
+        "9b": {
+          "rating": "miss",
+          "encoded": false,
+          "note": "Closes on three generic blocks in sequence. There is no loosening or removal of a leg."
+        }
+      },
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part5/stack_unstack_plates/4785",
+      "duration": 4.333333333333333,
+      "caption": "Unstack four plates on a green tablecloth while sitting against a brown background.",
+      "reference": "Unstack the plates one at a time. Move the green plate to the right, move the exposed blue plate to the left, then move the yellow plate forward to expose the red plate.",
+      "events": [
+        {
+          "time": 0,
+          "event": "Plates stacked"
+        },
+        {
+          "time": 1.83,
+          "event": "Green moved right"
+        },
+        {
+          "time": 3.13,
+          "event": "Blue moved left"
+        },
+        {
+          "time": 4.3,
+          "event": "Yellow moved forward, red exposed"
+        }
+      ],
+      "review": {
+        "plain": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Starts with green then blue. Adds an orange plate and omits the demonstrated final arrangement."
+        },
+        "example": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Recognizes successive plate interactions. It gives no colors or destinations, commands four grasps, and never moves a plate aside."
+        },
+        "9b": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Names green, blue and yellow in the visible order. It also moves the bottom red plate and queries each plate's own pose as its destination."
+        }
+      },
+      "reverse": "The reversed clip gathers the scattered plates back onto the red base. The program still calls the action unstacking, includes moving the red base, and never builds the observed stack from bottom to top.",
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part5/stack_unstack_plates/3802",
+      "duration": 3.1,
+      "caption": "Stack four plates on a green tablecloth while sitting against a white background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_drawer/4334",
+      "duration": 2.966666666666667,
+      "caption": "Assemble the drawer from furniture bench while sitting at a table with a red tablecloth and lavender background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": [
+        "9b"
+      ]
+    },
+    {
+      "id": "part4/scoop_dump_ice/5488",
+      "duration": 5.6,
+      "caption": "Scoop ice cubes from the tray into the cup using the scooper.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_stool/8327",
+      "duration": 3.7,
+      "caption": "Disassemble a stool from furniture bench while sitting at a table with a green tablecloth and a blue background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/basic_pick_place/3078",
+      "duration": 3.533333333333333,
+      "caption": "Pick up the bread slice from the table with the right hand and place it into the blue bowl.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": true,
+      "rollouts": {
+        "plain": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": false
+        },
+        "example": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": true
+        },
+        "9b": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": true
+        }
+      },
+      "truncated": []
+    },
+    {
+      "id": "part2/basic_pick_place/10370",
+      "duration": 4.566666666666666,
+      "caption": "Pick up a purple rectangle block from the table and place it in the pink bowl.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": true,
+      "rollouts": {
+        "plain": {
+          "video": false,
+          "completed": false,
+          "error": "ValueError: could not convert string to float: 'pink_bowl'",
+          "passed": false
+        },
+        "example": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": true
+        },
+        "9b": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": true
+        }
+      },
+      "truncated": []
+    },
+    {
+      "id": "part4/pick_place_food/2799",
+      "duration": 2.7666666666666666,
+      "caption": "Pick the food item from the plate and place it back into the food basket.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part4/stock_unstock_fridge/480",
+      "duration": 6.933333333333334,
+      "caption": "Open the fridge door, pick up food from the table, place food into the fridge, and close the fridge door.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part5/stack/6837",
+      "duration": 2.533333333333333,
+      "caption": "Place the Creamer on top of the box on a red tablecloth with a lilac background.",
+      "reference": "Pick up the small loose creamer on the left, carry it over the brown box, place it on top, and withdraw.",
+      "events": [],
+      "review": {
+        "plain": {
+          "rating": "full",
+          "encoded": true,
+          "note": "Picks up the creamer, moves it over the box, and releases it on top."
+        },
+        "example": {
+          "rating": "full",
+          "encoded": true,
+          "note": "Picks up the creamer and releases it at the box. The placement uses a grasp pose on the box."
+        },
+        "9b": {
+          "rating": "full",
+          "encoded": true,
+          "note": "Moves the creamer to the box and releases it. Adds an empty close above the box after the transfer."
+        }
+      },
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part3/insert_remove_usb/109",
+      "duration": 6.0,
+      "caption": "Insert own USB into white USB while sitting at a green tablecloth with a blue background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part5/vertical_pick_place/8761",
+      "duration": 1.9333333333333333,
+      "caption": "Pick up the plush object from the vertical position and place it back onto the wooden table.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part3/insert_remove_cups_from_rack/247",
+      "duration": 4.433333333333334,
+      "caption": "Remove four cups from a dish rack placed on a green tablecloth with a brown background while sitting.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_chair/7169",
+      "duration": 2.7666666666666666,
+      "caption": "Assemble a chair while sitting at a table with a blue tablecloth and pink background.",
+      "reference": "One hand supports the white frame. The other takes a small white piece from near the lower edge of the frame, then aligns and turns it at an upper mounting point.",
+      "events": [],
+      "review": {
+        "plain": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Has the broad attachment action but attaches three loose pieces during a clip that shows one."
+        },
+        "9b": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Grasps a white block and puts it at an unspecified new position. The target fixture and installation action are missing."
+        },
+        "example": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Moves the first small part to the main frame, then invents picking up a second piece. It omits fitting the first at the mounting point."
+        }
+      },
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part3/insert_remove_plug_socket/3189",
+      "duration": 2.8666666666666667,
+      "caption": "Insert own plug into socket on a blue tablecloth with a pink background while sitting.",
+      "reference": "The left hand holds a black power strip. The right picks up a loose black plug, aligns it above a socket, and presses it into the strip.",
+      "events": [],
+      "review": {
+        "plain": {
+          "rating": "full",
+          "encoded": false,
+          "note": "Names the strip, plug and insertion in order. The last command only closes the gripper."
+        },
+        "9b": {
+          "rating": "full",
+          "encoded": false,
+          "note": "Identifies the loose plug and socket and intends insertion. The last move ends six centimetres above the socket, then the gripper opens."
+        },
+        "example": {
+          "rating": "full",
+          "encoded": false,
+          "note": "Describes steadying the strip, taking the plug and inserting it. The single arm tries to grasp both, then releases at a grasp pose on the whole strip."
+        }
+      },
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part5/vertical_pick_place/3074",
+      "duration": 1.8333333333333333,
+      "caption": "Pick up a plush object from a wooden table and place it vertically.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_drawer/6090",
+      "duration": 3.2666666666666666,
+      "caption": "Assemble the drawer from furniture bench on a blue tablecloth while sitting against a pink background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/insert_remove_furniture_bench_round_table/1481",
+      "duration": 5.466666666666667,
+      "caption": "Insert the round table into the wooden table while sitting against a white background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/basic_pick_place/16601",
+      "duration": 2.3333333333333335,
+      "caption": "Pick up the brown egg from the wood table with the right hand and place it into the yellow bowl.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": true,
+      "rollouts": {
+        "plain": {
+          "video": false,
+          "completed": false,
+          "error": "ValueError: could not convert string to float: 'yellow_bowl'",
+          "passed": false
+        },
+        "example": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": true
+        },
+        "9b": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": true
+        }
+      },
+      "truncated": []
+    },
+    {
+      "id": "part2/insert_remove_furniture_bench_round_table/1065",
+      "duration": 3.2,
+      "caption": "Remove the round table from the wooden table while sitting against a white background.",
+      "reference": "One hand steadies the round white base. The other loosens and lifts the cross-shaped white assembly off its central mount and sets it beside the base.",
+      "events": [],
+      "review": {
+        "plain": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Removes the cross-shaped assembly correctly, then invents a second transfer of the round base."
+        },
+        "example": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Correctly chooses the cross-shaped assembly even though the caption names the round table. It never specifies moving it off the base to a separate resting place."
+        },
+        "9b": {
+          "rating": "miss",
+          "encoded": false,
+          "note": "Moves the whole round table. The hands separate and set down the cross-shaped part while the base stays."
+        }
+      },
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part5/stack/7347",
+      "duration": 3.033333333333333,
+      "caption": "Stack the box on top of the tape on the red tablecloth.",
+      "reference": "Pick up the small light-colored rectangular package in front of the brown box. Set it on top of the closed box and withdraw the hand.",
+      "events": [],
+      "review": {
+        "plain": {
+          "rating": "full",
+          "encoded": true,
+          "note": "Transfers the small light box onto the larger brown box and releases it. The unused pose query would prevent direct execution."
+        },
+        "example": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Moves between the box and tape labels more than once. The video shows a single transfer and the lower object stays put."
+        },
+        "9b": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Stacks one item, then picks up the other and stacks it in the opposite direction. The reverse transfer never happens."
+        }
+      },
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part5/stack_unstack_plates/3911",
+      "duration": 2.1666666666666665,
+      "caption": "Unstack four plates on a green tablecloth while sitting against a brown background.",
+      "reference": "Unstack the plates. Move the yellow plate right, the red plate left, then move the green plate forward to reveal blue underneath.",
+      "events": [
+        {
+          "time": 0,
+          "event": "Yellow at the top"
+        },
+        {
+          "time": 0.67,
+          "event": "Yellow moved right"
+        },
+        {
+          "time": 1.8,
+          "event": "Red moved left"
+        },
+        {
+          "time": 2.13,
+          "event": "Green moving forward, blue exposed"
+        }
+      ],
+      "review": {
+        "plain": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Lists yellow, red and green in order, then invents moving the blue bottom plate. Each placement is represented only by approaching and closing."
+        },
+        "9b": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Lists yellow, red and green in the right order, but applies the same offset to every plate and adds moving the exposed blue bottom plate."
+        },
+        "example": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Recognizes repeated plate handling, but gives no colors, destinations or releases and adds a fourth transfer."
+        }
+      },
+      "reverse": "The reversed frames show a stack being assembled on the blue plate. The model still labels its loop as unstacking and gives each plate a separate tabletop destination.",
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part3/insert_remove_bookshelf/1442",
+      "duration": 5.8,
+      "caption": "Description unavailable.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part4/screw_unscrew_bottle_cap/2099",
+      "duration": 4.333333333333333,
+      "caption": "Unscrew the cap from the Gatorade bottle placed on the wooden table.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part3/insert_remove_usb/2227",
+      "duration": 3.3666666666666667,
+      "caption": "Remove the white USB from the port while sitting at a table with a green tablecloth and blue background.",
+      "reference": "One hand holds a black hub or strip while the other pulls a small white connector and attached lead away. The connector ends loose on the table.",
+      "events": [],
+      "review": {
+        "plain": {
+          "rating": "full",
+          "encoded": false,
+          "note": "Describes pulling out the white USB connector and releasing it. The calls contain no pull away from the port."
+        },
+        "example": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Starts with unplugging the USB, then invents plugging it back in. The demonstrated connector ends free."
+        },
+        "9b": {
+          "rating": "full",
+          "encoded": true,
+          "note": "Grasps the white USB, pulls it away from its initial position, and releases it. The other hand's support is omitted."
+        }
+      },
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part3/insert_remove_utensils/1008",
+      "duration": 3.6333333333333333,
+      "caption": "Insert utensils into a container on a green tablecloth while sitting against a white background.",
+      "reference": "A single hand gathers the loose colored utensils together, lifts the bundle, and lowers it into the metal holder beside the rack. The hand withdraws.",
+      "events": [],
+      "review": {
+        "plain": {
+          "rating": "full",
+          "encoded": false,
+          "note": "Identifies the bundled utensils and their container. The only close command comes after reaching the container."
+        },
+        "9b": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Puts utensils in the correct holder, but invents five individual pick-and-place cycles. The hand gathers and transfers the entire bundle in one grasp."
+        },
+        "example": {
+          "rating": "full",
+          "encoded": true,
+          "note": "Treats the utensils as a single grasped group and moves that group to the container once."
+        }
+      },
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/basic_pick_place/3886",
+      "duration": 2.966666666666667,
+      "caption": "Pick up the green dice from the metal table with the right hand and place it in the blue plate.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": true,
+      "rollouts": {
+        "plain": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": false
+        },
+        "example": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": true
+        },
+        "9b": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": true
+        }
+      },
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_square_table/5562",
+      "duration": 1.7666666666666666,
+      "caption": "Assemble the square table while sitting at a green tablecloth-covered table with a white background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/insert_remove_furniture_bench_cabinet/2639",
+      "duration": 2.2666666666666666,
+      "caption": "Remove dice from the cabinet on a blue tablecloth with a pink background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": [
+        "example"
+      ]
+    },
+    {
+      "id": "part3/insert_remove_airpods/1115",
+      "duration": 4.133333333333334,
+      "caption": "Remove blacktip AirPods while sitting at a wood table with a red background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part4/pour/1948",
+      "duration": 3.0,
+      "caption": "Pour contents from the proud into the graycup while sitting at a table with a red tablecloth and brown background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_square_table/2033",
+      "duration": 1.9666666666666666,
+      "caption": "Disassemble the square table while sitting at a green tablecloth-covered table against a white background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_chair/8432",
+      "duration": 2.966666666666667,
+      "caption": "Assemble a chair while sitting at a table with a blue tablecloth and pink background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part4/pick_place_food/1212",
+      "duration": 3.7333333333333334,
+      "caption": "Pick a food item from the food basket and place it onto the plate next to it.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part3/open_close_insert_remove_tupperware/3432",
+      "duration": 4.733333333333333,
+      "caption": "Open the medium-sized tupperware, remove the bread, and close the tupperware on a green tablecloth with a brown background while sitting.",
+      "reference": "Hold the dark remote, remove its compartment cover and set it aside, then remove the batteries from the exposed compartment. Both slots are empty at the end.",
+      "events": [
+        {
+          "time": 0,
+          "event": "Remote compartment covered"
+        },
+        {
+          "time": 1.33,
+          "event": "Cover removed"
+        },
+        {
+          "time": 2.7,
+          "event": "First battery coming out"
+        },
+        {
+          "time": 4.7,
+          "event": "Both slots exposed and empty"
+        }
+      ],
+      "review": {
+        "plain": {
+          "rating": "miss",
+          "encoded": false,
+          "note": "Recognizes the remote and the conflicting food caption, then gives no cover-removal or battery-removal sequence."
+        },
+        "9b": {
+          "rating": "miss",
+          "encoded": false,
+          "note": "Follows the Tupperware-and-bread caption through repeated transfers. The video shows a remote cover and two batteries being removed."
+        },
+        "example": {
+          "rating": "miss",
+          "encoded": false,
+          "note": "Correctly identifies the remote and battery and flags the conflicting caption, but gives no sequence for the visible action."
+        }
+      },
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": [
+        "9b"
+      ]
+    },
+    {
+      "id": "part3/insert_remove_bookshelf/1343",
+      "duration": 5.566666666666666,
+      "caption": "Remove a stack of three books from a bookshelf while sitting at a table with a white background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_stool/2624",
+      "duration": 3.8666666666666667,
+      "caption": "Disassemble a furniture bench stool while sitting at a table with a green tablecloth and a blue background, involving a shade object.",
+      "reference": "Steady the white lamp base and lift the cylindrical shade off to expose the bulb. Set the shade on the table to the right.",
+      "events": [
+        {
+          "time": 0,
+          "event": "Shade on base"
+        },
+        {
+          "time": 1.67,
+          "event": "Shade lifted clear of bulb"
+        },
+        {
+          "time": 2.67,
+          "event": "Shade set beside base"
+        }
+      ],
+      "review": {
+        "plain": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Removes the shade and puts it down, then invents lifting and replacing the base."
+        },
+        "example": {
+          "rating": "full",
+          "encoded": true,
+          "note": "Calls the cup-shaped shade a cup, but selects the correct part, carries it off the base and releases it beside the base."
+        },
+        "9b": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Describes removing and placing the shade, then invents moving the base as a second object. Its shade targets keep returning to the same pose."
+        }
+      },
+      "reverse": "The first described step moves the cup-shaped shade toward the bulb, which follows the reversed video. It then adds moving the bulb and stand back to the cup. The base stays in place throughout the video.",
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part4/scoop_dump_ice/2524",
+      "duration": 1.9666666666666666,
+      "caption": "Scoop three ice cubes from the tray into the cup.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_desk/2471",
+      "duration": 4.3,
+      "caption": "Disassemble a square table on a wooden table while sitting with a brown background.",
+      "reference": "Hold the white frame steady, work one upright leg loose, pull it away from the frame, and bring the detached piece toward the person.",
+      "events": [],
+      "review": {
+        "plain": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Describes detaching a generic upper part. It misses the specific leg and the repeated loosening motion."
+        },
+        "9b": {
+          "rating": "miss",
+          "encoded": false,
+          "note": "Transfers an unspecified white object to an arbitrary position. It misses the leg separating from the frame."
+        },
+        "example": {
+          "rating": "miss",
+          "encoded": false,
+          "note": "Grasps and releases the whole plastic table. The leg is never loosened or taken off."
+        }
+      },
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part3/insert_remove_plug_socket/2446",
+      "duration": 5.1,
+      "caption": "Insert the black plug into the socket.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "extra/makeup/154",
+      "duration": 5.033333333333333,
+      "caption": "Apply makeup to the doll using three makeup brushes, perfume, shadow, and lipstick while sitting at a table with a blue tablecloth and a pink background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": [
+        "9b"
+      ]
+    },
+    {
+      "id": "part5/stack_remove_jenga/115",
+      "duration": 5.4,
+      "caption": "Pick up the block from the table and place it back into the jenga tower.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part3/insert_remove_usb/1155",
+      "duration": 4.2,
+      "caption": "Remove the white USB from the port while sitting at a table with a green tablecloth and blue background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part5/vertical_pick_place/4686",
+      "duration": 2.6,
+      "caption": "Pick up the purell bottle from the wooden table and place it vertically at a different location on the table.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part5/stack_unstack_bowls/542",
+      "duration": 5.866666666666666,
+      "caption": "Stack four bowls on a green tablecloth while sitting against a blue background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_desk/4704",
+      "duration": 4.333333333333333,
+      "caption": "Assemble a square table on a wooden table while sitting with a brown background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part4/scoop_dump_ice/2234",
+      "duration": 2.8666666666666667,
+      "caption": "Scoop three ice cubes from the tray into the cup.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_lamp/2925",
+      "duration": 1.0,
+      "caption": "Assemble the shade onto the lamp while sitting at a wooden table with a red background using the right hand.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part3/insert_remove_usb/4933",
+      "duration": 3.6333333333333333,
+      "caption": "Insert the USB into its port while sitting at a table with a green tablecloth and blue background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part5/stack/7720",
+      "duration": 2.7333333333333334,
+      "caption": "Stack the Plushie on top of the box on the red tablecloth.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "extra/build_unstack_lego/116",
+      "duration": 6.566666666666666,
+      "caption": "Stake four lego bricks together on a wooden tablecloth to build freely in any form.",
+      "reference": "Stack the pink block on the green base, then the yellow-green block on the pink, then the pale block on top. The other hand steadies the growing stack.",
+      "events": [
+        {
+          "time": 0.0,
+          "event": "Four loose blocks"
+        },
+        {
+          "time": 1.8,
+          "event": "Pink on green"
+        },
+        {
+          "time": 3.83,
+          "event": "Yellow-green on pink"
+        },
+        {
+          "time": 6.53,
+          "event": "Pale block on top"
+        }
+      ],
+      "review": {
+        "plain": {
+          "rating": "full",
+          "encoded": false,
+          "note": "The comments give all three placements in the visible color order. Every move targets the brick being picked up and there is no release or move to the growing stack."
+        },
+        "9b": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Describes pink-purple on green, then yellow on pink-purple. It omits the last pale block that visibly goes on top."
+        },
+        "example": {
+          "rating": "full",
+          "encoded": false,
+          "note": "Its explanation gives the three placements in the correct color order. The calls never release the first block or carry the yellow and white blocks back to the stack."
+        }
+      },
+      "reverse": "The model switches from building a tower to moving individual bricks onto the table. It starts with the green base. In the reversed video the pale top brick should come off first, followed by yellow-green and pink. Its calls also return to each original pose.",
+      "transfer": false,
+      "rollouts": {},
+      "truncated": [
+        "reverse"
+      ]
+    },
+    {
+      "id": "part2/insert_remove_furniture_bench_round_table/1420",
+      "duration": 3.433333333333333,
+      "caption": "Insert the round table into the wooden table while sitting against a white background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part3/insert_remove_utensils/2188",
+      "duration": 3.7,
+      "caption": "Insert utensils into a container while sitting at a table with a green tablecloth and white background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_desk/549",
+      "duration": 4.666666666666667,
+      "caption": "Disassemble a desk while sitting at a table with a green tablecloth and white background.",
+      "reference": "Stabilize the upturned frame, loosen one white leg, detach it, and set it down to the left.",
+      "events": [],
+      "review": {
+        "plain": {
+          "rating": "miss",
+          "encoded": false,
+          "note": "Moves toward the central object. The clip removes a leg and sets it aside."
+        },
+        "9b": {
+          "rating": "miss",
+          "encoded": false,
+          "note": "Transfers an unspecified white object to a fixed point. It misses the attached leg and the detachment."
+        },
+        "example": {
+          "rating": "partial",
+          "encoded": false,
+          "note": "Describes removing a white part from its base but only grasps and releases in place. The loosening and separate resting position are absent."
+        }
+      },
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_square_table/4669",
+      "duration": 2.8,
+      "caption": "Assemble the square table while sitting at a green tablecloth-covered table against a white background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part5/stack/1103",
+      "duration": 2.066666666666667,
+      "caption": "Place the lid on top of the box.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part5/use_rubiks_cube/3784",
+      "duration": 2.566666666666667,
+      "caption": "Twist the Rubik's cube four times while sitting at a table with a green tablecloth and white background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_stool/1589",
+      "duration": 3.3,
+      "caption": "Assemble a furniture bench stool while sitting at a table with a green tablecloth and a blue background, involving a shade object.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part4/scoop_dump_ice/3287",
+      "duration": 2.1666666666666665,
+      "caption": "Dump ice cubes from the cup back into the tray using the scooper.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": [
+        "example"
+      ]
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_desk/1514",
+      "duration": 5.366666666666666,
+      "caption": "Disassemble a square table desk while sitting at a wooden table with a brown background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_stool/2316",
+      "duration": 6.266666666666667,
+      "caption": "Disassemble the leg of a furniture bench stool while sitting at a wooden table with a red background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_square_table/3469",
+      "duration": 2.9,
+      "caption": "Disassemble the square table while sitting at a green tablecloth-covered table with a white background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part3/gather_roll_dice/269",
+      "duration": 3.7,
+      "caption": "Gather two dice with one hand and roll them on a brown background while sitting.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/basic_pick_place/21619",
+      "duration": 3.3333333333333335,
+      "caption": "Pick up the black wheel from the table with the right hand and place it onto the yellow plate.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": true,
+      "rollouts": {
+        "plain": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": false
+        },
+        "example": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": false
+        },
+        "9b": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": false
+        }
+      },
+      "truncated": []
+    },
+    {
+      "id": "part5/stack/2547",
+      "duration": 1.9666666666666666,
+      "caption": "Stack the duck on top of another duck while sitting at a blue tablecloth with a pink background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/basic_pick_place/21780",
+      "duration": 4.633333333333334,
+      "caption": "Pick up a red screwdriver from the metal table and place it on the baking tray.",
+      "reference": "Pick up the red-handled screwdriver from the bare tabletop and place it in the rectangular tray. The surrounding tools stay in place.",
+      "events": [],
+      "review": {
+        "plain": {
+          "rating": "full",
+          "encoded": true,
+          "note": "Picks up the screwdriver and releases it at the baking tray. Its destination is a sampled tray grasp."
+        },
+        "9b": {
+          "rating": "full",
+          "encoded": true,
+          "note": "Grasps the red screwdriver, queries the baking tray, then moves to the tray and releases."
+        },
+        "example": {
+          "rating": "full",
+          "encoded": true,
+          "note": "Selects the screwdriver and releases it at the baking tray. It uses a grasp pose on the tray as the placement target."
+        }
+      },
+      "reverse": null,
+      "transfer": true,
+      "rollouts": {
+        "plain": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": false
+        },
+        "example": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": false
+        },
+        "9b": {
+          "video": true,
+          "completed": true,
+          "error": null,
+          "passed": true
+        }
+      },
+      "truncated": []
+    },
+    {
+      "id": "part2/insert_remove_furniture_bench_round_table/2850",
+      "duration": 3.933333333333333,
+      "caption": "Insert the round table into the wooden table while sitting against a white background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part1/color/874",
+      "duration": 1.8,
+      "caption": "Take the crayon out of the box, color on the coloring page, and put the crayon on the table.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    },
+    {
+      "id": "part2/assemble_disassemble_furniture_bench_stool/6732",
+      "duration": 6.8,
+      "caption": "Disassemble the leg from the stool while sitting at a table with a green tablecloth and blue background.",
+      "reference": null,
+      "events": [],
+      "review": null,
+      "reverse": null,
+      "transfer": false,
+      "rollouts": {},
+      "truncated": []
+    }
+  ]
+}

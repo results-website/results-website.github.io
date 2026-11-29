@@ -1,0 +1,13 @@
+# Assemble a bench stool by placing the cup on the head sculpture base
+p1, q1 = sample_grasp_pose("head sculpture base")
+p2, q2 = sample_grasp_pose("cup")
+goto_pose(p1, q1, z_approach=0.06)
+close_gripper()
+goto_pose(p2, q2, z_approach=0.06)
+close_gripper()
+goto_pose(p1, q1, z_approach=0.06)
+open_gripper()
+goto_pose(p2, q2, z_approach=0.06)
+close_gripper()
+goto_pose(p1, q1, z_approach=0.06)
+open_gripper()

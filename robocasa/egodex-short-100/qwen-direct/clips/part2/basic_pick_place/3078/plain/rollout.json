@@ -1,0 +1,102 @@
+{
+  "sha256": "dd38d7d9bb7cd0191b64cdd49cf99c8ff2503d930afd8275071fd3bab3aec873",
+  "caption_roles": {
+    "item": "the bread slice",
+    "source": "the table",
+    "destination": "the blue bowl",
+    "placement_relation": "in"
+  },
+  "completed": true,
+  "error": null,
+  "video": true,
+  "commands": [
+    {
+      "api": "sample_grasp_pose",
+      "t": 0.44,
+      "line": null,
+      "label": "the bread slice"
+    },
+    {
+      "api": "goto_pose",
+      "t": 0.44,
+      "line": null,
+      "target": [
+        0.411429,
+        -0.130036,
+        0.145781
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.00191
+    },
+    {
+      "api": "close_gripper",
+      "t": 2.93,
+      "line": null
+    },
+    {
+      "api": "sample_grasp_pose",
+      "t": 3.41,
+      "line": null,
+      "label": "bowl"
+    },
+    {
+      "api": "goto_pose",
+      "t": 3.41,
+      "line": null,
+      "target": [
+        0.497105,
+        0.043008,
+        0.16
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "approach": 0.0,
+      "measured_endpoint_error_m": 0.01699
+    },
+    {
+      "api": "open_gripper",
+      "t": 5.6,
+      "line": null
+    }
+  ],
+  "attempted_calls": [
+    {
+      "api": "sample_grasp_pose",
+      "line": 2
+    },
+    {
+      "api": "goto_pose",
+      "line": 3
+    },
+    {
+      "api": "close_gripper",
+      "line": 4
+    },
+    {
+      "api": "sample_grasp_pose",
+      "line": 7
+    },
+    {
+      "api": "goto_pose",
+      "line": 8
+    },
+    {
+      "api": "open_gripper",
+      "line": 11
+    }
+  ],
+  "bilateral_contact": true,
+  "held_lift_m": 0.0108,
+  "placed": false,
+  "passed": false
+}

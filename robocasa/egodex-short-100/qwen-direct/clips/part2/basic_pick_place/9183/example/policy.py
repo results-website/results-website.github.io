@@ -1,0 +1,6 @@
+p, q = sample_grasp_pose("yellow duck")
+goto_pose(p, q, z_approach=0.06)
+close_gripper()
+p, q = sample_grasp_pose("white dustpan")
+goto_pose(p, q, z_approach=0.06)
+open_gripper()

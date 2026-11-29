@@ -1,0 +1,28 @@
+{
+  "id": "part2/assemble_disassemble_furniture_bench_chair/6073",
+  "model": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "prompt": "Watch this short egocentric demonstration in time order. Write the robot program that performs the visible manipulation on a new table with the same objects in different locations. The task caption is context and may describe more than this clip shows. Produce only a short executable top-level Python program. Write a brief comment before each distinct interaction explaining what it does. Preserve successive interactions, changes of object, and repeated strokes when visible. A single interaction is fine when that is all you see. Represent the motion's purpose, direction and order. Rough relative distances are fine.\n\nAvailable single-arm Franka CaP-X calls:\n- sample_grasp_pose(object_name) returns (position, quaternion_wxyz) for grasping a named object.\n- get_object_pose(object_name, return_bbox_extent=False) returns (center_position, quaternion_wxyz, full_xyz_extent_or_None).\n- goto_pose(position, quaternion_wxyz, z_approach=0.0) moves the gripper to the given world pose in meters. A positive z_approach first moves above the target and then descends to that target.\n- open_gripper() and close_gripper() actuate the fingers. The robot starts empty.\nPositions and quaternions are numpy vectors. Use named visual objects and landmarks to compute targets at runtime. Reuse the same name for the same entity. Prefer offsets from those poses to fixed world coordinates. Use the sampled wrist orientation when suitable. To express a wrist rotation, you may use the supplied scipy Rotation class R with from_euler, from_quat and as_quat(scalar_first=True) (the API uses WXYZ). np.array is available for vectors. Use simple assignments, arithmetic, API calls, and a small for loop over range or a tuple if useful. No imports, custom functions, or invented robot APIs. If an interaction needs two hands or unsupported mechanics, comment on the approximation and write the feasible single-arm action. Do not add a release or an extra transfer unless it is part of the visible action.\nSmall syntax reference, using placeholder names only:\np, q = sample_grasp_pose(\"object name\")  # a query; this does not move the arm\nopen_gripper()\ngoto_pose(p, q, z_approach=0.06)\nclose_gripper()  # the object can now move with the fingers\nlandmark, _, extent = get_object_pose(\"landmark name\", return_bbox_extent=True)\n# landmark is a 3-vector. A numeric target above it would be landmark + np.array([0, 0, 0.06]).\nChoose the actual sequence from the video. Bind every variable before using it. A comment has no effect on the robot. Pass numeric positions and quaternions to goto_pose, never object names.\nTask caption: Assemble a chair from furniture bench while sitting at a table with a blue tablecloth and pink background.",
+  "frames": [
+    0,
+    5,
+    15,
+    19,
+    24,
+    29,
+    39,
+    44,
+    49,
+    53,
+    63,
+    68
+  ],
+  "fps": 30.0,
+  "width": 448,
+  "height": 252,
+  "raw": "```python\nimport numpy as np\nfrom scipy.spatial.transform import Rotation as R\n\n# Define the objects and landmarks\nobjects = [\"leg\", \"seat\", \"backrest\", \"armrest_left\", \"armrest_right\"]\nlandmarks = [\"table_center\", \"table_edge\"]\n\n# Function to sample grasp pose\ndef sample_grasp_pose(object_name):\n    # Placeholder for actual implementation\n    return np.array([0.0, 0.0, 0.0]), np.array([1.0, 0.0, 0.0, 0.0])\n\n# Function to get object pose\ndef get_object_pose(object_name, return_bbox_extent=False):\n    # Placeholder for actual implementation\n    return np.array([0.0, 0.0, 0.0]), np.array([1.0, 0.0, 0.0, 0.0]), None\n\n# Function to move to a pose\ndef goto_pose(position, quaternion_wxyz, z_approach=0.0):\n    # Placeholder for actual implementation\n    pass\n\n# Function to open gripper\ndef open_gripper():\n    # Placeholder for actual implementation\n    pass\n\n# Function to close gripper\ndef close_gripper():\n    # Placeholder for actual implementation\n    pass\n\n# Main assembly process\ndef assemble_chair():\n    # Step 1: Grasp and place the leg\n    leg_pose, _ = sample_grasp_pose(\"leg\")\n    open_gripper()\n    goto_pose(leg_pose, leg_pose, z_approach=0.06)\n    close_gripper()\n    \n    # Step 2: Grasp and place the seat\n    seat_pose, _ = sample_grasp_pose(\"seat\")\n    open_gripper()\n    goto_pose(seat_pose, seat_pose, z_approach=0.06)\n    close_gripper()\n    \n    # Step 3: Grasp and place the backrest\n    backrest_pose, _ = sample_grasp_pose(\"backrest\")\n    open_gripper()\n    goto_pose(backrest_pose, backrest_pose, z_approach=0.06)\n    close_gripper()\n    \n    # Step 4: Grasp and place the left armrest\n    armrest_left_pose, _ = sample_grasp_pose(\"armrest_left\")\n    open_gripper()\n    goto_pose(armrest_left_pose, armrest_left_pose, z_approach=0.06)\n    close_gripper()\n    \n    # Step 5: Grasp and place the right armrest\n    armrest_right_pose, _ = sample_grasp_pose(\"armrest_right\")\n    open_gripper()\n    goto_pose(armrest_right_pose, armrest_right_pose, z_approach=0.06)\n    close_gripper()\n\n# Execute the assembly process\nassemble_chair()\n```\n",
+  "new_tokens": 624,
+  "token_limit": 850,
+  "ended": true,
+  "do_sample": false
+}

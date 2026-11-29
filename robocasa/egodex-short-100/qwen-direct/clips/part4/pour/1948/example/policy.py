@@ -1,0 +1,12 @@
+p_cup, q_cup = sample_grasp_pose("graycup")
+p_bottle, q_bottle = sample_grasp_pose("proud")
+goto_pose(p_cup, q_cup, z_approach=0.06)
+close_gripper()
+goto_pose(p_bottle, q_bottle, z_approach=0.06)
+close_gripper()
+# pour contents from the bottle into the cup
+# (approximation: move bottle to cup and tilt bottle to pour)
+goto_pose(p_cup, q_cup, z_approach=0.06)
+open_gripper()
+goto_pose(p_bottle, q_bottle, z_approach=0.06)
+open_gripper()

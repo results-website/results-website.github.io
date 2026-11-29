@@ -1,0 +1,102 @@
+{
+  "sha256": "04c938896741705135c88a4f8af508be6507174abbd16e6ef6ba369a6c458d28",
+  "caption_roles": {
+    "item": "the yellow duck",
+    "source": "the table",
+    "destination": "the white dustpan",
+    "placement_relation": "in"
+  },
+  "completed": true,
+  "error": null,
+  "video": true,
+  "commands": [
+    {
+      "api": "sample_grasp_pose",
+      "t": 0.44,
+      "line": null,
+      "label": "the yellow duck"
+    },
+    {
+      "api": "goto_pose",
+      "t": 0.44,
+      "line": null,
+      "target": [
+        0.411429,
+        -0.130036,
+        0.145781
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "approach": 0.06,
+      "measured_endpoint_error_m": 0.00198
+    },
+    {
+      "api": "close_gripper",
+      "t": 3.71,
+      "line": null
+    },
+    {
+      "api": "sample_grasp_pose",
+      "t": 4.19,
+      "line": null,
+      "label": "white dustpan"
+    },
+    {
+      "api": "goto_pose",
+      "t": 4.19,
+      "line": null,
+      "target": [
+        0.497105,
+        0.043008,
+        0.16
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "approach": 0.06,
+      "measured_endpoint_error_m": 0.00188
+    },
+    {
+      "api": "open_gripper",
+      "t": 7.22,
+      "line": null
+    }
+  ],
+  "attempted_calls": [
+    {
+      "api": "sample_grasp_pose",
+      "line": 1
+    },
+    {
+      "api": "goto_pose",
+      "line": 2
+    },
+    {
+      "api": "close_gripper",
+      "line": 3
+    },
+    {
+      "api": "sample_grasp_pose",
+      "line": 4
+    },
+    {
+      "api": "goto_pose",
+      "line": 5
+    },
+    {
+      "api": "open_gripper",
+      "line": 6
+    }
+  ],
+  "bilateral_contact": true,
+  "held_lift_m": 0.0699,
+  "placed": true,
+  "passed": true
+}

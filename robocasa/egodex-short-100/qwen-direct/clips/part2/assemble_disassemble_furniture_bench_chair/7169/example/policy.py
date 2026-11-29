@@ -1,0 +1,10 @@
+# Assemble chair by attaching small white pieces to main white piece
+p1, q1 = sample_grasp_pose("small white piece 1")
+goto_pose(p1, q1, z_approach=0.06)
+close_gripper()
+p2, q2 = sample_grasp_pose("main white piece")
+goto_pose(p2, q2, z_approach=0.06)
+open_gripper()
+p3, q3 = sample_grasp_pose("small white piece 2")
+goto_pose(p3, q3, z_approach=0.06)
+close_gripper()

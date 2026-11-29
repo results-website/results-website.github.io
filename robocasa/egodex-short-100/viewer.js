@@ -59,6 +59,7 @@ async function loadClip(){
   const record=await(await get(dir+'interaction.json')).json();
   if(stamp!==seq)return; clip=record;tracks=null;depthImg=null;
   history.replaceState({},'','?clip='+encodeURIComponent(id));
+  el('qwen-direct').href='qwen-direct/?clip='+encodeURIComponent(id);
   el('task').textContent=id.split('/')[1].replaceAll('_',' ');el('caption').textContent=clip.caption;
   el('human').src=dir+'human.mp4';el('human').poster=dir+'poster.jpg';
   el('object').textContent='Object · '+(clip.object||'Unresolved');

@@ -1,0 +1,6 @@
+p, q = sample_grasp_pose("red screwdriver")
+goto_pose(p, q, z_approach=0.06)
+close_gripper()
+p, q = sample_grasp_pose("baking tray")
+goto_pose(p, q, z_approach=0.06)
+open_gripper()

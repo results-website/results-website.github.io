@@ -1,0 +1,5 @@
+p, q = sample_grasp_pose("purell bottle")
+goto_pose(p, q, z_approach=0.06)
+close_gripper()
+goto_pose(p + np.array([0.1, 0.0, 0.0]), q, z_approach=0.06)
+open_gripper()

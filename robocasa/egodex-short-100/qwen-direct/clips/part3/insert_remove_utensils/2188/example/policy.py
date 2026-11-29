@@ -1,0 +1,6 @@
+p, q = sample_grasp_pose("yellow spoon")
+goto_pose(p, q, z_approach=0.06)
+close_gripper()
+p, q = sample_grasp_pose("container")
+goto_pose(p, q, z_approach=0.06)
+open_gripper()

@@ -1,0 +1,91 @@
+{
+  "sha256": "c8481eaa3d524f7e848e349e6c4d72deea636643dcc2d030ab288e5945174bc3",
+  "caption_roles": {
+    "item": "the brown donut",
+    "source": "the baking tray",
+    "destination": "the bowl",
+    "placement_relation": "in"
+  },
+  "completed": false,
+  "error": "ValueError: Expected a finite nearby XYZ target, quaternion and approach",
+  "video": true,
+  "commands": [
+    {
+      "api": "sample_grasp_pose",
+      "t": 0.44,
+      "line": null,
+      "label": "the brown donut"
+    },
+    {
+      "api": "goto_pose",
+      "t": 0.44,
+      "line": null,
+      "target": [
+        0.411429,
+        -0.130036,
+        0.145781
+      ],
+      "quaternion_wxyz": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "approach": 0.05,
+      "measured_endpoint_error_m": 0.00198
+    },
+    {
+      "api": "close_gripper",
+      "t": 3.69,
+      "line": null
+    },
+    {
+      "api": "get_object_pose",
+      "t": 4.17,
+      "line": null,
+      "label": "the bowl",
+      "center_xyz": [
+        0.4971049,
+        0.1070082,
+        0.145
+      ],
+      "quaternion_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "extent_xyz": [
+        0.166,
+        0.128,
+        0.03
+      ]
+    }
+  ],
+  "attempted_calls": [
+    {
+      "api": "sample_grasp_pose",
+      "line": 2
+    },
+    {
+      "api": "goto_pose",
+      "line": 3
+    },
+    {
+      "api": "close_gripper",
+      "line": 4
+    },
+    {
+      "api": "get_object_pose",
+      "line": 7
+    },
+    {
+      "api": "goto_pose",
+      "line": 8
+    }
+  ],
+  "bilateral_contact": true,
+  "held_lift_m": 0.0,
+  "placed": false,
+  "passed": false
+}

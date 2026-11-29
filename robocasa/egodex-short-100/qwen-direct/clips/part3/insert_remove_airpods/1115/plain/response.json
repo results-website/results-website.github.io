@@ -1,0 +1,28 @@
+{
+  "id": "part3/insert_remove_airpods/1115",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt": "Watch this short egocentric demonstration in time order. Write the robot program that performs the visible manipulation on a new table with the same objects in different locations. The task caption is context and may describe more than this clip shows. Produce only a short executable top-level Python program. Write a brief comment before each distinct interaction explaining what it does. Preserve successive interactions, changes of object, and repeated strokes when visible. A single interaction is fine when that is all you see. Represent the motion's purpose, direction and order. Rough relative distances are fine.\n\nAvailable single-arm Franka CaP-X calls:\n- sample_grasp_pose(object_name) returns (position, quaternion_wxyz) for grasping a named object.\n- get_object_pose(object_name, return_bbox_extent=False) returns (center_position, quaternion_wxyz, full_xyz_extent_or_None).\n- goto_pose(position, quaternion_wxyz, z_approach=0.0) moves the gripper to the given world pose in meters. A positive z_approach first moves above the target and then descends to that target.\n- open_gripper() and close_gripper() actuate the fingers. The robot starts empty.\nPositions and quaternions are numpy vectors. Use named visual objects and landmarks to compute targets at runtime. Reuse the same name for the same entity. Prefer offsets from those poses to fixed world coordinates. Use the sampled wrist orientation when suitable. To express a wrist rotation, you may use the supplied scipy Rotation class R with from_euler, from_quat and as_quat(scalar_first=True) (the API uses WXYZ). np.array is available for vectors. Use simple assignments, arithmetic, API calls, and a small for loop over range or a tuple if useful. No imports, custom functions, or invented robot APIs. If an interaction needs two hands or unsupported mechanics, comment on the approximation and write the feasible single-arm action. Do not add a release or an extra transfer unless it is part of the visible action.\nTask caption: Remove blacktip AirPods while sitting at a wood table with a red background.",
+  "frames": [
+    0,
+    10,
+    25,
+    34,
+    44,
+    54,
+    69,
+    79,
+    89,
+    98,
+    113,
+    123
+  ],
+  "fps": 30.0,
+  "width": 448,
+  "height": 252,
+  "raw": "```python\n# Grasp the white object (AirPods case) on the table\nsample_grasp_pose(\"airpods_case\")\n\n# Open the gripper to release the AirPods case\nopen_gripper()\n\n# Grasp the AirPods case again to ensure it's held\nsample_grasp_pose(\"airpods_case\")\n\n# Close the gripper to secure the AirPods case\nclose_gripper()\n\n# Move to a new position to place the AirPods case\ngoto_pose(position=np.array([0.2, 0.0, 0.0]), quaternion_wxyz=np.array([0.0, 0.0, 0.0, 1.0]))\n\n# Open the gripper to release the AirPods case on the new position\nopen_gripper()\n```",
+  "new_tokens": 169,
+  "token_limit": 850,
+  "ended": true,
+  "do_sample": false
+}

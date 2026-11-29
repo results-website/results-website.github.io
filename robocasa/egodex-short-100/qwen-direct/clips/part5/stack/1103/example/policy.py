@@ -1,0 +1,8 @@
+p, q = sample_grasp_pose("ornament")
+goto_pose(p, q, z_approach=0.06)
+close_gripper()
+p, q = sample_grasp_pose("box")
+goto_pose(p, q, z_approach=0.06)
+open_gripper()
+goto_pose(p, q, z_approach=0.06)
+close_gripper()

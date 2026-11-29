@@ -1,0 +1,6 @@
+p, q = sample_grasp_pose("bread slice")
+goto_pose(p, q, z_approach=0.06)
+close_gripper()
+p_bowl, q_bowl = sample_grasp_pose("blue bowl")
+goto_pose(p_bowl, q_bowl, z_approach=0.06)
+open_gripper()

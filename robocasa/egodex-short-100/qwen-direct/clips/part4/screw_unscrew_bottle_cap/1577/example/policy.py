@@ -1,0 +1,7 @@
+p, q = sample_grasp_pose("coca cola bottle")
+goto_pose(p, q, z_approach=0.06)
+close_gripper()
+p, q = sample_grasp_pose("coca cola bottle cap")
+goto_pose(p, q, z_approach=0.06)
+close_gripper()
+open_gripper()
