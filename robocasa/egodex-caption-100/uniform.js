@@ -7,9 +7,21 @@ let index, current, card, request = 0, mode = "all", picked = -1, frameRequest;
 function renderList(){
   const box=el("list"), query=el("search").value.trim().toLowerCase();
   box.replaceChildren();
+  const filters = {
+    rewritten: c => c.captionDecision === "REWRITE",
+    captionUncertain: c => c.captionDecision === "UNCERTAIN",
+    loops: c => c.repeatedEpisodes,
+    instances: c => c.instanceChanged,
+    carry: c => c.measuredCarry,
+    repaired: c => c.repaired,
+    flagged: c => ["Reviewed discrepancy","Possible discrepancy","Uncertain"].includes(c.videoStatus)
+  };
+  const matchesFilter = filters[el("checkFilter").value];
   for(const [isReviewed, label] of [[true,"Presampled review set"],[false,"Remaining programs"]]){
-    const filter=el("checkFilter").value;
-    const group=index.clips.filter(c=>c.review===isReviewed && (filter==="" || (filter==="loops" ? c.repeatedEpisodes : filter==="instances" ? c.instanceChanged : filter==="carry" ? c.measuredCarry : filter==="repaired" ? c.repaired : ["Reviewed discrepancy","Possible discrepancy","Uncertain"].includes(c.videoStatus))) && (!query || [c.id,pretty(c.family),c.title,c.label,c.actionLabel,c.review_grade,c.videoStatus].join(" ").toLowerCase().includes(query)));
+    const group=index.clips.filter(c =>
+      c.review === isReviewed && (!matchesFilter || matchesFilter(c)) &&
+      (!query || [c.id,pretty(c.family),c.title,c.label,c.actionLabel,c.review_grade,c.videoStatus].join(" ").toLowerCase().includes(query))
+    );
     if(!group.length)continue;
     box.append(make("h3",label+" ("+group.length+")"));
     for(const c of group){
@@ -109,7 +121,11 @@ function setMovie(tracks,seconds,play){
 function renderExtras(d,base){
   el("trackDownload").href=base+d.trackVideo.file;
   el("copyLabel").textContent="Copy label";
-  el("codeLabel").textContent=d.codeLabel.text;
+  const caption=d.taskCaption;
+  el("codeLabel").textContent=caption.text;
+  const status={KEEP:"Original EgoDex caption", UNCERTAIN:"Original retained · Qwen was uncertain", REWRITE:"Original replaced with the code-only caption", MISSING:"Code-only caption · original unavailable"};
+  el("captionStatus").textContent=status[caption.decision]+" · "+caption.reason;
+  el("blindCaption").textContent=d.codeLabel.text;
   const list=el("actionLinks");list.replaceChildren();
   d.codeLabel.actions.forEach((a,i)=>{
     const row=make("div","");
@@ -241,7 +257,7 @@ video.addEventListener("loadedmetadata",()=>{
   if(s)video.currentTime=s;
   if(play)video.play().catch(()=>{});
 });
-el("copyLabel").onclick=async()=>{try{await navigator.clipboard.writeText(current.codeLabel.text);el("copyLabel").textContent="Copied";}catch{el("copyLabel").textContent="Select label text to copy";}};
+el("copyLabel").onclick=async()=>{try{await navigator.clipboard.writeText(current.taskCaption.text);el("copyLabel").textContent="Copied";}catch{el("copyLabel").textContent="Select label text to copy";}};
 video.addEventListener("play",()=>{cancelAnimationFrame(frameRequest);animate();});
 for(const evt of ["seeked","loadedmetadata","pause","timeupdate"])video.addEventListener(evt,updateFrame);
 el("copy").onclick=async()=>{try{await navigator.clipboard.writeText(current.program.source);el("copy").textContent="Copied";}catch{el("copy").textContent="Use Download Python";}};
@@ -252,6 +268,6 @@ window.addEventListener("hashchange",()=>{if(index)select();});
   const grades=index.clips.filter(c=>c.review).reduce((out,c)=>{out[c.review_grade]=(out[c.review_grade]||0)+1;return out;},{});
   el("summary").textContent=index.attempted+" draws yielded 100 executable CaP-X programs across "+index.families+" EgoDex task categories. The ten clips selected in advance appear first. Their recorded visual reviews gave "+(grades.Matches||0)+" matches, "+(grades.Partial||0)+" partial matches and "+(grades["Misses goal"]||0)+" missed goals. Across the gallery, "+index.repaired+" programs have visually reviewed repairs. The regenerated policies use measured carry arcs in "+index.measuredCarries+" clips. Object identity or hand ownership changed in "+index.instanceChanges+" clips.";
   const r=index.rejections;
-  el("method").textContent="We shuffled "+index.sampling.pool.toLocaleString()+" original clips under seven seconds, excluding the 16-clip pilot (seed "+index.sampling.seed+"). Each draw had equal initial probability. We stopped at the 100th program that passed its API contract and ran in both geometric layouts. "+r.matching+" draws lacked a unique narrated match, "+r.compilation+" failed compilation, and "+r.execution+" failed execution. "+index.effects+" of the 100 passed every geometric effect check. The previous Python passed in "+index.priorEffects+" of the same 100 scenes when evaluated against the updated goals in both layouts. Review positions were sampled in advance with seed "+index.sampling.review_seed+". " + index.measured + " programs contain a measured motion value from the tracks. The planner was Qwen2.5-Coder-7B using the same two text-only calls as the pilot. Qwen3.5-9B independently described sampled frames and checked the original program. Automatic repair proposals came from the frames or the timed narration. Review selected proposals with a visible improvement. Every displayed caption was generated from the selected executable Python.";
+  el("method").textContent="We shuffled "+index.sampling.pool.toLocaleString()+" original clips under seven seconds, excluding the 16-clip pilot (seed "+index.sampling.seed+"). Each draw had equal initial probability. We stopped at the 100th program that passed its API contract and ran in both geometric layouts. "+r.matching+" draws lacked a unique narrated match, "+r.compilation+" failed compilation, and "+r.execution+" failed execution. "+index.effects+" of the 100 passed every geometric effect check. The previous Python passed in "+index.priorEffects+" of the same 100 scenes when evaluated against the updated goals in both layouts. Review positions were sampled in advance with seed "+index.sampling.review_seed+". " + index.measured + " programs contain a measured motion value from the tracks. The planner was Qwen2.5-Coder-7B using the same two text-only calls as the pilot. Qwen3.5-9B independently described sampled frames and checked the original program. Automatic repair proposals came from the frames or the timed narration. Review selected proposals with a visible improvement. The caption check retained "+(index.captionDecisions.KEEP||0)+" originals as compatible and "+(index.captionDecisions.UNCERTAIN||0)+" as uncertain, rewrote "+(index.captionDecisions.REWRITE||0)+", and supplied a code-only caption for "+(index.captionDecisions.MISSING||0)+" missing originals.";
   await select();
 })().catch(fail);
