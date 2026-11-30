@@ -1,0 +1,688 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Object-relative carry paths · EgoDex</title><link rel="stylesheet" href="../uniform.css"><style>main.wrap{display:block;max-width:58rem}section{margin-bottom:1.5rem}video{max-width:100%;height:auto}pre{overflow:auto}</style>
+<header><div class="wrap"><a href="../">100-program gallery</a><h1>Object-relative carry paths</h1>
+<p>22 of 100 programs have a measured carry variant. The compiler screened 56 transfers with separate pickup and placement cues.</p></div></header>
+<main class="wrap"><p>The action plan supplies the object and receiver. Hand motion between the quietest short windows in their timed cues supplies two fractions for the peak of the carry. Each program queries the objects again when it runs. The receiver rim sets a minimum entry clearance.</p>
+<p>Each listed program ran in two gallery layouts and three additional geometric layouts per measured action. These checks measure the commanded path and final placement. Frames withheld from the curve fit check how closely it follows the hand between estimated endpoints. The original recordings are available for visual review.</p>
+<p><a href="measurements.json">Download frame indices, measurements and execution checks</a> · <a href="compiler.zip">Carry compiler files</a> · <a href="../audit.zip">Base experiment</a></p>
+<section id="draw-8"><h2>Clip 8 · basic pick place</h2>
+<p><strong>clear jar → orange plate</strong>. The fitted peak is 63% along the route. It rises 10% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 1.5 cm over a 16 cm carry and 3.1 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="8-1.png" alt="Hand path and fitted and default transfer paths for clear jar"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 8" src="../clips/8/video.mp4"></video>
+<p><a href="../#draw=8">Original gallery entry and hand tracks</a> · <a href="8.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;clear jar&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;clear jar&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;orange plate&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.632 * carry_vector
+entry_clearance = 0.01
+measured_rise = 0.096 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section><section id="draw-14"><h2>Clip 14 · vertical pick place</h2>
+<p><strong>white plush object → container</strong>. The fitted peak is 85% along the route. It rises 8% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 4.5 cm over a 16 cm carry and 4.5 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="14-1.png" alt="Hand path and fitted and default transfer paths for white plush object"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 14" src="../clips/14/video.mp4"></video>
+<p><a href="../#draw=14">Original gallery entry and hand tracks</a> · <a href="14.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;white plush object&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;white plush object&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;container&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+# Lower the item through the rim. The box gives an approximate interior.
+landing[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.853 * carry_vector
+entry_clearance = goal_pose.span[2] + 0.01
+measured_rise = 0.076 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section><section id="draw-22"><h2>Clip 22 · basic pick place</h2>
+<p><strong>ice cube → red cup</strong>. The fitted peak is 76% along the route. It rises 13% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 4.5 cm over a 16 cm carry and 4.5 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="22-1.png" alt="Hand path and fitted and default transfer paths for ice cube"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 22" src="../clips/22/video.mp4"></video>
+<p><a href="../#draw=22">Original gallery entry and hand tracks</a> · <a href="22.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;ice cube&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;ice cube&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;red cup&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+# Lower the item through the rim. The box gives an approximate interior.
+landing[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.765 * carry_vector
+entry_clearance = goal_pose.span[2] + 0.01
+measured_rise = 0.133 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section><section id="draw-26"><h2>Clip 26 · basic pick place</h2>
+<p><strong>blue scrub → pink bowl</strong>. The fitted peak is 72% along the route. It rises 47% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 7.6 cm over a 16 cm carry and 15.2 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="26-1.png" alt="Hand path and fitted and default transfer paths for blue scrub"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 26" src="../clips/26/video.mp4"></video>
+<p><a href="../#draw=26">Original gallery entry and hand tracks</a> · <a href="26.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;blue scrub&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;blue scrub&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;pink bowl&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+# Lower the item through the rim. The box gives an approximate interior.
+landing[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.716 * carry_vector
+entry_clearance = goal_pose.span[2] + 0.01
+measured_rise = 0.474 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section><section id="draw-41"><h2>Clip 41 · basic pick place</h2>
+<p><strong>green wrench → wooden tray</strong>. The fitted peak is 27% along the route. It rises 17% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 4.5 cm over a 16 cm carry and 5.4 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="41-1.png" alt="Hand path and fitted and default transfer paths for green wrench"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 41" src="../clips/41/video.mp4"></video>
+<p><a href="../#draw=41">Original gallery entry and hand tracks</a> · <a href="41.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+brace_center = get_object_pose(&#x27;wooden tray&#x27;).center
+brace_xyz, brace_quat = sample_grasp_pose(&#x27;wooden tray&#x27;, arm_name=&#x27;arm0&#x27;)
+goto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)
+close_gripper_arm0()
+
+item_pose = get_object_pose(&#x27;green wrench&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;green wrench&#x27;, arm_name=&#x27;arm1&#x27;)
+goto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper_arm1()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;wooden tray&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+# Lower the item through the rim. The box gives an approximate interior.
+landing[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.273 * carry_vector
+entry_clearance = goal_pose.span[2] + 0.01
+measured_rise = 0.168 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose_arm1(carry_apex, grip_quat)
+goto_pose_arm1(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper_arm1()
+goto_pose_arm1(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section><section id="draw-43"><h2>Clip 43 · basic pick place</h2>
+<p><strong>yellow dice → yellow plate</strong>. The fitted peak is 48% along the route. It rises 44% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 7.1 cm over a 16 cm carry and 14.2 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="43-1.png" alt="Hand path and fitted and default transfer paths for yellow dice"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 43" src="../clips/43/video.mp4"></video>
+<p><a href="../#draw=43">Original gallery entry and hand tracks</a> · <a href="43.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;yellow dice&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;yellow dice&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;yellow plate&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.477 * carry_vector
+entry_clearance = 0.01
+measured_rise = 0.445 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section><section id="draw-52"><h2>Clip 52 · pick place food</h2>
+<p><strong>apple → plate</strong>. The fitted peak is 38% along the route. It rises 17% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 2.8 cm over a 16 cm carry and 5.5 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="52-2.png" alt="Hand path and fitted and default transfer paths for apple"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 52" src="../clips/52/video.mp4"></video>
+<p><a href="../#draw=52">Original gallery entry and hand tracks</a> · <a href="52.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;strawberry&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;strawberry&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;plate&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2
+release_xyz = landing + grip_offset
+transit_z = max(grip_xyz[2], release_xyz[2]) + 0.065
+goto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)
+goto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)
+goto_pose(release_xyz, grip_quat)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+
+item_pose = get_object_pose(&#x27;apple&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;apple&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;plate&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.379 * carry_vector
+entry_clearance = 0.01
+measured_rise = 0.173 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section><section id="draw-55"><h2>Clip 55 · pick place food</h2>
+<p><strong>bread roll → basket</strong>. The fitted peak is 44% along the route. It rises 27% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 4.5 cm over a 16 cm carry and 8.7 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="55-1.png" alt="Hand path and fitted and default transfer paths for bread roll"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 55" src="../clips/55/video.mp4"></video>
+<p><a href="../#draw=55">Original gallery entry and hand tracks</a> · <a href="55.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;bread roll&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;bread roll&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;basket&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+# Lower the item through the rim. The box gives an approximate interior.
+landing[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.444 * carry_vector
+entry_clearance = goal_pose.span[2] + 0.01
+measured_rise = 0.272 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section><section id="draw-68"><h2>Clip 68 · insert remove utensils</h2>
+<p><strong>utensils → container</strong>. The fitted peak is 30% along the route. It rises 6% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 4.5 cm over a 16 cm carry and 4.5 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="68-1.png" alt="Hand path and fitted and default transfer paths for utensils"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 68" src="../clips/68/video.mp4"></video>
+<p><a href="../#draw=68">Original gallery entry and hand tracks</a> · <a href="68.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;utensils&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;utensils&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;container&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+# Lower the item through the rim. The box gives an approximate interior.
+landing[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.302 * carry_vector
+entry_clearance = goal_pose.span[2] + 0.01
+measured_rise = 0.057 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section><section id="draw-70"><h2>Clip 70 · basic pick place</h2>
+<p><strong>yellow rubber duck → pink bowl</strong>. The fitted peak is 55% along the route. It rises 39% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 6.3 cm over a 16 cm carry and 12.5 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="70-1.png" alt="Hand path and fitted and default transfer paths for yellow rubber duck"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 70" src="../clips/70/video.mp4"></video>
+<p><a href="../#draw=70">Original gallery entry and hand tracks</a> · <a href="70.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;yellow rubber duck&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;yellow rubber duck&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;pink bowl&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+# Lower the item through the rim. The box gives an approximate interior.
+landing[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.553 * carry_vector
+entry_clearance = goal_pose.span[2] + 0.01
+measured_rise = 0.392 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section><section id="draw-80"><h2>Clip 80 · stack</h2>
+<p><strong>plushie → box</strong>. The fitted peak is 57% along the route. It rises 44% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 7.1 cm over a 16 cm carry and 14.2 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="80-1.png" alt="Hand path and fitted and default transfer paths for plushie"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 80" src="../clips/80/video.mp4"></video>
+<p><a href="../#draw=80">Original gallery entry and hand tracks</a> · <a href="80.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;plushie&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;plushie&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;box&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.575 * carry_vector
+entry_clearance = 0.01
+measured_rise = 0.445 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section><section id="draw-90"><h2>Clip 90 · assemble disassemble furniture bench stool</h2>
+<p><strong>cup → base</strong>. The fitted peak is 56% along the route. It rises 81% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 13.0 cm over a 16 cm carry and 26.0 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="90-1.png" alt="Hand path and fitted and default transfer paths for cup"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 90" src="../clips/90/video.mp4"></video>
+<p><a href="../#draw=90">Original gallery entry and hand tracks</a> · <a href="90.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+brace_center = get_object_pose(&#x27;base&#x27;).center
+brace_xyz, brace_quat = sample_grasp_pose(&#x27;base&#x27;, arm_name=&#x27;arm0&#x27;)
+goto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)
+close_gripper_arm0()
+
+item_pose = get_object_pose(&#x27;cup&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;cup&#x27;, arm_name=&#x27;arm1&#x27;)
+goto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper_arm1()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;base&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.562 * carry_vector
+entry_clearance = 0.01
+measured_rise = 0.812 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose_arm1(carry_apex, grip_quat)
+goto_pose_arm1(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper_arm1()
+goto_pose_arm1(release_xyz + 0.065 * up, grip_quat)
+
+open_gripper_arm0()
+
+goto_pose_arm0(brace_xyz + 0.065 * up, brace_quat)
+</pre></details></section><section id="draw-137"><h2>Clip 137 · basic pick place</h2>
+<p><strong>blue elephant plush → red plate</strong>. The fitted peak is 54% along the route. It rises 42% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 6.7 cm over a 16 cm carry and 13.4 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="137-1.png" alt="Hand path and fitted and default transfer paths for blue elephant plush"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 137" src="../clips/137/video.mp4"></video>
+<p><a href="../#draw=137">Original gallery entry and hand tracks</a> · <a href="137.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;blue elephant plush&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;blue elephant plush&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;red plate&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.535 * carry_vector
+entry_clearance = 0.01
+measured_rise = 0.42 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section><section id="draw-147"><h2>Clip 147 · basic pick place</h2>
+<p><strong>yellow banana → white bowl</strong>. The fitted peak is 51% along the route. It rises 77% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 12.4 cm over a 16 cm carry and 24.8 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="147-1.png" alt="Hand path and fitted and default transfer paths for yellow banana"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 147" src="../clips/147/video.mp4"></video>
+<p><a href="../#draw=147">Original gallery entry and hand tracks</a> · <a href="147.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;yellow banana&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;yellow banana&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;white bowl&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+# Lower the item through the rim. The box gives an approximate interior.
+landing[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.506 * carry_vector
+entry_clearance = goal_pose.span[2] + 0.01
+measured_rise = 0.774 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section><section id="draw-150"><h2>Clip 150 · pick place food</h2>
+<p><strong>bread roll → plate</strong>. The fitted peak is 69% along the route. It rises 51% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 8.1 cm over a 16 cm carry and 16.3 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="150-1.png" alt="Hand path and fitted and default transfer paths for bread roll"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 150" src="../clips/150/video.mp4"></video>
+<p><a href="../#draw=150">Original gallery entry and hand tracks</a> · <a href="150.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;bread roll&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;bread roll&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;plate&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.694 * carry_vector
+entry_clearance = 0.01
+measured_rise = 0.509 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section><section id="draw-154"><h2>Clip 154 · basic pick place</h2>
+<p><strong>bread slice → blue bowl</strong>. The fitted peak is 76% along the route. It rises 10% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 4.5 cm over a 16 cm carry and 4.5 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="154-1.png" alt="Hand path and fitted and default transfer paths for bread slice"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 154" src="../clips/154/video.mp4"></video>
+<p><a href="../#draw=154">Original gallery entry and hand tracks</a> · <a href="154.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;bread slice&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;bread slice&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;blue bowl&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+# Lower the item through the rim. The box gives an approximate interior.
+landing[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.757 * carry_vector
+entry_clearance = goal_pose.span[2] + 0.01
+measured_rise = 0.104 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section><section id="draw-155"><h2>Clip 155 · basic pick place</h2>
+<p><strong>white block → blue plate</strong>. The fitted peak is 61% along the route. It rises 34% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 5.4 cm over a 16 cm carry and 10.8 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="155-1.png" alt="Hand path and fitted and default transfer paths for white block"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 155" src="../clips/155/video.mp4"></video>
+<p><a href="../#draw=155">Original gallery entry and hand tracks</a> · <a href="155.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;white block&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;white block&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;blue plate&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.608 * carry_vector
+entry_clearance = 0.01
+measured_rise = 0.339 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section><section id="draw-156"><h2>Clip 156 · insert remove utensils</h2>
+<p><strong>colorful utensils → metal container</strong>. The fitted peak is 40% along the route. It rises 21% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 3.4 cm over a 16 cm carry and 6.8 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="156-1.png" alt="Hand path and fitted and default transfer paths for colorful utensils"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 156" src="../clips/156/video.mp4"></video>
+<p><a href="../#draw=156">Original gallery entry and hand tracks</a> · <a href="156.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;colorful utensils&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;colorful utensils&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;metal container&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.4 * carry_vector
+entry_clearance = 0.01
+measured_rise = 0.212 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section><section id="draw-167"><h2>Clip 167 · basic pick place</h2>
+<p><strong>pink duck → blue plate</strong>. The fitted peak is 46% along the route. It rises 29% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 4.6 cm over a 16 cm carry and 9.2 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="167-1.png" alt="Hand path and fitted and default transfer paths for pink duck"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 167" src="../clips/167/video.mp4"></video>
+<p><a href="../#draw=167">Original gallery entry and hand tracks</a> · <a href="167.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;pink duck&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;pink duck&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;blue plate&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.457 * carry_vector
+entry_clearance = 0.01
+measured_rise = 0.286 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section><section id="draw-178"><h2>Clip 178 · stack</h2>
+<p><strong>plush toy → box</strong>. The fitted peak is 68% along the route. It rises 38% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 6.0 cm over a 16 cm carry and 12.1 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="178-1.png" alt="Hand path and fitted and default transfer paths for plush toy"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 178" src="../clips/178/video.mp4"></video>
+<p><a href="../#draw=178">Original gallery entry and hand tracks</a> · <a href="178.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;plush toy&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;plush toy&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;box&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.678 * carry_vector
+entry_clearance = 0.01
+measured_rise = 0.377 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section><section id="draw-179"><h2>Clip 179 · stack</h2>
+<p><strong>plush toy → box</strong>. The fitted peak is 70% along the route. It rises 24% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 3.9 cm over a 16 cm carry and 7.8 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="179-1.png" alt="Hand path and fitted and default transfer paths for plush toy"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 179" src="../clips/179/video.mp4"></video>
+<p><a href="../#draw=179">Original gallery entry and hand tracks</a> · <a href="179.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;plush toy&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;plush toy&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;box&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.704 * carry_vector
+entry_clearance = 0.01
+measured_rise = 0.244 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section><section id="draw-189"><h2>Clip 189 · basic pick place</h2>
+<p><strong>pink donut → turquoise bowl</strong>. The fitted peak is 42% along the route. It rises 71% of the horizontal carry distance above the higher endpoint.</p><p>In the two test scenes, the measured rise of the executed program was 11.4 cm over a 16 cm carry and 22.7 cm over a 32 cm carry. Entry clearance can set the minimum height.</p><img loading="lazy" style="display:block;max-width:100%;height:auto" width="550" src="189-1.png" alt="Hand path and fitted and default transfer paths for pink donut"><small>Demonstration geometry before the live receiver clearance is applied.</small><video width="480" controls playsinline muted preload="none" aria-label="Recording for clip 189" src="../clips/189/video.mp4"></video>
+<p><a href="../#draw=189">Original gallery entry and hand tracks</a> · <a href="189.py">Download measured policy</a></p>
+<details><summary>Read generated Python</summary><button type="button">Copy code</button><pre>import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;pink donut&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;pink donut&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;turquoise bowl&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+# Lower the item through the rim. The box gives an approximate interior.
+landing[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004
+release_xyz = landing + grip_offset
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.423 * carry_vector
+entry_clearance = goal_pose.span[2] + 0.01
+measured_rise = 0.71 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</pre></details></section></main><script>document.querySelectorAll('details button').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Copied'}catch{b.nextElementSibling.focus();b.textContent='Select the code to copy'}})</script></html>
