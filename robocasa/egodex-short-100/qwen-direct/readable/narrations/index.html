@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hand-by-hand narrations · EgoDex</title>
+  <link rel="stylesheet" href="../../../../egodex-programs/atlas.css">
+  <link rel="stylesheet" href="../readable.css">
+  <link rel="stylesheet" href="narrations.css">
+  <script defer src="narrations.js"></script>
+</head>
+<body><main>
+  <nav class="crumb" aria-label="Gallery"><a href="../">Reading robot programs</a> / <a href="../../../">Short-clip gallery</a></nav>
+  <header>
+    <h1>Hand-by-hand narrations</h1>
+    <p>Watch an EgoDex recording alongside the timed actions published by VR-VLA. Select a timestamp to inspect what the hands actually do.</p>
+    <p><a href="#findings">Findings across 16 recordings</a> · <a href="sample.json" download>Download the sample and reviews</a></p>
+  </header>
+  <div class="taskbar">
+    <label for="clip">Recording <select id="clip"></select></label>
+    <div class="stepper"><button id="previous" type="button">Previous</button> <button id="next" type="button">Next</button></div>
+  </div>
+  <nav id="featured" class="featurelinks" aria-label="Featured examples"></nav>
+  <p id="error" role="alert"></p>
+  <section aria-labelledby="title">
+    <div class="intro"><div><div class="meta" id="identity"></div><h2 id="title"></h2></div></div>
+    <div class="pair">
+      <div>
+        <section class="card">
+          <h3>Original recording</h3>
+          <video id="video" controls muted playsinline preload="metadata" aria-label="Selected EgoDex recording"></video>
+          <h4>Original EgoDex task label</h4><p id="task"></p>
+        </section>
+        <section class="card">
+          <h3>Visual review <span id="grade"></span></h3>
+          <p id="note"></p>
+          <details id="comparison"><summary>Our earlier Qwen3-VL-8B caption</summary><p id="qwen"></p></details>
+          <p class="sub"><a id="program">Open this clip in the program gallery</a></p>
+        </section>
+      </div>
+      <section class="card">
+        <h3>Published narration</h3><ol id="cues" aria-label="Timestamped actions"></ol>
+        <p class="sub">Times and wording come from the release. An omitted hand has no description in that cue.</p>
+        <details id="source"><summary>Source record</summary><p id="source-id"></p><a id="shard">Original Parquet shard</a></details>
+      </section>
+    </div>
+  </section>
+  <section class="card" id="findings">
+    <h2>What the narrations recover</h2>
+    <p><strong>12 of 16</strong> gave the correct sequence of task-defining object actions. Two added an action and two omitted one. I checked the original frames for object identity, hand roles and the number and order of transfers. A plausible release at the end of a clip was accepted. Motion detail and timestamp precision were assessed separately in the notes.</p>
+    <ul>
+      <li><strong>Object and hand assignment.</strong> The phone example identifies what each hand holds during wiping. The egg example identifies both the brown egg and its yellow bowl. In the remote and shorter pouring clips the narration even recovers the visible objects and roles from footage with a misleading EgoDex task label.</li>
+      <li><strong>Repetition and layout.</strong> One plate narration adds a transfer of the exposed red plate. Another gets all three transfers right but sends every plate to “the table.” The remote narration combines two battery removals into one. These would produce different actions if compiled literally.</li>
+      <li><strong>Timing and motion.</strong> In the green-first plate clip the supposed red transfer starts at 3.0 s, while yellow still covers red. Both pouring clips describe the left hand holding a cup that it also visibly tilts. The cues give an interval in which to inspect the tracks for the actual movement.</li>
+    </ul>
+    <p>I would use the narration to propose the objects, roles and sequence for the compiler. For repeated transfers, check that each named object actually changes position. For a wipe or pour, use hand motion within and around the cue to recover the stroke or rotation.</p>
+    <details><summary>Sample, matching and attribution</summary>
+      <p>The sample was fixed for the earlier caption comparison. It includes eight diagnostic clips and eight additional clips drawn with seed 8517, all under seven seconds, across ten EgoDex task categories. These counts describe this short-clip sample.</p>
+      <p>All sixteen conversions matched the original recordings uniquely. For every frame we compared the distance between the wrists and each wrist’s displacement from its starting position. Among candidates of the same task and frame count, exactly one matched all three traces within 0.1 mm for each recording.</p>
+      <p>VR-VLA attributes the narrations to a fine-tuned 27B vision-language model and reports coverage of 314,839 clips. Apple supplies the original EgoDex recordings and task labels. Codex wrote the visual reviews after the sample was fixed. Each downloadable record preserves the source episode ID, original cue fields and timestamps. <a href="https://huggingface.co/datasets/VR-VLA/VR-egodex-annotation-converted-v6.0/blob/732b0a9c53a90578406c9c382a29a9579219f5d2/README.md">Dataset card and terms</a> · <a href="https://github.com/apple/ml-egodex">Original EgoDex release</a></p>
+    </details>
+  </section>
+</main></body></html>
