@@ -9,7 +9,7 @@ function renderList(){
   box.replaceChildren();
   for(const [isReviewed, label] of [[true,"Presampled review set"],[false,"Remaining programs"]]){
     const filter=el("checkFilter").value;
-    const group=index.clips.filter(c=>c.review===isReviewed && (filter==="" || (filter==="carry" ? c.measuredCarry : filter==="repaired" ? c.repaired : ["Reviewed discrepancy","Possible discrepancy","Uncertain"].includes(c.videoStatus))) && (!query || [c.id,pretty(c.family),c.title,c.label,c.actionLabel,c.review_grade,c.videoStatus].join(" ").toLowerCase().includes(query)));
+    const group=index.clips.filter(c=>c.review===isReviewed && (filter==="" || (filter==="instances" ? c.instanceChanged : filter==="carry" ? c.measuredCarry : filter==="repaired" ? c.repaired : ["Reviewed discrepancy","Possible discrepancy","Uncertain"].includes(c.videoStatus))) && (!query || [c.id,pretty(c.family),c.title,c.label,c.actionLabel,c.review_grade,c.videoStatus].join(" ").toLowerCase().includes(query)));
     if(!group.length)continue;
     box.append(make("h3",label+" ("+group.length+")"));
     for(const c of group){
@@ -165,11 +165,19 @@ function render(){
   renderExtras(d,base);el("cues").replaceChildren();setMovie(trackMode,0,false);
   d.cues.forEach((cue,i)=>{const b=make("button",(i+1)+". "+cue.start_s.toFixed(1)+"–"+cue.end_s.toFixed(1)+" s · "+cue.text);b.onclick=()=>seek(cue.start_s);el("cues").append(b);});
   const audit=d.comparison;
-  el("currentStatus").textContent=(audit.changed?"Reviewed plan repair":"Original action plan")+(audit.measuredCarry?" · measured carry arc":"")+" · "+audit.videoStatus+(audit.measuredCarry?" (earlier policy)":"");
+  el("currentStatus").textContent=(audit.instanceChanges?.length?"Revised object and hand assignments":audit.changed?"Reviewed plan repair":"Original action plan")+(audit.measuredCarry?" · measured carry arc":"")+" · "+audit.videoStatus+(audit.measuredCarry || audit.instanceChanges?.length?" (earlier policy)":"");
+  const changes=audit.instanceChanges || [];
+  el("instances").hidden=!changes.length;
+  if(changes.length){
+    el("instancePlan").textContent=changes.map(x=>x.kind==="distinct pickups" ? "Query “"+x.query+"” for each of "+x.count+" pickups (cues "+x.cues.join(", ")+")." : "The "+x.hand+" hand keeps holding the "+x.object+" through the other hand’s work, then sets it down.").join(" ");
+    el("priorInstances").href=base+"before-instances.py";
+    const summary=ls=>[...new Set(ls.flatMap(l=>l.error?[l.error]:l.checks.filter(x=>!x[1]).map(x=>x[0])))].join(", ")||"all checks passed";
+    el("instanceTest").textContent="Same two geometric layouts. Earlier Python · "+summary(audit.beforeInstanceChecks)+". Current Python · "+summary(d.program.layouts)+".";
+  }
   el("carryComparison").hidden=!audit.measuredCarry;
   el("carryComparison").href="carry/#draw-"+card.draw;
   el("oldCaption").textContent=audit.originalLabel;
-  el("oldPython").href=base+(audit.changed?"baseline.py":audit.measuredCarry?"before-carry.py":"policy.py");
+  el("oldPython").href=base+(audit.changed?"baseline.py":audit.measuredCarry?"before-carry.py":audit.instanceChanges?.length?"before-instances.py":"policy.py");
   el("visualReading").textContent="Qwen’s independent reading of 16 frames · "+audit.observation;
   el("modelVerdict").textContent="Model check against the earlier program · "+audit.modelDecision+" · "+audit.modelReason;
   el("previous").open=false;
@@ -195,7 +203,7 @@ function render(){
   }));
   if(!ms.children.length)ms.append(make("p","No hand-track motion parameter appears in the emitted source."));
   el("omitted").textContent=d.program.omitted.length?"Planner-declared omissions · "+d.program.omitted.map(x=>"cue "+x.cue+" "+x.reason).join(" / "):"";
-  el("checks").textContent=(d.program.profile==="single"?"Single-arm":"Two-arm")+" CaP-X contract passed. Exact Python executed in both synthetic layouts. Geometric effects are scored against the generated plan.";
+  el("checks").textContent=(d.program.profile==="single"?"Single-arm":"Two-arm")+" CaP-X contract passed. Exact Python executed in both synthetic layouts. Checks use the actual grasp session, the scene at release and the final arrangement. They score the generated plan.";
   const layouts=el("layouts");layouts.replaceChildren();
   for(const l of d.program.layouts){const missing=l.checks.filter(x=>!x[1]).map(x=>x[0]);layouts.append(make("p","Layout "+l.seed+" · "+(missing.length?"Failed effect checks · "+missing.join(", "):"All "+l.checks.length+" effect checks passed.")));}
   el("source").textContent="Matched narration · "+d.source_clip+" · Source SHA-256 · "+d.program.sha256;
@@ -231,8 +239,8 @@ window.addEventListener("hashchange",()=>{if(index)select();});
 (async()=>{
   index=await getJSON("index.json");
   const grades=index.clips.filter(c=>c.review).reduce((out,c)=>{out[c.review_grade]=(out[c.review_grade]||0)+1;return out;},{});
-  el("summary").textContent=index.attempted+" draws yielded 100 executable CaP-X programs across "+index.families+" EgoDex task categories. The ten clips selected in advance appear first. Their recorded visual reviews gave "+(grades.Matches||0)+" matches, "+(grades.Partial||0)+" partial matches and "+(grades["Misses goal"]||0)+" missed goals. Across the gallery, "+index.repaired+" programs have visually reviewed repairs. The regenerated policies use measured carry arcs in "+index.measuredCarries+" clips.";
+  el("summary").textContent=index.attempted+" draws yielded 100 executable CaP-X programs across "+index.families+" EgoDex task categories. The ten clips selected in advance appear first. Their recorded visual reviews gave "+(grades.Matches||0)+" matches, "+(grades.Partial||0)+" partial matches and "+(grades["Misses goal"]||0)+" missed goals. Across the gallery, "+index.repaired+" programs have visually reviewed repairs. The regenerated policies use measured carry arcs in "+index.measuredCarries+" clips. Object identity or hand ownership changed in "+index.instanceChanges+" clips.";
   const r=index.rejections;
-  el("method").textContent="We shuffled "+index.sampling.pool.toLocaleString()+" original clips under seven seconds, excluding the 16-clip pilot (seed "+index.sampling.seed+"). Each draw had equal initial probability. We stopped at the 100th program that passed its API contract and ran in both geometric layouts. "+r.matching+" draws lacked a unique narrated match, "+r.compilation+" failed compilation, and "+r.execution+" failed execution. "+index.effects+" of the 100 passed every geometric effect check. Review positions were sampled in advance with seed "+index.sampling.review_seed+". " + index.measured + " programs contain a measured motion value from the tracks. The planner was Qwen2.5-Coder-7B using the same two text-only calls as the pilot. Qwen3.5-9B independently described sampled frames and checked the original program. Automatic repair proposals came from the frames or the timed narration. Review selected proposals with a visible improvement. Every displayed caption was generated from the selected executable Python.";
+  el("method").textContent="We shuffled "+index.sampling.pool.toLocaleString()+" original clips under seven seconds, excluding the 16-clip pilot (seed "+index.sampling.seed+"). Each draw had equal initial probability. We stopped at the 100th program that passed its API contract and ran in both geometric layouts. "+r.matching+" draws lacked a unique narrated match, "+r.compilation+" failed compilation, and "+r.execution+" failed execution. "+index.effects+" of the 100 passed every geometric effect check. The previous Python passed in "+index.priorEffects+" of the same 100 scenes when evaluated against the updated goals in both layouts. Review positions were sampled in advance with seed "+index.sampling.review_seed+". " + index.measured + " programs contain a measured motion value from the tracks. The planner was Qwen2.5-Coder-7B using the same two text-only calls as the pilot. Qwen3.5-9B independently described sampled frames and checked the original program. Automatic repair proposals came from the frames or the timed narration. Review selected proposals with a visible improvement. Every displayed caption was generated from the selected executable Python.";
   await select();
 })().catch(fail);

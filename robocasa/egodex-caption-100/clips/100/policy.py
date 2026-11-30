@@ -7,9 +7,9 @@ brace_xyz, brace_quat = sample_grasp_pose('stack', arm_name='arm0')
 goto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)
 close_gripper_arm0()
 
-item_pose = get_object_pose('top cup', return_bbox_extent=True)
+item_pose = get_object_pose('top cup on the stack', return_bbox_extent=True)
 
-grip_xyz, grip_quat = sample_grasp_pose('top cup', arm_name='arm1')
+grip_xyz, grip_quat = sample_grasp_pose('top cup on the stack', arm_name='arm1')
 goto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)
 close_gripper_arm1()
 grip_offset = grip_xyz - item_pose.center
@@ -31,9 +31,9 @@ goto_pose_arm1(release_xyz + 0.065 * up, grip_quat)
 
 brace_center = get_object_pose('stack').center
 
-item_pose = get_object_pose('top cup', return_bbox_extent=True)
+item_pose = get_object_pose('top cup on the stack', return_bbox_extent=True)
 
-grip_xyz, grip_quat = sample_grasp_pose('top cup', arm_name='arm1')
+grip_xyz, grip_quat = sample_grasp_pose('top cup on the stack', arm_name='arm1')
 goto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)
 close_gripper_arm1()
 grip_offset = grip_xyz - item_pose.center
