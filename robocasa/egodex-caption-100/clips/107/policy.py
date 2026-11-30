@@ -9,13 +9,12 @@ if -row_axis[1] < 0:
     row_axis = -row_axis
 row_length = row_pose.size[long_side]
 
-item_names = [
-    'blue cup',
-    'green cup',
-    'yellow cup',
-    'red cup',
-]
-for index, item_name in enumerate(item_names):
+for item_name, slot_fraction in [
+    ('blue cup', 0.0),
+    ('green cup', 0.339),
+    ('yellow cup', 0.676),
+    ('red cup', 1.0),
+]:
     item_pose = get_object_pose(item_name, return_bbox_extent=True)
 
     grip_xyz, grip_quat = sample_grasp_pose(item_name)
@@ -31,7 +30,7 @@ for index, item_name in enumerate(item_names):
     usable_length = row_length - item_width - 0.01
     if usable_length <= 0:
         raise ValueError("The item is too wide for this row")
-    fraction_from_left = index / (len(item_names) - 1)
+    fraction_from_left = slot_fraction
     landing += (fraction_from_left - 0.5) * usable_length * row_axis
     release_xyz = landing + grip_offset
     transit_z = max(grip_xyz[2], release_xyz[2]) + 0.065

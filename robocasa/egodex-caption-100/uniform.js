@@ -169,8 +169,6 @@ function render(){
   el("loopComparison").hidden=!loop;
   if(loop){
     el("loopSummary").textContent=loop.expanded_lines+" lines expanded · "+d.program.source.trimEnd().split("\n").length+" lines with loops. Both versions issued the same CaP-X calls with the same arguments in both layouts.";
-    const spacing=loop.groups.find(group=>group.spacing)?.spacing;
-    if(spacing)el("loopSummary").textContent+=" The measured row positions were "+spacing.measured.join(", ")+". The index spaces the items evenly, adjusting positions by at most "+(100*spacing.max_error_fraction).toFixed(2)+" percentage points of usable width.";
     el("expandedPython").href=base+"expanded.py";
   }
   const audit=d.comparison;
