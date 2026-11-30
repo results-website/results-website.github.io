@@ -27,22 +27,25 @@ axis = axis / np.linalg.norm(axis)
 upright = Rotation.from_quat(np.roll(grip_quat, -1))
 goto_pose_arm1(grip_xyz + 0.065 * up, grip_quat)
 goto_pose_arm1(pivot - lip_from_grip, grip_quat, z_approach=0.065)
-tilt_angles = np.linspace(0, 65, 8)
-tilt_angles = [*tilt_angles, *tilt_angles[-2::-1]]
+observed_tilts = [0, 65]
+tilt_angles = []
+for i in range(1, len(observed_tilts)):
+    tilt_angles = [*tilt_angles, *np.linspace(observed_tilts[i-1], observed_tilts[i], 8)]
 for degrees in tilt_angles:
     tilt = Rotation.from_rotvec(axis * np.deg2rad(degrees))
     grip_xyz = pivot - tilt.apply(lip_from_grip)
     grip_quat = np.roll((tilt * upright).as_quat(), 1)
     goto_pose_arm1(grip_xyz, grip_quat)
 grip_offset = tilt.apply(grip_offset)
+tilted_span = np.abs(tilt.as_matrix() @ item_pose.axes) @ item_pose.size
 
 table_pose = get_object_pose('tabletop', return_bbox_extent=True)
 table_z = table_pose.center[2] + table_pose.span[2] / 2
 landing = item_pose.center.copy()
 landing[:2] += np.array([0.076, -0.03])
-margin = (table_pose.span[:2] - item_pose.span[:2]) / 2
+margin = (table_pose.span[:2] - tilted_span[:2]) / 2
 landing[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)
-landing[2] = table_z + item_pose.span[2] / 2
+landing[2] = table_z + tilted_span[2] / 2
 release_xyz = landing + grip_offset
 transit_z = max(grip_xyz[2], release_xyz[2]) + 0.065
 goto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)

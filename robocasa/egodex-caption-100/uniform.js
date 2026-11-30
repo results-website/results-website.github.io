@@ -173,6 +173,10 @@ function render(){
   }
   const audit=d.comparison;
   el("currentStatus").textContent=(audit.instanceChanges?.length?"Revised object and hand assignments":audit.changed?"Reviewed plan repair":"Original action plan")+(audit.measuredCarry?" · measured carry arc":"")+" · "+audit.videoStatus+(audit.measuredCarry || audit.instanceChanges?.length?" (earlier policy)":"");
+  const gap=d.program.stages.find(s=>s.work_gap);
+  if(gap)el("currentStatus").textContent="Partial program · "+gap.work_gap+" The program stops after grasping.";
+  else if(d.program.stages.some(s=>s.work_track))el("currentStatus").textContent+=" · recomputed from the work cue (earlier video review)";
+  if(d.program.stages.some(s=>s.op==="POUR" && s.work_track && ["ON","TABLE","IN"].includes(s.relation)))el("currentStatus").textContent+=". Placement keeps the last tilt from the pour cue. Release orientation is unverified.";
   const changes=audit.instanceChanges || [];
   el("instances").hidden=!changes.length;
   if(changes.length){
@@ -209,7 +213,7 @@ function render(){
     ms.append(make("p","Episode "+(i+1)+" · "+key+" = "+JSON.stringify(m.value)+". "+m.note+" Frames "+m.frames[0]+"–"+m.frames.at(-1)+"."));
   }));
   if(!ms.children.length)ms.append(make("p","No hand-track motion parameter appears in the emitted source."));
-  el("omitted").textContent=d.program.omitted.length?"Planner-declared omissions · "+d.program.omitted.map(x=>"cue "+x.cue+" "+x.reason).join(" / "):"";
+  el("omitted").textContent=d.program.omitted.length?"Omitted actions · "+d.program.omitted.map(x=>"cue "+x.cue+" "+x.reason).join(" / "):"";
   el("checks").textContent=(d.program.profile==="single"?"Single-arm":"Two-arm")+" CaP-X contract passed. Exact Python executed in both synthetic layouts. Checks use the actual grasp session, the scene at release and the final arrangement. They score the generated plan.";
   const layouts=el("layouts");layouts.replaceChildren();
   for(const l of d.program.layouts){const missing=l.checks.filter(x=>!x[1]).map(x=>x[0]);layouts.append(make("p","Layout "+l.seed+" · "+(missing.length?"Failed effect checks · "+missing.join(", "):"All "+l.checks.length+" effect checks passed.")));}

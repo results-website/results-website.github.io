@@ -14,19 +14,14 @@ goto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)
 close_gripper_arm1()
 grip_offset = grip_xyz - item_pose.center
 
-fitting_pose = get_object_pose('opening for black plug on socket', return_bbox_extent=True)
-# Approximate the opening normal by the thin axis of its visible face.
-thin = np.argmin(fitting_pose.size)
-if fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):
-    raise ValueError("The visible fitting has no distinguishable approach axis")
-axis = fitting_pose.axes[:, thin]
-outward = fitting_pose.center - brace_center
-facing = np.dot(axis, outward)
-if abs(facing) < 0.002:
-    raise ValueError("Cannot distinguish the outward side of the fitting")
-axis = -axis if facing < 0 else axis
-part_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)
-grip_xyz = grip_xyz + axis * (part_length + fitting_pose.size[thin])
+forward = grip_xyz - brace_xyz
+forward[2] = 0.0
+if np.linalg.norm(forward) < 0.001:
+    raise ValueError('The two grasp positions do not define a horizontal direction')
+forward = forward / np.linalg.norm(forward)
+pull_offset_m = [-0.009, -0.004, -0.014]
+sideways = np.cross(up, forward)
+grip_xyz = grip_xyz + pull_offset_m[0] * forward + pull_offset_m[1] * sideways + pull_offset_m[2] * up
 goto_pose_arm1(grip_xyz, grip_quat)
 
 # The clip ends while this hand still holds the part.
