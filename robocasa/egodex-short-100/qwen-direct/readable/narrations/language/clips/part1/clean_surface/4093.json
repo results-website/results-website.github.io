@@ -2,11 +2,8 @@
   "id": "part1/clean_surface/4093",
   "model": "Qwen2.5-Coder-7B-Instruct",
   "calls": [
-    "compact",
     "draft",
-    "revision1",
-    "revision2",
-    "revision3"
+    "compact"
   ],
   "cues": [
     {
@@ -58,21 +55,6 @@
       "plan": "right|lint roller|ROLL|shirt|ON|shirt|-|ON|1|1  \nright|lint roller|LIFT|-|TABLE|-|-|TABLE|2|2  \nright|shirt|SMOOTH|-|HELD|-|-|HELD|3|3",
       "attempt": 0,
       "error": "Use OMIT for unrepresentable operations: SMOOTH"
-    },
-    {
-      "plan": "right|lint roller|ROLL|shirt|ON|shirt|-|ON|1|1  \nright|lint roller|LIFT|-|TABLE|-|-|TABLE|2|2",
-      "attempt": 1,
-      "error": "'ROLL' cannot run as its own operation. Fold reaching/grasping into the main row, fold holding into its support column, and use OMIT for unsupported actions."
-    },
-    {
-      "plan": "right|shirt|HOLD|-|LEFT|-|-|HELD|1|1  \nright|lint roller|ROLL|shirt|ON|shirt|-|ON|1|1  \nright|lint roller|LIFT|-|TABLE|-|-|TABLE|2|2",
-      "attempt": 2,
-      "error": "'ROLL' cannot run as its own operation. Fold reaching/grasping into the main row, fold holding into its support column, and use OMIT for unsupported actions."
-    },
-    {
-      "plan": "right|shirt|HOLD|-|LEFT|-|-|HELD|1|1  \nright|lint roller|ROLL|shirt|ON|shirt|-|ON|1|1  \nright|lint roller|LIFT|-|TABLE|-|-|TABLE|2|2",
-      "attempt": 3,
-      "error": "'ROLL' cannot run as its own operation. Fold reaching/grasping into the main row, fold holding into its support column, and use OMIT for unsupported actions."
     }
   ],
   "review": {

@@ -51,12 +51,11 @@
   <section class="card" id="languagePanel" aria-labelledby="languageTitle">
     <h2 id="languageTitle">Caption-first CaP-X programs</h2>
     <p id="languageSummary"></p>
-    <p>Qwen2.5-Coder-7B reads the published hand-by-hand cues. Wrist tracks supply movement estimates. A fresh language-model call reads the executable code alone, and another compares its account with the cues. The compiler can try up to three revisions. The caption stays fixed throughout. The review below compares both pipelines against that same caption. It checks named objects, order, hand roles and final placements. A commanded withdrawal can match the narration and still fail the geometric check.</p>
+    <p>Qwen2.5-Coder-7B turns the published hand-by-hand cues into an object plan. The compiler uses wrist measurements to generate one CaP-X program. After compilation, Qwen reads the code and compares its account with the caption to flag discrepancies. The review below compares both pipelines against that same caption. It checks named objects, order, hand roles and final placements. A commanded withdrawal can match the narration and still fail the geometric check.</p>
     <p id="languageStatus" role="status"></p>
     <div id="languageContent" hidden>
       <h3 id="languageHeading"></h3>
       <p id="languageReview"></p>
-      <label for="languageStage">Version</label> <select id="languageStage"></select>
       <p id="languageChecks"></p>
       <details open><summary>CaP-X Python</summary><pre id="languageSource" tabindex="0"></pre></details>
       <details><summary>What Qwen read from the code alone</summary><p id="languageReading"></p></details>
@@ -66,7 +65,7 @@
     </div>
   </section>
   <section class="card" id="repairPanel" aria-labelledby="repairTitle">
-    <h2 id="repairTitle">From narration to CaP-X</h2>
+    <h2 id="repairTitle">Earlier visual repair experiment</h2>
     <p id="repairOverview"></p>
     <p id="repairStatus" role="status"></p>
     <div id="repairContent" hidden>
