@@ -37,3 +37,13 @@ header { padding-bottom: 12px; }
 #languageSource, #languagePlan { max-height: 31rem; overflow: auto; }
 #languageReading { white-space: pre-line; }
 #languageStatus:empty { display: none; }
+
+.plannerStats { border-collapse: collapse; width: 100%; }
+.plannerStats caption { text-align: left; font-weight: 600; }
+.plannerStats th, .plannerStats td { text-align: left; padding: .4rem; border-bottom: 1px solid var(--line); }
+#plannerSource, #plannerPlan { max-height: 31rem; overflow: auto; }
+#plannerStatus:empty { display: none; }
+@media (max-width: 550px) {
+  .plannerStats { font-size: .78rem; table-layout: fixed; overflow-wrap: anywhere; }
+  .plannerStats th, .plannerStats td { padding: .25rem; }
+}

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="narrations.css">
   <script defer src="../copy-code.js"></script>
   <script defer src="language.js"></script>
+  <script defer src="planners.js"></script>
   <script defer src="repair.js"></script>
   <script defer src="narrations.js"></script>
 </head>
@@ -17,7 +18,7 @@
   <header>
     <h1>Hand-by-hand narrations</h1>
     <p>Watch an EgoDex recording alongside the timed actions published by VR-VLA. Select a timestamp to inspect what the hands actually do.</p>
-    <p><a href="#languagePanel">Caption-first programs</a> · <a href="#repairPanel">Earlier visual repair experiment</a> · <a href="#findings">Findings across 16 recordings</a> · <a href="sample.json" download>Download the sample and reviews</a></p>
+    <p><a href="#plannerPanel">Planner comparison</a> · <a href="#languagePanel">Caption-first programs</a> · <a href="#repairPanel">Earlier visual repair experiment</a> · <a href="#findings">Findings across 16 recordings</a> · <a href="sample.json" download>Download the sample and reviews</a></p>
   </header>
   <div class="taskbar">
     <label for="clip">Recording <select id="clip"></select></label>
@@ -46,6 +47,29 @@
         <p class="sub">Times and wording come from the release. An omitted hand has no description in that cue.</p>
         <details id="source"><summary>Source record</summary><p id="source-id"></p><a id="shard">Original Parquet shard</a></details>
       </section>
+    </div>
+  </section>
+  <section class="card" id="plannerPanel" aria-labelledby="plannerTitle">
+    <h2 id="plannerTitle">Which Qwen planner follows the caption?</h2>
+    <p>Each model reads the same timed caption, drafts the same object plan, and formats it for the same compiler. Both calls use text only. One Qwen3.5 run gives reasoning and the final answer a shared allowance of 3,072 extra tokens per call. Another closes reasoning after at most 768 tokens and reserves the original answer budget. The sampled run uses Qwen’s recommended general-purpose non-thinking settings with a fixed seed per prompt. The other runs use greedy decoding. Each run compiles once.</p>
+    <p id="plannerStatus" role="status">Loading the comparison…</p>
+    <div id="plannerContent" hidden>
+      <table class="plannerStats"><caption>Results across the 16 pilot clips</caption>
+        <thead><tr><th scope="col">Planner</th><th scope="col">Row widths correct</th><th scope="col">Ran in both layouts</th><th scope="col">Main flow matches caption</th><th scope="col">All effects passed</th></tr></thead>
+        <tbody id="plannerCounts"></tbody>
+      </table>
+      <p>Row width checks only the number of fields. Codex reviewed the frozen programs for object identity, hand roles, action order and final placements. Execution and geometry checks used the exact displayed source.</p>
+      <details><summary>How much did missing columns cost?</summary>
+        <p>We also tested inserting a dash when exactly one arrangement of empty fields satisfies the plan format. This preserves the model’s words, action order and cue numbers. The table counts all clips, including plans that needed no change.</p>
+        <table class="plannerStats"><thead><tr><th scope="col">Planner</th><th scope="col">Ran with blank fields restored</th><th scope="col">Main flow matches caption</th></tr></thead><tbody id="plannerFieldCounts"></tbody></table>
+      </details>
+      <h3 id="plannerClip"></h3>
+      <label for="plannerChoice">Planner</label> <select id="plannerChoice"></select>
+      <label id="plannerFieldsChoice" hidden><input type="checkbox" id="plannerFields"> Show the blank-field diagnostic</label>
+      <p id="plannerReview"></p><p id="plannerChecks"></p>
+      <details open><summary>Object plan passed to the compiler</summary><pre id="plannerPlan" tabindex="0"></pre></details>
+      <details><summary>Compiled CaP-X Python</summary><pre id="plannerSource" tabindex="0"></pre></details>
+      <p><a href="planners/audit.zip" download>Download the model calls, code, execution checks and reviews</a></p>
     </div>
   </section>
   <section class="card" id="languagePanel" aria-labelledby="languageTitle">

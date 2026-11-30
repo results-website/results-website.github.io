@@ -1,0 +1,1190 @@
+{
+  "totals": {
+    "coder": {
+      "label": "Qwen2.5-Coder-7B",
+      "correct_width": 16,
+      "executed": 14,
+      "matches": 13,
+      "effects": 12,
+      "padded_executed": 14,
+      "padded_matches": 13
+    },
+    "direct": {
+      "label": "Qwen3.5-9B \u00b7 thinking off",
+      "correct_width": 3,
+      "executed": 1,
+      "matches": 1,
+      "effects": 1,
+      "padded_executed": 6,
+      "padded_matches": 5
+    },
+    "sampled": {
+      "label": "Qwen3.5-9B \u00b7 sampled, thinking off",
+      "correct_width": 2,
+      "executed": 1,
+      "matches": 1,
+      "effects": 1,
+      "padded_executed": 6,
+      "padded_matches": 5
+    },
+    "thinking": {
+      "label": "Qwen3.5-9B \u00b7 shared reasoning budget",
+      "correct_width": 0,
+      "executed": 0,
+      "matches": 0,
+      "effects": 0,
+      "padded_executed": 0,
+      "padded_matches": 0
+    },
+    "bounded": {
+      "label": "Qwen3.5-9B \u00b7 reserved answer budget",
+      "correct_width": 4,
+      "executed": 3,
+      "matches": 3,
+      "effects": 3,
+      "padded_executed": 6,
+      "padded_matches": 6
+    }
+  },
+  "clips": {
+    "part1/clean_surface/4093": {
+      "coder": {
+        "plan": "right|lint roller|ROLL|shirt|ON|shirt|-|ON|1|1  \nright|lint roller|LIFT|-|TABLE|-|-|TABLE|2|2  \nright|shirt|SMOOTH|-|HELD|-|-|HELD|3|3",
+        "source": null,
+        "sha256": null,
+        "correct_width": true,
+        "executed": false,
+        "effects": false,
+        "error": "Use OMIT for unrepresentable operations: SMOOTH",
+        "outcome": "No program",
+        "note": "The generator could not express rolling the tool on the shirt followed by bare-hand smoothing while the other hand holds the shirt."
+      },
+      "direct": {
+        "plan": "right|lint roller|ROLL|shirt|ON|-|shirt|HELD|1|1\nright|lint roller|MOVE|-|TABLE|-|-|TABLE|2|2\nright|shirt|WIPE|-|ON|-|-|TABLE|3|3",
+        "source": null,
+        "sha256": null,
+        "correct_width": true,
+        "executed": false,
+        "effects": false,
+        "error": "'ROLL' cannot run as its own operation. Fold reaching/grasping into the main row, fold holding into its support column, and use OMIT for unsupported actions.",
+        "outcome": "No program",
+        "note": "The newer plan identifies the shirt as a held support during rolling. The backend has no rolling implementation, and the smoothing row also lacks a worked surface."
+      },
+      "sampled": {
+        "plan": "right|lint roller|ROLL|-|ON|shirt|HELD|1|2\nright|lint roller|MOVE|-|TABLE|-|shirt|HELD|2|2\nright|lint roller|WIPE|-|ON|shirt|HELD|3|3",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|lint roller|ROLL|-|ON|shirt|HELD|1|2",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
+      },
+      "thinking": {
+        "plan": null,
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "No final answer within the reasoning and answer token budget.",
+        "outcome": "No program",
+        "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
+      },
+      "bounded": {
+        "plan": "right|lint roller|ROLL|shirt|ON|-|shirt|HELD|1|1\nright|lint roller|MOVE|-|TABLE|-|shirt|HELD|2|2\nright|shirt|WIPE|shirt|ON|-|shirt|HELD|3|3\n\nWait, I need to check the column definitions again.\nColumns: acting hand | manipulated object | operation | worked-on object for an operation or - for MOVE/LIFT | final relation (TABLE, ON, IN, LEFT, RIGHT, NEAR, FAR, HELD, SEATED) | named landing landmark or - | item in other supporting hand or - | supporting hand end (HELD, TABLE, RETRACT, or -) | first main-work cue number | final cue number.\n\nRow 1:\nHand: right\nObject: lint roller\nOp: ROLL\nWorked-on: shirt\nFinal Relation: ON (on shirt)\nLandmark: - (shirt is the object, not a landmark like table) -> Wait, \"named landing landmark or -\". If the relation is ON shirt, is shirt the landmark? The example says `right|brass token|MOVE|-|IN|striped bag|-|-|2|4`. Here `striped bag` is the landmark column.\nSo for ROLL on shirt:\nHand: right\nObject: lint roller\nOp: ROLL\nWorked-on: shirt\nFinal Relation: ON\nLandmark: shirt (Wait, the example `right|brass token|MOVE|-|IN|striped bag` implies the 6th column is the landmark. The 5th is final relation.\nLet's re-read the column definition carefully:\n`acting hand | manipulated object | operation | worked-on object for an operation or - for MOVE/LIFT | final relation (TABLE, ON, IN, LEFT, RIGHT, NEAR, FAR, HELD, SEATED) | named landing landmark or - | item in other supporting hand or - | supporting hand end (HELD, TABLE, RETRACT, or -) | first main-work cue number | final cue number.`\n\nExample 1: `right|brass token|MOVE|-|IN|striped bag|-|-|2|4`\nCol 1: right\nCol 2: brass token\nCol 3: MOVE\nCol 4: - (worked-on)\nCol 5: IN (final relation)\nCol 6: striped bag (named landing landmark)\nCol 7: - (item in other supporting hand)\nCol 8: - (supporting hand end)",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: Wait, I need to check the column definitions again.",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
+      }
+    },
+    "part2/basic_pick_place/16601": {
+      "coder": {
+        "plan": "right|brown egg|REACH|-|NEAR|-|-|NEAR|1|-\nright|brown egg|GRASP|-|HELD|-|-|HELD|2|-\nright|brown egg|LIFT|-|UP|-|-|UP|3|-\nright|brown egg|TRANSFER|yellow bowl|IN|-|-|IN|4|-",
+        "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('brown egg', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('brown egg')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('yellow bowl', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+        "sha256": "a1aed00bf335f7d1ea72c4745b7ec29f3d702461fc3d117cb0639a33d84c16cf",
+        "correct_width": true,
+        "executed": true,
+        "effects": true,
+        "error": null,
+        "outcome": "Matches",
+        "note": "The gripper picks up the brown egg, carries it above the named yellow bowl, lowers it inside, and opens."
+      },
+      "direct": {
+        "plan": "right|brown egg|MOVE|-|IN|yellow bowl|-|3|4",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|brown egg|MOVE|-|IN|yellow bowl|-|3|4",
+        "outcome": "No program",
+        "note": "The plan names the brown egg, yellow bowl and IN relation. It is one field short. Inspect the blank-field diagnostic to see the recovered program.",
+        "fields": {
+          "changed_rows": 1,
+          "plan": "right|brown egg|MOVE|-|IN|yellow bowl|-|-|3|4",
+          "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('brown egg', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('brown egg')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('yellow bowl', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+          "outcome": "Matches",
+          "note": "The gripper picks up the brown egg, carries it above the named yellow bowl, lowers it inside, and opens.",
+          "error": null,
+          "executed": true,
+          "effects": true
+        }
+      },
+      "sampled": {
+        "plan": "right|brown egg|LIFT|-|HELD|-|2|3\nright|brown egg|INSERT|-|IN|yellow bowl|-|3|4",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|brown egg|LIFT|-|HELD|-|2|3",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+        "fields": {
+          "changed_rows": 1,
+          "plan": "right|brown egg|LIFT|-|HELD|-|-|-|2|3\nright|brown egg|INSERT|-|IN|yellow bowl|-|3|4",
+          "source": null,
+          "outcome": "No program",
+          "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+          "error": "Each episode needs ten pipe-separated columns: right|brown egg|INSERT|-|IN|yellow bowl|-|3|4",
+          "executed": false,
+          "effects": false
+        }
+      },
+      "thinking": {
+        "plan": null,
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "No final answer within the reasoning and answer token budget.",
+        "outcome": "No program",
+        "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
+      },
+      "bounded": {
+        "plan": "), the worked-on object is the target container (yellow bowl).\n        *   Final relation: `IN` is correct.\n        *   Named landing landmark: The instruction says \"named landing landmark or -\". Since the relation is `IN`, the landmark is the container. The example `right|brass token|MOVE|-|IN|striped bag` shows the landmark column is the container name. Wait, looking at the example: `right|brass token|MOVE|-|IN|striped bag|-|-|2|4`.\n            *   Col 1: acting hand (right)\n            *   Col 2: manipulated object (brass token)\n            *   Col 3: operation (MOVE)\n            *   Col 4: worked-on object (-) -> Wait, the example has `-` here. But the instruction says \"worked-on object for an operation or - for MOVE/LIFT\". If the operation is MOVE, it's `-`.\n            *   Col 5: final relation (IN)\n            *   Col 6: named landing landmark (striped bag)\n            *   Col 7: item in other supporting hand (-)\n            *   Col 8: supporting hand end (-)\n            *   Col 9: first main-work cue (2)\n            *   Col 10: final cue (4)\n        *   So for the egg:\n            *   Hand: right\n            *   Object: brown egg\n            *   Operation: MOVE (pick-and-place)\n            *   Worked-on: - (because operation is MOVE)\n            *   Relation: IN\n            *   Landmark: yellow bowl\n            *   Supporting hand item: - (left hand rests on table, doesn't hold the egg)\n            *   Supporting hand end: - (left hand rests on table, not HELD in the context of supporting the *manipulated* object, though it is on the table. The instruction says \"If the supporting hand holds through the clip use HELD\". Here left hand rests on table, not holding the egg. So `-` is correct for item, and `-` for end? Or `TABLE`? The example `left|wooden bead|LIFT|-|HELD|-|small tray|HELD|2|2` shows `HELD` for supporting hand end when the other hand holds it. Here the left hand is just resting. So `-` is appropriate for supporting hand end if it's not holding the object. Wait, looking at the example `right|small jug|POUR|mug|",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: ), the worked-on object is the target container (yellow bowl).",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
+      }
+    },
+    "part2/basic_pick_place/10370": {
+      "coder": {
+        "plan": "right|purple block|MOVE|-|IN|pink bowl|-|-|1|4",
+        "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('purple block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('purple block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('pink bowl', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+        "sha256": "7dc571d859b774d449a0e85b8e8aad8726f76a339a6a87a341cc81f274c1b9a6",
+        "correct_width": true,
+        "executed": true,
+        "effects": true,
+        "error": null,
+        "outcome": "Matches",
+        "note": "The gripper collects the purple block, deposits it inside the pink bowl and retracts."
+      },
+      "direct": {
+        "plan": "right|purple block|INSERT|-|IN|pink bowl|-|3|4",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|purple block|INSERT|-|IN|pink bowl|-|3|4",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
+      },
+      "sampled": {
+        "plan": "right|purple block|MOVE|-|IN|pink bowl|-|3|4",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|purple block|MOVE|-|IN|pink bowl|-|3|4",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+        "fields": {
+          "changed_rows": 1,
+          "plan": "right|purple block|MOVE|-|IN|pink bowl|-|-|3|4",
+          "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('purple block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('purple block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('pink bowl', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+          "outcome": "Matches",
+          "note": "The gripper collects the purple block, deposits it inside the pink bowl and retracts.",
+          "error": null,
+          "executed": true,
+          "effects": true
+        }
+      },
+      "thinking": {
+        "plan": null,
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "No final answer within the reasoning and answer token budget.",
+        "outcome": "No program",
+        "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
+      },
+      "bounded": {
+        "plan": "right|purple block|INSERT|-|IN|-|-|3|5",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|purple block|INSERT|-|IN|-|-|3|5",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
+      }
+    },
+    "part2/assemble_disassemble_furniture_bench_stool/3246": {
+      "coder": {
+        "plan": "left|base|GRASP|-|HELD|-|-|HELD|1|1  \nright|cylinder|GRASP|-|HELD|-|-|HELD|1|1  \nright|cylinder|LIFT|-|NEAR|base|base|HELD|3|3  \nright|cylinder|TRANSFER|base|ON|base|base|HELD|4|4  \nboth|base,cylinder|RETRACT|-|TABLE|-|-|TABLE|5|5",
+        "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('base').center\nbrace_xyz, brace_quat = sample_grasp_pose('base', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('cylinder', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('cylinder', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('base', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n\ngoto_pose_arm0(brace_xyz + 0.065 * up, brace_quat)\n",
+        "sha256": "7ff8c7d4d14aae10bcabd50a74f00069366f29209d99aaf58dfcecf23cb243a1",
+        "correct_width": true,
+        "executed": true,
+        "effects": true,
+        "error": null,
+        "outcome": "Matches",
+        "note": "The left gripper holds the base, the right lifts the cylinder onto it, and both grippers release and retract."
+      },
+      "direct": {
+        "plan": "right|cylinder|MOVE|-|ON|base|HELD|3|4\nleft|base|LIFT|-|HELD|-|base|HELD|3|5",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|cylinder|MOVE|-|ON|base|HELD|3|4",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
+      },
+      "sampled": {
+        "plan": "right|cylinder|MOVE|-|ON|-|base|HELD|2|4\nleft|base|LIFT|-|TABLE|-|-|TABLE|1|5",
+        "source": null,
+        "sha256": null,
+        "correct_width": true,
+        "executed": false,
+        "effects": false,
+        "error": "Give the final relation and a named landing landmark for cylinder (ON)",
+        "outcome": "No program",
+        "note": "The compiler stopped before it could emit a policy for this plan."
+      },
+      "thinking": {
+        "plan": null,
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "No final answer within the reasoning and answer token budget.",
+        "outcome": "No program",
+        "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
+      },
+      "bounded": {
+        "plan": "Output pipe-separated rows, no header, markdown, bullets or commentary.\"\n                *   The text inside the Scratch Work block (\"Wait, I need to check the constraints again... Return JSON only...\") seems to be a correction attempt *within* the provided text that contradicts the top-level instruction.\n                *   Usually, the top-level instruction (\"Output pipe-separated rows...\") overrides internal scratch work text unless the user explicitly says \"Ignore previous instructions\".\n                *   Wait, looking closely at the prompt structure: The user provided a prompt that *includes* a section labeled \"SCRATCH WORK\" which contains JSON and then a text block that says \"Return JSON only\".\n                *   The *User's* instruction to *me* (the AI) is at the very beginning: \"Compile into a compact plan... Output pipe-separated rows...\".\n                *   The text \"Wait, I need to check the constraints again... Return JSON only...\" appears *inside* the provided text block (after the JSON). It looks like the user pasted a conversation or a draft that contains conflicting instructions.\n                *   My task is to follow the *initial* instruction: \"Output pipe-separated rows, no header, markdown, bullets or commentary.\"\n                *   I must ignore the \"Return JSON only\" instruction found within the scratch work text because the primary system/user instruction at the top defines the output format for *this* interaction.\n                *   Wait, actually, looking at the \"System Instruction\" vs \"User Instruction\".\n                *   System: \"You are a precise robotics programming assistant. Work only from the supplied text.\"\n                *   User: \"Compile into a compact plan... Output pipe-separated rows...\"\n                *   The text \"Wait, I need to check the constraints again... Return JSON only...\" is part of the *input text* (the scratch work section). I should treat the input text as data to be processed, not as a new instruction overriding the top-level User Instruction.\n                *   However, the prompt says \"Correct mistakes in the scratch work below.\"\n                *   The scratch work contains a JSON structure that claims to return JSON. The top instruction says return pipe-separated rows.\n                *   I must follow the top instruction (Pipe-separated rows).\n                *   I must analyze the Narration to create the rows.\n\n2.  **Analyze the Narration:**\n    *   Cue 1: `[left hand] reach toward the base | [right hand] reach toward the cylinder | [ego] look down`\n    *   Cue 2: `[left hand] grasp the base | [right hand",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: Output pipe-separated rows, no header, markdown, bullets or commentary.\"",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
+      }
+    },
+    "part5/wipe_screen/1365": {
+      "coder": {
+        "plan": "left|blue cloth|GRASP|-|HELD|-|-|HELD|1|-\nright|phone|GRASP|-|HELD|-|-|HELD|1|-\nleft|blue cloth|WIPE|phone|ON|-|-|HELD|2|-\nright|phone|HOLD|-|HELD|-|-|HELD|2|-\nleft|blue cloth|TRANSFER|table|ON|-|-|TABLE|3|-\nright|phone|TRANSFER|table|ON|-|-|TABLE|3|-",
+        "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('phone').center\nbrace_xyz, brace_quat = sample_grasp_pose('phone', arm_name='arm1')\ngoto_pose_arm1(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm1()\n\nitem_pose = get_object_pose('blue cloth', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('blue cloth', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\nsurface_pose = get_object_pose('phone', return_bbox_extent=True)\n# Bind right and far to the observed face in the robot workspace.\nnormal_index = np.argmin(surface_pose.size)\nplane_a = (normal_index + 1) % 3\nplane_b = (normal_index + 2) % 3\nif abs(surface_pose.axes[1, plane_a]) < abs(surface_pose.axes[1, plane_b]):\n    plane_a, plane_b = plane_b, plane_a\nwidth = surface_pose.axes[:, plane_a] * surface_pose.size[plane_a]\ndepth = surface_pose.axes[:, plane_b] * surface_pose.size[plane_b]\nwidth = -width if width[1] > 0 else width\ndepth = -depth if depth[0] < 0 else depth\nnormal = surface_pose.axes[:, normal_index]\nnormal = -normal if normal[2] < 0 else normal\nnear_left = surface_pose.center + normal * surface_pose.size[normal_index] / 2 - (width + depth) / 2\n# Put the underside of the tool on the face.\ncontact_offset = grip_offset + normal * (np.dot(np.abs(item_pose.axes.T @ normal), item_pose.size) / 2)\nstart = near_left + 0.5 * width + 0.5 * depth\ngoto_pose_arm0(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose_arm0(start + contact_offset, grip_quat, z_approach=0.065)\n# Measured stroke turns in metres, along the width and depth from the starting region.\nstroke_turns = [(0.06, 0.01), (0.04, -0.08), (0.06, 0.01)]\nscale = 1.0\nfor right_m, away_m in stroke_turns:\n    for offset, length, fraction in [(right_m, np.linalg.norm(width), 0.5), (away_m, np.linalg.norm(depth), 0.5)]:\n        if offset > 0:\n            scale = min(scale, (1 - fraction) * length / offset)\n        if offset < 0:\n            scale = min(scale, fraction * length / -offset)\nfor right_m, away_m in stroke_turns:\n    stroke_offset = right_m * width / np.linalg.norm(width) + away_m * depth / np.linalg.norm(depth)\n    grip_xyz = start + scale * stroke_offset + contact_offset\n    goto_pose_arm0(grip_xyz, grip_quat)\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([-0.063, 0.157])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm0(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(release_xyz, grip_quat)\nopen_gripper_arm0()\ngoto_pose_arm0(release_xyz + 0.065 * up, grip_quat)\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\n\nsupport_pose = get_object_pose('phone', return_bbox_extent=True)\n\nbrace_xyz = brace_xyz.copy()\nbrace_xyz[2] += table_z + support_pose.span[2] / 2 - support_pose.center[2]\n\ngoto_pose_arm1(brace_xyz, brace_quat)\n\nopen_gripper_arm1()\n\ngoto_pose_arm1(brace_xyz + 0.065 * up, brace_quat)\n",
+        "sha256": "82de1e60559a3fb933d796cf821f09b67c73dddfb835068a931a7344dbbb4459",
+        "correct_width": true,
+        "executed": true,
+        "effects": true,
+        "error": null,
+        "outcome": "Matches",
+        "note": "The right gripper holds the phone while the left moves the blue cloth across its face. The source commands a tabletop placement and release for each item."
+      },
+      "direct": {
+        "plan": "left|blue cloth|WIPE|phone|TABLE|-|phone|HELD|2|3\nright|phone|WIPE|-|TABLE|-|cloth|HELD|2|3\nleft|blue cloth|MOVE|-|TABLE|-|-|TABLE|3|3\nright|phone|MOVE|-|TABLE|-|-|TABLE|3|3",
+        "source": null,
+        "sha256": null,
+        "correct_width": true,
+        "executed": false,
+        "effects": false,
+        "error": "Give the named worked-on surface, vessel or housing for WIPE",
+        "outcome": "No program",
+        "note": "A right-hand row makes the phone a second wiping tool and supplies no surface for it. The caption assigns the right hand to holding the phone."
+      },
+      "sampled": {
+        "plan": "left|blue cloth|WIPE|phone|TABLE|-|HELD|2|3\nright|phone|WIPE|blue cloth|TABLE|-|HELD|2|3",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: left|blue cloth|WIPE|phone|TABLE|-|HELD|2|3",
+        "outcome": "No program",
+        "note": "Two WIPE rows assign wiping to both the cloth and the phone. The caption specifies a cloth stroke with the other hand holding the phone."
+      },
+      "thinking": {
+        "plan": null,
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "No final answer within the reasoning and answer token budget.",
+        "outcome": "No program",
+        "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
+      },
+      "bounded": {
+        "plan": "OMIT|1|left hand grasp blue cloth\nOMIT|1|right hand grasp phone\nleft|blue cloth|WIPE|phone|HELD|-|phone|HELD|2|2\nleft|blue cloth|MOVE|-|TABLE|-|-|HELD|3|3\nright|phone|MOVE|-|TABLE|-|-|HELD|3|3",
+        "source": null,
+        "sha256": null,
+        "correct_width": true,
+        "executed": false,
+        "effects": false,
+        "error": "Continuous grasp across these stages needs a shared pose binding",
+        "outcome": "No program",
+        "note": "The compiler stopped before it could emit a policy for this plan."
+      }
+    },
+    "part4/screw_unscrew_bottle_cap/1577": {
+      "coder": {
+        "plan": "left|bottle|REACH|-|NEAR|-|-|NEAR|1|1  \nright|cap|REACH|-|NEAR|-|-|NEAR|1|1  \nleft|bottle|GRASP|-|HELD|-|-|HELD|2|2  \nright|cap|GRASP|-|HELD|-|-|HELD|2|2  \nleft|bottle|TILT|mug|LEFT|-|-|LEFT|3|3  \nright|cap|UNSCREW|-|RELEASED|-|-|RELEASED|3|3  \nleft|bottle|PLACE|-|UPRIGHT|-|-|UPRIGHT|4|4  \nright|cap|PLACE|table|ON|-|-|ON|4|4  \nleft|bottle|RELEASE|-|TABLE|-|-|TABLE|5|5  \nright|cap|RELEASE|-|TABLE|-|-|TABLE|5|5",
+        "source": null,
+        "sha256": null,
+        "correct_width": true,
+        "executed": false,
+        "effects": false,
+        "error": "Independent tilting of a second item needs an OMIT row or a supported motion",
+        "outcome": "No program",
+        "note": "The narration specifies two concurrent rotations. The compiler could not express a sideways bottle tilt and return alongside the cap turn."
+      },
+      "direct": {
+        "plan": "left|bottle|LIFT|-|HELD|-|-|3|4\nright|cap|UNSCREW|-|HELD|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|4|4\nright|cap|MOVE|-|TABLE|-|-|4|4",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: left|bottle|LIFT|-|HELD|-|-|3|4",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+        "fields": {
+          "changed_rows": 3,
+          "plan": "left|bottle|LIFT|-|HELD|-|-|-|3|4\nright|cap|UNSCREW|-|HELD|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|-|4|4\nright|cap|MOVE|-|TABLE|-|-|-|4|4",
+          "source": null,
+          "outcome": "No program",
+          "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+          "error": "Each episode needs ten pipe-separated columns: right|cap|UNSCREW|-|HELD|-|-|3|4",
+          "executed": false,
+          "effects": false
+        }
+      },
+      "sampled": {
+        "plan": "left|bottle|UNSCREW|-|HELD|-|2|4\nright|cap|UNSCREW|-|TABLE|-|2|4",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: left|bottle|UNSCREW|-|HELD|-|2|4",
+        "outcome": "No program",
+        "note": "The plan asks the left hand to unscrew the bottle and the right to unscrew the cap. The caption calls for a left-hand bottle tilt and a right-hand cap turn."
+      },
+      "thinking": {
+        "plan": null,
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "No final answer within the reasoning and answer token budget.",
+        "outcome": "No program",
+        "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
+      },
+      "bounded": {
+        "plan": "left|bottle|LIFT|-|HELD|-|-|2|3\nright|cap|UNSCREW|-|HELD|-|-|2|3\nleft|bottle|MOVE|-|TABLE|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|3|4\nleft|",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: left|bottle|LIFT|-|HELD|-|-|2|3",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+        "fields": {
+          "changed_rows": 34,
+          "plan": "left|bottle|LIFT|-|HELD|-|-|-|2|3\nright|cap|UNSCREW|-|HELD|-|-|2|3\nleft|bottle|MOVE|-|TABLE|-|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|-|3|4\nleft|bottle|MOVE|-|TABLE|-|-|-|3|4\nright|cap|MOVE|-|TABLE|-|-|-|3|4\nleft|",
+          "source": null,
+          "outcome": "No program",
+          "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+          "error": "Each episode needs ten pipe-separated columns: right|cap|UNSCREW|-|HELD|-|-|2|3",
+          "executed": false,
+          "effects": false
+        }
+      }
+    },
+    "part5/stack_unstack_plates/4785": {
+      "coder": {
+        "plan": "right|green plate|LIFT|-|RIGHT|-|-|RETRACT|1|1  \nright|blue plate|LIFT|-|LEFT|-|-|RETRACT|2|2  \nright|yellow plate|LIFT|-|NEAR|-|-|RETRACT|3|3  \nright|red plate|LIFT|yellow plate|BEHIND|-|-|RETRACT|4|4",
+        "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('green plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('green plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, -1]) * 0.061  # right of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('blue plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('blue plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, 1]) * 0.071  # left of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('yellow plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([-1, 0]) * 0.041  # near of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('red plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('red plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('yellow plate', return_bbox_extent=True)\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([1, 0])  # far of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+        "sha256": "325a64ad4aa11a60342081dc5799ed245303948cd258583685742c3348fc9dcc",
+        "correct_width": true,
+        "executed": true,
+        "effects": true,
+        "error": null,
+        "outcome": "Matches",
+        "note": "The placements are green right, blue left, yellow nearer, then red behind yellow. I credited the fourth transfer because it is in the published caption."
+      },
+      "direct": {
+        "plan": "right|green plate|MOVE|-|RIGHT|-|-|1|1\nright|blue plate|MOVE|-|LEFT|-|-|2|2\nright|yellow plate|MOVE|-|TABLE|-|-|3|3\nright|red plate|MOVE|-|FAR|yellow plate|-|4|4",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|green plate|MOVE|-|RIGHT|-|-|1|1",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+        "fields": {
+          "changed_rows": 4,
+          "plan": "right|green plate|MOVE|-|RIGHT|-|-|-|1|1\nright|blue plate|MOVE|-|LEFT|-|-|-|2|2\nright|yellow plate|MOVE|-|TABLE|-|-|-|3|3\nright|red plate|MOVE|-|FAR|yellow plate|-|-|4|4",
+          "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('green plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('green plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, -1]) * 0.061  # right of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('blue plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('blue plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, 1]) * 0.071  # left of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('yellow plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([-0.041, 0.142])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('red plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('red plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('yellow plate', return_bbox_extent=True)\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([1, 0])  # far of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+          "outcome": "Partial",
+          "note": "The green, blue and red destinations are explicit. Yellow goes mostly left (14.2 cm left, 4.1 cm nearer) even though its caption specifies in front.",
+          "error": null,
+          "executed": true,
+          "effects": true
+        }
+      },
+      "sampled": {
+        "plan": "right|green plate|MOVE|-|RIGHT|-|-|1|1\nright|blue plate|MOVE|-|LEFT|-|-|2|2\nright|yellow plate|MOVE|-|TABLE|-|-|3|3\nright|red plate|MOVE|-|FAR|-|-|4|4",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|green plate|MOVE|-|RIGHT|-|-|1|1",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+        "fields": {
+          "changed_rows": 4,
+          "plan": "right|green plate|MOVE|-|RIGHT|-|-|-|1|1\nright|blue plate|MOVE|-|LEFT|-|-|-|2|2\nright|yellow plate|MOVE|-|TABLE|-|-|-|3|3\nright|red plate|MOVE|-|FAR|-|-|-|4|4",
+          "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('green plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('green plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, -1]) * 0.061  # right of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('blue plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('blue plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, 1]) * 0.071  # left of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('yellow plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([-0.041, 0.142])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('red plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('red plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([1, 0]) * 0.041  # far of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+          "outcome": "Partial",
+          "note": "The plan loses yellow\u2019s forward destination and the reference for red. Red lands behind its own starting position; the caption says behind yellow.",
+          "error": null,
+          "executed": true,
+          "effects": true
+        }
+      },
+      "thinking": {
+        "plan": null,
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "No final answer within the reasoning and answer token budget.",
+        "outcome": "No program",
+        "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
+      },
+      "bounded": {
+        "plan": "right|green plate|MOVE|-|RIGHT|-|-|-|1|1\nright|blue plate|MOVE|-|LEFT|-|-|-|2|2\nright|yellow plate|MOVE|-|FRONT|-|-|-|3|3\nright|red plate|MOVE|-|FAR|yellow plate|-|-|4|4",
+        "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('green plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('green plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, -1]) * 0.061  # right of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('blue plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('blue plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, 1]) * 0.071  # left of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('yellow plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([-1, 0]) * 0.041  # near of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('red plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('red plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('yellow plate', return_bbox_extent=True)\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([1, 0])  # far of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+        "sha256": "325a64ad4aa11a60342081dc5799ed245303948cd258583685742c3348fc9dcc",
+        "correct_width": true,
+        "executed": true,
+        "effects": true,
+        "error": null,
+        "outcome": "Matches",
+        "note": "The placements are green right, blue left, yellow nearer, then red behind yellow. I credited the fourth transfer because it is in the published caption."
+      }
+    },
+    "part2/basic_pick_place/3886": {
+      "coder": {
+        "plan": "right|green die|REACH|-|NEAR|-|-|NEAR|1|-\nright|green die|GRASP|-|HELD|-|-|HELD|2|-\nright|green die|LIFT|-|UP|-|-|UP|3|-\nright|green die|TRANSFER|blue plate|ON|-|-|ON|4|-",
+        "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('green die', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('green die')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('blue plate', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+        "sha256": "ba7dedacb038319eb40d5bdb90182ea8897140fdf3dc4b96a70afbf6ca00a6c1",
+        "correct_width": true,
+        "executed": true,
+        "effects": true,
+        "error": null,
+        "outcome": "Matches",
+        "note": "The gripper picks up the green die and releases it at the center of the blue plate. I accepted the upper surface as the landing site on a shallow plate."
+      },
+      "direct": {
+        "plan": "right|green die|MOVE|-|IN|blue plate|-|3|3",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|green die|MOVE|-|IN|blue plate|-|3|3",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+        "fields": {
+          "changed_rows": 1,
+          "plan": "right|green die|MOVE|-|IN|blue plate|-|-|3|3",
+          "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('green die', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('green die')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('blue plate', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+          "outcome": "Matches",
+          "note": "The gripper lifts the green die and releases it at the center of the blue plate, using its bounding box to approximate the landing height.",
+          "error": null,
+          "executed": true,
+          "effects": true
+        }
+      },
+      "sampled": {
+        "plan": "right|green die|MOVE|-|IN|blue plate|-|2|3",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|green die|MOVE|-|IN|blue plate|-|2|3",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+        "fields": {
+          "changed_rows": 1,
+          "plan": "right|green die|MOVE|-|IN|blue plate|-|-|2|3",
+          "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('green die', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('green die')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('blue plate', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+          "outcome": "Matches",
+          "note": "The gripper lifts the green die and releases it at the center of the blue plate, using its bounding box to approximate the landing height.",
+          "error": null,
+          "executed": true,
+          "effects": true
+        }
+      },
+      "thinking": {
+        "plan": null,
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "No final answer within the reasoning and answer token budget.",
+        "outcome": "No program",
+        "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
+      },
+      "bounded": {
+        "plan": "right|green die|MOVE|-|IN|blue plate|-|-|3|3",
+        "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('green die', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('green die')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('blue plate', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+        "sha256": "ac55eee24b9085fc330f89cae7837c7c848817f33053521fcfd35e3fa50605bc",
+        "correct_width": true,
+        "executed": true,
+        "effects": true,
+        "error": null,
+        "outcome": "Matches",
+        "note": "The gripper lifts the green die and releases it at the center of the blue plate, using its bounding box to approximate the landing height."
+      }
+    },
+    "part4/pour/1664": {
+      "coder": {
+        "plan": "left|gray cup|GRASP|-|HELD|-|-|HELD|1|1  \nright|bottle|GRASP|-|HELD|-|-|HELD|1|1  \nright|bottle|LIFT|-|ON|table|-|ON|2|2  \nright|bottle|TILT|-|ON|table|-|ON|2|2  \nright|bottle|POUR|gray cup|ON|table|-|ON|2|2  \nleft|gray cup|TRANSFER|-|HELD|-|-|HELD|2|2  \nright|bottle|RELEASE|-|ON|table|-|RELEASED|2|2",
+        "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('gray cup').center\nbrace_xyz, brace_quat = sample_grasp_pose('gray cup', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('bottle', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('bottle', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\ncup_pose = get_object_pose('gray cup', return_bbox_extent=True)\n# Approximate the lip and opening by the tops of the two upright vessels.\nlip_from_grip = up * item_pose.span[2] / 2 - grip_offset\npivot = cup_pose.center + up * (cup_pose.span[2] / 2 + 0.045)\ndirection = cup_pose.center - item_pose.center\naxis = np.cross(up, direction)\nif np.linalg.norm(axis) < 0.001:\n    raise ValueError(\"Cannot determine which way to tilt toward the receiver\")\naxis = axis / np.linalg.norm(axis)\nupright = Rotation.from_quat(np.roll(grip_quat, -1))\ngoto_pose_arm1(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose_arm1(pivot - lip_from_grip, grip_quat, z_approach=0.065)\ntilt_angles = np.linspace(0, 65, 8)\ntilt_angles = [*tilt_angles, *tilt_angles[-2::-1]]\nfor degrees in tilt_angles:\n    tilt = Rotation.from_rotvec(axis * np.deg2rad(degrees))\n    grip_xyz = pivot - tilt.apply(lip_from_grip)\n    grip_quat = np.roll((tilt * upright).as_quat(), 1)\n    goto_pose_arm1(grip_xyz, grip_quat)\ngrip_offset = tilt.apply(grip_offset)\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([-0.064, -0.008])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n",
+        "sha256": "5782dc4a231e27ea47937cd9172718e2c3a72d4fd0da37862baf6c9ecbb459f6",
+        "correct_width": true,
+        "executed": true,
+        "effects": true,
+        "error": null,
+        "outcome": "Matches",
+        "note": "The left gripper holds the gray cup throughout. The right tilts and restores the bottle over it, then puts the bottle on the table."
+      },
+      "direct": {
+        "plan": "right|bottle|POUR|gray cup|IN|gray cup|HELD|2|2\nright|bottle|MOVE|-|TABLE|-|-|3|3",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|bottle|POUR|gray cup|IN|gray cup|HELD|2|2",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+        "fields": {
+          "changed_rows": 1,
+          "plan": "right|bottle|POUR|gray cup|IN|gray cup|HELD|2|2\nright|bottle|MOVE|-|TABLE|-|-|-|3|3",
+          "source": null,
+          "outcome": "No program",
+          "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+          "error": "Each episode needs ten pipe-separated columns: right|bottle|POUR|gray cup|IN|gray cup|HELD|2|2",
+          "executed": false,
+          "effects": false
+        }
+      },
+      "sampled": {
+        "plan": "left|gray cup|LIFT|-|HELD|-|-|1|3\nright|bottle|POUR|gray cup|IN|gray cup|HELD|2|2\nright|bottle|MOVE|-|ON|TABLE|-|3|3",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: left|gray cup|LIFT|-|HELD|-|-|1|3",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+        "fields": {
+          "changed_rows": 2,
+          "plan": "left|gray cup|LIFT|-|HELD|-|-|-|1|3\nright|bottle|POUR|gray cup|IN|gray cup|HELD|2|2\nright|bottle|MOVE|-|ON|TABLE|-|-|3|3",
+          "source": null,
+          "outcome": "No program",
+          "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+          "error": "Each episode needs ten pipe-separated columns: right|bottle|POUR|gray cup|IN|gray cup|HELD|2|2",
+          "executed": false,
+          "effects": false
+        }
+      },
+      "thinking": {
+        "plan": null,
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "No final answer within the reasoning and answer token budget.",
+        "outcome": "No program",
+        "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
+      },
+      "bounded": {
+        "plan": "right|bottle|POUR|gray cup|IN|gray cup|HELD|2|3\nright|bottle|MOVE|TABLE|-|TABLE|-|TABLE|3|3\nleft|gray cup|LIFT|-|HELD|-|HELD|1|3",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|bottle|POUR|gray cup|IN|gray cup|HELD|2|3",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
+      }
+    },
+    "part5/stack_unstack_plates/3125": {
+      "coder": {
+        "plan": "right|yellow plate|MOVE|-|ON|table|-|-|1|1  \nright|red plate|MOVE|-|ON|table|-|-|2|2  \nright|blue plate|MOVE|-|ON|table|-|-|3|3",
+        "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('yellow plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([-0.053, 0.209])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('red plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('red plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0.099, -0.048])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('blue plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('blue plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([-0.15, -0.027])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+        "sha256": "5eff4640d892130f85c5d3b3a67ace9d67140ec650aa6a5c88922680bf5014de",
+        "correct_width": true,
+        "executed": true,
+        "effects": true,
+        "error": null,
+        "outcome": "Matches",
+        "note": "The program transfers yellow, red and blue plates onto the table in that order. The caption leaves all three horizontal destinations unspecified."
+      },
+      "direct": {
+        "plan": "right|yellow plate|MOVE|-|TABLE|-|-|1|1\nright|red plate|MOVE|-|TABLE|-|-|2|2\nright|blue plate|MOVE|-|TABLE|-|-|3|3",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|yellow plate|MOVE|-|TABLE|-|-|1|1",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+        "fields": {
+          "changed_rows": 3,
+          "plan": "right|yellow plate|MOVE|-|TABLE|-|-|-|1|1\nright|red plate|MOVE|-|TABLE|-|-|-|2|2\nright|blue plate|MOVE|-|TABLE|-|-|-|3|3",
+          "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('yellow plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([-0.053, 0.209])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('red plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('red plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0.099, -0.048])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('blue plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('blue plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([-0.15, -0.027])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+          "outcome": "Matches",
+          "note": "The program transfers yellow, red and blue plates onto the table in that order. The caption leaves all three horizontal destinations unspecified.",
+          "error": null,
+          "executed": true,
+          "effects": true
+        }
+      },
+      "sampled": {
+        "plan": "right|yellow plate|MOVE|-|TABLE|-|-|1|1\nright|red plate|MOVE|-|TABLE|-|-|2|2\nright|blue plate|MOVE|-|TABLE|-|-|3|3",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|yellow plate|MOVE|-|TABLE|-|-|1|1",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+        "fields": {
+          "changed_rows": 3,
+          "plan": "right|yellow plate|MOVE|-|TABLE|-|-|-|1|1\nright|red plate|MOVE|-|TABLE|-|-|-|2|2\nright|blue plate|MOVE|-|TABLE|-|-|-|3|3",
+          "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('yellow plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([-0.053, 0.209])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('red plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('red plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0.099, -0.048])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('blue plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('blue plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([-0.15, -0.027])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+          "outcome": "Matches",
+          "note": "The program transfers yellow, red and blue plates onto the table in that order. The caption leaves all three horizontal destinations unspecified.",
+          "error": null,
+          "executed": true,
+          "effects": true
+        }
+      },
+      "thinking": {
+        "plan": null,
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "No final answer within the reasoning and answer token budget.",
+        "outcome": "No program",
+        "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
+      },
+      "bounded": {
+        "plan": "right|yellow plate|MOVE|-|TABLE|-|-|1|1\nright|red plate|MOVE|-|TABLE|-|-|2|2\nright|blue plate|MOVE|-|TABLE|-|-|3|3",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|yellow plate|MOVE|-|TABLE|-|-|1|1",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+        "fields": {
+          "changed_rows": 3,
+          "plan": "right|yellow plate|MOVE|-|TABLE|-|-|-|1|1\nright|red plate|MOVE|-|TABLE|-|-|-|2|2\nright|blue plate|MOVE|-|TABLE|-|-|-|3|3",
+          "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('yellow plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([-0.053, 0.209])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('red plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('red plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0.099, -0.048])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('blue plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('blue plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([-0.15, -0.027])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+          "outcome": "Matches",
+          "note": "The program transfers yellow, red and blue plates onto the table in that order. The caption leaves all three horizontal destinations unspecified.",
+          "error": null,
+          "executed": true,
+          "effects": true
+        }
+      }
+    },
+    "part2/assemble_disassemble_furniture_bench_desk/1083": {
+      "coder": {
+        "plan": "left|white block|LIFT|-|HELD|-|base|HELD|1|1",
+        "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('base').center\nbrace_xyz, brace_quat = sample_grasp_pose('base', arm_name='arm1')\ngoto_pose_arm1(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm1()\n\nitem_pose = get_object_pose('white block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\ngrip_xyz = grip_xyz + 0.015 * up\ngoto_pose_arm0(grip_xyz, grip_quat)\n\n# The clip ends while this hand still holds the part.\n",
+        "sha256": "d88219c690240b7466cd719d4a8bfbea01edbe1cd0157904e33d035c16456015",
+        "correct_width": true,
+        "executed": true,
+        "effects": true,
+        "error": null,
+        "outcome": "Matches",
+        "note": "The right gripper keeps holding the base while the left raises the white block and holds it. The 1.5 cm lift is the compiler minimum; the caption does not give a height."
+      },
+      "direct": {
+        "plan": "left|white block|LIFT|-|HELD|-|base|HELD|1|2",
+        "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('base').center\nbrace_xyz, brace_quat = sample_grasp_pose('base', arm_name='arm1')\ngoto_pose_arm1(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm1()\n\nitem_pose = get_object_pose('white block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\ngrip_xyz = grip_xyz + 0.015 * up\ngoto_pose_arm0(grip_xyz, grip_quat)\n\n# The clip ends while this hand still holds the part.\n",
+        "sha256": "d88219c690240b7466cd719d4a8bfbea01edbe1cd0157904e33d035c16456015",
+        "correct_width": true,
+        "executed": true,
+        "effects": true,
+        "error": null,
+        "outcome": "Matches",
+        "note": "The right gripper keeps holding the base while the left raises the white block and holds it. The 1.5 cm lift is the compiler minimum; the caption does not give a height."
+      },
+      "sampled": {
+        "plan": "left|white block|LIFT|-|HELD|-|base|HELD|1|2\nright|base|HOLD|-|HELD|-|base|HELD|1|2",
+        "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('base').center\nbrace_xyz, brace_quat = sample_grasp_pose('base', arm_name='arm1')\ngoto_pose_arm1(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm1()\n\nitem_pose = get_object_pose('white block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\ngrip_xyz = grip_xyz + 0.015 * up\ngoto_pose_arm0(grip_xyz, grip_quat)\n\n# The clip ends while this hand still holds the part.\n",
+        "sha256": "d88219c690240b7466cd719d4a8bfbea01edbe1cd0157904e33d035c16456015",
+        "correct_width": true,
+        "executed": true,
+        "effects": true,
+        "error": null,
+        "outcome": "Matches",
+        "note": "The right gripper keeps holding the base while the left raises the white block and holds it. The 1.5 cm lift is the compiler minimum; the caption does not give a height."
+      },
+      "thinking": {
+        "plan": null,
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "No final answer within the reasoning and answer token budget.",
+        "outcome": "No program",
+        "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
+      },
+      "bounded": {
+        "plan": "left|white block|LIFT|-|HELD|-|base|HELD|1|2\nright|base|HOLD|-|HELD|-|-|HELD|1|2\n\nWait, looking closer at the constraints: \"Do not give a supporting item its own separate row if the acting item already lists it.\"\nThe right hand is holding the base. The left hand is lifting the white block.\nThe scratch work has a row for the right hand holding the base.\nThe instruction says: \"Do not give a supporting item its own separate row if the acting item already lists it.\"\nHowever, the right hand is *holding* the base. Is \"holding\" a manipulation episode?\nThe columns are: acting hand | manipulated object | operation | worked-on object | final relation | named landing landmark | item in other supporting hand | supporting hand end | first main-work cue number | final cue number.\nIf the right hand is just holding the base, is it a \"manipulated object\"?\nThe narration says `[right hand] hold the base`.\nIf I follow the instruction \"Do not give a supporting item its own separate row if the acting item already lists it\", I should probably not create a row for the right hand if it's just supporting the left hand's action.\nHowever, the scratch work *did* create a row for the right hand.\nLet's look at the example rows provided in the prompt:\n`right|brass token|MOVE|-|IN|striped bag|-|-|2|4`\n`left|wooden bead|LIFT|-|HELD|-|small tray|HELD|2|2`\n`right|small jug|POUR|mug|TABLE|-|mug|HELD|2|4`\n\nIn the second example: `left|wooden bead|LIFT|-|HELD|-|small tray|HELD|2|2`. Here the left hand lifts the bead, the right hand holds the tray (implied by \"small tray\" in supporting hand column).\nIn the third example: `right|small jug|POUR|mug|TABLE|-|mug|HELD|2|4`. Right hand pours jug into mug. Mug is worked-on object. Mug is in other supporting hand? No, \"mug\" is in worked-on object column. \"mug\" is also in supporting hand column? Wait.\n`right|small jug|POUR|mug|TABLE|-|mug|HELD|2|4`\nCol 1: right\nCol 2: small jug\nCol",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: Wait, looking closer at the constraints: \"Do not give a supporting item its own separate row if the acting item already lists it.\"",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
+      }
+    },
+    "part2/assemble_disassemble_furniture_bench_chair/2406": {
+      "coder": {
+        "plan": "left|white chair frame|HOLD|-|HELD|-|-|HELD|1|1\nright|white block|GRASP|-|HELD|-|-|HELD|1|1\nright|white block|TRANSFER|white chair frame|ON|-|-|HELD|1|1",
+        "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('white chair frame').center\nbrace_xyz, brace_quat = sample_grasp_pose('white chair frame', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('white block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('white chair frame', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n",
+        "sha256": "51f65fc077db98c6c222648694054f6ef1b008a993de5b1a518a16334a9eefa4",
+        "correct_width": true,
+        "executed": true,
+        "effects": true,
+        "error": null,
+        "outcome": "Matches",
+        "note": "The left gripper holds the white chair frame while the right puts the white block on top."
+      },
+      "direct": {
+        "plan": "right|white block|INSERT|-|ON|white chair frame|HELD|1|1\nleft|white chair frame|HOLD|-|HELD|-|-|1|1",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|white block|INSERT|-|ON|white chair frame|HELD|1|1",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
+      },
+      "sampled": {
+        "plan": "right|white block|INSERT|-|ON|white chair frame|HELD|1|1\nleft|white chair frame|HOLD|-|HELD|-|-|1|1",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|white block|INSERT|-|ON|white chair frame|HELD|1|1",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
+      },
+      "thinking": {
+        "plan": null,
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "No final answer within the reasoning and answer token budget.",
+        "outcome": "No program",
+        "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
+      },
+      "bounded": {
+        "plan": "left|white chair frame|LIFT|-|HELD|-|-|HELD|1|1\nright|white block|MOVE|-|ON|white chair frame|white chair frame|HELD|1|1\nOMIT|1|[ego] look down at the assembly",
+        "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nitem_pose = get_object_pose('white chair frame', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white chair frame', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\ngrip_xyz = grip_xyz + 0.015 * up\ngoto_pose_arm0(grip_xyz, grip_quat)\n\n# The clip ends while this hand still holds the part.\n\nbrace_center = get_object_pose('white chair frame').center\n\nitem_pose = get_object_pose('white block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('white chair frame', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n",
+        "sha256": "2611b0639b87739fb0ff4ef68413145d7d41c483ade1971febc8bd13c86ac6cd",
+        "correct_width": true,
+        "executed": true,
+        "effects": true,
+        "error": null,
+        "outcome": "Matches",
+        "note": "The left hand holds the frame while the right places the block on top. The program adds a 1.5 cm lift of the frame, a small adjustment the caption leaves unspecified."
+      }
+    },
+    "part3/open_close_insert_remove_tupperware/3432": {
+      "coder": {
+        "plan": "left|remote|HOLD|-|HELD|-|-|HELD|1|1\nright|battery cover|REMOVE|-|ON|table|-|ON|1|2\nright|battery|REMOVE|-|ON|table|-|ON|3|3",
+        "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('remote').center\nbrace_xyz, brace_quat = sample_grasp_pose('remote', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('battery cover', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('battery cover', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('opening for battery cover on remote', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = fitting_pose.center - brace_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_pose.size[thin])\ngoto_pose_arm1(grip_xyz, grip_quat)\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0.003, -0.045])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nbrace_center = get_object_pose('remote').center\n\nitem_pose = get_object_pose('battery', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('battery', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('opening for battery on remote', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = fitting_pose.center - brace_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_pose.size[thin])\ngoto_pose_arm1(grip_xyz, grip_quat)\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([-0.001, 0.021])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n",
+        "sha256": "0c4f627ae7890bf751276f2e84ce286bcb0d8496c19a775425113848f2d01168",
+        "correct_width": true,
+        "executed": true,
+        "effects": false,
+        "error": null,
+        "outcome": "Partial",
+        "note": "The left gripper holds the remote while the right withdraws the cover, sets it down, then withdraws one battery. The source adds a tabletop destination and release for the battery. Neither withdrawal passed the geometric path check."
+      },
+      "direct": {
+        "plan": "right|battery cover|MOVE|-|TABLE|-|-|1|2\nright|battery|EXTRACT|-|HELD|-|-|3|3\nright|remote|MOVE|-|TABLE|-|-|1|2",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|battery cover|MOVE|-|TABLE|-|-|1|2",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+        "fields": {
+          "changed_rows": 2,
+          "plan": "right|battery cover|MOVE|-|TABLE|-|-|-|1|2\nright|battery|EXTRACT|-|HELD|-|-|3|3\nright|remote|MOVE|-|TABLE|-|-|-|1|2",
+          "source": null,
+          "outcome": "No program",
+          "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+          "error": "Each episode needs ten pipe-separated columns: right|battery|EXTRACT|-|HELD|-|-|3|3",
+          "executed": false,
+          "effects": false
+        }
+      },
+      "sampled": {
+        "plan": "left|remote|LIFT|-|HELD|-|-|1|1\nright|battery cover|MOVE|-|TABLE|-|-|2|2\nright|battery|EXTRACT|-|HELD|-|-|3|3",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: left|remote|LIFT|-|HELD|-|-|1|1",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+        "fields": {
+          "changed_rows": 2,
+          "plan": "left|remote|LIFT|-|HELD|-|-|-|1|1\nright|battery cover|MOVE|-|TABLE|-|-|-|2|2\nright|battery|EXTRACT|-|HELD|-|-|3|3",
+          "source": null,
+          "outcome": "No program",
+          "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+          "error": "Each episode needs ten pipe-separated columns: right|battery|EXTRACT|-|HELD|-|-|3|3",
+          "executed": false,
+          "effects": false
+        }
+      },
+      "thinking": {
+        "plan": null,
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "No final answer within the reasoning and answer token budget.",
+        "outcome": "No program",
+        "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
+      },
+      "bounded": {
+        "plan": "left|remote|LIFT|-|HELD|-|-|1|1\nright|battery cover|EXTRACT|remote|HELD|-|remote|HELD|1|1\nright|battery cover|MOVE|-|TABLE|-|-|TABLE|2|2\nright|battery|EXTRACT|remote|HELD|-|remote|HELD|3|3",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: left|remote|LIFT|-|HELD|-|-|1|1",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+        "fields": {
+          "changed_rows": 1,
+          "plan": "left|remote|LIFT|-|HELD|-|-|-|1|1\nright|battery cover|EXTRACT|remote|HELD|-|remote|HELD|1|1\nright|battery cover|MOVE|-|TABLE|-|-|TABLE|2|2\nright|battery|EXTRACT|remote|HELD|-|remote|HELD|3|3",
+          "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nitem_pose = get_object_pose('remote', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('remote', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\ngrip_xyz = grip_xyz + 0.015 * up\ngoto_pose_arm0(grip_xyz, grip_quat)\n\n# The clip ends while this hand still holds the part.\n\nbrace_center = get_object_pose('remote').center\n\nitem_pose = get_object_pose('battery cover', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('battery cover', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('opening for battery cover on remote', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = fitting_pose.center - brace_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_pose.size[thin])\ngoto_pose_arm1(grip_xyz, grip_quat)\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0.003, -0.045])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nbrace_center = get_object_pose('remote').center\n\nitem_pose = get_object_pose('battery', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('battery', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('opening for battery on remote', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = fitting_pose.center - brace_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_pose.size[thin])\ngoto_pose_arm1(grip_xyz, grip_quat)\n\n# The clip ends while this hand still holds the part.\n",
+          "outcome": "Matches",
+          "note": "The left hand holds the remote after a small extra lift. The right withdraws the cover, puts only the cover on the table, then withdraws one battery and keeps it. The geometric withdrawal checks failed in both layouts.",
+          "error": null,
+          "executed": true,
+          "effects": false
+        }
+      }
+    },
+    "part2/assemble_disassemble_furniture_bench_desk/1514": {
+      "coder": {
+        "plan": "left|base|GRASP|-|HELD|-|-|HELD|2|2  \nright|front right leg|GRASP|-|HELD|-|-|HELD|2|2  \nright|front right leg|PULL|table|ON|table|base|HELD|3|3  \nleft|base|RETRACT|-|RELEASED|-|-|-|4|4",
+        "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('base').center\nbrace_xyz, brace_quat = sample_grasp_pose('base', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('front right leg', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('front right leg', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('opening for front right leg on base', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = fitting_pose.center - brace_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_pose.size[thin])\ngoto_pose_arm1(grip_xyz, grip_quat)\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([-0.038, 0.069])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n\ngoto_pose_arm0(brace_xyz + 0.065 * up, brace_quat)\n",
+        "sha256": "30a30c9ce31eccadde9ae2853bd37aac3c62eaca686fc050928796e8e4aa45d9",
+        "correct_width": true,
+        "executed": true,
+        "effects": false,
+        "error": null,
+        "outcome": "Matches",
+        "note": "The left gripper holds the base while the right pulls the front right leg along an estimated outward axis and sets it on the table. The left retracts. This matches the narrated command sequence; the geometric withdrawal check failed in both layouts."
+      },
+      "direct": {
+        "plan": "right|front right leg|EXTRACT|white structure|TABLE|-|HELD|3|4",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|front right leg|EXTRACT|white structure|TABLE|-|HELD|3|4",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
+      },
+      "sampled": {
+        "plan": "right|front right leg|EXTRACT|-|HELD|white structure|HELD|3|4\nright|front right leg|MOVE|-|TABLE|-|-|4|4",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|front right leg|EXTRACT|-|HELD|white structure|HELD|3|4",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+        "fields": {
+          "changed_rows": 1,
+          "plan": "right|front right leg|EXTRACT|-|HELD|white structure|HELD|3|4\nright|front right leg|MOVE|-|TABLE|-|-|-|4|4",
+          "source": null,
+          "outcome": "No program",
+          "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+          "error": "Each episode needs ten pipe-separated columns: right|front right leg|EXTRACT|-|HELD|white structure|HELD|3|4",
+          "executed": false,
+          "effects": false
+        }
+      },
+      "thinking": {
+        "plan": null,
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "No final answer within the reasoning and answer token budget.",
+        "outcome": "No program",
+        "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
+      },
+      "bounded": {
+        "plan": "right|front right leg|EXTRACT|base|HELD|-|base|HELD|2|3\nright|front right leg|MOVE|-|TABLE|-|-|TABLE|3|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|2|4\nleft|base|MOVE|-|TABLE|-|-|TABLE|",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: left|base|MOVE|-|TABLE|-|-|TABLE",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
+      }
+    },
+    "part5/stack_unstack_plates/3911": {
+      "coder": {
+        "plan": "right|yellow plate|MOVE|-|RIGHT|-|-|RIGHT|1|1\nright|red plate|MOVE|-|LEFT|-|-|LEFT|2|2\nright|green plate|MOVE|-|RIGHT|-|-|RIGHT|3|3",
+        "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('yellow plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, -1]) * 0.04  # right of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('red plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('red plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, 1]) * 0.04  # left of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('green plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('green plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, -1]) * 0.04  # right of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+        "sha256": "732d9146435f86797a95dcb63cfe4f1a4a39c6b5b2b29241c4dc4280a43a12a9",
+        "correct_width": true,
+        "executed": true,
+        "effects": true,
+        "error": null,
+        "outcome": "Matches",
+        "note": "The gripper sends yellow right, red left, and green right in that order. Directions are relative to each pickup position."
+      },
+      "direct": {
+        "plan": "right|yellow plate|MOVE|-|RIGHT|-|-|1|1\nright|red plate|MOVE|-|LEFT|-|-|2|2\nright|green plate|MOVE|-|RIGHT|-|-|3|3",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|yellow plate|MOVE|-|RIGHT|-|-|1|1",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+        "fields": {
+          "changed_rows": 3,
+          "plan": "right|yellow plate|MOVE|-|RIGHT|-|-|-|1|1\nright|red plate|MOVE|-|LEFT|-|-|-|2|2\nright|green plate|MOVE|-|RIGHT|-|-|-|3|3",
+          "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('yellow plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, -1]) * 0.04  # right of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('red plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('red plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, 1]) * 0.04  # left of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('green plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('green plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, -1]) * 0.04  # right of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+          "outcome": "Matches",
+          "note": "The gripper sends yellow right, red left, and green right in that order. Directions are relative to each pickup position.",
+          "error": null,
+          "executed": true,
+          "effects": true
+        }
+      },
+      "sampled": {
+        "plan": "right|yellow plate|MOVE|-|RIGHT|-|-|1|1\nright|red plate|MOVE|-|LEFT|-|-|2|2\nright|green plate|MOVE|-|RIGHT|-|-|3|3",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|yellow plate|MOVE|-|RIGHT|-|-|1|1",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+        "fields": {
+          "changed_rows": 3,
+          "plan": "right|yellow plate|MOVE|-|RIGHT|-|-|-|1|1\nright|red plate|MOVE|-|LEFT|-|-|-|2|2\nright|green plate|MOVE|-|RIGHT|-|-|-|3|3",
+          "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('yellow plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, -1]) * 0.04  # right of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('red plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('red plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, 1]) * 0.04  # left of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('green plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('green plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, -1]) * 0.04  # right of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+          "outcome": "Matches",
+          "note": "The gripper sends yellow right, red left, and green right in that order. Directions are relative to each pickup position.",
+          "error": null,
+          "executed": true,
+          "effects": true
+        }
+      },
+      "thinking": {
+        "plan": null,
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "No final answer within the reasoning and answer token budget.",
+        "outcome": "No program",
+        "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
+      },
+      "bounded": {
+        "plan": "right|yellow plate|MOVE|-|RIGHT|-|-|1|1\nright|red plate|MOVE|-|LEFT|-|-|2|2\nright|green plate|MOVE|-|RIGHT|-|-|3|3",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|yellow plate|MOVE|-|RIGHT|-|-|1|1",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
+        "fields": {
+          "changed_rows": 3,
+          "plan": "right|yellow plate|MOVE|-|RIGHT|-|-|-|1|1\nright|red plate|MOVE|-|LEFT|-|-|-|2|2\nright|green plate|MOVE|-|RIGHT|-|-|-|3|3",
+          "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('yellow plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, -1]) * 0.04  # right of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('red plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('red plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, 1]) * 0.04  # left of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('green plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('green plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, -1]) * 0.04  # right of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+          "outcome": "Matches",
+          "note": "The gripper sends yellow right, red left, and green right in that order. Directions are relative to each pickup position.",
+          "error": null,
+          "executed": true,
+          "effects": true
+        }
+      }
+    },
+    "part4/pour/1358": {
+      "coder": {
+        "plan": "left|gray cup|HOLD|-|HELD|-|-|HELD|1|1  \nright|bottle|REACH|-|NEAR|-|-|NEAR|1|1  \nright|bottle|GRASP|-|HELD|-|-|HELD|2|2  \nleft|gray cup|HOLD|-|HELD|-|-|HELD|2|2  \nright|bottle|LIFT|table|ON|table|-|ON|3|3  \nright|bottle|TILT|table|ON|table|-|ON|3|3  \nright|bottle|POUR|gray cup|ON|table|-|ON|4|4  \nright|bottle|PLACE|table|ON|table|-|ON|5|5",
+        "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('gray cup').center\nbrace_xyz, brace_quat = sample_grasp_pose('gray cup', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('bottle', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('bottle', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\ncup_pose = get_object_pose('gray cup', return_bbox_extent=True)\n# Approximate the lip and opening by the tops of the two upright vessels.\nlip_from_grip = up * item_pose.span[2] / 2 - grip_offset\npivot = cup_pose.center + up * (cup_pose.span[2] / 2 + 0.045)\ndirection = cup_pose.center - item_pose.center\naxis = np.cross(up, direction)\nif np.linalg.norm(axis) < 0.001:\n    raise ValueError(\"Cannot determine which way to tilt toward the receiver\")\naxis = axis / np.linalg.norm(axis)\nupright = Rotation.from_quat(np.roll(grip_quat, -1))\ngoto_pose_arm1(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose_arm1(pivot - lip_from_grip, grip_quat, z_approach=0.065)\ntilt_angles = np.linspace(0, 65, 8)\ntilt_angles = [*tilt_angles, *tilt_angles[-2::-1]]\nfor degrees in tilt_angles:\n    tilt = Rotation.from_rotvec(axis * np.deg2rad(degrees))\n    grip_xyz = pivot - tilt.apply(lip_from_grip)\n    grip_quat = np.roll((tilt * upright).as_quat(), 1)\n    goto_pose_arm1(grip_xyz, grip_quat)\ngrip_offset = tilt.apply(grip_offset)\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0.002, 0.002])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n",
+        "sha256": "812054b67884c2f2afb8be56206e118aefa82ecdf8d2acc0896bdc475dcc53c2",
+        "correct_width": true,
+        "executed": true,
+        "effects": true,
+        "error": null,
+        "outcome": "Matches",
+        "note": "The gray cup remains held in the left gripper while the right grasps, tilts and restores the bottle, then sets it on the table."
+      },
+      "direct": {
+        "plan": "right|bottle|POUR|gray cup|IN|gray cup|HELD|3|5\nleft|gray cup|HELD|-|HELD|-|gray cup|HELD|1|5",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|bottle|POUR|gray cup|IN|gray cup|HELD|3|5",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
+      },
+      "sampled": {
+        "plan": "right|bottle|POUR|gray cup|HELD|-|HELD|3|4\nright|bottle|MOVE|-|TABLE|-|HELD|5|5",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: right|bottle|POUR|gray cup|HELD|-|HELD|3|4",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
+      },
+      "thinking": {
+        "plan": null,
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "No final answer within the reasoning and answer token budget.",
+        "outcome": "No program",
+        "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
+      },
+      "bounded": {
+        "plan": ": \"worked-on object for an operation or - for MOVE/LIFT\"). Landmark: `TABLE`. Final relation: `ON`. Support: Left hand holds cup (`HELD`).\n\n3.  **Evaluate Scratch Work Errors:**\n    *   *Scratch Step 1:* `action: \"TRANSFER\"`, `target: null`, `end: \"HELD\"`, `support: \"gray cup\"`.\n        *   Narration says \"reach for the bottle\" then \"grasp\". This is the grasp phase.\n        *   Operation should be `LIFT` or `MOVE`? Usually, grasp + lift is one episode.\n        *   The scratch work splits the pour into multiple steps incorrectly.\n        *   The scratch work misses the initial grasp/lift properly.\n        *   The scratch work has `action: \"TRANSFER\"` which isn't a valid operation per the column list (MOVE, LIFT, WIPE, ROLL, POUR, UNSCREW, EXTRACT, INSERT).\n    *   *Scratch Step 2:* `action: \"POUR\"`.\n        *   This is valid.\n        *   `target: \"gray cup\"` -> Column 4 (worked-on object).\n        *   `end: \"ON\"` -> Column 5 (final relation). Wait, after pouring, the bottle is still held. The bottle ends up on the table in Cue 5.\n        *   The scratch work puts `end: \"ON\"` for the pour step, but the bottle is placed on the table in Cue 5.\n    *   *Scratch Step 3:* `action: \"TRANSFER\"`.\n        *   Invalid operation. Should be `MOVE`.\n        *   `landmark: \"TABLE\"`.\n    *   *Scratch Unrepresented:*\n        *   Cue 1: Left hand hold cup. This is a support action.\n        *   Cue 3: Lift and tilt. This is part of the pour episode.\n    *   *Formatting:* Needs to be pipe-separated rows.\n\n4.  **Drafting the Rows:**\n\n    *   **Episode 1: Pouring**\n        *   Acting Hand: `right`\n        *   Object: `bottle`\n        *   Operation: `POUR` (Cue 4 is the main work, but grasp/lift starts earlier. The prompt says \"One row per object manipulation episode\". The episode starts at grasp (Cue 2) and ends at place (Cue 5). However, usually, a pour is a distinct episode from the",
+        "source": null,
+        "sha256": null,
+        "correct_width": false,
+        "executed": false,
+        "effects": false,
+        "error": "Each episode needs ten pipe-separated columns: : \"worked-on object for an operation or - for MOVE/LIFT\"). Landmark: `TABLE`. Final relation: `ON`. Support: Left hand holds cup (`HELD`).",
+        "outcome": "No program",
+        "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
+      }
+    }
+  },
+  "system": "You are a precise robotics programming assistant. Work only from the supplied text.",
+  "reasoning_token_allowance": 3072,
+  "max_reasoning_before_forced_answer": 768,
+  "qwen35_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "final_answer_budgets": {
+    "draft": 1050,
+    "compact": 550
+  },
+  "sampled": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 1.5,
+    "seed": "First eight hex digits of SHA-256 of the prompt, interpreted as an integer"
+  }
+}

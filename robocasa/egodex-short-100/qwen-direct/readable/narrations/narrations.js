@@ -62,6 +62,7 @@ function show(id) {
   current = row;
   const query = new URLSearchParams(location.search);
   const attempt = query.get("clip") === row.id ? query.get("attempt") : null;
+  displayPlannerComparison(row.id, row.title);
   displayCaptionLanguage(row.id, row.title);
   displayNarrationRepair(row.id, row.title, attempt);
   pendingSeek = null;
