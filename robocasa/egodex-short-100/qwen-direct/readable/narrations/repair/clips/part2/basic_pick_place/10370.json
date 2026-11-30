@@ -1,0 +1,408 @@
+{
+  "id": "part2/basic_pick_place/10370",
+  "previous": true,
+  "initial": true,
+  "final": true,
+  "facts": [
+    {
+      "kind": "FACT",
+      "where": "30-60",
+      "text": "Right hand grasps the purple block",
+      "id": 1
+    },
+    {
+      "kind": "FACT",
+      "where": "60-90",
+      "text": "Right hand lifts the purple block toward the bowl",
+      "id": 2
+    },
+    {
+      "kind": "FACT",
+      "where": "90-120",
+      "text": "Right hand places the purple block into the pink bowl",
+      "id": 3
+    },
+    {
+      "kind": "FACT",
+      "where": "120-136",
+      "text": "Right hand retracts after placing the block",
+      "id": 4
+    },
+    {
+      "kind": "FACT",
+      "where": "0-136",
+      "text": "The pink bowl remains stationary on the table",
+      "id": 5
+    },
+    {
+      "kind": "FACT",
+      "where": "0-136",
+      "text": "The purple block is moved from the table to inside the bowl",
+      "id": 6
+    },
+    {
+      "kind": "FACT",
+      "where": "0-136",
+      "text": "The small object held by the left hand remains stationary and unchanged",
+      "id": 7
+    },
+    {
+      "kind": "FACT",
+      "where": "0-136",
+      "text": "Left hand remains stationary throughout the sequence",
+      "id": 8
+    }
+  ],
+  "initial_yes": 4,
+  "final_yes": 4,
+  "gains": 0,
+  "losses": 0,
+  "accepted": 0,
+  "attempts": 1,
+  "changed": false,
+  "visual_outcome": "Main flow matches",
+  "visually_fixed": 0,
+  "visually_introduced": 0,
+  "stop": "no supported change proposed",
+  "initial_source": "6591d6ac917e6b00c346f10c6319651840a8029bad0b2a5b93cf0992414279ad",
+  "final_source": "6591d6ac917e6b00c346f10c6319651840a8029bad0b2a5b93cf0992414279ad",
+  "draft_candidate": "6591d6ac917e6b00c346f10c6319651840a8029bad0b2a5b93cf0992414279ad",
+  "draft_reason": "The right hand moves the purple block from its initial position to inside the bowl in a single continuous motion.",
+  "initial_origin": "narration draft",
+  "notes": [],
+  "measurement_inputs": {
+    "cues": [
+      {
+        "cue": 1,
+        "frames": [
+          0,
+          30
+        ],
+        "text": "[right hand] reach toward the purple block | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              0.8,
+              1.0,
+              -0.1
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 3
+          },
+          "right": {
+            "delta_cm": [
+              -14.8,
+              11.5,
+              9.7
+            ],
+            "peak_up_cm": 9.7,
+            "peak_turn_deg": 67
+          }
+        }
+      },
+      {
+        "cue": 2,
+        "frames": [
+          30,
+          60
+        ],
+        "text": "[right hand] grasp the purple block",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              -0.0,
+              0.1,
+              0.0
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 2
+          },
+          "right": {
+            "delta_cm": [
+              -0.3,
+              0.5,
+              -1.1
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 15
+          }
+        }
+      },
+      {
+        "cue": 3,
+        "frames": [
+          60,
+          90
+        ],
+        "text": "[right hand] lift the purple block toward the bowl",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              -0.0,
+              0.0,
+              0.1
+            ],
+            "peak_up_cm": 0.1,
+            "peak_turn_deg": 1
+          },
+          "right": {
+            "delta_cm": [
+              -7.6,
+              5.6,
+              5.6
+            ],
+            "peak_up_cm": 11.2,
+            "peak_turn_deg": 35
+          }
+        }
+      },
+      {
+        "cue": 4,
+        "frames": [
+          90,
+          120
+        ],
+        "text": "[right hand] place the purple block into the pink bowl",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              -0.1,
+              0.0,
+              0.0
+            ],
+            "peak_up_cm": 0.1,
+            "peak_turn_deg": 1
+          },
+          "right": {
+            "delta_cm": [
+              13.0,
+              -8.1,
+              -3.6
+            ],
+            "peak_up_cm": 0.3,
+            "peak_turn_deg": 45
+          }
+        }
+      },
+      {
+        "cue": 5,
+        "frames": [
+          120,
+          136
+        ],
+        "text": "[right hand] retract",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              0.1,
+              0.0,
+              -0.0
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 7
+          },
+          "right": {
+            "delta_cm": [
+              11.5,
+              -9.8,
+              -10.7
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 48
+          }
+        }
+      }
+    ],
+    "measured_objects": null
+  },
+  "initial_assessment": {
+    "account": "Moves to grasp pose of purple block (L9), closes gripper (L10). Computes offset from block center (L11). Moves to bowl\u2019s location (L13). If block is longer than bowl, rotates gripper to align long axis (L21\u2013L26). Adjusts grip offset and quat (L24\u2013L25). Updates landing span (L27). Sets landing position above bowl (L30). Releases block at computed position (L35). Opens gripper (L36). Lifts gripper slightly after release (L37). All objects end at release location or above it.",
+    "facts": [
+      {
+        "id": 1,
+        "status": "YES",
+        "reason": "Moves to grasp pose of purple block (L9), closes gripper (L10)."
+      },
+      {
+        "id": 2,
+        "status": "YES",
+        "reason": "Sets landing position above bowl (L30). Releases block at computed position (L35)."
+      },
+      {
+        "id": 3,
+        "status": "YES",
+        "reason": "Releases block at computed position (L35)."
+      },
+      {
+        "id": 4,
+        "status": "YES",
+        "reason": "Opens gripper (L36). Lifts gripper slightly after release (L37)."
+      },
+      {
+        "id": 5,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: All objects end at release location or above it.\" (implies bowl stationary as no movement described)"
+      },
+      {
+        "id": 6,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: Releases block at computed position (L35).\" (block moved from table to bowl via grasp and release)"
+      },
+      {
+        "id": 7,
+        "status": "UNKNOWN",
+        "reason": "The account mentions no left hand or small object, so no evidence for its stationarity or unchanged state."
+      },
+      {
+        "id": 8,
+        "status": "UNKNOWN",
+        "reason": "The account mentions no left hand or its position, so no evidence for its stationarity throughout."
+      }
+    ],
+    "extras": []
+  },
+  "final_assessment": {
+    "account": "Moves to grasp pose of purple block (L9), closes gripper (L10). Computes offset from block center (L11). Moves to bowl\u2019s location (L13). If block is longer than bowl, rotates gripper to align long axis (L21\u2013L26). Adjusts grip offset and quat (L24\u2013L25). Updates landing span (L27). Sets landing position above bowl (L30). Releases block at computed position (L35). Opens gripper (L36). Lifts gripper slightly after release (L37). All objects end at release location or above it.",
+    "facts": [
+      {
+        "id": 1,
+        "status": "YES",
+        "reason": "Moves to grasp pose of purple block (L9), closes gripper (L10)."
+      },
+      {
+        "id": 2,
+        "status": "YES",
+        "reason": "Sets landing position above bowl (L30). Releases block at computed position (L35)."
+      },
+      {
+        "id": 3,
+        "status": "YES",
+        "reason": "Releases block at computed position (L35)."
+      },
+      {
+        "id": 4,
+        "status": "YES",
+        "reason": "Opens gripper (L36). Lifts gripper slightly after release (L37)."
+      },
+      {
+        "id": 5,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: All objects end at release location or above it.\" (implies bowl stationary as no movement described)"
+      },
+      {
+        "id": 6,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: Releases block at computed position (L35).\" (block moved from table to bowl via grasp and release)"
+      },
+      {
+        "id": 7,
+        "status": "UNKNOWN",
+        "reason": "The account mentions no left hand or small object, so no evidence for its stationarity or unchanged state."
+      },
+      {
+        "id": 8,
+        "status": "UNKNOWN",
+        "reason": "The account mentions no left hand or its position, so no evidence for its stationarity throughout."
+      }
+    ],
+    "extras": []
+  },
+  "rounds": [
+    {
+      "number": 1,
+      "code": "6591d6ac917e6b00c346f10c6319651840a8029bad0b2a5b93cf0992414279ad",
+      "decision": "already examined",
+      "reason": "The right hand grasps, lifts, and places the purple block into the bowl in a single continuous motion, with no change to the left hand or small object.",
+      "assessment": null,
+      "visual_guard": null,
+      "raw": "{\"steps\":[{\"hand\":\"right\",\"part\":\"purple block\",\"op\":\"MOVE\",\"feature\":null,\"relation\":\"IN\",\"dest\":\"bowl\",\"brace\":null,\"starts\":\"take\",\"orientation\":\"KEEP\"}],\"reason\":\"The right hand grasps, lifts, and places the purple block into the bowl in a single continuous motion, with no change to the left hand or small object.\"}"
+    }
+  ],
+  "programs": {
+    "6591d6ac917e6b00c346f10c6319651840a8029bad0b2a5b93cf0992414279ad": {
+      "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('purple block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('purple block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('bowl', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+      "sha256": "6591d6ac917e6b00c346f10c6319651840a8029bad0b2a5b93cf0992414279ad",
+      "events": [
+        {
+          "hand": "right",
+          "part": "purple block",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "IN",
+          "dest": "bowl",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "api_profile": "single",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in bowl",
+              true
+            ],
+            [
+              "final ownership of purple block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "purple block"
+            ],
+            [
+              "open",
+              "right",
+              "purple block"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in bowl",
+              true
+            ],
+            [
+              "final ownership of purple block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "purple block"
+            ],
+            [
+              "open",
+              "right",
+              "purple block"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "review": {
+    "initial": "6591d6ac917e6b00c346f10c6319651840a8029bad0b2a5b93cf0992414279ad",
+    "final": "6591d6ac917e6b00c346f10c6319651840a8029bad0b2a5b93cf0992414279ad",
+    "outcome": "Main flow matches",
+    "note": "The purple block goes into the one visible bowl and the gripper withdraws. The runtime query says \u201cbowl,\u201d so a scene with multiple bowls would lose the pink color constraint.",
+    "fixed": [],
+    "introduced": []
+  }
+}

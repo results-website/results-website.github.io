@@ -1,0 +1,352 @@
+{
+  "id": "part1/clean_surface/4093",
+  "previous": true,
+  "initial": true,
+  "final": true,
+  "facts": [
+    {
+      "kind": "FACT",
+      "where": "0-30",
+      "text": "Right hand rolls lint roller across the orange shirt.",
+      "id": 1
+    },
+    {
+      "kind": "FACT",
+      "where": "30-60",
+      "text": "Right hand places lint roller upright in a holder on the table.",
+      "id": 2
+    },
+    {
+      "kind": "FACT",
+      "where": "60-81",
+      "text": "Right hand smooths the surface of the orange shirt.",
+      "id": 3
+    },
+    {
+      "kind": "FACT",
+      "where": "60-81",
+      "text": "Left hand holds the orange shirt steady on the table.",
+      "id": 4
+    },
+    {
+      "kind": "FACT",
+      "where": "0-81",
+      "text": "The orange shirt remains on the yellow table.",
+      "id": 5
+    },
+    {
+      "kind": "FACT",
+      "where": "0-81",
+      "text": "The lint roller is initially held by the right hand, then placed in a holder, and remains there.",
+      "id": 6
+    },
+    {
+      "kind": "FACT",
+      "where": "0-81",
+      "text": "The left hand is positioned on the left side of the shirt, supporting it.",
+      "id": 7
+    },
+    {
+      "kind": "FACT",
+      "where": "0-81",
+      "text": "The right hand performs all actions involving the lint roller and the shirt surface.",
+      "id": 8
+    }
+  ],
+  "initial_yes": 3,
+  "final_yes": 3,
+  "gains": 0,
+  "losses": 0,
+  "accepted": 0,
+  "attempts": 1,
+  "changed": false,
+  "visual_outcome": "Partial flow",
+  "visually_fixed": 0,
+  "visually_introduced": 0,
+  "stop": "no supported change proposed",
+  "initial_source": "06505d4ba0cb84f8586a943e4647da24707664c04b93ab9371753e5e26bea795",
+  "final_source": "06505d4ba0cb84f8586a943e4647da24707664c04b93ab9371753e5e26bea795",
+  "draft_candidate": null,
+  "draft_reason": "Compiler: The operator would have to choose the release location.",
+  "initial_origin": "validated prior program",
+  "notes": [],
+  "measurement_inputs": {
+    "cues": [
+      {
+        "cue": 1,
+        "frames": [
+          0,
+          30
+        ],
+        "text": "[right hand] roll lint roller on shirt | [left hand] hold shirt | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              0.2,
+              -0.1,
+              0.0
+            ],
+            "peak_up_cm": 0.1,
+            "peak_turn_deg": 7
+          },
+          "right": {
+            "delta_cm": [
+              0.5,
+              -4.6,
+              -1.7
+            ],
+            "peak_up_cm": 0.1,
+            "peak_turn_deg": 11
+          }
+        }
+      },
+      {
+        "cue": 2,
+        "frames": [
+          30,
+          60
+        ],
+        "text": "[right hand] lift lint roller and place on table | [left hand] hold shirt | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              0.0,
+              0.3,
+              -0.1
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 2
+          },
+          "right": {
+            "delta_cm": [
+              -3.2,
+              -24.7,
+              -12.9
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 23
+          }
+        }
+      },
+      {
+        "cue": 3,
+        "frames": [
+          60,
+          81
+        ],
+        "text": "[right hand] smooth shirt surface | [left hand] hold shirt | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              0.0,
+              -0.1,
+              0.1
+            ],
+            "peak_up_cm": 0.1,
+            "peak_turn_deg": 2
+          },
+          "right": {
+            "delta_cm": [
+              -0.0,
+              0.1,
+              0.1
+            ],
+            "peak_up_cm": 0.1,
+            "peak_turn_deg": 3
+          }
+        }
+      }
+    ],
+    "measured_objects": null
+  },
+  "initial_assessment": {
+    "account": "Gripper moves to lint roller, closes, holds it. Computes offset from roller\u2019s center. Rotates gripper to align with roller\u2019s long axis. Lifts roller slightly. Transports it to shirt\u2019s side, releases above tabletop. Opens gripper. Lifts slightly after release.  \nL8\u2013L13: Get roller pose, grasp, move to, close.  \nL15\u2013L39: Get shirt/table pose, compute landing spot, move to release point.  \nL40\u2013L41: Open gripper, lift slightly.  \nFinal: Roller rests on tabletop near shirt. Gripper open, above release point.",
+    "facts": [
+      {
+        "id": 1,
+        "status": "YES",
+        "reason": "Transports it to shirt\u2019s side, releases above tabletop."
+      },
+      {
+        "id": 2,
+        "status": "YES",
+        "reason": "Final: Roller rests on tabletop near shirt."
+      },
+      {
+        "id": 3,
+        "status": "YES",
+        "reason": "Lifts roller slightly. Transports it to shirt\u2019s side, releases above tabletop. Opens gripper. Lifts slightly after release."
+      },
+      {
+        "id": 4,
+        "status": "MISS",
+        "reason": "The Python commands one gripper. The distinct left-hand manipulation has no commanded arm."
+      },
+      {
+        "id": 5,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: Final: Roller rests on tabletop near shirt.\" and \"Lifts roller slightly. Transports it to shirt\u2019s side, releases above tabletop.\" imply the shirt remains on the table."
+      },
+      {
+        "id": 6,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: Transports it to shirt\u2019s side, releases above tabletop. Opens gripper. Lifts slightly after release.\" and \"Final: Roller rests on tabletop near shirt.\" confirm roller is held by right hand, placed, and remains."
+      },
+      {
+        "id": 7,
+        "status": "UNKNOWN",
+        "reason": "The account never mentions a left hand or its position relative to the shirt. No evidence of left hand supporting the shirt."
+      },
+      {
+        "id": 8,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: Right hand performs all actions involving the lint roller and the shirt surface.\" is directly supported by the account\u2019s description of gripper (right hand) performing all actions."
+      }
+    ],
+    "extras": []
+  },
+  "final_assessment": {
+    "account": "Gripper moves to lint roller, closes, holds it. Computes offset from roller\u2019s center. Rotates gripper to align with roller\u2019s long axis. Lifts roller slightly. Transports it to shirt\u2019s side, releases above tabletop. Opens gripper. Lifts slightly after release.  \nL8\u2013L13: Get roller pose, grasp, move to, close.  \nL15\u2013L39: Get shirt/table pose, compute landing spot, move to release point.  \nL40\u2013L41: Open gripper, lift slightly.  \nFinal: Roller rests on tabletop near shirt. Gripper open, above release point.",
+    "facts": [
+      {
+        "id": 1,
+        "status": "YES",
+        "reason": "Transports it to shirt\u2019s side, releases above tabletop."
+      },
+      {
+        "id": 2,
+        "status": "YES",
+        "reason": "Final: Roller rests on tabletop near shirt."
+      },
+      {
+        "id": 3,
+        "status": "YES",
+        "reason": "Lifts roller slightly. Transports it to shirt\u2019s side, releases above tabletop. Opens gripper. Lifts slightly after release."
+      },
+      {
+        "id": 4,
+        "status": "MISS",
+        "reason": "The Python commands one gripper. The distinct left-hand manipulation has no commanded arm."
+      },
+      {
+        "id": 5,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: Final: Roller rests on tabletop near shirt.\" and \"Lifts roller slightly. Transports it to shirt\u2019s side, releases above tabletop.\" imply the shirt remains on the table."
+      },
+      {
+        "id": 6,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: Transports it to shirt\u2019s side, releases above tabletop. Opens gripper. Lifts slightly after release.\" and \"Final: Roller rests on tabletop near shirt.\" confirm roller is held by right hand, placed, and remains."
+      },
+      {
+        "id": 7,
+        "status": "UNKNOWN",
+        "reason": "The account never mentions a left hand or its position relative to the shirt. No evidence of left hand supporting the shirt."
+      },
+      {
+        "id": 8,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: Right hand performs all actions involving the lint roller and the shirt surface.\" is directly supported by the account\u2019s description of gripper (right hand) performing all actions."
+      }
+    ],
+    "extras": []
+  },
+  "rounds": [
+    {
+      "number": 1,
+      "code": "06505d4ba0cb84f8586a943e4647da24707664c04b93ab9371753e5e26bea795",
+      "decision": "already examined",
+      "reason": "The right hand rolls the lint roller across the shirt, then places it upright in a holder on the table, while the left hand holds the shirt steady.",
+      "assessment": null,
+      "visual_guard": null,
+      "raw": "{\"steps\":[{\"hand\":\"right\",\"part\":\"lint roller\",\"op\":\"MOVE\",\"feature\":null,\"relation\":\"NEAR\",\"dest\":\"shirt\",\"brace\":null,\"starts\":\"holding\",\"window\":[0,11],\"orientation\":\"UPRIGHT\"}],\"reason\":\"The right hand rolls the lint roller across the shirt, then places it upright in a holder on the table, while the left hand holds the shirt steady.\"}"
+    }
+  ],
+  "programs": {
+    "06505d4ba0cb84f8586a943e4647da24707664c04b93ab9371753e5e26bea795": {
+      "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\n# Robot setup: pick up the tool from rest before replaying the already-held interval.\n\nitem_pose = get_object_pose('lint roller', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('lint roller')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('shirt', return_bbox_extent=True)\nlanding_span = item_pose.span\nlong_axis = item_pose.axes[:, np.argmax(item_pose.size)]\nvertical = up if long_axis[2] >= 0 else -up\nturn_axis = np.cross(long_axis, vertical)\nsine = np.linalg.norm(turn_axis)\nif sine > 0.001:\n    turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n    grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n    goto_pose(grip_xyz, grip_quat)\n    grip_offset = turn.apply(grip_offset)\n    grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n    goto_pose(grip_xyz, grip_quat)\n    landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([-1, 0])  # near of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + landing_span[:2]) / 2 + 0.025)\nlanding[2] = table_z + landing_span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+      "sha256": "06505d4ba0cb84f8586a943e4647da24707664c04b93ab9371753e5e26bea795",
+      "events": [
+        {
+          "hand": "right",
+          "part": "lint roller",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "NEAR",
+          "dest": "shirt",
+          "brace": null,
+          "starts": "holding",
+          "lo": 1,
+          "hi": 7,
+          "orientation": "UPRIGHT",
+          "adaptive": true
+        }
+      ],
+      "api_profile": "single",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed near shirt",
+              true
+            ],
+            [
+              "final ownership of lint roller",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "lint roller"
+            ],
+            [
+              "open",
+              "right",
+              "lint roller"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed near shirt",
+              true
+            ],
+            [
+              "final ownership of lint roller",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "lint roller"
+            ],
+            [
+              "open",
+              "right",
+              "lint roller"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "review": {
+    "initial": "06505d4ba0cb84f8586a943e4647da24707664c04b93ab9371753e5e26bea795",
+    "final": "06505d4ba0cb84f8586a943e4647da24707664c04b93ab9371753e5e26bea795",
+    "outcome": "Partial flow",
+    "note": "The code stands the roller upright, but puts it on the near side of the shirt. It is already at the far edge in the footage. The subsequent smoothing of the fabric is absent.",
+    "fixed": [],
+    "introduced": []
+  }
+}

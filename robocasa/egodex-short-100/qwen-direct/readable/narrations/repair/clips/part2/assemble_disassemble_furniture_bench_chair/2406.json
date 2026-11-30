@@ -1,0 +1,440 @@
+{
+  "id": "part2/assemble_disassemble_furniture_bench_chair/2406",
+  "previous": true,
+  "initial": false,
+  "final": true,
+  "facts": [
+    {
+      "kind": "FACT",
+      "where": "0-81",
+      "text": "Left hand holds the white chair frame steady.",
+      "id": 1
+    },
+    {
+      "kind": "FACT",
+      "where": "0-81",
+      "text": "Right hand grasps a white block and places it onto the frame.",
+      "id": 2
+    },
+    {
+      "kind": "FACT",
+      "where": "0-81",
+      "text": "Right hand releases the block after placing it.",
+      "id": 3
+    },
+    {
+      "kind": "FACT",
+      "where": "0-81",
+      "text": "The white block is placed onto the frame and remains there.",
+      "id": 4
+    },
+    {
+      "kind": "FACT",
+      "where": "0-81",
+      "text": "Right hand moves away from the assembled frame.",
+      "id": 5
+    },
+    {
+      "kind": "FACT",
+      "where": "0-81",
+      "text": "Left hand remains in contact with the frame throughout the sequence.",
+      "id": 6
+    },
+    {
+      "kind": "FACT",
+      "where": "0-81",
+      "text": "The right hand's motion is directed toward the frame to place the block.",
+      "id": 7
+    },
+    {
+      "kind": "FACT",
+      "where": "0-81",
+      "text": "The left hand's position is maintained to support the frame during the placement action.",
+      "id": 8
+    }
+  ],
+  "initial_yes": 0,
+  "final_yes": 3,
+  "gains": 3,
+  "losses": 0,
+  "accepted": 1,
+  "attempts": 3,
+  "changed": true,
+  "visual_outcome": "Partial flow",
+  "visually_fixed": 1,
+  "visually_introduced": 1,
+  "stop": "no supported change proposed",
+  "initial_source": null,
+  "final_source": "3b392473d6be07915a05583de7606f9c57811075693a8261497f5d80f252839d",
+  "draft_candidate": "4a0b6b4ff1d58507b8dfee26a2695bf3b31d85ad825a446e95ead1f270ae9894",
+  "draft_reason": "The right hand inserts the white block into the threaded neck on the white chair frame, seating it firmly.",
+  "initial_origin": "no validated draft",
+  "notes": [],
+  "measurement_inputs": {
+    "cues": [
+      {
+        "cue": 1,
+        "frames": [
+          0,
+          81
+        ],
+        "text": "[left hand] hold the white chair frame | [right hand] grasp and place a white block onto the frame | [ego] look down at the assembly",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              0.0,
+              -0.0,
+              -0.0
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 0
+          },
+          "right": {
+            "delta_cm": [
+              -3.9,
+              3.1,
+              6.2
+            ],
+            "peak_up_cm": 11.9,
+            "peak_turn_deg": 50
+          }
+        }
+      }
+    ],
+    "measured_objects": null
+  },
+  "initial_assessment": {
+    "account": "",
+    "facts": [
+      {
+        "id": 1,
+        "status": "MISS",
+        "reason": "No executable draft."
+      },
+      {
+        "id": 2,
+        "status": "MISS",
+        "reason": "No executable draft."
+      },
+      {
+        "id": 3,
+        "status": "MISS",
+        "reason": "No executable draft."
+      },
+      {
+        "id": 4,
+        "status": "MISS",
+        "reason": "No executable draft."
+      },
+      {
+        "id": 5,
+        "status": "MISS",
+        "reason": "No executable draft."
+      },
+      {
+        "id": 6,
+        "status": "MISS",
+        "reason": "No executable draft."
+      },
+      {
+        "id": 7,
+        "status": "MISS",
+        "reason": "No executable draft."
+      },
+      {
+        "id": 8,
+        "status": "MISS",
+        "reason": "No executable draft."
+      }
+    ],
+    "extras": []
+  },
+  "final_assessment": {
+    "account": "Gripper moves to grasp \u2018white block\u2019 (L9), closes (L10). Computes offset from block center (L11). Moves to chair frame (L13), adjusts grip orientation if block is longer than chair (L21\u2013L26). Adjusts grip offset and orientation (L24\u2013L25). Sets landing pose (L30\u2013L31). Transits to release height (L33\u2013L34). Releases block (L36). Retreats 6.5mm up (L37). Block ends at release_xyz (L35). Gripper ends open at release_xyz + 0.065*up (L37).",
+    "facts": [
+      {
+        "id": 1,
+        "status": "MISS",
+        "reason": "The Python commands one gripper. The distinct left-hand manipulation has no commanded arm."
+      },
+      {
+        "id": 2,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: Gripper moves to grasp \u2018white block\u2019 (L9), closes (L10). Moves to chair frame (L13), adjusts grip orientation if block is longer than chair (L21\u2013L26). Sets landing pose (L30\u2013L31). Transits to release height (L33\u2013L34). Releases block (L36)."
+      },
+      {
+        "id": 3,
+        "status": "YES",
+        "reason": "Releases block (L36)."
+      },
+      {
+        "id": 4,
+        "status": "YES",
+        "reason": "Block ends at release_xyz (L35)."
+      },
+      {
+        "id": 5,
+        "status": "YES",
+        "reason": "Retreats 6.5mm up (L37)."
+      },
+      {
+        "id": 6,
+        "status": "UNKNOWN",
+        "reason": "The account describes gripper movements and block placement but does not mention a left hand or its contact with the frame. No evidence of a left hand or its role in supporting the frame."
+      },
+      {
+        "id": 7,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: Moves to chair frame (L13)... Sets landing pose (L30\u2013L31).\" \u2014 implies directed motion toward frame for placement."
+      },
+      {
+        "id": 8,
+        "status": "UNKNOWN",
+        "reason": "The account does not mention a left hand or any supporting hand. The gripper is the only hand described, and it is the one placing the block. No evidence of a left hand maintaining position to support the frame."
+      }
+    ],
+    "extras": []
+  },
+  "rounds": [
+    {
+      "number": 1,
+      "code": "4a0b6b4ff1d58507b8dfee26a2695bf3b31d85ad825a446e95ead1f270ae9894",
+      "decision": "failed checks",
+      "reason": "The right hand inserts the white block into the frame using a mating motion, seated in place without additional manipulation.",
+      "assessment": null,
+      "visual_guard": null,
+      "raw": "{\"steps\":[{\"hand\":\"right\",\"part\":\"white block\",\"op\":\"INSERT\",\"feature\":\"threaded neck on white block\",\"relation\":\"SEATED\",\"dest\":\"threaded neck on white block\",\"brace\":null,\"starts\":\"take\",\"orientation\":\"KEEP\"}],\"reason\":\"The right hand inserts the white block into the frame using a mating motion, seated in place without additional manipulation.\"}"
+    },
+    {
+      "number": 2,
+      "code": "3b392473d6be07915a05583de7606f9c57811075693a8261497f5d80f252839d",
+      "decision": "accepted after video check",
+      "reason": "The right hand moves the white block into the white chair frame and places it there, without additional manipulation or mating motion.",
+      "assessment": {
+        "account": "Gripper moves to grasp \u2018white block\u2019 (L9), closes (L10). Computes offset from block center (L11). Moves to chair frame (L13), adjusts grip orientation if block is longer than chair (L21\u2013L26). Adjusts grip offset and orientation (L24\u2013L25). Sets landing pose (L30\u2013L31). Transits to release height (L33\u2013L34). Releases block (L36). Retreats 6.5mm up (L37). Block ends at release_xyz (L35). Gripper ends open at release_xyz + 0.065*up (L37).",
+        "facts": [
+          {
+            "id": 1,
+            "status": "MISS",
+            "reason": "The Python commands one gripper. The distinct left-hand manipulation has no commanded arm."
+          },
+          {
+            "id": 2,
+            "status": "UNKNOWN",
+            "reason": "Could not verify the quoted support in the blind reading: Gripper moves to grasp \u2018white block\u2019 (L9), closes (L10). Moves to chair frame (L13), adjusts grip orientation if block is longer than chair (L21\u2013L26). Sets landing pose (L30\u2013L31). Transits to release height (L33\u2013L34). Releases block (L36)."
+          },
+          {
+            "id": 3,
+            "status": "YES",
+            "reason": "Releases block (L36)."
+          },
+          {
+            "id": 4,
+            "status": "YES",
+            "reason": "Block ends at release_xyz (L35)."
+          },
+          {
+            "id": 5,
+            "status": "YES",
+            "reason": "Retreats 6.5mm up (L37)."
+          },
+          {
+            "id": 6,
+            "status": "UNKNOWN",
+            "reason": "The account describes gripper movements and block placement but does not mention a left hand or its contact with the frame. No evidence of a left hand or its role in supporting the frame."
+          },
+          {
+            "id": 7,
+            "status": "UNKNOWN",
+            "reason": "Could not verify the quoted support in the blind reading: Moves to chair frame (L13)... Sets landing pose (L30\u2013L31).\" \u2014 implies directed motion toward frame for placement."
+          },
+          {
+            "id": 8,
+            "status": "UNKNOWN",
+            "reason": "The account does not mention a left hand or any supporting hand. The gripper is the only hand described, and it is the one placing the block. No evidence of a left hand maintaining position to support the frame."
+          }
+        ],
+        "extras": []
+      },
+      "visual_guard": "APPROVE\n\nThe proposed account accurately describes the observed actions: the right hand grasps a white block, places it onto the frame, releases it, and moves away \u2014 matching all FACTS without introducing any incorrect or extraneous actions.",
+      "raw": "{\"steps\":[{\"hand\":\"right\",\"part\":\"white block\",\"op\":\"MOVE\",\"relation\":\"IN\",\"dest\":\"white chair frame\",\"feature\":null,\"brace\":null,\"starts\":\"take\",\"orientation\":\"KEEP\"}],\"reason\":\"The right hand moves the white block into the white chair frame and places it there, without additional manipulation or mating motion.\"}"
+    },
+    {
+      "number": 3,
+      "code": "3b392473d6be07915a05583de7606f9c57811075693a8261497f5d80f252839d",
+      "decision": "already examined",
+      "reason": "The right hand grasps, carries, and places the white block onto the white chair frame while the left hand holds the frame steady, then releases the block.",
+      "assessment": null,
+      "visual_guard": null,
+      "raw": "{\"steps\":[{\"hand\":\"right\",\"part\":\"white block\",\"op\":\"MOVE\",\"feature\":null,\"relation\":\"IN\",\"dest\":\"white chair frame\",\"brace\":null,\"starts\":\"take\",\"orientation\":\"KEEP\"}],\"reason\":\"The right hand grasps, carries, and places the white block onto the white chair frame while the left hand holds the frame steady, then releases the block.\"}"
+    }
+  ],
+  "programs": {
+    "3b392473d6be07915a05583de7606f9c57811075693a8261497f5d80f252839d": {
+      "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('white block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('white chair frame', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+      "sha256": "3b392473d6be07915a05583de7606f9c57811075693a8261497f5d80f252839d",
+      "events": [
+        {
+          "hand": "right",
+          "part": "white block",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "IN",
+          "dest": "white chair frame",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "api_profile": "single",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in white chair frame",
+              true
+            ],
+            [
+              "final ownership of white block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "white block"
+            ],
+            [
+              "open",
+              "right",
+              "white block"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in white chair frame",
+              true
+            ],
+            [
+              "final ownership of white block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "white block"
+            ],
+            [
+              "open",
+              "right",
+              "white block"
+            ]
+          ]
+        }
+      ]
+    },
+    "4a0b6b4ff1d58507b8dfee26a2695bf3b31d85ad825a446e95ead1f270ae9894": {
+      "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('white block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('threaded neck on white block', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = item_pose.center - fitting_pose.center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\n# Put the leading end of the part at the opening, then advance by its visible thickness.\nentry = fitting_pose.center + axis * (part_length / 2 + fitting_pose.size[thin] / 2) + grip_offset\ngoto_pose(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose(entry + 0.04 * axis, grip_quat)\ngoto_pose(entry, grip_quat)\ngrip_xyz = entry - axis * fitting_pose.size[thin]\ngoto_pose(grip_xyz, grip_quat)\n\nopen_gripper()\n",
+      "sha256": "4a0b6b4ff1d58507b8dfee26a2695bf3b31d85ad825a446e95ead1f270ae9894",
+      "events": [
+        {
+          "hand": "right",
+          "part": "white block",
+          "op": "INSERT",
+          "feature": "threaded neck on white block",
+          "relation": "SEATED",
+          "dest": "threaded neck on white block",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "api_profile": "single",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": false,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              false
+            ],
+            [
+              "final ownership of white block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "white block"
+            ],
+            [
+              "open",
+              "right",
+              "white block"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": false,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              false
+            ],
+            [
+              "final ownership of white block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "white block"
+            ],
+            [
+              "open",
+              "right",
+              "white block"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "review": {
+    "initial": null,
+    "final": "3b392473d6be07915a05583de7606f9c57811075693a8261497f5d80f252839d",
+    "outcome": "Partial flow",
+    "note": "The recovered program picks up one white block, carries it to the chair frame and releases it. It treats the entire frame as a receptacle and lowers the block toward its center. The person fits the part into an upper joint while the left hand braces the frame. The two-arm role and the mating location are still missing.",
+    "fixed": [
+      "Recovered a pickup and transfer of the single white block from an absent first draft."
+    ],
+    "introduced": [
+      "Newly emitted placement targets the frame interior instead of the upper joint."
+    ]
+  }
+}

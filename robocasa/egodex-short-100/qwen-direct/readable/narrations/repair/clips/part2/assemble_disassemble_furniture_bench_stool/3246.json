@@ -1,0 +1,275 @@
+{
+  "id": "part2/assemble_disassemble_furniture_bench_stool/3246",
+  "previous": false,
+  "initial": false,
+  "final": false,
+  "facts": [
+    {
+      "kind": "FACT",
+      "where": "18-30",
+      "text": "Left hand grasps the white base.",
+      "id": 1
+    },
+    {
+      "kind": "FACT",
+      "where": "30-48",
+      "text": "Right hand lifts the white cylinder; left hand holds base steady.",
+      "id": 2
+    },
+    {
+      "kind": "FACT",
+      "where": "48-66",
+      "text": "Right hand places the white cylinder on the base, forming a stack.",
+      "id": 3
+    },
+    {
+      "kind": "FACT",
+      "where": "66-90",
+      "text": "Both hands retract from the stacked objects.",
+      "id": 4
+    }
+  ],
+  "initial_yes": 0,
+  "final_yes": 0,
+  "gains": 0,
+  "losses": 0,
+  "accepted": 0,
+  "attempts": 2,
+  "changed": false,
+  "visual_outcome": "No selected program",
+  "visually_fixed": 0,
+  "visually_introduced": 0,
+  "stop": "repeated proposal",
+  "initial_source": null,
+  "final_source": null,
+  "draft_candidate": null,
+  "draft_reason": "Compiler: The operator would have to choose the release location.",
+  "initial_origin": "no validated draft",
+  "notes": [],
+  "measurement_inputs": {
+    "cues": [
+      {
+        "cue": 1,
+        "frames": [
+          0,
+          18
+        ],
+        "text": "[left hand] reach toward the base | [right hand] reach toward the cylinder | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              7.0,
+              6.6,
+              2.2
+            ],
+            "peak_up_cm": 2.6,
+            "peak_turn_deg": 28
+          },
+          "right": {
+            "delta_cm": [
+              0.2,
+              8.1,
+              4.5
+            ],
+            "peak_up_cm": 4.8,
+            "peak_turn_deg": 21
+          }
+        }
+      },
+      {
+        "cue": 2,
+        "frames": [
+          18,
+          30
+        ],
+        "text": "[left hand] grasp the base | [right hand] grasp the cylinder | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              2.5,
+              2.6,
+              -2.9
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 16
+          },
+          "right": {
+            "delta_cm": [
+              -2.0,
+              2.6,
+              1.0
+            ],
+            "peak_up_cm": 1.0,
+            "peak_turn_deg": 10
+          }
+        }
+      },
+      {
+        "cue": 3,
+        "frames": [
+          30,
+          48
+        ],
+        "text": "[right hand] lift the cylinder | [left hand] hold the base | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              -0.1,
+              -0.1,
+              -0.1
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 1
+          },
+          "right": {
+            "delta_cm": [
+              -10.4,
+              2.1,
+              0.5
+            ],
+            "peak_up_cm": 7.4,
+            "peak_turn_deg": 25
+          }
+        }
+      },
+      {
+        "cue": 4,
+        "frames": [
+          48,
+          66
+        ],
+        "text": "[right hand] place the cylinder onto the base | [left hand] hold the base | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              -6.7,
+              -7.7,
+              3.3
+            ],
+            "peak_up_cm": 3.3,
+            "peak_turn_deg": 10
+          },
+          "right": {
+            "delta_cm": [
+              9.6,
+              -9.1,
+              0.6
+            ],
+            "peak_up_cm": 2.1,
+            "peak_turn_deg": 10
+          }
+        }
+      },
+      {
+        "cue": 5,
+        "frames": [
+          66,
+          90
+        ],
+        "text": "[both hands] retract | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              -3.2,
+              -2.5,
+              -2.4
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 48
+          },
+          "right": {
+            "delta_cm": [
+              2.8,
+              -2.6,
+              -6.6
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 14
+          }
+        }
+      }
+    ],
+    "measured_objects": null
+  },
+  "initial_assessment": {
+    "account": "",
+    "facts": [
+      {
+        "id": 1,
+        "status": "MISS",
+        "reason": "No executable draft."
+      },
+      {
+        "id": 2,
+        "status": "MISS",
+        "reason": "No executable draft."
+      },
+      {
+        "id": 3,
+        "status": "MISS",
+        "reason": "No executable draft."
+      },
+      {
+        "id": 4,
+        "status": "MISS",
+        "reason": "No executable draft."
+      }
+    ],
+    "extras": []
+  },
+  "final_assessment": {
+    "account": "",
+    "facts": [
+      {
+        "id": 1,
+        "status": "MISS",
+        "reason": "No executable draft."
+      },
+      {
+        "id": 2,
+        "status": "MISS",
+        "reason": "No executable draft."
+      },
+      {
+        "id": 3,
+        "status": "MISS",
+        "reason": "No executable draft."
+      },
+      {
+        "id": 4,
+        "status": "MISS",
+        "reason": "No executable draft."
+      }
+    ],
+    "extras": []
+  },
+  "rounds": [
+    {
+      "number": 1,
+      "code": null,
+      "decision": "no compiled candidate",
+      "reason": "Compiler: The motion needs a visible work surface, receiver or fitting.",
+      "assessment": null,
+      "visual_guard": null,
+      "raw": "left | white base | MOVE | - | HELD | - | -\nright | white cylinder | MOVE | - | HELD | - | -\nright | white cylinder | INSERT | - | IN | white base | white base\nleft | white base | RELEASE | - | - | - | -\nright | white cylinder | RELEASE | - | - | - | -"
+    },
+    {
+      "number": 2,
+      "code": null,
+      "decision": "no compiled candidate",
+      "reason": "Compiler: The motion needs a visible work surface, receiver or fitting.",
+      "assessment": null,
+      "visual_guard": null,
+      "raw": "left | white base | MOVE | - | HELD | - | -\nright | white cylinder | MOVE | - | HELD | - | -\nright | white cylinder | INSERT | - | IN | white base | white base\nleft | white base | RELEASE | - | - | - | -\nright | white cylinder | RELEASE | - | - | - | -"
+    }
+  ],
+  "programs": {},
+  "review": {
+    "initial": null,
+    "final": null,
+    "outcome": "No selected program",
+    "note": "The left hand braces the base while the right seats a hollow piece over the bulb. The editor proposed an insertion without an identifiable mating feature. No complete program survived.",
+    "fixed": [],
+    "introduced": []
+  }
+}

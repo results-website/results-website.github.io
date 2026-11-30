@@ -1,0 +1,342 @@
+{
+  "id": "part2/basic_pick_place/3886",
+  "previous": true,
+  "initial": true,
+  "final": true,
+  "facts": [
+    {
+      "kind": "FACT",
+      "where": "0-30",
+      "text": "Right hand reaches toward the green die.",
+      "id": 1
+    },
+    {
+      "kind": "FACT",
+      "where": "30-48",
+      "text": "Right hand grasps the green die.",
+      "id": 2
+    },
+    {
+      "kind": "FACT",
+      "where": "48-87",
+      "text": "Right hand lifts and places the green die onto the blue plate.",
+      "id": 3
+    },
+    {
+      "kind": "FACT",
+      "where": "48-87",
+      "text": "Right hand releases the green die onto the blue plate.",
+      "id": 4
+    },
+    {
+      "kind": "FACT",
+      "where": "48-87",
+      "text": "Right hand does not hold the green die after placement.",
+      "id": 5
+    },
+    {
+      "kind": "FACT",
+      "where": "48-87",
+      "text": "Right hand does not return to grasp the green die after placement.",
+      "id": 6
+    },
+    {
+      "kind": "FACT",
+      "where": "48-87",
+      "text": "Right hand moves away from the blue plate after placing the die.",
+      "id": 7
+    },
+    {
+      "kind": "FACT",
+      "where": "48-87",
+      "text": "Right hand remains in the vicinity of the blue plate after placement.",
+      "id": 8
+    }
+  ],
+  "initial_yes": 8,
+  "final_yes": 8,
+  "gains": 0,
+  "losses": 0,
+  "accepted": 0,
+  "attempts": 0,
+  "changed": false,
+  "visual_outcome": "Main flow matches",
+  "visually_fixed": 0,
+  "visually_introduced": 0,
+  "stop": "all assessed facts match",
+  "initial_source": "4566330cca8279688ac62e62ec36896f61ac13698b1fc7faeabaefa88b50a9d9",
+  "final_source": "4566330cca8279688ac62e62ec36896f61ac13698b1fc7faeabaefa88b50a9d9",
+  "draft_candidate": "4566330cca8279688ac62e62ec36896f61ac13698b1fc7faeabaefa88b50a9d9",
+  "draft_reason": "The right hand moves the green die from its initial position to the blue plate, completing the action with a single integrated step.",
+  "initial_origin": "narration draft",
+  "notes": [],
+  "measurement_inputs": {
+    "cues": [
+      {
+        "cue": 1,
+        "frames": [
+          0,
+          30
+        ],
+        "text": "[right hand] reach toward the green die | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              0.0,
+              0.1,
+              0.0
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 5
+          },
+          "right": {
+            "delta_cm": [
+              -8.2,
+              -2.4,
+              -3.3
+            ],
+            "peak_up_cm": 0.4,
+            "peak_turn_deg": 23
+          }
+        }
+      },
+      {
+        "cue": 2,
+        "frames": [
+          30,
+          48
+        ],
+        "text": "[right hand] grasp the green die | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              -0.0,
+              0.0,
+              -0.0
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 4
+          },
+          "right": {
+            "delta_cm": [
+              -1.1,
+              1.3,
+              -2.8
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 8
+          }
+        }
+      },
+      {
+        "cue": 3,
+        "frames": [
+          48,
+          87
+        ],
+        "text": "[right hand] lift and place the green die into the blue plate | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              0.0,
+              0.0,
+              0.1
+            ],
+            "peak_up_cm": 0.1,
+            "peak_turn_deg": 13
+          },
+          "right": {
+            "delta_cm": [
+              11.2,
+              4.6,
+              3.5
+            ],
+            "peak_up_cm": 6.1,
+            "peak_turn_deg": 37
+          }
+        }
+      }
+    ],
+    "measured_objects": null
+  },
+  "initial_assessment": {
+    "account": "Gripper moves to green dice, closes, lifts it, and places it on blue plate.  \nGripper releases dice at plate center adjusted for dice height.  \nGripper opens and lifts slightly after release.  \nDice ends on blue plate.  \nGripper ends above plate, open.  \n(L5, L7\u2013L10, L13\u2013L21)",
+    "facts": [
+      {
+        "id": 1,
+        "status": "YES",
+        "reason": "Gripper moves to green dice, closes, lifts it, and places it on blue plate."
+      },
+      {
+        "id": 2,
+        "status": "YES",
+        "reason": "Gripper moves to green dice, closes, lifts it, and places it on blue plate."
+      },
+      {
+        "id": 3,
+        "status": "YES",
+        "reason": "Gripper moves to green dice, closes, lifts it, and places it on blue plate."
+      },
+      {
+        "id": 4,
+        "status": "YES",
+        "reason": "Gripper releases dice at plate center adjusted for dice height."
+      },
+      {
+        "id": 5,
+        "status": "YES",
+        "reason": "Gripper ends above plate, open."
+      },
+      {
+        "id": 6,
+        "status": "YES",
+        "reason": "Gripper opens and lifts slightly after release."
+      },
+      {
+        "id": 7,
+        "status": "YES",
+        "reason": "Gripper ends above plate, open."
+      },
+      {
+        "id": 8,
+        "status": "YES",
+        "reason": "Gripper ends above plate, open."
+      }
+    ],
+    "extras": []
+  },
+  "final_assessment": {
+    "account": "Gripper moves to green dice, closes, lifts it, and places it on blue plate.  \nGripper releases dice at plate center adjusted for dice height.  \nGripper opens and lifts slightly after release.  \nDice ends on blue plate.  \nGripper ends above plate, open.  \n(L5, L7\u2013L10, L13\u2013L21)",
+    "facts": [
+      {
+        "id": 1,
+        "status": "YES",
+        "reason": "Gripper moves to green dice, closes, lifts it, and places it on blue plate."
+      },
+      {
+        "id": 2,
+        "status": "YES",
+        "reason": "Gripper moves to green dice, closes, lifts it, and places it on blue plate."
+      },
+      {
+        "id": 3,
+        "status": "YES",
+        "reason": "Gripper moves to green dice, closes, lifts it, and places it on blue plate."
+      },
+      {
+        "id": 4,
+        "status": "YES",
+        "reason": "Gripper releases dice at plate center adjusted for dice height."
+      },
+      {
+        "id": 5,
+        "status": "YES",
+        "reason": "Gripper ends above plate, open."
+      },
+      {
+        "id": 6,
+        "status": "YES",
+        "reason": "Gripper opens and lifts slightly after release."
+      },
+      {
+        "id": 7,
+        "status": "YES",
+        "reason": "Gripper ends above plate, open."
+      },
+      {
+        "id": 8,
+        "status": "YES",
+        "reason": "Gripper ends above plate, open."
+      }
+    ],
+    "extras": []
+  },
+  "rounds": [],
+  "programs": {
+    "4566330cca8279688ac62e62ec36896f61ac13698b1fc7faeabaefa88b50a9d9": {
+      "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('green dice', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('green dice')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('blue plate', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+      "sha256": "4566330cca8279688ac62e62ec36896f61ac13698b1fc7faeabaefa88b50a9d9",
+      "events": [
+        {
+          "hand": "right",
+          "part": "green dice",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "ON",
+          "dest": "blue plate",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "api_profile": "single",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on blue plate",
+              true
+            ],
+            [
+              "final ownership of green dice",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "green dice"
+            ],
+            [
+              "open",
+              "right",
+              "green dice"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on blue plate",
+              true
+            ],
+            [
+              "final ownership of green dice",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "green dice"
+            ],
+            [
+              "open",
+              "right",
+              "green dice"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "review": {
+    "initial": "4566330cca8279688ac62e62ec36896f61ac13698b1fc7faeabaefa88b50a9d9",
+    "final": "4566330cca8279688ac62e62ec36896f61ac13698b1fc7faeabaefa88b50a9d9",
+    "outcome": "Main flow matches",
+    "note": "The single gripper picks up the green die and releases it on the blue dish. Those are the selected object and destination in the video.",
+    "fixed": [],
+    "introduced": []
+  }
+}

@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="../../../../egodex-programs/atlas.css">
   <link rel="stylesheet" href="../readable.css">
   <link rel="stylesheet" href="narrations.css">
+  <script defer src="../copy-code.js"></script>
+  <script defer src="repair.js"></script>
   <script defer src="narrations.js"></script>
 </head>
 <body><main>
@@ -14,7 +16,7 @@
   <header>
     <h1>Hand-by-hand narrations</h1>
     <p>Watch an EgoDex recording alongside the timed actions published by VR-VLA. Select a timestamp to inspect what the hands actually do.</p>
-    <p><a href="#findings">Findings across 16 recordings</a> · <a href="sample.json" download>Download the sample and reviews</a></p>
+    <p><a href="#repairPanel">CaP-X repair experiment</a> · <a href="#findings">Findings across 16 recordings</a> · <a href="sample.json" download>Download the sample and reviews</a></p>
   </header>
   <div class="taskbar">
     <label for="clip">Recording <select id="clip"></select></label>
@@ -44,6 +46,27 @@
         <details id="source"><summary>Source record</summary><p id="source-id"></p><a id="shard">Original Parquet shard</a></details>
       </section>
     </div>
+  </section>
+  <section class="card" id="repairPanel" aria-labelledby="repairTitle">
+    <h2 id="repairTitle">From narration to CaP-X</h2>
+    <p id="repairOverview"></p>
+    <p id="repairStatus" role="status"></p>
+    <div id="repairContent" hidden>
+      <h3 id="repairHeading"></h3><p id="repairMetrics"></p>
+      <section id="repairReviewPanel" hidden><h4>Independent visual review of the programs</h4><p id="repairReview"></p></section>
+      <label for="repairStage">Program version</label> <select id="repairStage"></select>
+      <p id="stageDecision"></p>
+      <details id="repairSourcePanel" open><summary>CaP-X Python</summary><pre id="repairSource" tabindex="0"></pre></details>
+      <details id="repairAccountPanel"><summary>What Qwen inferred from this code alone</summary><p id="repairAccount"></p></details>
+      <details id="repairFactsPanel"><summary>Which video facts the reader recovered</summary><ul id="repairFacts"></ul></details>
+      <details id="repairHistoryPanel"><summary>Repair attempts and release checks</summary><ol id="repairHistory"></ol></details>
+      <p><a id="repairJson" download>Download this clip’s results and exact source</a></p>
+    </div>
+    <details><summary>Experiment and downloads</summary>
+      <p>Local Qwen3-VL-8B generated a typed draft from the published cues, measured wrist motion and any available prior program. A separate visual pass established a checklist using the original recording. A fresh model call read the executable Python with comments removed and cited line numbers. Another call compared that reading to the checklist.</p>
+      <p>Each clip had up to three repair attempts. An edit had to pass the CaP-X contract and both geometric layouts, gain a checklist fact or remove an extra action, keep prior fact credit, and receive approval in a fresh video comparison. These are model judgments. Codex reviewed the final source against the footage separately. Each review is tied to the exact source digest. The phone example shows how a candidate can pass both layouts and still lose the model’s visual vote. <a href="?clip=part5%2Fwipe_screen%2F1365&amp;attempt=3#repairPanel">Inspect the two-arm phone candidate</a>.</p>
+      <p><a href="repair/index.json" download>Results for all recordings</a> · <a href="repair/audit.zip" download>Prompts, model responses, measurements and execution checks</a></p>
+    </details>
   </section>
   <section class="card" id="findings">
     <h2>What the narrations recover</h2>

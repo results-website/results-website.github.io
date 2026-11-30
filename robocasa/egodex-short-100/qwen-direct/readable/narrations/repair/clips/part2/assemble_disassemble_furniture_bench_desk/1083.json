@@ -1,0 +1,327 @@
+{
+  "id": "part2/assemble_disassemble_furniture_bench_desk/1083",
+  "previous": false,
+  "initial": true,
+  "final": true,
+  "facts": [
+    {
+      "kind": "FACT",
+      "where": "0-155",
+      "text": "Left hand grasps and lifts a white block from the base, moving it to an elevated position while right hand stabilizes the base.",
+      "id": 1
+    },
+    {
+      "kind": "FACT",
+      "where": "0-155",
+      "text": "The block is no longer in contact with the base after the lift begins.",
+      "id": 2
+    },
+    {
+      "kind": "FACT",
+      "where": "0-155",
+      "text": "The block is held elevated and away from the base at the end of the sequence.",
+      "id": 3
+    },
+    {
+      "kind": "FACT",
+      "where": "0-155",
+      "text": "Right hand remains in contact with the base throughout the lift.",
+      "id": 4
+    },
+    {
+      "kind": "FACT",
+      "where": "0-155",
+      "text": "Left hand moves the block away from the base and holds it elevated.",
+      "id": 5
+    },
+    {
+      "kind": "FACT",
+      "where": "0-155",
+      "text": "The block is moved from its initial position on the base to a higher position.",
+      "id": 6
+    },
+    {
+      "kind": "FACT",
+      "where": "0-155",
+      "text": "The right hand supports the base while the left hand lifts the block.",
+      "id": 7
+    },
+    {
+      "kind": "FACT",
+      "where": "0-155",
+      "text": "The block is held in a lifted position at the end of the sequence.",
+      "id": 8
+    }
+  ],
+  "initial_yes": 3,
+  "final_yes": 3,
+  "gains": 0,
+  "losses": 0,
+  "accepted": 0,
+  "attempts": 1,
+  "changed": false,
+  "visual_outcome": "Main action missing",
+  "visually_fixed": 0,
+  "visually_introduced": 0,
+  "stop": "no supported change proposed",
+  "initial_source": "8203fa055e461bab23b5c2bdd2e64e4ffe0bb8b1156d8d4cc2d746ccaa27233c",
+  "final_source": "8203fa055e461bab23b5c2bdd2e64e4ffe0bb8b1156d8d4cc2d746ccaa27233c",
+  "draft_candidate": "8203fa055e461bab23b5c2bdd2e64e4ffe0bb8b1156d8d4cc2d746ccaa27233c",
+  "draft_reason": "Compiled the proposed object operations.",
+  "initial_origin": "narration draft",
+  "notes": [],
+  "measurement_inputs": {
+    "cues": [
+      {
+        "cue": 1,
+        "frames": [
+          0,
+          120
+        ],
+        "text": "[left hand] grasp the white block | [right hand] hold the base | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              0.2,
+              -0.2,
+              0.6
+            ],
+            "peak_up_cm": 0.7,
+            "peak_turn_deg": 36
+          },
+          "right": {
+            "delta_cm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 0
+          }
+        }
+      },
+      {
+        "cue": 2,
+        "frames": [
+          120,
+          155
+        ],
+        "text": "[left hand] lift the white block upward | [right hand] hold the base | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              -3.3,
+              3.0,
+              0.3
+            ],
+            "peak_up_cm": 0.8,
+            "peak_turn_deg": 55
+          },
+          "right": {
+            "delta_cm": [
+              -0.0,
+              -0.0,
+              -0.0
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 0
+          }
+        }
+      }
+    ],
+    "measured_objects": null
+  },
+  "initial_assessment": {
+    "account": "Arm1 moves to grasp the base, closes gripper, holds it. Arm0 moves to grasp the white block, closes gripper, holds it. Arm1 releases the base.  \nL9\u2013L10: Arm1 grasps base at brace_xyz.  \nL15\u2013L16: Arm0 grasps white block at grip_xyz.  \nL21: Arm1 releases base.  \nFinal: Base held by arm1 until L21, then released; white block held by arm0.  \n(Loop: none)",
+    "facts": [
+      {
+        "id": 1,
+        "status": "YES",
+        "reason": "Arm0 moves to grasp the white block, closes gripper, holds it."
+      },
+      {
+        "id": 2,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: Arm1 releases the base.\" (implied block no longer in contact with base after lift begins)"
+      },
+      {
+        "id": 3,
+        "status": "YES",
+        "reason": "white block held by arm0."
+      },
+      {
+        "id": 4,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: Arm1 releases the base.\" (implies right hand remains in contact with base until release; base held by arm1 until L21)"
+      },
+      {
+        "id": 5,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: Arm0 moves to grasp the white block, closes gripper, holds it.\" and \"white block held by arm0."
+      },
+      {
+        "id": 6,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: Arm0 moves to grasp the white block... holds it.\" and \"white block held by arm0.\" (implied elevation from base to held position)"
+      },
+      {
+        "id": 7,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: Arm1 moves to grasp the base, closes gripper, holds it.\" and \"Arm1 releases the base.\" (right hand supports base while left lifts block)"
+      },
+      {
+        "id": 8,
+        "status": "YES",
+        "reason": "white block held by arm0."
+      }
+    ],
+    "extras": []
+  },
+  "final_assessment": {
+    "account": "Arm1 moves to grasp the base, closes gripper, holds it. Arm0 moves to grasp the white block, closes gripper, holds it. Arm1 releases the base.  \nL9\u2013L10: Arm1 grasps base at brace_xyz.  \nL15\u2013L16: Arm0 grasps white block at grip_xyz.  \nL21: Arm1 releases base.  \nFinal: Base held by arm1 until L21, then released; white block held by arm0.  \n(Loop: none)",
+    "facts": [
+      {
+        "id": 1,
+        "status": "YES",
+        "reason": "Arm0 moves to grasp the white block, closes gripper, holds it."
+      },
+      {
+        "id": 2,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: Arm1 releases the base.\" (implied block no longer in contact with base after lift begins)"
+      },
+      {
+        "id": 3,
+        "status": "YES",
+        "reason": "white block held by arm0."
+      },
+      {
+        "id": 4,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: Arm1 releases the base.\" (implies right hand remains in contact with base until release; base held by arm1 until L21)"
+      },
+      {
+        "id": 5,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: Arm0 moves to grasp the white block, closes gripper, holds it.\" and \"white block held by arm0."
+      },
+      {
+        "id": 6,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: Arm0 moves to grasp the white block... holds it.\" and \"white block held by arm0.\" (implied elevation from base to held position)"
+      },
+      {
+        "id": 7,
+        "status": "UNKNOWN",
+        "reason": "Could not verify the quoted support in the blind reading: Arm1 moves to grasp the base, closes gripper, holds it.\" and \"Arm1 releases the base.\" (right hand supports base while left lifts block)"
+      },
+      {
+        "id": 8,
+        "status": "YES",
+        "reason": "white block held by arm0."
+      }
+    ],
+    "extras": []
+  },
+  "rounds": [
+    {
+      "number": 1,
+      "code": "8203fa055e461bab23b5c2bdd2e64e4ffe0bb8b1156d8d4cc2d746ccaa27233c",
+      "decision": "already examined",
+      "reason": "",
+      "assessment": null,
+      "visual_guard": null,
+      "raw": "{\"steps\":[{\"hand\":\"left\",\"part\":\"white block\",\"op\":\"MOVE\",\"feature\":null,\"relation\":\"HELD\",\"dest\":null,\"brace\":\"base\",\"starts\":\"take\",\"orientation\":\"KEEP\"}]}"
+    }
+  ],
+  "programs": {
+    "8203fa055e461bab23b5c2bdd2e64e4ffe0bb8b1156d8d4cc2d746ccaa27233c": {
+      "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('base').center\nbrace_xyz, brace_quat = sample_grasp_pose('base', arm_name='arm1')\ngoto_pose_arm1(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm1()\n\nitem_pose = get_object_pose('white block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\n# The clip ends while this hand still holds the part.\n\nopen_gripper_arm1()\n",
+      "sha256": "8203fa055e461bab23b5c2bdd2e64e4ffe0bb8b1156d8d4cc2d746ccaa27233c",
+      "events": [
+        {
+          "hand": "left",
+          "part": "white block",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "HELD",
+          "dest": null,
+          "brace": "base",
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true,
+          "brace_lift_cm": 0
+        }
+      ],
+      "api_profile": "two_arm",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "final ownership of white block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "base"
+            ],
+            [
+              "close",
+              "left",
+              "white block"
+            ],
+            [
+              "open",
+              "right",
+              "base"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "final ownership of white block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "base"
+            ],
+            [
+              "close",
+              "left",
+              "white block"
+            ],
+            [
+              "open",
+              "right",
+              "base"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "review": {
+    "initial": "8203fa055e461bab23b5c2bdd2e64e4ffe0bb8b1156d8d4cc2d746ccaa27233c",
+    "final": "8203fa055e461bab23b5c2bdd2e64e4ffe0bb8b1156d8d4cc2d746ccaa27233c",
+    "outcome": "Main action missing",
+    "note": "The code braces the base and closes on the white part. After closing, the left gripper never commands another pose. It cannot lift the post, detach it or carry it to the left as the person does. Both layout tests pass for the weaker goal of holding the part.",
+    "fixed": [],
+    "introduced": []
+  }
+}

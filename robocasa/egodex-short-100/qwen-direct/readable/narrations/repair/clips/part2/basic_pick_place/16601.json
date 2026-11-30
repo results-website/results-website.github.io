@@ -1,0 +1,353 @@
+{
+  "id": "part2/basic_pick_place/16601",
+  "previous": true,
+  "initial": true,
+  "final": true,
+  "facts": [
+    {
+      "kind": "FACT",
+      "where": "18-69",
+      "text": "Right hand grasps the brown egg.",
+      "id": 1
+    },
+    {
+      "kind": "FACT",
+      "where": "30-48",
+      "text": "Right hand lifts the brown egg toward the yellow bowl.",
+      "id": 2
+    },
+    {
+      "kind": "FACT",
+      "where": "48-69",
+      "text": "Right hand places the brown egg into the yellow bowl.",
+      "id": 3
+    },
+    {
+      "kind": "FACT",
+      "where": "18-69",
+      "text": "Left hand remains resting on the table.",
+      "id": 4
+    },
+    {
+      "kind": "FACT",
+      "where": "0-69",
+      "text": "The sequence of manipulations occurs in the order: grasp, lift, place.",
+      "id": 5
+    }
+  ],
+  "initial_yes": 4,
+  "final_yes": 4,
+  "gains": 0,
+  "losses": 0,
+  "accepted": 0,
+  "attempts": 1,
+  "changed": false,
+  "visual_outcome": "Main flow matches",
+  "visually_fixed": 0,
+  "visually_introduced": 0,
+  "stop": "no supported change proposed",
+  "initial_source": "d33f2dc6c4d5058fe5ae3898778904af27ac51b0c279f5b833c100d08fc18470",
+  "final_source": "d33f2dc6c4d5058fe5ae3898778904af27ac51b0c279f5b833c100d08fc18470",
+  "draft_candidate": "d33f2dc6c4d5058fe5ae3898778904af27ac51b0c279f5b833c100d08fc18470",
+  "draft_reason": "The right hand grasps and moves the brown egg into the yellow bowl, completing the transfer as described in the cues and measurements.",
+  "initial_origin": "narration draft",
+  "notes": [
+    {
+      "kind": "UNCERTAIN",
+      "where": "0-69",
+      "text": "The exact moment the right hand makes contact with the brown egg is not clearly defined in the frames"
+    },
+    {
+      "kind": "UNCERTAIN",
+      "where": "0-69",
+      "text": "The precise point at which the brown egg is fully released into the bowl is not explicitly shown"
+    },
+    {
+      "kind": "UNCERTAIN",
+      "where": "0-69",
+      "text": "The state of the left hand's wrist movement is not clearly visible or measurable in the provided frames"
+    },
+    {
+      "kind": "UNCERTAIN",
+      "where": "0-69",
+      "text": "The exact position of the brown egg before being grasped is not clearly defined in the frames"
+    }
+  ],
+  "measurement_inputs": {
+    "cues": [
+      {
+        "cue": 1,
+        "frames": [
+          0,
+          18
+        ],
+        "text": "[right hand] reach toward the brown egg | [left hand] rest on table | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              -0.0,
+              -0.1,
+              -0.0
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 0
+          },
+          "right": {
+            "delta_cm": [
+              -5.3,
+              -0.7,
+              -3.2
+            ],
+            "peak_up_cm": 0.2,
+            "peak_turn_deg": 19
+          }
+        }
+      },
+      {
+        "cue": 2,
+        "frames": [
+          18,
+          30
+        ],
+        "text": "[right hand] grasp the brown egg | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              -0.0,
+              -0.0,
+              0.0
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 0
+          },
+          "right": {
+            "delta_cm": [
+              -2.0,
+              1.4,
+              3.3
+            ],
+            "peak_up_cm": 3.3,
+            "peak_turn_deg": 9
+          }
+        }
+      },
+      {
+        "cue": 3,
+        "frames": [
+          30,
+          48
+        ],
+        "text": "[right hand] lift the brown egg toward the yellow bowl | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              -0.0,
+              -0.2,
+              0.0
+            ],
+            "peak_up_cm": 0.1,
+            "peak_turn_deg": 1
+          },
+          "right": {
+            "delta_cm": [
+              0.1,
+              8.5,
+              9.1
+            ],
+            "peak_up_cm": 10.2,
+            "peak_turn_deg": 11
+          }
+        }
+      },
+      {
+        "cue": 4,
+        "frames": [
+          48,
+          69
+        ],
+        "text": "[right hand] place the brown egg into the yellow bowl | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              0.0,
+              -0.0,
+              0.0
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 1
+          },
+          "right": {
+            "delta_cm": [
+              -1.9,
+              10.1,
+              -9.4
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 10
+          }
+        }
+      }
+    ],
+    "measured_objects": null
+  },
+  "initial_assessment": {
+    "account": "Gripper moves to grasp the brown egg (L9), closes (L10), then lifts it (L23\u2013L26) after rotating it to align with the yellow bowl\u2019s orientation. It relocates the egg\u2019s offset relative to the bowl (L24\u2013L25), adjusts height (L30), and moves to release position (L35). Finally, it opens (L36) and lifts slightly away (L37). The egg ends at release_xyz (L35). The gripper ends at release_xyz + 0.065*up (L37).",
+    "facts": [
+      {
+        "id": 1,
+        "status": "YES",
+        "reason": "Gripper moves to grasp the brown egg (L9), closes (L10), then lifts it (L23\u2013L26)"
+      },
+      {
+        "id": 2,
+        "status": "YES",
+        "reason": "It relocates the egg\u2019s offset relative to the bowl (L24\u2013L25), adjusts height (L30), and moves to release position (L35)"
+      },
+      {
+        "id": 3,
+        "status": "YES",
+        "reason": "It opens (L36) and lifts slightly away (L37). The egg ends at release_xyz (L35)"
+      },
+      {
+        "id": 4,
+        "status": "UNKNOWN",
+        "reason": "The account describes the gripper\u2019s actions but never mentions the left hand or its state; no evidence of left hand resting or not resting is present."
+      },
+      {
+        "id": 5,
+        "status": "YES",
+        "reason": "Gripper moves to grasp the brown egg (L9), closes (L10), then lifts it (L23\u2013L26) after rotating it to align with the yellow bowl\u2019s orientation. It relocates the egg\u2019s offset relative to the bowl (L24\u2013L25), adjusts height (L30), and moves to release position (L35). Finally, it opens (L36) and lifts slightly away (L37)."
+      }
+    ],
+    "extras": []
+  },
+  "final_assessment": {
+    "account": "Gripper moves to grasp the brown egg (L9), closes (L10), then lifts it (L23\u2013L26) after rotating it to align with the yellow bowl\u2019s orientation. It relocates the egg\u2019s offset relative to the bowl (L24\u2013L25), adjusts height (L30), and moves to release position (L35). Finally, it opens (L36) and lifts slightly away (L37). The egg ends at release_xyz (L35). The gripper ends at release_xyz + 0.065*up (L37).",
+    "facts": [
+      {
+        "id": 1,
+        "status": "YES",
+        "reason": "Gripper moves to grasp the brown egg (L9), closes (L10), then lifts it (L23\u2013L26)"
+      },
+      {
+        "id": 2,
+        "status": "YES",
+        "reason": "It relocates the egg\u2019s offset relative to the bowl (L24\u2013L25), adjusts height (L30), and moves to release position (L35)"
+      },
+      {
+        "id": 3,
+        "status": "YES",
+        "reason": "It opens (L36) and lifts slightly away (L37). The egg ends at release_xyz (L35)"
+      },
+      {
+        "id": 4,
+        "status": "UNKNOWN",
+        "reason": "The account describes the gripper\u2019s actions but never mentions the left hand or its state; no evidence of left hand resting or not resting is present."
+      },
+      {
+        "id": 5,
+        "status": "YES",
+        "reason": "Gripper moves to grasp the brown egg (L9), closes (L10), then lifts it (L23\u2013L26) after rotating it to align with the yellow bowl\u2019s orientation. It relocates the egg\u2019s offset relative to the bowl (L24\u2013L25), adjusts height (L30), and moves to release position (L35). Finally, it opens (L36) and lifts slightly away (L37)."
+      }
+    ],
+    "extras": []
+  },
+  "rounds": [
+    {
+      "number": 1,
+      "code": "d33f2dc6c4d5058fe5ae3898778904af27ac51b0c279f5b833c100d08fc18470",
+      "decision": "already examined",
+      "reason": "The right hand grasps, lifts, and places the brown egg into the yellow bowl in a single continuous motion, with the left hand resting on the table throughout.",
+      "assessment": null,
+      "visual_guard": null,
+      "raw": "{\"steps\":[{\"hand\":\"right\",\"part\":\"brown egg\",\"op\":\"MOVE\",\"feature\":null,\"relation\":\"IN\",\"dest\":\"yellow bowl\",\"brace\":null,\"starts\":\"take\",\"orientation\":\"KEEP\"}],\"reason\":\"The right hand grasps, lifts, and places the brown egg into the yellow bowl in a single continuous motion, with the left hand resting on the table throughout.\"}"
+    }
+  ],
+  "programs": {
+    "d33f2dc6c4d5058fe5ae3898778904af27ac51b0c279f5b833c100d08fc18470": {
+      "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('brown egg', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('brown egg')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('yellow bowl', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+      "sha256": "d33f2dc6c4d5058fe5ae3898778904af27ac51b0c279f5b833c100d08fc18470",
+      "events": [
+        {
+          "hand": "right",
+          "part": "brown egg",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "IN",
+          "dest": "yellow bowl",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "api_profile": "single",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in yellow bowl",
+              true
+            ],
+            [
+              "final ownership of brown egg",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "brown egg"
+            ],
+            [
+              "open",
+              "right",
+              "brown egg"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in yellow bowl",
+              true
+            ],
+            [
+              "final ownership of brown egg",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "brown egg"
+            ],
+            [
+              "open",
+              "right",
+              "brown egg"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "review": {
+    "initial": "d33f2dc6c4d5058fe5ae3898778904af27ac51b0c279f5b833c100d08fc18470",
+    "final": "d33f2dc6c4d5058fe5ae3898778904af27ac51b0c279f5b833c100d08fc18470",
+    "outcome": "Main flow matches",
+    "note": "The code selects the brown egg, carries it to the yellow bowl, lowers it inside and opens the gripper. The older gallery program named a yellow toy fruit. The object-name correction was already in this experiment\u2019s first draft.",
+    "fixed": [],
+    "introduced": []
+  }
+}

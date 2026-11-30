@@ -1,0 +1,437 @@
+{
+  "id": "part4/pour/1358",
+  "previous": true,
+  "initial": true,
+  "final": true,
+  "facts": [
+    {
+      "kind": "FACT",
+      "where": "0-127",
+      "text": "Left hand holds the gray cup steady on the green surface.",
+      "id": 1
+    },
+    {
+      "kind": "FACT",
+      "where": "30-127",
+      "text": "Right hand grasps the bottle.",
+      "id": 2
+    },
+    {
+      "kind": "FACT",
+      "where": "60-120",
+      "text": "Right hand tilts the bottle to pour liquid into the cup.",
+      "id": 3
+    },
+    {
+      "kind": "FACT",
+      "where": "120-127",
+      "text": "Right hand places the bottle back on the table.",
+      "id": 4
+    },
+    {
+      "kind": "FACT",
+      "where": "60-120",
+      "text": "Left hand holds the cup steady while pouring occurs.",
+      "id": 5
+    },
+    {
+      "kind": "FACT",
+      "where": "120-127",
+      "text": "Left hand continues to hold the cup after pouring is complete.",
+      "id": 6
+    },
+    {
+      "kind": "FACT",
+      "where": "60-120",
+      "text": "Right hand lifts and tilts the bottle toward the cup.",
+      "id": 7
+    },
+    {
+      "kind": "FACT",
+      "where": "120-127",
+      "text": "Right hand releases the bottle and places it down.",
+      "id": 8
+    }
+  ],
+  "initial_yes": 8,
+  "final_yes": 8,
+  "gains": 0,
+  "losses": 0,
+  "accepted": 0,
+  "attempts": 0,
+  "changed": false,
+  "visual_outcome": "Partial flow",
+  "visually_fixed": 0,
+  "visually_introduced": 0,
+  "stop": "all assessed facts match",
+  "initial_source": "51920c356ce1c63815afc3d494d5ca8552e1b57c10adbd51e928287bcf0dd121",
+  "final_source": "51920c356ce1c63815afc3d494d5ca8552e1b57c10adbd51e928287bcf0dd121",
+  "draft_candidate": null,
+  "draft_reason": "No valid steps can be generated from the provided cues and measurements without contradicting the existing step or violating constraints.",
+  "initial_origin": "validated prior program",
+  "notes": [],
+  "measurement_inputs": {
+    "cues": [
+      {
+        "cue": 1,
+        "frames": [
+          0,
+          30
+        ],
+        "text": "[left hand] hold the gray cup | [right hand] reach for the bottle | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              -0.0,
+              0.0,
+              -0.0
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 15
+          },
+          "right": {
+            "delta_cm": [
+              0.4,
+              0.2,
+              -0.1
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 49
+          }
+        }
+      },
+      {
+        "cue": 2,
+        "frames": [
+          30,
+          60
+        ],
+        "text": "[right hand] grasp the bottle | [left hand] hold the cup | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              0.1,
+              0.0,
+              -0.1
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 15
+          },
+          "right": {
+            "delta_cm": [
+              0.9,
+              -0.5,
+              1.0
+            ],
+            "peak_up_cm": 1.1,
+            "peak_turn_deg": 86
+          }
+        }
+      },
+      {
+        "cue": 3,
+        "frames": [
+          60,
+          90
+        ],
+        "text": "[right hand] lift and tilt the bottle toward the cup | [left hand] hold the cup | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              0.1,
+              -0.0,
+              -0.1
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 1
+          },
+          "right": {
+            "delta_cm": [
+              0.1,
+              0.2,
+              0.0
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 3
+          }
+        }
+      },
+      {
+        "cue": 4,
+        "frames": [
+          90,
+          120
+        ],
+        "text": "[right hand] pour liquid into the cup | [left hand] hold the cup | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              -0.0,
+              0.0,
+              0.1
+            ],
+            "peak_up_cm": 0.1,
+            "peak_turn_deg": 19
+          },
+          "right": {
+            "delta_cm": [
+              -1.6,
+              0.1,
+              -0.7
+            ],
+            "peak_up_cm": 0.3,
+            "peak_turn_deg": 86
+          }
+        }
+      },
+      {
+        "cue": 5,
+        "frames": [
+          120,
+          126
+        ],
+        "text": "[right hand] place the bottle on the table | [left hand] hold the cup | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              -0.0,
+              0.0,
+              0.0
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 0
+          },
+          "right": {
+            "delta_cm": [
+              0.1,
+              0.1,
+              -0.2
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 3
+          }
+        }
+      }
+    ],
+    "measured_objects": null
+  },
+  "initial_assessment": {
+    "account": "Arm0 moves to cup, closes gripper. Arm1 moves to bottle, closes gripper. Arm1 lifts bottle, tilts it toward cup in 16 steps, then moves bottle to cup\u2019s center, releases it. Arm1 retracts, opens. Arm0 opens. Bottle ends at cup\u2019s center. Cup remains stationary. All motions cited by line numbers.",
+    "facts": [
+      {
+        "id": 1,
+        "status": "YES",
+        "reason": "Arm0 moves to cup, closes gripper."
+      },
+      {
+        "id": 2,
+        "status": "YES",
+        "reason": "Arm1 moves to bottle, closes gripper."
+      },
+      {
+        "id": 3,
+        "status": "YES",
+        "reason": "Arm1 lifts bottle, tilts it toward cup in 16 steps"
+      },
+      {
+        "id": 4,
+        "status": "YES",
+        "reason": "Arm1 retracts, opens."
+      },
+      {
+        "id": 5,
+        "status": "YES",
+        "reason": "Cup remains stationary."
+      },
+      {
+        "id": 6,
+        "status": "YES",
+        "reason": "Cup remains stationary."
+      },
+      {
+        "id": 7,
+        "status": "YES",
+        "reason": "Arm1 lifts bottle, tilts it toward cup in 16 steps"
+      },
+      {
+        "id": 8,
+        "status": "YES",
+        "reason": "Arm1 retracts, opens."
+      }
+    ],
+    "extras": []
+  },
+  "final_assessment": {
+    "account": "Arm0 moves to cup, closes gripper. Arm1 moves to bottle, closes gripper. Arm1 lifts bottle, tilts it toward cup in 16 steps, then moves bottle to cup\u2019s center, releases it. Arm1 retracts, opens. Arm0 opens. Bottle ends at cup\u2019s center. Cup remains stationary. All motions cited by line numbers.",
+    "facts": [
+      {
+        "id": 1,
+        "status": "YES",
+        "reason": "Arm0 moves to cup, closes gripper."
+      },
+      {
+        "id": 2,
+        "status": "YES",
+        "reason": "Arm1 moves to bottle, closes gripper."
+      },
+      {
+        "id": 3,
+        "status": "YES",
+        "reason": "Arm1 lifts bottle, tilts it toward cup in 16 steps"
+      },
+      {
+        "id": 4,
+        "status": "YES",
+        "reason": "Arm1 retracts, opens."
+      },
+      {
+        "id": 5,
+        "status": "YES",
+        "reason": "Cup remains stationary."
+      },
+      {
+        "id": 6,
+        "status": "YES",
+        "reason": "Cup remains stationary."
+      },
+      {
+        "id": 7,
+        "status": "YES",
+        "reason": "Arm1 lifts bottle, tilts it toward cup in 16 steps"
+      },
+      {
+        "id": 8,
+        "status": "YES",
+        "reason": "Arm1 retracts, opens."
+      }
+    ],
+    "extras": []
+  },
+  "rounds": [],
+  "programs": {
+    "51920c356ce1c63815afc3d494d5ca8552e1b57c10adbd51e928287bcf0dd121": {
+      "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('cup').center\nbrace_xyz, brace_quat = sample_grasp_pose('cup', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('bottle', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('bottle', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\ncup_pose = get_object_pose('cup', return_bbox_extent=True)\n# Approximate the lip and opening by the tops of the two upright vessels.\nlip_from_grip = up * item_pose.span[2] / 2 - grip_offset\npivot = cup_pose.center + up * (cup_pose.span[2] / 2 + 0.045)\ndirection = cup_pose.center - item_pose.center\naxis = np.cross(up, direction)\nif np.linalg.norm(axis) < 0.001:\n    raise ValueError(\"Cannot determine which way to tilt toward the receiver\")\naxis = axis / np.linalg.norm(axis)\nupright = Rotation.from_quat(np.roll(grip_quat, -1))\ngoto_pose_arm1(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose_arm1(pivot - lip_from_grip, grip_quat, z_approach=0.065)\ntilt_angles = np.linspace(0, 70, 8)\ntilt_angles = [*tilt_angles, *tilt_angles[-2::-1]]\nfor degrees in tilt_angles:\n    tilt = Rotation.from_rotvec(axis * np.deg2rad(degrees))\n    grip_xyz = pivot - tilt.apply(lip_from_grip)\n    grip_quat = np.roll((tilt * upright).as_quat(), 1)\n    goto_pose_arm1(grip_xyz, grip_quat)\ngrip_offset = tilt.apply(grip_offset)\n\nrelease_xyz = item_pose.center + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n",
+      "sha256": "51920c356ce1c63815afc3d494d5ca8552e1b57c10adbd51e928287bcf0dd121",
+      "events": [
+        {
+          "hand": "right",
+          "part": "bottle",
+          "op": "POUR",
+          "feature": "cup",
+          "relation": "ORIGIN",
+          "dest": null,
+          "brace": "cup",
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "restore": true,
+          "adaptive": true,
+          "brace_lift_cm": 0,
+          "degrees": 70
+        }
+      ],
+      "api_profile": "two_arm",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "tilted over receiver",
+              true
+            ],
+            [
+              "restored upright",
+              true
+            ],
+            [
+              "returned to original resting spot",
+              true
+            ],
+            [
+              "final ownership of bottle",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "cup"
+            ],
+            [
+              "close",
+              "right",
+              "bottle"
+            ],
+            [
+              "open",
+              "right",
+              "bottle"
+            ],
+            [
+              "open",
+              "left",
+              "cup"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "tilted over receiver",
+              true
+            ],
+            [
+              "restored upright",
+              true
+            ],
+            [
+              "returned to original resting spot",
+              true
+            ],
+            [
+              "final ownership of bottle",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "cup"
+            ],
+            [
+              "close",
+              "right",
+              "bottle"
+            ],
+            [
+              "open",
+              "right",
+              "bottle"
+            ],
+            [
+              "open",
+              "left",
+              "cup"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "review": {
+    "initial": "51920c356ce1c63815afc3d494d5ca8552e1b57c10adbd51e928287bcf0dd121",
+    "final": "51920c356ce1c63815afc3d494d5ca8552e1b57c10adbd51e928287bcf0dd121",
+    "outcome": "Partial flow",
+    "note": "The bottle is the source and the cup is the receiver, despite the misleading original task label. The program restores the bottle to its start. It omits the cup\u2019s tilt and releases the cup that the person still holds.",
+    "fixed": [],
+    "introduced": []
+  }
+}

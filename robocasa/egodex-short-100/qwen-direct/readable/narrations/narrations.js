@@ -60,6 +60,9 @@ function show(id) {
     row = sample.clips.find(clip => clip.id === featured[0][1]);
   }
   current = row;
+  const query = new URLSearchParams(location.search);
+  const attempt = query.get("clip") === row.id ? query.get("attempt") : null;
+  displayNarrationRepair(row.id, row.title, attempt);
   pendingSeek = null;
   select.value = row.id;
   const index = sample.clips.indexOf(row);
@@ -86,7 +89,7 @@ function show(id) {
     return item;
   }));
   highlight(0);
-  history.replaceState(null, '', clipUrl(row.id) + location.hash);
+  history.replaceState(null, '', clipUrl(row.id) + (attempt ? '&attempt=' + encodeURIComponent(attempt) : '') + location.hash);
 }
 
 async function init() {

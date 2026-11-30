@@ -1,0 +1,610 @@
+{
+  "id": "part5/wipe_screen/1365",
+  "previous": true,
+  "initial": true,
+  "final": true,
+  "facts": [
+    {
+      "kind": "FACT",
+      "where": "0-11",
+      "text": "Left hand grasps the blue cloth; right hand grasps the phone.",
+      "id": 1
+    },
+    {
+      "kind": "FACT",
+      "where": "60-120",
+      "text": "Left hand wipes the phone screen with the cloth.",
+      "id": 2
+    },
+    {
+      "kind": "FACT",
+      "where": "120-171",
+      "text": "Left hand places the cloth on the table; right hand places the phone on the table.",
+      "id": 3
+    },
+    {
+      "kind": "FACT",
+      "where": "120-171",
+      "text": "Left hand releases the cloth; right hand releases the phone.",
+      "id": 4
+    },
+    {
+      "kind": "FACT",
+      "where": "120-171",
+      "text": "Both hands are no longer holding any objects.",
+      "id": 5
+    }
+  ],
+  "initial_yes": 2,
+  "final_yes": 2,
+  "gains": 0,
+  "losses": 0,
+  "accepted": 0,
+  "attempts": 3,
+  "changed": false,
+  "visual_outcome": "Partial flow",
+  "visually_fixed": 0,
+  "visually_introduced": 0,
+  "stop": "three-round limit",
+  "initial_source": "1d43f85e773b89f4383c2852fec1f9a7daede88b936e646548a904c666bdc64f",
+  "final_source": "1d43f85e773b89f4383c2852fec1f9a7daede88b936e646548a904c666bdc64f",
+  "draft_candidate": null,
+  "draft_reason": "Compiler: The operator would have to choose the release location.",
+  "initial_origin": "validated prior program",
+  "notes": [],
+  "measurement_inputs": {
+    "cues": [
+      {
+        "cue": 1,
+        "frames": [
+          0,
+          60
+        ],
+        "text": "[left hand] grasp the blue cloth | [right hand] grasp the phone | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              3.2,
+              9.6,
+              8.2
+            ],
+            "peak_up_cm": 8.9,
+            "peak_turn_deg": 54
+          },
+          "right": {
+            "delta_cm": [
+              1.0,
+              10.1,
+              4.5
+            ],
+            "peak_up_cm": 6.5,
+            "peak_turn_deg": 79
+          }
+        }
+      },
+      {
+        "cue": 2,
+        "frames": [
+          60,
+          120
+        ],
+        "text": "[left hand] wipe the phone screen with the cloth | [right hand] hold the phone | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              10.0,
+              -2.1,
+              11.3
+            ],
+            "peak_up_cm": 11.3,
+            "peak_turn_deg": 44
+          },
+          "right": {
+            "delta_cm": [
+              -5.4,
+              -1.6,
+              5.3
+            ],
+            "peak_up_cm": 6.1,
+            "peak_turn_deg": 21
+          }
+        }
+      },
+      {
+        "cue": 3,
+        "frames": [
+          120,
+          171
+        ],
+        "text": "[left hand] place the cloth on the table | [right hand] place the phone on the table | [ego] look down",
+        "wrists": {
+          "left": {
+            "delta_cm": [
+              -13.9,
+              -7.5,
+              -20.5
+            ],
+            "peak_up_cm": 0.0,
+            "peak_turn_deg": 31
+          },
+          "right": {
+            "delta_cm": [
+              6.3,
+              1.2,
+              -8.4
+            ],
+            "peak_up_cm": 0.4,
+            "peak_turn_deg": 97
+          }
+        }
+      }
+    ],
+    "measured_objects": null
+  },
+  "initial_assessment": {
+    "account": "Gripper closes on cloth (L9).  \nMoves to cloth\u2019s center offset (L10).  \nMoves to phone surface near-left point (L25).  \nMoves to contact point above cloth (L27\u2013L30).  \nExecutes 4 strokes along width/depth (L34\u2013L43).  \nTransits to release height (L47\u2013L48).  \nReleases cloth at center+offset (L49\u2013L50).  \nLifts gripper slightly after release (L51).  \nCloth ends at release_xyz (L49).  \nGripper ends open at release_xyz + up (L51).",
+    "facts": [
+      {
+        "id": 1,
+        "status": "MISS",
+        "reason": "The Python commands one gripper. The distinct right-hand manipulation has no commanded arm."
+      },
+      {
+        "id": 2,
+        "status": "YES",
+        "reason": "Executes 4 strokes along width/depth (L34\u2013L43)."
+      },
+      {
+        "id": 3,
+        "status": "MISS",
+        "reason": "The Python commands one gripper. The distinct right-hand manipulation has no commanded arm."
+      },
+      {
+        "id": 4,
+        "status": "MISS",
+        "reason": "The Python commands one gripper. The distinct right-hand manipulation has no commanded arm."
+      },
+      {
+        "id": 5,
+        "status": "YES",
+        "reason": "Gripper ends open at release_xyz + up (L51)."
+      }
+    ],
+    "extras": []
+  },
+  "final_assessment": {
+    "account": "Gripper closes on cloth (L9).  \nMoves to cloth\u2019s center offset (L10).  \nMoves to phone surface near-left point (L25).  \nMoves to contact point above cloth (L27\u2013L30).  \nExecutes 4 strokes along width/depth (L34\u2013L43).  \nTransits to release height (L47\u2013L48).  \nReleases cloth at center+offset (L49\u2013L50).  \nLifts gripper slightly after release (L51).  \nCloth ends at release_xyz (L49).  \nGripper ends open at release_xyz + up (L51).",
+    "facts": [
+      {
+        "id": 1,
+        "status": "MISS",
+        "reason": "The Python commands one gripper. The distinct right-hand manipulation has no commanded arm."
+      },
+      {
+        "id": 2,
+        "status": "YES",
+        "reason": "Executes 4 strokes along width/depth (L34\u2013L43)."
+      },
+      {
+        "id": 3,
+        "status": "MISS",
+        "reason": "The Python commands one gripper. The distinct right-hand manipulation has no commanded arm."
+      },
+      {
+        "id": 4,
+        "status": "MISS",
+        "reason": "The Python commands one gripper. The distinct right-hand manipulation has no commanded arm."
+      },
+      {
+        "id": 5,
+        "status": "YES",
+        "reason": "Gripper ends open at release_xyz + up (L51)."
+      }
+    ],
+    "extras": []
+  },
+  "rounds": [
+    {
+      "number": 1,
+      "code": null,
+      "decision": "no compiled candidate",
+      "reason": "Compiler: An edit supplied an unknown field.",
+      "assessment": null,
+      "visual_guard": null,
+      "raw": "{\"steps\":[{\"hand\":\"left\",\"part\":\"cloth\",\"op\":\"WIPE\",\"feature\":\"phone\",\"relation\":\"ORIGIN\",\"dest\":null,\"brace\":\"phone\",\"starts\":\"take\",\"orientation\":\"KEEP\",\"window\":[60,120],\"stroke\":[[0.06,0.01],[0.04,-0.08],[0.07,0.01],[-0.01,-0.09]]},{\"hand\":\"left\",\"part\":\"cloth\",\"op\":\"MOVE\",\"feature\":null,\"relation\":\"IN\",\"dest\":\"table\",\"starts\":\"holding\",\"brace\":\"phone\",\"orientation\":\"KEEP\"},{\"hand\":\"right\",\"part\":\"phone\",\"op\":\"MOVE\",\"feature\":null,\"relation\":\"IN\",\"dest\":\"table\",\"starts\":\"holding\",\"brace\":null,\"orientation\":\"KEEP\"},{\"hand\":\"left\",\"part\":\"cloth\",\"op\":\"RELEASE\",\"feature\":null,\"relation\":null,\"dest\":null,\"starts\":\"holding\",\"brace\":null,\"orientation\":\"KEEP\"},{\"hand\":\"right\",\"part\":\"phone\",\"op\":\"RELEASE\",\"feature\":null,\"relation\":null,\"dest\":null,\"starts\":\"holding\",\"brace\":null,\"orientation\":\"KEEP\"}],\"reason\":\"The left hand wipes the phone screen with the cloth, then places the cloth on the table while the right hand places the phone on the table, followed by both hands releasing their respective objects.\"}"
+    },
+    {
+      "number": 2,
+      "code": null,
+      "decision": "no compiled candidate",
+      "reason": "Compiler: An edit supplied an unknown field.",
+      "assessment": null,
+      "visual_guard": null,
+      "raw": "{\"steps\":[{\"hand\":\"left\",\"part\":\"cloth\",\"op\":\"WIPE\",\"feature\":\"phone\",\"relation\":\"ORIGIN\",\"dest\":null,\"brace\":\"phone\",\"starts\":\"take\",\"orientation\":\"KEEP\",\"window\":[60,120],\"stroke\":[[0.06,0.01],[0.04,-0.08],[0.07,0.01],[-0.01,-0.09]]},{\"hand\":\"left\",\"part\":\"cloth\",\"op\":\"MOVE\",\"feature\":null,\"relation\":\"IN\",\"dest\":\"table\",\"starts\":\"holding\",\"brace\":\"phone\",\"orientation\":\"KEEP\"},{\"hand\":\"right\",\"part\":\"phone\",\"op\":\"MOVE\",\"feature\":null,\"relation\":\"IN\",\"dest\":\"table\",\"starts\":\"holding\",\"brace\":null,\"orientation\":\"KEEP\"},{\"hand\":\"left\",\"part\":\"cloth\",\"op\":\"RELEASE\",\"feature\":null,\"relation\":null,\"dest\":null,\"starts\":\"holding\",\"brace\":null,\"orientation\":\"KEEP\"},{\"hand\":\"right\",\"part\":\"phone\",\"op\":\"RELEASE\",\"feature\":null,\"relation\":null,\"dest\":null,\"starts\":\"holding\",\"brace\":null,\"orientation\":\"KEEP\"}],\"reason\":\"The left hand wipes the phone screen with the cloth, then places the cloth on the table while the right hand places the phone on the table, followed by both hands releasing their respective objects.\"}"
+    },
+    {
+      "number": 3,
+      "code": "c6b5eadc9aae82dd5eebf827cd9e6fc5b03a41b55954403c31ed54858442911e",
+      "decision": "visual check did not approve",
+      "reason": "Isolated the unique named binding edit in the model proposal.",
+      "assessment": {
+        "account": "Phone brace grasped by arm1, held, then lifted 0.11m up (L9\u2013L11). Cloth grasped by arm0 (L16\u2013L17). Arm0 moves to calculated cloth contact point (L37\u2013L38). Arm0 strokes cloth in 4 patterns (L42\u2013L51), scaling motion to fit surface. Cloth released at center + grip_offset (L57\u2013L58). Arm0 lifts and retracts (L55\u2013L59). Arm1 releases phone (L61). All objects finish: phone at brace_center, cloth at release_xyz.",
+        "facts": [
+          {
+            "id": 1,
+            "status": "YES",
+            "reason": "Phone brace grasped by arm1, held, then lifted 0.11m up (L9\u2013L11). Cloth grasped by arm0 (L16\u2013L17)."
+          },
+          {
+            "id": 2,
+            "status": "YES",
+            "reason": "Arm0 moves to calculated cloth contact point (L37\u2013L38). Arm0 strokes cloth in 4 patterns (L42\u2013L51), scaling motion to fit surface."
+          },
+          {
+            "id": 3,
+            "status": "YES",
+            "reason": "Cloth released at center + grip_offset (L57\u2013L58). Arm0 lifts and retracts (L55\u2013L59). Arm1 releases phone (L61)."
+          },
+          {
+            "id": 4,
+            "status": "YES",
+            "reason": "Arm1 releases phone (L61)."
+          },
+          {
+            "id": 5,
+            "status": "YES",
+            "reason": "All objects finish: phone at brace_center, cloth at release_xyz."
+          }
+        ],
+        "extras": []
+      },
+      "visual_guard": "REJECT\n\nThe proposed account incorrectly states the phone is \"held, then lifted 0.11m up\" before being wiped, which contradicts the visual evidence where the phone is held steady during wiping. Also, it claims the right gripper releases the phone after the left gripper lifts and retracts, but the video shows both hands release simultaneously after wiping, not sequentially.",
+      "raw": "{\"steps\": [{\"base\": 0, \"brace\": \"phone\"}]}"
+    }
+  ],
+  "programs": {
+    "1d43f85e773b89f4383c2852fec1f9a7daede88b936e646548a904c666bdc64f": {
+      "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('cloth', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('cloth')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nsurface_pose = get_object_pose('phone', return_bbox_extent=True)\n# Bind right and far to the observed face in the robot workspace.\nnormal_index = np.argmin(surface_pose.size)\nplane_a = (normal_index + 1) % 3\nplane_b = (normal_index + 2) % 3\nif abs(surface_pose.axes[1, plane_a]) < abs(surface_pose.axes[1, plane_b]):\n    plane_a, plane_b = plane_b, plane_a\nwidth = surface_pose.axes[:, plane_a] * surface_pose.size[plane_a]\ndepth = surface_pose.axes[:, plane_b] * surface_pose.size[plane_b]\nwidth = -width if width[1] > 0 else width\ndepth = -depth if depth[0] < 0 else depth\nnormal = surface_pose.axes[:, normal_index]\nnormal = -normal if normal[2] < 0 else normal\nnear_left = surface_pose.center + normal * surface_pose.size[normal_index] / 2 - (width + depth) / 2\n# Put the underside of the tool on the face.\ncontact_offset = grip_offset + normal * (np.dot(np.abs(item_pose.axes.T @ normal), item_pose.size) / 2)\nstart = near_left + 0.75 * width + 0.5 * depth\ngoto_pose(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose(start + contact_offset, grip_quat, z_approach=0.065)\n# Measured stroke turns in metres, along the width and depth from the starting region.\nstroke_turns = [(0.06, 0.01), (0.04, -0.08), (0.07, 0.01), (-0.01, -0.09)]\nscale = 1.0\nfor right_m, away_m in stroke_turns:\n    for offset, length, fraction in [(right_m, np.linalg.norm(width), 0.75), (away_m, np.linalg.norm(depth), 0.5)]:\n        if offset > 0:\n            scale = min(scale, (1 - fraction) * length / offset)\n        if offset < 0:\n            scale = min(scale, fraction * length / -offset)\nfor right_m, away_m in stroke_turns:\n    stroke_offset = right_m * width / np.linalg.norm(width) + away_m * depth / np.linalg.norm(depth)\n    grip_xyz = start + scale * stroke_offset + contact_offset\n    goto_pose(grip_xyz, grip_quat)\n\nrelease_xyz = item_pose.center + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+      "sha256": "1d43f85e773b89f4383c2852fec1f9a7daede88b936e646548a904c666bdc64f",
+      "events": [
+        {
+          "hand": "left",
+          "part": "cloth",
+          "op": "WIPE",
+          "feature": "phone",
+          "relation": "ORIGIN",
+          "dest": null,
+          "brace": null,
+          "starts": "take",
+          "lo": 1,
+          "hi": 7,
+          "orientation": "KEEP",
+          "region": "middle right",
+          "adaptive": true,
+          "stroke": {
+            "handheld_translation_compensated": true,
+            "edge_passes": [
+              {
+                "toward": "right edge",
+                "cm": 6
+              },
+              {
+                "toward": "near edge",
+                "cm": 9
+              },
+              {
+                "toward": "far edge",
+                "cm": 9
+              },
+              {
+                "toward": "near left corner",
+                "cm": 13
+              }
+            ],
+            "units": "cm",
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                6.0,
+                1.0
+              ],
+              [
+                4.0,
+                -8.0
+              ],
+              [
+                7.0,
+                1.0
+              ],
+              [
+                -1.0,
+                -9.0
+              ]
+            ],
+            "endpoints": [
+              [
+                0.0,
+                -8.0
+              ],
+              [
+                6.5,
+                1.0
+              ]
+            ],
+            "alternating": false,
+            "frames": [
+              77,
+              83,
+              108,
+              121,
+              138
+            ],
+            "span_cm": 16.5
+          }
+        }
+      ],
+      "api_profile": "single",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "in-contact passes",
+              true
+            ],
+            [
+              "stayed inside surface bounds",
+              true
+            ],
+            [
+              "returned to original resting spot",
+              true
+            ],
+            [
+              "final ownership of cloth",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "cloth"
+            ],
+            [
+              "open",
+              "left",
+              "cloth"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "in-contact passes",
+              true
+            ],
+            [
+              "stayed inside surface bounds",
+              true
+            ],
+            [
+              "returned to original resting spot",
+              true
+            ],
+            [
+              "final ownership of cloth",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "cloth"
+            ],
+            [
+              "open",
+              "left",
+              "cloth"
+            ]
+          ]
+        }
+      ]
+    },
+    "c6b5eadc9aae82dd5eebf827cd9e6fc5b03a41b55954403c31ed54858442911e": {
+      "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('phone').center\nbrace_xyz, brace_quat = sample_grasp_pose('phone', arm_name='arm1')\ngoto_pose_arm1(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm1()\ngoto_pose_arm1(brace_xyz + 0.11 * up, brace_quat)\n\nitem_pose = get_object_pose('cloth', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('cloth', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\nsurface_pose = get_object_pose('phone', return_bbox_extent=True)\n# Bind right and far to the observed face in the robot workspace.\nnormal_index = np.argmin(surface_pose.size)\nplane_a = (normal_index + 1) % 3\nplane_b = (normal_index + 2) % 3\nif abs(surface_pose.axes[1, plane_a]) < abs(surface_pose.axes[1, plane_b]):\n    plane_a, plane_b = plane_b, plane_a\nwidth = surface_pose.axes[:, plane_a] * surface_pose.size[plane_a]\ndepth = surface_pose.axes[:, plane_b] * surface_pose.size[plane_b]\nwidth = -width if width[1] > 0 else width\ndepth = -depth if depth[0] < 0 else depth\nnormal = surface_pose.axes[:, normal_index]\nnormal = -normal if normal[2] < 0 else normal\nnear_left = surface_pose.center + normal * surface_pose.size[normal_index] / 2 - (width + depth) / 2\n# Put the underside of the tool on the face.\ncontact_offset = grip_offset + normal * (np.dot(np.abs(item_pose.axes.T @ normal), item_pose.size) / 2)\nstart = near_left + 0.75 * width + 0.5 * depth\ngoto_pose_arm0(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose_arm0(start + contact_offset, grip_quat, z_approach=0.065)\n# Measured stroke turns in metres, along the width and depth from the starting region.\nstroke_turns = [(0.06, 0.01), (0.04, -0.08), (0.07, 0.01), (-0.01, -0.09)]\nscale = 1.0\nfor right_m, away_m in stroke_turns:\n    for offset, length, fraction in [(right_m, np.linalg.norm(width), 0.75), (away_m, np.linalg.norm(depth), 0.5)]:\n        if offset > 0:\n            scale = min(scale, (1 - fraction) * length / offset)\n        if offset < 0:\n            scale = min(scale, fraction * length / -offset)\nfor right_m, away_m in stroke_turns:\n    stroke_offset = right_m * width / np.linalg.norm(width) + away_m * depth / np.linalg.norm(depth)\n    grip_xyz = start + scale * stroke_offset + contact_offset\n    goto_pose_arm0(grip_xyz, grip_quat)\n\nrelease_xyz = item_pose.center + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm0(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(release_xyz, grip_quat)\nopen_gripper_arm0()\ngoto_pose_arm0(release_xyz + 0.065 * up, grip_quat)\n\ngoto_pose_arm1(brace_xyz, brace_quat)\n\nopen_gripper_arm1()\n",
+      "sha256": "c6b5eadc9aae82dd5eebf827cd9e6fc5b03a41b55954403c31ed54858442911e",
+      "events": [
+        {
+          "hand": "left",
+          "part": "cloth",
+          "op": "WIPE",
+          "feature": "phone",
+          "relation": "ORIGIN",
+          "dest": null,
+          "brace": "phone",
+          "starts": "take",
+          "lo": 1,
+          "hi": 7,
+          "orientation": "KEEP",
+          "region": "middle right",
+          "adaptive": true,
+          "stroke": {
+            "handheld_translation_compensated": true,
+            "edge_passes": [
+              {
+                "toward": "right edge",
+                "cm": 6
+              },
+              {
+                "toward": "near edge",
+                "cm": 9
+              },
+              {
+                "toward": "far edge",
+                "cm": 9
+              },
+              {
+                "toward": "near left corner",
+                "cm": 13
+              }
+            ],
+            "units": "cm",
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                6.0,
+                1.0
+              ],
+              [
+                4.0,
+                -8.0
+              ],
+              [
+                7.0,
+                1.0
+              ],
+              [
+                -1.0,
+                -9.0
+              ]
+            ],
+            "endpoints": [
+              [
+                0.0,
+                -8.0
+              ],
+              [
+                6.5,
+                1.0
+              ]
+            ],
+            "alternating": false,
+            "frames": [
+              77,
+              83,
+              108,
+              121,
+              138
+            ],
+            "span_cm": 16.5
+          },
+          "brace_lift_cm": 11
+        }
+      ],
+      "api_profile": "two_arm",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "in-contact passes",
+              true
+            ],
+            [
+              "stayed inside surface bounds",
+              true
+            ],
+            [
+              "returned to original resting spot",
+              true
+            ],
+            [
+              "final ownership of cloth",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "phone"
+            ],
+            [
+              "close",
+              "left",
+              "cloth"
+            ],
+            [
+              "open",
+              "left",
+              "cloth"
+            ],
+            [
+              "open",
+              "right",
+              "phone"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "in-contact passes",
+              true
+            ],
+            [
+              "stayed inside surface bounds",
+              true
+            ],
+            [
+              "returned to original resting spot",
+              true
+            ],
+            [
+              "final ownership of cloth",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "phone"
+            ],
+            [
+              "close",
+              "left",
+              "cloth"
+            ],
+            [
+              "open",
+              "left",
+              "cloth"
+            ],
+            [
+              "open",
+              "right",
+              "phone"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "review": {
+    "initial": "1d43f85e773b89f4383c2852fec1f9a7daede88b936e646548a904c666bdc64f",
+    "final": "1d43f85e773b89f4383c2852fec1f9a7daede88b936e646548a904c666bdc64f",
+    "outcome": "Partial flow",
+    "note": "The cloth follows a measured wiping path, but the selected code has one gripper, so the phone stays on the table. The rejected two-arm candidate reproduced the lift, hold and set-down. This is a selection error in the final result.",
+    "fixed": [],
+    "introduced": []
+  }
+}
