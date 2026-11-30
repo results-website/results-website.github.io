@@ -203,5 +203,55 @@
     "caption_sha256": "3ca60743bc53ae50f3e9d90d70c6124bc236104e2b5e1363f11eb9050c749f8e",
     "status": "no baseline",
     "reason": "There is no emitted program to edit."
+  },
+  "evidence-caption": {
+    "key": "e8f225c8dcfb463c5b311c389926e3478823127cf096da82e0aadcd9f3a0575c",
+    "model": "Qwen3-VL-8B-Instruct",
+    "video_sha256": "85d6b3a656fb7cf233177f77e29c7ae1720e549a709f31384e9d8bec35490531",
+    "frames": [
+      0,
+      13,
+      27,
+      40,
+      53,
+      67,
+      80,
+      93,
+      107,
+      120,
+      133,
+      147,
+      160
+    ],
+    "candidate_names": [
+      "square table desk",
+      "wooden table",
+      "brown background"
+    ],
+    "noun_response": "[\"square table desk\", \"wooden table\", \"brown background\"]",
+    "intervals": [
+      {
+        "frames": [
+          0,
+          53
+        ],
+        "note": "The white block structure remains on the square table desk, and both hands are now touching it. No object is enclosed; hands move toward the structure continuously."
+      },
+      {
+        "frames": [
+          53,
+          107
+        ],
+        "note": "The square table desk holds the white block structure, with both hands interacting with it. No visible change occurs between the first and last photo."
+      },
+      {
+        "frames": [
+          107,
+          160
+        ],
+        "note": "In the first image, both hands are near a white block structure on the wooden table. In the last, the right hand holds a single white block, and the left hand is free, with the structure partially disassembled."
+      }
+    ],
+    "caption": "The person stabilizes the white block structure with their left hand while using their right hand to detach a single block, which they then hold free in the final frame."
   }
 }

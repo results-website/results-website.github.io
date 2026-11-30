@@ -1916,6 +1916,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('airpods', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('airpods')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('white case', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the hands interacting with the small white object, including the sequence of grasping, rotating, and releasing. The object's identity as an earbud case is plausible but not confirmed, which aligns with the caption's ambiguity."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The Python script correctly models the observed sequence: both hands approach the object, the left hand grasps and manipulates it while the right hand assists, and the left hand eventually releases it back onto the bedsheet with both hands withdrawing. All key stages\u2014grasp, manipulation, release, and final resting state\u2014are accurately reflected in the executable operations."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a single hand picking up a small white object, moving it to a target location, and releasing it, which aligns with the described task flow."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the \"hand roles\" or the specific \"ending\" state because the code relies on `sample_grasp_pose` to generate a grasp that is not explicitly defined by the student's prior knowledge, and the final action (`goto_pose(release_xyz + 0.065 * up, grip_quat)`) is ambiguous without knowing if the gripper remains closed or opens after the final approach, as the `open_gripper()` command was executed earlier in the sequence.\n\nSpecifically, the line `grip_xyz, grip_quat = sample_grasp_pose('airpods"
+      },
+      "blind_account": "The single gripper first queries the 'airpods' pose, samples a grasp, and moves there. It closes to hold the object, then calculates a transfer offset. Next, it moves above the 'white case' target, shifts horizontally to the calculated release point, and lowers. Finally, it opens to release the object and retreats slightly upward. The gripper starts open, closes once, and ends open after dropping the item."
+    },
     "reading": "The robot grasps the airpods, lifts them to a transit height, transports them to the white case, and places them inside while leaving the part in the hand."
   },
   "cycle": {
@@ -2569,6 +2588,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('airpods', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('airpods')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('white case', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the hands interacting with the small white object, including the sequence of grasping, rotating, and releasing. The object's identity as an earbud case is plausible but not confirmed, which aligns with the caption's ambiguity."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The Python script correctly models the observed sequence: both hands approach the object, the left hand grasps and manipulates it while the right hand assists, and the left hand eventually releases it back onto the bedsheet with both hands withdrawing. All key stages\u2014grasp, manipulation, release, and final resting state\u2014are accurately reflected in the executable operations."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a single hand picking up a small white object, moving it to a target location, and releasing it, which aligns with the described task flow."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the \"hand roles\" or the specific \"ending\" state because the code relies on `sample_grasp_pose` to generate a grasp that is not explicitly defined by the student's prior knowledge, and the final action (`goto_pose(release_xyz + 0.065 * up, grip_quat)`) is ambiguous without knowing if the gripper remains closed or opens after the final approach, as the `open_gripper()` command was executed earlier in the sequence.\n\nSpecifically, the line `grip_xyz, grip_quat = sample_grasp_pose('airpods"
+      },
+      "blind_account": "The single gripper first queries the 'airpods' pose, samples a grasp, and moves there. It closes to hold the object, then calculates a transfer offset. Next, it moves above the 'white case' target, shifts horizontally to the calculated release point, and lowers. Finally, it opens to release the object and retreats slightly upward. The gripper starts open, closes once, and ends open after dropping the item."
+    },
     "reading": "The robot grasps the airpods, lifts them to a transit height, transports them to the white case, and places them inside while leaving the part in the hand."
   }
 }

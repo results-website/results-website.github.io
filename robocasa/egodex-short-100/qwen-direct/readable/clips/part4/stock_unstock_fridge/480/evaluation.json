@@ -1,0 +1,98 @@
+{
+  "key": "b7125d8b2138111d9f1e335107c2e5045ee8b6ca97cd6510f111611b5536148d",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    14,
+    28,
+    41,
+    55,
+    69,
+    83,
+    97,
+    110,
+    124,
+    138,
+    152,
+    166,
+    179,
+    193,
+    207
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        0.1,
+        -0.1,
+        0.1
+      ],
+      [
+        0.1,
+        -0.2,
+        0.2
+      ],
+      [
+        -0.0,
+        0.1,
+        -0.1
+      ]
+    ],
+    "right": [
+      [
+        -4.6,
+        -8.1,
+        21.5
+      ],
+      [
+        4.7,
+        16.8,
+        -15.6
+      ],
+      [
+        -0.2,
+        -4.2,
+        -6.2
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": ", The caption accurately describes the sequence of actions, including the placement of grapes into the refrigerator and the closing of the door. All key elements and motions are correctly identified and ordered."
+  },
+  "sources": {
+    "changes": "9fb3d1cec751aaaf27313b7b4027fe3bc5daa0f25f7e619781a809b8ab23e6c5",
+    "cycle": "9fb3d1cec751aaaf27313b7b4027fe3bc5daa0f25f7e619781a809b8ab23e6c5"
+  },
+  "grades": {
+    "9fb3d1cec751aaaf27313b7b4027fe3bc5daa0f25f7e619781a809b8ab23e6c5": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The Python script correctly models the observed sequence: the right hand (arm1) opens the refrigerator door, moves to grasp the grapes, places them inside, and closes the door, matching the video\u2019s actions and object interactions."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a human hand placing grapes into a toy refrigerator, which contradicts the account's description of a robot performing the task. The account incorrectly states that only one gripper acts and no human hands exist, while the video clearly shows human hands involved."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex 3D rotation mathematics (using `scipy.spatial.transform.Rotation`, `np.cross`, `np.roll`, and `np.linalg.norm`) to calculate a \"turn\" and apply it to the gripper offset. While the high-level sequence (grasp, check size, adjust, release) is clear, the specific material action of rotating the object to fit through the refrigerator door rim depends on implicit conventions of coordinate system alignment and vector math that are not explained in the comments or obvious"
+      },
+      "blind_account": "The robot queries 'grapes' and samples a grasp. It moves there, closes the single gripper, and calculates offsets. If the grapes are larger than the 'refrigerator door', it rotates the approach. The gripper lifts, moves above the door, and lowers the grapes inside. Finally, it opens the gripper to release the grapes, then retreats. Only one gripper acts; no human hands exist."
+    }
+  },
+  "caption_sha256": "4c853c06efc421f65bd3f109bed387842e932a2c149c0063b5454a37c6e03889",
+  "mixed_profile_readings": {
+    "9fb3d1cec751aaaf27313b7b4027fe3bc5daa0f25f7e619781a809b8ab23e6c5": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. They locate 'grapes', approach, and close to grasp. If the grapes are larger than the 'refrigerator door' opening, the arms rotate the object to align. They lift the grapes, move them over the door, and lower them inside. Finally, the arms open to release the grapes into the refrigerator and retreat.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the task flow, including the objects, actions, order, and outcome. The arms successfully grasp the grapes, rotate them if necessary, lift and place them inside the refrigerator, and then retreat."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit 3D geometry and rotation logic that exceeds the scope of basic variables, functions, and loops. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` constructs a rotation based on cross products and trigonometric functions to align the gripper with the refrigerator door's rim, a concept not derivable from simple object names or control flow alone."
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

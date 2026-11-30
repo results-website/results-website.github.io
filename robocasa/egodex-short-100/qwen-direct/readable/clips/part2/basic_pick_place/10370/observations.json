@@ -433,5 +433,54 @@
     "caption_preferred": true,
     "video_preference": "baseline",
     "joint_agreement": false
+  },
+  "evidence-caption": {
+    "key": "23844bb76582c927189c684ed5e7212b09421bf35569192b1ea93baf70a8c093",
+    "model": "Qwen3-VL-8B-Instruct",
+    "video_sha256": "b1dfbc804653e518f504181a6b10080c554ce6b6f7f671ecf7da21254bce57cd",
+    "frames": [
+      0,
+      11,
+      23,
+      34,
+      45,
+      57,
+      68,
+      79,
+      91,
+      102,
+      113,
+      125,
+      136
+    ],
+    "candidate_names": [
+      "purple rectangle block",
+      "pink bowl"
+    ],
+    "noun_response": "[\"purple rectangle block\", \"pink bowl\"]",
+    "intervals": [
+      {
+        "frames": [
+          0,
+          45
+        ],
+        "note": "The purple rectangle block is picked up by the right hand in the last frame, while the pink bowl remains stationary on the table. The hand moves the block from its initial position toward the center of the table."
+      },
+      {
+        "frames": [
+          45,
+          91
+        ],
+        "note": "In the first image, the right hand holds the purple rectangle block near the pink bowl. In the last image, the right hand has moved the block toward the bowl and is now placing it inside, while the left hand remains idle near the table."
+      },
+      {
+        "frames": [
+          91,
+          136
+        ],
+        "note": "In the first image, the right hand is inside the pink bowl. In the last image, both hands are open and resting on the table, with the pink bowl and scattered dominoes visible."
+      }
+    ],
+    "caption": "The right hand picks up the purple rectangle block and moves it toward the center of the table. Then, it places the block into the pink bowl. Finally, both hands rest on the table, with the bowl and scattered dominoes still visible."
   }
 }

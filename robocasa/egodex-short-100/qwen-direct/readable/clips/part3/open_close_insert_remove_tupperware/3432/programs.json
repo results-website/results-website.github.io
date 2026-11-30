@@ -72,7 +72,13 @@
       "error": "The direction or exact mating feature is unresolved. The before-and-after reading did not confirm the proposed sequence.",
       "sha256": null
     },
-    "source": null
+    "source": null,
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The video shows a person changing the batteries in a remote control. The hands are seen manipulating the remote, removing old batteries, inserting new ones, and securing the battery compartment. The actions described in the caption align with the visual content, including the placement of objects and the sequence of steps taken."
+      }
+    }
   },
   "cycle": {
     "result": {
@@ -105,6 +111,70 @@
         "match": null
       }
     },
-    "source": null
+    "source": null,
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The video shows a person changing the batteries in a remote control. The hands are seen manipulating the remote, removing old batteries, inserting new ones, and securing the battery compartment. The actions described in the caption align with the visual content, including the placement of objects and the sequence of steps taken."
+      }
+    },
+    "captionPilot": {
+      "key": "e65e1879c8d6d55035553f62a88b4ae51df82caafb4a07579df4c79049353a09",
+      "model": "Qwen3-VL-8B-Instruct",
+      "video_sha256": "6580b872abeb81f2eaa534ac26f99eb9776d7a5e185d24b3d8c15a6294f1b756",
+      "frames": [
+        0,
+        12,
+        24,
+        35,
+        47,
+        59,
+        70,
+        82,
+        94,
+        106,
+        118,
+        129,
+        141
+      ],
+      "candidate_names": [
+        "medium-sized tupperware",
+        "bread",
+        "tupperware",
+        "green tablecloth",
+        "brown background"
+      ],
+      "noun_response": "[\"medium-sized tupperware\", \"bread\", \"tupperware\", \"green tablecloth\", \"brown background\"]",
+      "intervals": [
+        {
+          "frames": [
+            0,
+            47
+          ],
+          "note": "In the first image, the remote is held in the left hand, and the white cap rests on the green tablecloth. In the last image, the remote is still held in the left hand, but the cap is now being held in the right hand."
+        },
+        {
+          "frames": [
+            47,
+            94
+          ],
+          "note": "The remote\u2019s battery compartment is being manipulated, with the right hand inserting a battery while the left hand holds the remote steady. The green tablecloth and brown background remain unchanged supports."
+        },
+        {
+          "frames": [
+            94,
+            141
+          ],
+          "note": "The remote control remains in the left hand, while the right hand has removed the battery and now holds it. The battery is no longer in the remote, which is still held open."
+        }
+      ],
+      "caption": "The person holds the remote in their left hand and removes its white cap with their right hand. They then use their right hand to insert a battery into the remote\u2019s compartment while stabilizing it with their left hand. Finally, they remove the battery with their right hand, leaving the remote open and held in the left hand.",
+      "review": {
+        "original_sha256": "98d985ad6ce1cda3c7987c5cdb6177507afded68ab83e5885def26776c8aaef3",
+        "revised_sha256": "953170d4aa77ad05d60b8a1351eb0efdedf6fd24f918447b15dfa8be045ae56b",
+        "judgment": "improved",
+        "reason": "The supplied object names say bread and Tupperware, while the recording shows a remote and batteries. Both captions recognize the remote. The new one correctly ends with its compartment open and drops the old invented reassembly. It still adds a battery insertion; the visible batteries are being removed."
+      }
+    }
   }
 }

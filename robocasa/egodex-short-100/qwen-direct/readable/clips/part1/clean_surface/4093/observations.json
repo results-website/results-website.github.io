@@ -591,5 +591,54 @@
     "caption_preferred": true,
     "video_preference": "baseline",
     "joint_agreement": false
+  },
+  "evidence-caption": {
+    "key": "9162da1679a483088681b0b230d912fb29ff8e32224a39b134cc82b01111b5a7",
+    "model": "Qwen3-VL-8B-Instruct",
+    "video_sha256": "f87a1d9de9861df592a607f318a84542d9e68c9ec5331c0ad2ac95cd624dd46d",
+    "frames": [
+      0,
+      7,
+      14,
+      20,
+      27,
+      34,
+      40,
+      47,
+      54,
+      61,
+      68,
+      74,
+      81
+    ],
+    "candidate_names": [
+      "large shirt surface",
+      "roller"
+    ],
+    "noun_response": "[\"large shirt surface\", \"roller\"]",
+    "intervals": [
+      {
+        "frames": [
+          0,
+          27
+        ],
+        "note": "The roller is held in the right hand in both the first and last images, with no visible change in its position or the hand\u2019s grip. No continuous motion is evident between the frames."
+      },
+      {
+        "frames": [
+          27,
+          54
+        ],
+        "note": "In the first image, the roller is held in the right hand, while in the last, both hands are on the large shirt surface. The roller remains stationary on the yellow surface throughout."
+      },
+      {
+        "frames": [
+          54,
+          81
+        ],
+        "note": "The large shirt surface remains in both hands across the frames, with no change in position or enclosure. No continuous tool motion is visible."
+      }
+    ],
+    "caption": "The person holds a roller in their right hand, then places it upright on the yellow surface before resting both hands on the large shirt surface, keeping it steady."
   }
 }

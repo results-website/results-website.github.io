@@ -2768,6 +2768,43 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('green dice', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('green dice')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('blue plate', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the hand's interaction with the green die and its placement on the blue plate. All objects are correctly identified, and the final state matches the video content."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly grasps the green die, moves it to the blue plate, and releases it as described. The sequence of actions matches the video evidence, with the die ending up on the plate."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions, including querying the dice pose, grasping it, moving to the plate, and releasing it. The partner-hand role and outcome are also correctly identified."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the \"hand roles\" or the specific \"ending\" state because the code relies on `sample_grasp_pose` to generate a WXYZ orientation that is not defined by the student's prior knowledge or the provided reference. The reference explicitly states the API \"does not specify a human left or right hand,\" and without knowing the specific WXYZ convention used by `sample_grasp_pose` (e.g., whether it aligns with the object's local axes or a global frame), the student cannot explain the hand's orientation or verify if the grasp is physically valid. Furthermore, the final motion sequence"
+      },
+      "blind_account": "The single gripper first queries the green dice pose, samples a grasp, and moves there. It approaches, closes to hold the dice, then calculates a transfer offset. Next, it queries the blue plate, computes a safe landing height, and moves the held dice above it. The gripper travels horizontally to the plate's center, descends to release the dice, opens to release the object, and finally retracts upward."
+    },
+    "spotCheck": {
+      "caption": {
+        "grade": "full",
+        "reason": "The right hand moves the green die onto the blue plate and leaves it there. The caption identifies the object among the toys and names the correct landing."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The object queries identify the die and the blue plate. The landing height puts the die on the plate, followed by release and retreat, consistent with the clip."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The reader names the green die, its lift and its release onto the blue plate. That is enough to recover the single-hand transfer seen in the clip."
+      },
+      "readability": {
+        "grade": "full",
+        "reason": "The two queries identify the objects, and the landing adds their half heights. The grasp, lift, transfer and release are in execution order."
+      }
+    },
     "reading": "The robot grasps the green dice, lifts it to a transit height, transports it over the blue plate, and places it on the plate\u2019s surface. It leaves the dice in the hand after release, then lifts the hand slightly above the plate.",
     "physics": [
       {
@@ -3453,7 +3490,100 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('green dice', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('green dice')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('blue plate', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the hand's interaction with the green die and its placement on the blue plate. All objects are correctly identified, and the final state matches the video content."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly grasps the green die, moves it to the blue plate, and releases it as described. The sequence of actions matches the video evidence, with the die ending up on the plate."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions, including querying the dice pose, grasping it, moving to the plate, and releasing it. The partner-hand role and outcome are also correctly identified."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the \"hand roles\" or the specific \"ending\" state because the code relies on `sample_grasp_pose` to generate a WXYZ orientation that is not defined by the student's prior knowledge or the provided reference. The reference explicitly states the API \"does not specify a human left or right hand,\" and without knowing the specific WXYZ convention used by `sample_grasp_pose` (e.g., whether it aligns with the object's local axes or a global frame), the student cannot explain the hand's orientation or verify if the grasp is physically valid. Furthermore, the final motion sequence"
+      },
+      "blind_account": "The single gripper first queries the green dice pose, samples a grasp, and moves there. It approaches, closes to hold the dice, then calculates a transfer offset. Next, it queries the blue plate, computes a safe landing height, and moves the held dice above it. The gripper travels horizontally to the plate's center, descends to release the dice, opens to release the object, and finally retracts upward."
+    },
+    "spotCheck": {
+      "caption": {
+        "grade": "full",
+        "reason": "The right hand moves the green die onto the blue plate and leaves it there. The caption identifies the object among the toys and names the correct landing."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The object queries identify the die and the blue plate. The landing height puts the die on the plate, followed by release and retreat, consistent with the clip."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The reader names the green die, its lift and its release onto the blue plate. That is enough to recover the single-hand transfer seen in the clip."
+      },
+      "readability": {
+        "grade": "full",
+        "reason": "The two queries identify the objects, and the landing adds their half heights. The grasp, lift, transfer and release are in execution order."
+      }
+    },
     "reading": "The robot grasps the green dice, lifts it to a transit height, transports it over the blue plate, and places it on the plate\u2019s surface. It leaves the dice in the hand after release, then lifts the hand slightly above the plate.",
+    "captionPilot": {
+      "key": "21e8aa3179f28ce8dc301047b1039ab0bcb57cf902886e9547bc36b0e8f28720",
+      "model": "Qwen3-VL-8B-Instruct",
+      "video_sha256": "34974c12bd330da40b2d5969bcae90d1ce886021979fdb61d26ccd3a52374234",
+      "frames": [
+        0,
+        7,
+        15,
+        22,
+        29,
+        37,
+        44,
+        51,
+        59,
+        66,
+        73,
+        81,
+        88
+      ],
+      "candidate_names": [
+        "green dice",
+        "metal table",
+        "blue plate"
+      ],
+      "noun_response": "[\"green dice\", \"metal table\", \"blue plate\"]",
+      "intervals": [
+        {
+          "frames": [
+            0,
+            29
+          ],
+          "note": "The green dice is picked up in the first frame and held in the hand in the last. No other object changes position or is manipulated between the frames."
+        },
+        {
+          "frames": [
+            29,
+            59
+          ],
+          "note": "The green dice is picked up and moved toward the blue plate. The hand continues to hold the green dice in the final frame."
+        },
+        {
+          "frames": [
+            59,
+            88
+          ],
+          "note": "The green dice is held in the hand in the first image and rests on the blue plate in the last. The hand moves the dice from holding to placing it on the plate."
+        }
+      ],
+      "caption": "The person picks up the green dice and places it on the blue plate.",
+      "review": {
+        "original_sha256": "c93392b5194845df6d72ba8ba11bb8c2ccd53942c02c0566c89bdc53e655096b",
+        "revised_sha256": "3557368838feb5ba25ae870bb5ce344121767f25ae7a6c1aa466ed80a0dd1f6c",
+        "judgment": "regressed",
+        "reason": "Both get the green die and the blue plate right. The short version omits the visible right-hand grasp and release that the original captures. The scene-level goal remains clear."
+      }
+    },
     "physics": [
       {
         "seed": 11,

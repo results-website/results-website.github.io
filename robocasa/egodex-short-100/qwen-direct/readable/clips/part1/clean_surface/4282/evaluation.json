@@ -1,0 +1,98 @@
+{
+  "key": "2a2356b87520663ba618b85f5918ccb786cee1342b47d765721553a522846b94",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    10,
+    21,
+    31,
+    42,
+    52,
+    62,
+    73,
+    83,
+    94,
+    104,
+    114,
+    125,
+    135,
+    146,
+    156
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        12.0,
+        1.8,
+        -0.5
+      ],
+      [
+        -4.5,
+        -1.4,
+        -0.0
+      ],
+      [
+        -6.9,
+        2.0,
+        -1.9
+      ]
+    ],
+    "right": [
+      [
+        -0.0,
+        2.4,
+        -5.1
+      ],
+      [
+        0.6,
+        -0.4,
+        0.1
+      ],
+      [
+        -3.7,
+        -1.7,
+        -1.3
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the manipulation of the cloth and spray bottle, with no significant discrepancies."
+  },
+  "sources": {
+    "changes": "72f7820d60b7feee51485ef743e60660f8154025cf62f07942686b6fe4ab7f22",
+    "cycle": "72f7820d60b7feee51485ef743e60660f8154025cf62f07942686b6fe4ab7f22"
+  },
+  "grades": {
+    "72f7820d60b7feee51485ef743e60660f8154025cf62f07942686b6fe4ab7f22": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The video shows a person manipulating a cloth and spray bottle on a surface, with the left hand handling the cloth and the right hand holding and then releasing the bottle, matching the described sequence of actions and object interactions."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a human hand using a cloth and spray bottle to clean a surface, which aligns with the described task flow of querying, grasping, moving, and releasing the cloth. The actions and outcomes match the account provided."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit geometric conventions and unexplained variable states that go beyond basic loops and functions. Specifically, the line `normal_index = np.argmin(surface_pose.size)` combined with the subsequent logic `if abs(surface_pose.axes[1, plane_a]) < abs(surface_pose.axes[1, plane_b]): plane_a, plane_b = plane_b, plane_a` determines which physical face of the object is being manipulated, but this logic is not intuitive from the variable names alone. A first-year"
+      },
+      "blind_account": "The robot hand first queries the cloth's pose, samples a grasp, moves there, and closes to hold the object. It calculates offsets relative to the table surface. The hand moves to a calculated start point, then executes a scaled, multi-step stroke pattern while maintaining the grip. Finally, it lifts above the cloth's center, moves to the release point, opens the gripper to drop the cloth, and retreats upward. The hand never releases the cloth until the final `open_gripper()` call."
+    }
+  },
+  "caption_sha256": "c04a616950b925bfc96f212ec0a96831a5a5f95447a9adfd3d03eaee1698ad37",
+  "mixed_profile_readings": {
+    "72f7820d60b7feee51485ef743e60660f8154025cf62f07942686b6fe4ab7f22": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. They query the 'cloth' pose, approach, close, and grasp it. After calculating offsets relative to the 'tabletop', they move to a specific start point. The arms then execute a scaled, repeated stroke pattern along width and depth vectors while holding the cloth. Finally, they lift, translate to the release point, open the gripper to release the cloth, and retreat upward.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a person using a cloth and a spray bottle to clean a surface, which aligns with the described actions of grasping, moving, and releasing the cloth. The dual-gripper system analogy fits the two hands performing coordinated movements."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit geometric conventions and unexplained variable transformations that go beyond basic loops and functions. Specifically, the line `width = -width if width[1] > 0 else width` and the subsequent calculation of `contact_offset` using `np.dot(np.abs(item_pose.axes.T @ normal), item_pose.size)` require understanding how the robot's coordinate frame aligns with the object's local axes and how \"underside\" placement is mathematically derived from these frames. A first-year student would not be able to determine"
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

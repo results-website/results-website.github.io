@@ -449,5 +449,56 @@
     "status": "invalid edit",
     "reason": "Invalid or repeated baseline step.",
     "retried": true
+  },
+  "evidence-caption": {
+    "key": "e2cc10bd4339b3b966e63a0e5642022bd03e520f7ebbf45bb8e1d26e5c69a33f",
+    "model": "Qwen3-VL-8B-Instruct",
+    "video_sha256": "a676d23587bf63ffc9c1108b1ba9f6eee8af5cb5a608ef37bbbb4e572f6e462e",
+    "frames": [
+      0,
+      14,
+      28,
+      43,
+      57,
+      71,
+      86,
+      100,
+      114,
+      128,
+      142,
+      157,
+      171
+    ],
+    "candidate_names": [
+      "blue wipe",
+      "phone",
+      "screen",
+      "wooden table"
+    ],
+    "noun_response": "[\"blue wipe\", \"phone\", \"screen\", \"wooden table\"]",
+    "intervals": [
+      {
+        "frames": [
+          0,
+          57
+        ],
+        "note": "In the first image, the left hand holds the blue wipe and the right hand holds the phone. In the last image, the left hand still holds the blue wipe while the right hand now holds the phone, with no visible change in object positions or hand enclosure."
+      },
+      {
+        "frames": [
+          57,
+          114
+        ],
+        "note": "In the first image, the phone is held in the right hand while the left hand uses the blue wipe. In the last image, the phone is now being wiped by the left hand, while the right hand holds the blue wipe."
+      },
+      {
+        "frames": [
+          114,
+          171
+        ],
+        "note": "In the first image, the phone is held while the blue wipe is used on it. In the last, the phone rests on the wooden table, and the blue wipe lies beside it."
+      }
+    ],
+    "caption": "The person picks up the phone with their right hand and begins wiping it with the blue cloth held in their left hand. They continue cleaning the phone, moving the cloth across its surface. After finishing, they place the phone back on the table and release the cloth beside it, leaving both items resting on the surface."
   }
 }

@@ -1,0 +1,84 @@
+{
+  "key": "e2cb3eb7d868e09318cad34b15aa5dc8e38b92d3296fbf27262bb7d9bf97eb61",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    10,
+    20,
+    30,
+    41,
+    51,
+    61,
+    71,
+    81,
+    91,
+    101,
+    111,
+    122,
+    132,
+    142,
+    152
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        8.7,
+        8.6,
+        1.3
+      ],
+      [
+        -0.1,
+        0.0,
+        -0.0
+      ],
+      [
+        -9.8,
+        -10.8,
+        -0.1
+      ]
+    ],
+    "right": [
+      [
+        -4.3,
+        10.2,
+        5.5
+      ],
+      [
+        0.5,
+        -1.0,
+        -3.6
+      ],
+      [
+        3.4,
+        -12.2,
+        -1.3
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The video accurately depicts the hands interacting with the power strip and charger as described. The sequence of actions, including grasping, inserting, adjusting, and releasing, matches the visual evidence."
+  },
+  "sources": {
+    "changes": "76166fb8727764268d41dfb091cde82159b21eafff81c12e8e9442cbace40645",
+    "cycle": "76166fb8727764268d41dfb091cde82159b21eafff81c12e8e9442cbace40645"
+  },
+  "grades": {
+    "76166fb8727764268d41dfb091cde82159b21eafff81c12e8e9442cbace40645": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the observed sequence: the left hand stabilizes the power strip while the right hand grasps and inserts the plug, with final release and withdrawal matching the video\u2019s hand tracks and object changes."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows both arms interacting with the power strip and plug, aligning and inserting the plug into the socket, then releasing both objects, matching the described task flow."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit geometric computations that are not explained by simple object names or basic control flow. Specifically, the line `entry = fitting_pose.center + axis * (part_length / 2 + fitting_pose.size[thin] / 2) + grip_offset` requires understanding how to construct a specific insertion point by combining object centers, calculated axes, relative offsets, and half-lengths, which exceeds the \"simple geometry\" threshold for a first-year student with only basic variable and loop knowledge."
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) both start open. Arm0 moves to the power strip, approaches, and closes to hold it. Arm1 moves to the plug, approaches, and closes. Calculations determine the plug's offset relative to the strip's socket opening. Arm1 advances precisely to align the plug with the socket, then retracts slightly before opening to release the plug. Finally, Arm0 opens to release the power strip. Both arms end in open states, having completed their specific grasping and insertion tasks."
+    }
+  },
+  "caption_sha256": "3dd5822346a8f6aae37d97de9c47fdc6bfe4884eb5e10f7ea347351d95ab9958"
+}

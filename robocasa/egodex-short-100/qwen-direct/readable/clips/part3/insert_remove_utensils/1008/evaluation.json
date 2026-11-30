@@ -1,0 +1,86 @@
+{
+  "key": "e3ef6ff60e81ffae7e92c2246c19b8077deb188298711d1bfc6400a99969d769",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    7,
+    14,
+    22,
+    29,
+    36,
+    43,
+    50,
+    58,
+    65,
+    72,
+    79,
+    86,
+    94,
+    101,
+    108
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        11.1,
+        0.1,
+        3.5
+      ],
+      [
+        8.8,
+        -10.4,
+        4.0
+      ],
+      [
+        -13.5,
+        9.4,
+        -0.9
+      ]
+    ],
+    "right": [
+      null,
+      null,
+      null
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The hand gathers the cutlery, places it into the container, and adjusts it to fit. The hand then withdraws, leaving the cutlery organized in the container."
+  },
+  "sources": {
+    "changes": "5b7a33ce5e5e330bac03853ab521d4c61edadd33d513b1f669ea2836233e4feb",
+    "cycle": "5b7a33ce5e5e330bac03853ab521d4c61edadd33d513b1f669ea2836233e4feb"
+  },
+  "grades": {
+    "5b7a33ce5e5e330bac03853ab521d4c61edadd33d513b1f669ea2836233e4feb": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The left hand gathers the scattered cutlery into a bundle, lifts it, and places it into the metal container, matching the video\u2019s sequence of collection, transport, and release. The final state shows the cutlery contained and the hand withdrawn, consistent with the caption\u2019s description."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a human hand performing the task, not a robot gripper. The hand picks up utensils and places them in a container, matching the described actions but with a human instead of a robotic arm."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit 3D rotation logic and coordinate transformations that are not explained by the provided reference. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` constructs a rotation based on vector cross products and trigonometric functions to align the object with the container, a concept far beyond simple geometry or explicit state updates described in the reference. Without understanding how `Rotation.from_rotvec` and `"
+      },
+      "blind_account": "The robot's single gripper first queries the 'utensils' pose, samples a grasp, and moves there. It closes to hold the item, calculating an offset. If the item is wider than the 'container', it rotates the gripper and repositions. The gripper then lifts, moves over the container, and lowers the item inside. Finally, it opens to release the utensils and retreats upward. No human hands exist; only one gripper acts throughout."
+    }
+  },
+  "caption_sha256": "269c3b70e2ce86394da173b3b74056e63e78727c2e23e12c3aa12493e22eecd1",
+  "mixed_profile_readings": {
+    "5b7a33ce5e5e330bac03853ab521d4c61edadd33d513b1f669ea2836233e4feb": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. They first locate 'utensils', approach, and close to grasp. If the utensil is wider than the 'container', they rotate the grip offset mathematically before moving. The arms lift the utensil, translate it horizontally over the container, and lower it. Finally, they open the grippers to release the utensil into the container and retreat.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a single hand picking up utensils and placing them into a container, which aligns with the described task flow. The dual-gripper system and specific conditions mentioned in the account are not visually confirmed but do not contradict the observed actions."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit 3D geometry and rotation logic that is not explained by the variable names alone. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` calculates a rotation angle using `arctan2` and a cross product, which determines the final orientation of the object relative to the container. A first-year student knowing only basic loops and functions would not be able to predict the resulting pose or the \"judgment\""
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

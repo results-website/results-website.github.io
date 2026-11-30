@@ -7599,6 +7599,43 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Save the landmark before moving the first item.\noriginal_stack_pose = get_object_pose('green plate', return_bbox_extent=True)\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\n\nplacements = [('green plate', 'right'), ('blue plate', 'left'), ('yellow plate', 'near')]\nside_offsets = {'right': [0, -1], 'left': [0, 1], 'near': [-1, 0]}\nfor item, side in placements:\n    item_pose = get_object_pose(item, return_bbox_extent=True)\n    grip_xyz, grip_quat = sample_grasp_pose(item)\n    goto_pose(grip_xyz, grip_quat, z_approach=0.065)\n    close_gripper()\n    grip_offset = grip_xyz - item_pose.center\n    landing = original_stack_pose.center.copy()\n    landing[:2] += np.array(side_offsets[side]) * ((original_stack_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\n    landing[2] = table_z + item_pose.span[2] / 2\n    release_xyz = landing + grip_offset\n    transit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\n    goto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\n    goto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\n    goto_pose(release_xyz, grip_quat)\n    open_gripper()\n    goto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The hand with a red bracelet correctly manipulates the stack of colorful plastic plates on the green bedsheet, separating and arranging them as described. The sequence of actions, including lifting and sliding plates, aligns with the visual evidence."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly sequences the unstacking and lateral placement of each plate, matching the observed hand motions and final arrangement. The wrist displacement data confirms the right hand\u2019s approach, lift, and release trajectory consistent with the video."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a hand manipulating three colored plates on a bed, stacking them in a specific order. The account accurately describes the actions of querying poses, sampling grasps, moving, and placing items, which aligns with the visual sequence of stacking the plates."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the intended motion or explain the hand roles because the code relies on `sample_grasp_pose` to generate a specific gripper orientation (WXYZ) and position that is not defined by the student's known variables or the provided reference. The reference explicitly states the API \"does not specify a human left or right hand,\" and without knowing the specific orientation returned by `sample_grasp_pose` for each object, the student cannot judge whether the gripper is holding the plate correctly, which side is facing up, or how the object will be oriented upon release. The complex calculation of `landing` coordinates"
+      },
+      "blind_account": "The robot hand acts as a single manipulator. It first queries the 'green plate' and 'tabletop' poses. For each item in the loop, it samples a grasp, moves there, and closes the gripper. It calculates a new landing spot on the stack, lifts high, moves horizontally, descends to place the item, opens the gripper to release it, and retracts. This repeats for all three plates, ending with the hand open and retracted above the final stack."
+    },
+    "spotCheck": {
+      "caption": {
+        "grade": "partial",
+        "reason": "The caption recognizes unstacking and the four-plate ending. It invents a red-plate transfer followed by another yellow plate. The three clear transfers are green, blue and yellow, exposing the red bottom plate."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The three placements move green to the right, blue to the left and yellow toward the viewer. The red bottom plate is left at the original stack, as in the clip."
+      },
+      "reconstruction": {
+        "grade": "miss",
+        "reason": "The reader now assigns the loop to one hand and counts three transfers. It still says items land on a stack and end stacked. Each side offset moves a plate off the stack in a different direction, as the footage shows."
+      },
+      "readability": {
+        "grade": "full",
+        "reason": "The placements list names each plate and destination. The student can read the order directly and follow the same grasp, move and release loop three times."
+      }
+    },
     "reading": "The robot grasps each plate in sequence \u2014 green, then blue, then yellow \u2014 and places them one by one onto the tabletop at designated side positions (right, left, near), offsetting each placement by a fixed fraction of the combined plate dimensions plus 2.5cm. It leaves each plate on the table after release, with the gripper open, and lifts slightly after release to avoid collision. No initial grasp is assumed; the robot grasps each item as it approaches."
   },
   "cycle": {
@@ -10133,6 +10170,163 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Save the landmark before moving the first item.\noriginal_stack_pose = get_object_pose('green plate', return_bbox_extent=True)\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\n\nplacements = [('green plate', 'right'), ('blue plate', 'left'), ('yellow plate', 'near')]\nside_offsets = {'right': [0, -1], 'left': [0, 1], 'near': [-1, 0]}\nfor item, side in placements:\n    item_pose = get_object_pose(item, return_bbox_extent=True)\n    grip_xyz, grip_quat = sample_grasp_pose(item)\n    goto_pose(grip_xyz, grip_quat, z_approach=0.065)\n    close_gripper()\n    grip_offset = grip_xyz - item_pose.center\n    landing = original_stack_pose.center.copy()\n    landing[:2] += np.array(side_offsets[side]) * ((original_stack_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\n    landing[2] = table_z + item_pose.span[2] / 2\n    release_xyz = landing + grip_offset\n    transit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\n    goto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\n    goto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\n    goto_pose(release_xyz, grip_quat)\n    open_gripper()\n    goto_pose(release_xyz + 0.065 * up, grip_quat)\n",
-    "reading": "The robot grasps each plate in sequence \u2014 green, then blue, then yellow \u2014 and places them one by one onto the tabletop at designated side positions (right, left, near), offsetting each placement by a fixed fraction of the combined plate dimensions plus 2.5cm. It leaves each plate on the table after release, with the gripper open, and lifts slightly after release to avoid collision. No initial grasp is assumed; the robot grasps each item as it approaches."
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The hand with a red bracelet correctly manipulates the stack of colorful plastic plates on the green bedsheet, separating and arranging them as described. The sequence of actions, including lifting and sliding plates, aligns with the visual evidence."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly sequences the unstacking and lateral placement of each plate, matching the observed hand motions and final arrangement. The wrist displacement data confirms the right hand\u2019s approach, lift, and release trajectory consistent with the video."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a hand manipulating three colored plates on a bed, stacking them in a specific order. The account accurately describes the actions of querying poses, sampling grasps, moving, and placing items, which aligns with the visual sequence of stacking the plates."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the intended motion or explain the hand roles because the code relies on `sample_grasp_pose` to generate a specific gripper orientation (WXYZ) and position that is not defined by the student's known variables or the provided reference. The reference explicitly states the API \"does not specify a human left or right hand,\" and without knowing the specific orientation returned by `sample_grasp_pose` for each object, the student cannot judge whether the gripper is holding the plate correctly, which side is facing up, or how the object will be oriented upon release. The complex calculation of `landing` coordinates"
+      },
+      "blind_account": "The robot hand acts as a single manipulator. It first queries the 'green plate' and 'tabletop' poses. For each item in the loop, it samples a grasp, moves there, and closes the gripper. It calculates a new landing spot on the stack, lifts high, moves horizontally, descends to place the item, opens the gripper to release it, and retracts. This repeats for all three plates, ending with the hand open and retracted above the final stack."
+    },
+    "spotCheck": {
+      "caption": {
+        "grade": "partial",
+        "reason": "The caption recognizes unstacking and the four-plate ending. It invents a red-plate transfer followed by another yellow plate. The three clear transfers are green, blue and yellow, exposing the red bottom plate."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The three placements move green to the right, blue to the left and yellow toward the viewer. The red bottom plate is left at the original stack, as in the clip."
+      },
+      "reconstruction": {
+        "grade": "miss",
+        "reason": "The reader now assigns the loop to one hand and counts three transfers. It still says items land on a stack and end stacked. Each side offset moves a plate off the stack in a different direction, as the footage shows."
+      },
+      "readability": {
+        "grade": "full",
+        "reason": "The placements list names each plate and destination. The student can read the order directly and follow the same grasp, move and release loop three times."
+      }
+    },
+    "reading": "The robot grasps each plate in sequence \u2014 green, then blue, then yellow \u2014 and places them one by one onto the tabletop at designated side positions (right, left, near), offsetting each placement by a fixed fraction of the combined plate dimensions plus 2.5cm. It leaves each plate on the table after release, with the gripper open, and lifts slightly after release to avoid collision. No initial grasp is assumed; the robot grasps each item as it approaches.",
+    "captionPilot": {
+      "key": "4c3d48d039a8bc8a77c79afc5f4ca995cdad1e3dfc880d0252792345f8f40fb9",
+      "model": "Qwen3-VL-8B-Instruct",
+      "video_sha256": "f890d17b590d609107b519c5c13127f4e5836c3aa7041e09ba232643679a9a3f",
+      "frames": [
+        0,
+        11,
+        22,
+        32,
+        43,
+        54,
+        64,
+        75,
+        86,
+        97,
+        108,
+        118,
+        129
+      ],
+      "candidate_names": [
+        "green tablecloth",
+        "brown background"
+      ],
+      "noun_response": "[\"green tablecloth\", \"brown background\"]",
+      "intervals": [
+        {
+          "frames": [
+            0,
+            43
+          ],
+          "note": "The hand holds a stack of colorful plates on the green tablecloth. No change is visible between the first and last photo."
+        },
+        {
+          "frames": [
+            43,
+            86
+          ],
+          "note": "The hand moves the green plate away from the stack, revealing a blue plate underneath, then places a yellow plate beside them on the green tablecloth. The brown background remains unchanged."
+        },
+        {
+          "frames": [
+            86,
+            129
+          ],
+          "note": "The hand moves from touching the blue plate to the yellow plate, then to the red plate, while the green plate remains untouched. The hand is no longer enclosing any object at the end."
+        }
+      ],
+      "caption": "The hand separates a green plate from a stack, revealing a blue plate beneath, then places a yellow plate beside them on the green tablecloth. The hand then moves to touch the red plate, leaving the green plate untouched and the brown background unchanged.",
+      "review": {
+        "original_sha256": "ec5494a2ad5a2a7b673d025bc1c0d2041725a53fb69b8f1bc8f5e2b5cf7a6a96",
+        "revised_sha256": "5f9392b499d4634227b83287040fd0b4ce3b93ce2acea90f4891a93d925cd45a",
+        "judgment": "tied",
+        "reason": "The new caption drops two invented transfers at the end. It also loses a real one: the hand lifts the blue plate and places it to the left. The original captures that move, then invents additional ones. Neither gives the exact sequence."
+      }
+    },
+    "measuredCaption": {
+      "caption": "Right hand moves green plate to the right. Right hand moves blue plate to the left. Right hand moves yellow plate toward the person. Red plate stays in place.",
+      "measurements": {
+        "stationary": "red plate",
+        "trace": [
+          {
+            "part": "green",
+            "first_visible_frame": 0,
+            "final_right_forward_cm": [
+              18.3,
+              -7.3
+            ],
+            "closest_fingertip_cm": 10.0
+          },
+          {
+            "part": "blue",
+            "first_visible_frame": 50,
+            "final_right_forward_cm": [
+              -16.0,
+              -10.3
+            ],
+            "closest_fingertip_cm": 7.0
+          },
+          {
+            "part": "yellow",
+            "first_visible_frame": 84,
+            "final_right_forward_cm": [
+              -1.3,
+              -12.0
+            ],
+            "closest_fingertip_cm": 2.0
+          }
+        ]
+      },
+      "moves": [
+        {
+          "hand": "right",
+          "item": "green plate",
+          "side": "RIGHT"
+        },
+        {
+          "hand": "right",
+          "item": "blue plate",
+          "side": "LEFT"
+        },
+        {
+          "hand": "right",
+          "item": "yellow plate",
+          "side": "NEAR"
+        }
+      ],
+      "frames": [
+        0,
+        16,
+        32,
+        48,
+        64,
+        81,
+        97,
+        113,
+        129
+      ],
+      "model": "Qwen3-VL-8B-Instruct",
+      "video_sha256": "f890d17b590d609107b519c5c13127f4e5836c3aa7041e09ba232643679a9a3f"
+    }
   }
 }

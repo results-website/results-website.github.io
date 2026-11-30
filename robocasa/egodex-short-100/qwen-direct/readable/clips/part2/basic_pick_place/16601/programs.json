@@ -2852,6 +2852,31 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('brown egg', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('brown egg')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('yellow bowl', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the right hand picking up the toy fruit, moving it to the bowl, and releasing it inside. The left hand remains idle throughout, and the final state matches the description."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly grasps the yellow toy fruit, lifts it, moves it over the yellow bowl, lowers it inside, and releases it, matching the caption\u2019s sequence and outcome. The left hand remains idle as described, and no objects are disturbed beyond the intended action."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a human hand performing the actions described, not a robot. The hand picks up an orange object (not a brown egg) and places it into a yellow bowl, matching the described task flow."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex 3D rotation mathematics (`scipy.spatial.transform.Rotation`, `np.cross`, `np.roll`) and implicit coordinate system conventions that are not explained in the reference or the code comments. Specifically, the block calculating `turn`, `grip_offset`, and `grip_quat` (lines 13\u201320) performs a non-trivial rotation of the gripper and offset vector based on the relative orientation of two objects; a first-year student would not be able to"
+      },
+      "blind_account": "The robot queries a brown egg's pose, samples a grasp, and moves there. It closes the single gripper, holding the egg. If the egg is wider than a yellow bowl, it rotates the egg and recalculates the offset. The robot lifts the egg, moves over the bowl, and lowers it inside. Finally, it opens the gripper to release the egg, then retreats. No human hands exist; only one gripper acts."
+    },
+    "spotCheck": {
+      "caption": {
+        "grade": "partial",
+        "reason": "The destination and the right-hand reach are clear. The object is amber and egg-shaped. Calling it a yellow toy fruit is unsupported, and the clip ends with the fingers in the bowl. Withdrawal is outside the recording."
+      }
+    },
     "reading": "The robot grasps the brown egg, lifts it to a transit height, rotates it (if needed) to align with the yellow bowl\u2019s orientation, lowers it through the bowl\u2019s rim, and releases it inside. It leaves the egg in the bowl and opens the gripper above the release point.",
     "physics": [
       {
@@ -3590,7 +3615,101 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('yellow toy fruit', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow toy fruit')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('yellow bowl', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the right hand picking up the toy fruit, moving it to the bowl, and releasing it inside. The left hand remains idle throughout, and the final state matches the description."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly grasps the yellow toy fruit, moves it toward the yellow bowl, lowers it into the bowl, and releases it, matching the observed sequence and final state. The left hand remains stationary as described, and no discrepancies are found in object identity or motion."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a human hand placing a yellow fruit into a yellow bowl, which aligns with the described task flow. The account accurately captures the sequence of actions and the objects involved."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies heavily on advanced linear algebra and 3D rotation logic that exceeds the stated prerequisites. Specifically, the block starting at `if np.any(item_pose.span[:2] > goal_pose.span[:2]):` uses `np.cross`, `np.linalg.norm`, `Rotation.from_rotvec`, and quaternion manipulation (`np.roll`, `*`, `as_quat`) to calculate a dynamic offset and orientation change. A first-year student knowing only variables, functions, and loops would be unable to determine how `"
+      },
+      "blind_account": "The robot queries a \"yellow toy fruit\" pose, samples a grasp, and moves there. It closes the single gripper, holding the fruit. If the fruit is wider than a \"yellow bowl,\" it rotates the fruit to align. The robot lifts the fruit, moves over the bowl, and lowers it inside. Finally, it opens the gripper to release the fruit, then retracts. Only one gripper acts; no human hands exist."
+    },
+    "spotCheck": {
+      "caption": {
+        "grade": "partial",
+        "reason": "The destination and the right-hand reach are clear. The object is amber and egg-shaped. Calling it a yellow toy fruit is unsupported, and the clip ends with the fingers in the bowl. Withdrawal is outside the recording."
+      },
+      "code_fidelity": {
+        "grade": "partial",
+        "reason": "The bowl-interior landing matches the goal. The grasp query uses yellow toy fruit, even though the supplied object label is brown egg. A release and retreat are plausible completion steps beyond the visible ending."
+      },
+      "reconstruction": {
+        "grade": "partial",
+        "reason": "The reader recovers one gripper picking up the object and lowering it inside the yellow bowl. It inherits the program's yellow toy fruit identity. The clip shows an amber egg-shaped object, with the fingers still inside the bowl at the final frame."
+      },
+      "readability": {
+        "grade": "partial",
+        "reason": "The object queries and rim comment communicate the placement. Understanding the conditional reorientation, rotated dimensions and release height takes more than reading the gripper calls."
+      }
+    },
     "reading": "The robot grasps a yellow toy fruit, computes a grasp offset relative to the object\u2019s center, then reorients the gripper if the fruit\u2019s long axis is not aligned with vertical. It lifts the object to a transit height, moves it horizontally to a calculated release point above a yellow bowl, and releases it. The gripper opens after release, then lifts slightly. The robot does not physically rotate the object during transit; it only adjusts orientation pre-release. No mechanical effect like friction or dynamic motion is modeled.",
+    "captionPilot": {
+      "key": "06837c65d5bb3d465c1711d7a899fa4c15b58391905368e132c536978bb91b9e",
+      "model": "Qwen3-VL-8B-Instruct",
+      "video_sha256": "28de671cb63a535d7ab7d3e03656daad31c0e72a8665ad581239c12c6a61214a",
+      "frames": [
+        0,
+        6,
+        12,
+        17,
+        23,
+        29,
+        34,
+        40,
+        46,
+        52,
+        58,
+        63,
+        69
+      ],
+      "candidate_names": [
+        "brown egg",
+        "wood table",
+        "right hand",
+        "yellow bowl"
+      ],
+      "noun_response": "[\"brown egg\", \"wood table\", \"right hand\", \"yellow bowl\"]",
+      "intervals": [
+        {
+          "frames": [
+            0,
+            23
+          ],
+          "note": "In the first image, the right hand is near the yellow bowl, while the left hand rests beside a small cup. In the last image, the right hand has grasped the brown egg, and the left hand remains still."
+        },
+        {
+          "frames": [
+            23,
+            46
+          ],
+          "note": "The right hand holds the brown egg over the yellow bowl in both the first and last frames. The egg is lifted and moved toward the bowl, with continuous motion visible as it is raised."
+        },
+        {
+          "frames": [
+            46,
+            69
+          ],
+          "note": "The right hand holds the brown egg over the yellow bowl in both the first and last frames. The egg is released into the bowl in the last frame, while in the first it is still being held."
+        }
+      ],
+      "caption": "The right hand picks up the brown egg from the table and moves it toward the yellow bowl, eventually placing it inside. The left hand remains stationary beside the small cup throughout. The egg is fully deposited into the bowl in the final frame.",
+      "review": {
+        "original_sha256": "09ccc213d99533664a98b636f2429edf8e0a75a5057006d54efe6f697aea853d",
+        "revised_sha256": "11b8862fefa335c3e53e1f4b07a19e9f7ac967b054af1271b2135b3273353e19",
+        "judgment": "improved",
+        "reason": "The object name now matches the supplied brown-egg label, and the new caption drops the invented withdrawal. It still overstates the ending: the fingers are inside the bowl when the clip cuts off, so a completed release is unconfirmed."
+      }
+    },
     "physics": [
       {
         "seed": 11,

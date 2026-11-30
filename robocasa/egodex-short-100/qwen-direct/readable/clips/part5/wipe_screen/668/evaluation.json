@@ -1,0 +1,84 @@
+{
+  "key": "6bf802f5319d1ee46ccd5507ae1d72ba6cf4ba1eec2d680f568cb29c0869a963",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    12,
+    25,
+    37,
+    50,
+    62,
+    75,
+    87,
+    100,
+    112,
+    125,
+    137,
+    150,
+    162,
+    175,
+    187
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        5.1,
+        11.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.1,
+        0.3
+      ],
+      [
+        -4.0,
+        -5.4,
+        -1.4
+      ]
+    ],
+    "right": [
+      [
+        -1.2,
+        13.6,
+        0.6
+      ],
+      [
+        -9.5,
+        -2.2,
+        1.6
+      ],
+      [
+        10.6,
+        1.2,
+        -2.6
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The hands correctly interact with the phone and cloth, performing the wiping action as described. The sequence of actions and final state aligns with the video content."
+  },
+  "sources": {
+    "changes": "d949e7576c4f6a1f63b1aa75edb5987420c7e7757fab313eb4c5d360346ae023",
+    "cycle": "d949e7576c4f6a1f63b1aa75edb5987420c7e7757fab313eb4c5d360346ae023"
+  },
+  "grades": {
+    "d949e7576c4f6a1f63b1aa75edb5987420c7e7757fab313eb4c5d360346ae023": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The executable code correctly models the observed sequence: the left hand grasps the phone, the right hand picks up the cloth, wipes the phone\u2019s back, and then places the cloth beside the phone before both hands release the objects. The wrist displacement data aligns with the observed hand movements and object interactions."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the actions of both arms, the sequence of movements, and the final placement of the cloth on the table."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit geometric conventions that are not explained in the reference. Specifically, the line `width = -width if width[1] > 0 else width` and the subsequent logic for `depth` require the student to understand how the `sample_grasp_pose` function implicitly orients the local coordinate frame relative to the object's surface normal and how the `turning_points` loop manipulates this frame to achieve a specific \"underside\" placement. Without knowing the exact definition of the \"right\" and \"far\""
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) act independently. Arm0 moves to the phone, closes, then opens. Arm1 moves to the cloth, closes, calculates offsets, and moves to the phone's surface. It executes a loop visiting two turning points while holding the cloth. Finally, Arm1 lifts, moves to a calculated landing spot on the table, places the cloth, and opens. Arm0 opens last. Both grippers start open and end open; objects are held only during specific actions."
+    }
+  },
+  "caption_sha256": "bae861be11eb32bdb5d26a98a8ff4be90a8673c289d461b0be272c515100f6db"
+}

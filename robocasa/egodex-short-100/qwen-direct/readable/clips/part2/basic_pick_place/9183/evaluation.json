@@ -1,0 +1,86 @@
+{
+  "key": "bf945a7e19d97706d0cafb70ee0c4b3ef8d5601fcbc0356d08366ad47bd66043",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    5,
+    10,
+    16,
+    21,
+    26,
+    31,
+    36,
+    42,
+    47,
+    52,
+    57,
+    62,
+    68,
+    73,
+    78
+  ],
+  "track_displacement_cm": {
+    "left": [
+      null,
+      null,
+      null
+    ],
+    "right": [
+      [
+        -8.1,
+        -4.8,
+        0.9
+      ],
+      [
+        -1.1,
+        0.2,
+        -1.9
+      ],
+      [
+        4.7,
+        4.7,
+        -2.9
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The hand interacts with the dustpan and duck as described, placing the duck into the dustpan and withdrawing. The sequence of actions and object interactions aligns with the video content."
+  },
+  "sources": {
+    "changes": "5a67c01d78077c00b164c47a482d2eff6bc0e3c8b4d43d020b94b93bee2057b2",
+    "cycle": "5a67c01d78077c00b164c47a482d2eff6bc0e3c8b4d43d020b94b93bee2057b2"
+  },
+  "grades": {
+    "5a67c01d78077c00b164c47a482d2eff6bc0e3c8b4d43d020b94b93bee2057b2": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The Python script correctly models the observed sequence: it identifies the yellow duck, approaches and grasps it, moves to the dustpan, lowers the duck into the pan, releases it, and withdraws\u2014all matching the hand\u2019s actions and final state."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a hand picking up a yellow duck toy and placing it into a white dustpan, matching the described task flow."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex 3D rotation mathematics (`scipy.spatial.transform.Rotation`, `np.cross`, `np.roll`) and implicit coordinate system conventions (e.g., `z_approach`, `WXYZ` orientation, `axes` vs `size`) that are not explained in the provided reference. Specifically, the block calculating `turn = Rotation.from_rotvec(...)` and the subsequent quaternion manipulation `np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat"
+      },
+      "blind_account": "The robot's single gripper first queries the \"yellow duck\" pose, samples a grasp, and moves there. It closes to hold the duck, then calculates a rotation offset. If the duck is larger than the \"white dustpan,\" it rotates the duck and repositions. The gripper lifts the duck above the dustpan, moves over the rim, and lowers the duck inside. Finally, it opens to release the duck and retreats upward."
+    }
+  },
+  "caption_sha256": "c5b1500dcc6a41f8daaf6c6e2aa325b659500b125d903b19dcd1f7fe8f758105",
+  "mixed_profile_readings": {
+    "5a67c01d78077c00b164c47a482d2eff6bc0e3c8b4d43d020b94b93bee2057b2": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. They first locate a \"yellow duck,\" approach it, and close to grasp it. If the duck is larger than a \"white dustpan,\" the arms rotate the duck to align axes before moving toward the dustpan. The arms lower the duck through the dustpan's rim, then open the grippers to release the object. Finally, the arms retract upward, leaving the duck inside the dustpan.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a single hand (right) interacting with objects, not a dual-gripper system. The hand picks up a yellow duck and places it into a white dustpan, aligning the duck's orientation before releasing it inside."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit 3D geometry and rotation logic that is not explained by the variable names alone. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` calculates a specific rotation angle and axis based on cross products and dot products to align the gripper with the object's orientation relative to the target; a first-year student would not be able to deduce the resulting `grip_quat` or the final `landing`"
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

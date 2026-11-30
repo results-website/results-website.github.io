@@ -1,0 +1,84 @@
+{
+  "key": "52099b186c3a9b84bc7d6ca70979a57b00367fd70c54597bd26f0276200b204f",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    33,
+    37,
+    41,
+    45,
+    49,
+    53,
+    57,
+    61
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        5.2,
+        11.7,
+        0.1
+      ],
+      [
+        0.1,
+        -4.8,
+        1.6
+      ],
+      [
+        -2.0,
+        -3.5,
+        -4.4
+      ]
+    ],
+    "right": [
+      [
+        0.3,
+        8.9,
+        -1.7
+      ],
+      [
+        2.1,
+        1.7,
+        8.7
+      ],
+      [
+        -3.2,
+        3.4,
+        -8.5
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the hands' movements, the pouring of water, and the final resting positions of the objects."
+  },
+  "sources": {
+    "changes": "b4d37be4a2e124366a9c2c0369a4030c199f2bdaa287eedab9d08e803fdd4148",
+    "cycle": "b4d37be4a2e124366a9c2c0369a4030c199f2bdaa287eedab9d08e803fdd4148"
+  },
+  "grades": {
+    "b4d37be4a2e124366a9c2c0369a4030c199f2bdaa287eedab9d08e803fdd4148": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the observed sequence: both hands approach and grasp the cup and bottle, the right hand tilts the bottle to pour into the cup held by the left, then releases the bottle while the left hand remains holding the cup. The final state matches the video with both objects resting on the bed."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the actions: Arm0 interacts with the cup, and Arm1 tilts the bottle towards it, repeating the motion. The final positions of both arms match the video."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex 3D geometric computations (cross products, rotation vectors, quaternion rolling, and relative offset transformations) that are not explained by the variable names alone. Specifically, the line `axis = np.cross(up, direction)` combined with the subsequent normalization and use in `Rotation.from_rotvec` requires understanding 3D spatial relationships and rotation algebra that exceeds the scope of basic variables, functions, and loops. The student would not be able to determine the physical meaning of `lip_from_grip`, `pivot`, or the specific trajectory"
+      },
+      "blind_account": "Arm0 (left) grabs the cup, moves slightly up, then releases it. Arm1 (right) grabs the bottle, calculates a tilt path, and moves the bottle toward the cup while rotating it 60 degrees back and forth seven times. The loop repeats the tilt angles forward and backward. Arm1 holds the bottle throughout the tilt sequence. Finally, Arm0 returns to its initial cup position and opens its gripper, releasing the cup. Arm1 remains holding the bottle at the end."
+    }
+  },
+  "caption_sha256": "a62951a686ecb2959e10e966adb250c151c82dc6f087a8e351422c0f30326031"
+}

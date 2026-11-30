@@ -1,0 +1,98 @@
+{
+  "key": "9c10653b9c502724bb6cc12c90edd563c199760cb22fc6ebb384291d5184215c",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    5,
+    10,
+    15,
+    21,
+    26,
+    31,
+    36,
+    41,
+    46,
+    51,
+    56,
+    62,
+    67,
+    72,
+    77
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        0.0,
+        -0.0,
+        0.1
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -0.1
+      ]
+    ],
+    "right": [
+      [
+        -2.0,
+        3.0,
+        9.5
+      ],
+      [
+        0.2,
+        7.2,
+        14.2
+      ],
+      [
+        -0.2,
+        -7.4,
+        -14.2
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the placement of the bottle into the container and the hands' movements. All key details align with the video content."
+  },
+  "sources": {
+    "changes": "0261a6556ef4e732d7b2b745ed229c0a0e4ecce7fd54cba5c1dda9f65b773161",
+    "cycle": "0261a6556ef4e732d7b2b745ed229c0a0e4ecce7fd54cba5c1dda9f65b773161"
+  },
+  "grades": {
+    "0261a6556ef4e732d7b2b745ed229c0a0e4ecce7fd54cba5c1dda9f65b773161": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The executable code correctly models the observed sequence: the right hand grasps the bottle, moves it toward the container, lowers it inside, and releases it while the left hand remains idle. All key stages\u2014grasp, transport, placement, and release\u2014align with the video evidence and wrist displacement data."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a human hand picking up a small bottle, placing it into a container, and then moving away, which aligns with the described task flow of querying, grasping, lifting, and releasing the bottle."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex 3D rotation mathematics (`scipy.spatial.transform.Rotation`, `np.cross`, `np.roll`) and implicit coordinate system conventions that are not explained in the reference or the code comments. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` performs a non-intuitive rotation calculation to align the object, and the subsequent line `grip_quat = np.roll((turn * Rotation"
+      },
+      "blind_account": "The robot's single gripper first queries the \"purell bottle\" pose, samples a grasp, and moves there. It closes to hold the bottle, calculating an offset. If the bottle is wider than the target container, it rotates the gripper and repositions. The gripper then lifts the bottle, moves over the container, and lowers it inside. Finally, the gripper opens to release the bottle and retreats upward."
+    }
+  },
+  "caption_sha256": "37fe7ec9b096976917af92717f3726451a6c6e29699dc6d484a50f816cb467d9",
+  "mixed_profile_readings": {
+    "0261a6556ef4e732d7b2b745ed229c0a0e4ecce7fd54cba5c1dda9f65b773161": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. They first locate a \"purell bottle,\" approach it, and close to grasp it. If the bottle is wider than a target container, they rotate the grip mathematically before repositioning. The arms then lift the bottle, move it over a \"transparent plastic container,\" lower it inside, and finally open the grippers to release the bottle. The arms retreat to a safe height, ending the sequence with the object placed and the grippers open.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows the left hand (Arm0) and right hand (Arm1) working together to pick up a small bottle, move it over a transparent container, and place it inside. The actions align with the described task flow, including grasping, lifting, moving, and releasing the bottle."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit 3D geometry and rotation logic that is not explained by the variable names alone. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` calculates a rotation angle using `arctan2` and a cross product, which determines the final placement of the object; a first-year student would not be able to predict the resulting orientation or the \"landing\" position without understanding the underlying vector mathematics and the specific convention"
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

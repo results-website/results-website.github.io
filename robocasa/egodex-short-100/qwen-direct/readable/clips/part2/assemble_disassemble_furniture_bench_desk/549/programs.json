@@ -1916,6 +1916,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('white block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('white plastic base', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the hands' movements and the detachment of the block from the structure."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the sequence: the left hand (arm0) approaches, grasps, lifts, rotates, and releases the white block, while the right hand (arm1) remains stationary to steady the base, matching the observed actions and final state."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a human hand interacting with white blocks and a plastic base, which contradicts the account of a robot's single gripper performing the actions."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the \"hand roles\" or the specific \"actions\" (grasp vs. release) because the code uses unsuffixed commands (`close_gripper`, `open_gripper`) without context on which hand is being controlled, and the API reference explicitly states it \"does not specify a human left or right hand.\" Furthermore, the logic for the \"ending\" and \"relative path\" relies on implicit state (the `grip_offset` calculated from the first object) and a specific geometric convention (adding half-spans to find a landing spot) that is not explained in the reference, making"
+      },
+      "blind_account": "The robot's single gripper first queries the \"white block\" pose, samples a grasp, and moves there. It approaches, closes to hold the block, then calculates a transfer offset. Next, it targets the \"white plastic base,\" computes a landing spot, and moves the held block above it. The gripper opens to release the block, then retracts slightly. No human hands exist; the tool starts open and ends open after dropping the object."
+    },
     "reading": "The robot grasps the white block, lifts it to a transit height, transports it over the white plastic base, releases it onto the base, and then retracts upward slightly while leaving the part in the hand."
   },
   "cycle": {
@@ -2569,6 +2588,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('white block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('white plastic base', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the hands' movements and the detachment of the block from the structure."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the sequence: the left hand (arm0) approaches, grasps, lifts, rotates, and releases the white block, while the right hand (arm1) remains stationary to steady the base, matching the observed actions and final state."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a human hand interacting with white blocks and a plastic base, which contradicts the account of a robot's single gripper performing the actions."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the \"hand roles\" or the specific \"actions\" (grasp vs. release) because the code uses unsuffixed commands (`close_gripper`, `open_gripper`) without context on which hand is being controlled, and the API reference explicitly states it \"does not specify a human left or right hand.\" Furthermore, the logic for the \"ending\" and \"relative path\" relies on implicit state (the `grip_offset` calculated from the first object) and a specific geometric convention (adding half-spans to find a landing spot) that is not explained in the reference, making"
+      },
+      "blind_account": "The robot's single gripper first queries the \"white block\" pose, samples a grasp, and moves there. It approaches, closes to hold the block, then calculates a transfer offset. Next, it targets the \"white plastic base,\" computes a landing spot, and moves the held block above it. The gripper opens to release the block, then retracts slightly. No human hands exist; the tool starts open and ends open after dropping the object."
+    },
     "reading": "The robot grasps the white block, lifts it to a transit height, transports it over the white plastic base, releases it onto the base, and then retracts upward slightly while leaving the part in the hand."
   }
 }

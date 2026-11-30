@@ -1,0 +1,98 @@
+{
+  "key": "85abde3157fc8a79b497c737826065d4b03c573aeabcd95fb67f75ed7e3ef317",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    6,
+    11,
+    17,
+    22,
+    28,
+    33,
+    39,
+    44,
+    50,
+    55,
+    61,
+    66,
+    72,
+    77,
+    83
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        0.0,
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    ],
+    "right": [
+      [
+        -4.5,
+        3.9,
+        9.5
+      ],
+      [
+        0.1,
+        0.5,
+        -1.5
+      ],
+      [
+        0.6,
+        -1.3,
+        -1.9
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the manipulation of the 3D-printed model and the placement of blocks."
+  },
+  "sources": {
+    "changes": "4a0b6b4ff1d58507b8dfee26a2695bf3b31d85ad825a446e95ead1f270ae9894",
+    "cycle": "4a0b6b4ff1d58507b8dfee26a2695bf3b31d85ad825a446e95ead1f270ae9894"
+  },
+  "grades": {
+    "4a0b6b4ff1d58507b8dfee26a2695bf3b31d85ad825a446e95ead1f270ae9894": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The person successfully assembles the white block into the model\u2019s upper slot, matching the video\u2019s observed sequence of stabilization, pickup, insertion, and release. The second block is handled but not attached, consistent with the final state described."
+      },
+      "reconstruction": {
+        "grade": "miss",
+        "reason": "The video shows human hands manipulating blocks on a bed, while the account describes a robotic gripper performing actions with a \"white block\" and \"threaded neck.\" The objects, actions, and participants are entirely different."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The code relies on complex vector algebra (dot products, axis selection via `np.argmin`, and coordinate frame transformations) to determine the \"outward\" direction of a threaded neck and calculate a specific insertion path. A first-year student with only basic loop/function knowledge cannot deduce the geometric intent of lines like `axis = -axis if facing < 0 else axis` or `entry = fitting_pose.center + axis * ...` without expert-level understanding of 3D geometry and the specific semantics of the `axes` and `size` attributes in the CaP-X reference. The sequence of \"hand roles"
+      },
+      "blind_account": "The single gripper first queries the \"white block\" pose, samples a grasp, moves there, and closes to hold it. It calculates an offset, then queries the \"threaded neck\" pose. After validating axes, it moves the held block toward the neck, aligns the block's end with the neck opening, advances slightly, and retracts. Finally, it moves to a new calculated position and opens the gripper, releasing the block. No human hands are involved; only one robotic gripper executes these sequential actions."
+    }
+  },
+  "caption_sha256": "0e8bd3d7492d2701ecafa431309a18ebd35384a12ff1f8d14f4bc81b28b76105",
+  "mixed_profile_readings": {
+    "4a0b6b4ff1d58507b8dfee26a2695bf3b31d85ad825a446e95ead1f270ae9894": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. They first locate a \"white block,\" approach it, and close to grasp it. After calculating a specific insertion vector, they move the block toward a \"threaded neck.\" The grippers then advance the block into the neck's opening, retract slightly, and finally open to release the part. No objects are permanently held; the block is released at the end.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows two hands manipulating white blocks on a bed, assembling them into a structure. The account accurately describes the actions of locating, grasping, and inserting blocks, though the specific context of a \"threaded neck\" is not visually confirmed."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The code relies on complex, implicit geometric reasoning and specific conventions from the CaP-X reference that are not self-explanatory to a first-year student. Specifically, the line `thin = np.argmin(fitting_pose.size)` requires the student to infer that the \"thin\" axis of a threaded neck is the one with the minimum dimension, and subsequently understand how `fitting_pose.axes[:, thin]` extracts the corresponding unit vector to define the approach direction. Without explicit documentation explaining that `axes` are unit vectors aligned with the bounding box and that `size` represents local box lengths, the student cannot determine"
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

@@ -1,0 +1,124 @@
+{
+  "key": "b0cf938650cb4f71f4d290e14b2dea9bea864f742ccd638a6a0bc112683ab752",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    5,
+    9,
+    14,
+    18,
+    23,
+    28,
+    32,
+    37,
+    41,
+    46,
+    51,
+    55,
+    60,
+    64,
+    69
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        -0.1,
+        -0.1,
+        0.0
+      ],
+      [
+        -0.0,
+        -0.2,
+        0.0
+      ],
+      [
+        -0.0,
+        -0.0,
+        0.1
+      ]
+    ],
+    "right": [
+      [
+        -6.8,
+        -0.7,
+        -3.2
+      ],
+      [
+        -0.1,
+        7.4,
+        13.0
+      ],
+      [
+        -2.2,
+        12.5,
+        -10.0
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the right hand picking up the toy fruit, moving it to the bowl, and releasing it inside. The left hand remains idle throughout, and the final state matches the description."
+  },
+  "sources": {
+    "changes": "d33f2dc6c4d5058fe5ae3898778904af27ac51b0c279f5b833c100d08fc18470",
+    "cycle": "c9fd2eb6994cdc7d5e7b73c208110af71140366fc090daadcbcde7cfe8cb96af"
+  },
+  "grades": {
+    "d33f2dc6c4d5058fe5ae3898778904af27ac51b0c279f5b833c100d08fc18470": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly grasps the yellow toy fruit, lifts it, moves it over the yellow bowl, lowers it inside, and releases it, matching the caption\u2019s sequence and outcome. The left hand remains idle as described, and no objects are disturbed beyond the intended action."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a human hand performing the actions described, not a robot. The hand picks up an orange object (not a brown egg) and places it into a yellow bowl, matching the described task flow."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex 3D rotation mathematics (`scipy.spatial.transform.Rotation`, `np.cross`, `np.roll`) and implicit coordinate system conventions that are not explained in the reference or the code comments. Specifically, the block calculating `turn`, `grip_offset`, and `grip_quat` (lines 13\u201320) performs a non-trivial rotation of the gripper and offset vector based on the relative orientation of two objects; a first-year student would not be able to"
+      },
+      "blind_account": "The robot queries a brown egg's pose, samples a grasp, and moves there. It closes the single gripper, holding the egg. If the egg is wider than a yellow bowl, it rotates the egg and recalculates the offset. The robot lifts the egg, moves over the bowl, and lowers it inside. Finally, it opens the gripper to release the egg, then retreats. No human hands exist; only one gripper acts."
+    },
+    "c9fd2eb6994cdc7d5e7b73c208110af71140366fc090daadcbcde7cfe8cb96af": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly grasps the yellow toy fruit, moves it toward the yellow bowl, lowers it into the bowl, and releases it, matching the observed sequence and final state. The left hand remains stationary as described, and no discrepancies are found in object identity or motion."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a human hand placing a yellow fruit into a yellow bowl, which aligns with the described task flow. The account accurately captures the sequence of actions and the objects involved."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies heavily on advanced linear algebra and 3D rotation logic that exceeds the stated prerequisites. Specifically, the block starting at `if np.any(item_pose.span[:2] > goal_pose.span[:2]):` uses `np.cross`, `np.linalg.norm`, `Rotation.from_rotvec`, and quaternion manipulation (`np.roll`, `*`, `as_quat`) to calculate a dynamic offset and orientation change. A first-year student knowing only variables, functions, and loops would be unable to determine how `"
+      },
+      "blind_account": "The robot queries a \"yellow toy fruit\" pose, samples a grasp, and moves there. It closes the single gripper, holding the fruit. If the fruit is wider than a \"yellow bowl,\" it rotates the fruit to align. The robot lifts the fruit, moves over the bowl, and lowers it inside. Finally, it opens the gripper to release the fruit, then retracts. Only one gripper acts; no human hands exist."
+    }
+  },
+  "caption_sha256": "09ccc213d99533664a98b636f2429edf8e0a75a5057006d54efe6f697aea853d",
+  "mixed_profile_readings": {
+    "d33f2dc6c4d5058fe5ae3898778904af27ac51b0c279f5b833c100d08fc18470": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. They locate a \"brown egg,\" approach it, and close to grasp it. If the egg is larger than a \"yellow bowl,\" the arms rotate the egg to align its long axis vertically before moving toward the bowl. The arms lower the held egg through the bowl's rim, then open the grippers to release the object. Finally, the arms retract upward, leaving the egg inside the bowl.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a hand placing a yellow object into a yellow bowl, which aligns with the described task of moving an object into a bowl. The account accurately describes the actions and outcome without contradictions."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit 3D geometry and rotation logic that exceeds the scope of basic variables, functions, and loops. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` constructs a rotation based on cross products and trigonometric functions to align the object with a target bowl, a concept not derivable from simple object names or control flow alone."
+      }
+    },
+    "c9fd2eb6994cdc7d5e7b73c208110af71140366fc090daadcbcde7cfe8cb96af": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. They locate a \"yellow toy fruit,\" approach it, and close to grasp it. If the fruit is wider than a \"yellow bowl,\" they rotate the fruit to align. The arms then lift the fruit, move it over the bowl, and lower it inside. Finally, the grippers open to release the fruit into the bowl before retracting.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a single hand placing a yellow object into a yellow bowl, which aligns with the described task flow. The dual-gripper system and rotation are not visible, but the main action and outcome are consistent."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit 3D geometry and rotation logic that exceeds the scope of basic variables, functions, and loops. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` constructs a rotation based on cross products and trigonometric functions to align the object with the bowl, a concept not derivable from simple object names or control flow alone."
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

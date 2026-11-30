@@ -1,0 +1,98 @@
+{
+  "key": "b39f6d9d253ba6a25087bc028132d8347ee9778828b9cfbc80a87ee3858cc85a",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    9,
+    18,
+    28,
+    37,
+    46,
+    55,
+    64,
+    74,
+    83,
+    92,
+    101,
+    110,
+    120,
+    129,
+    138
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        -0.0,
+        0.1,
+        0.1
+      ],
+      [
+        0.5,
+        -0.0,
+        0.2
+      ],
+      [
+        -0.0,
+        0.3,
+        -0.0
+      ]
+    ],
+    "right": [
+      [
+        -36.1,
+        17.3,
+        16.7
+      ],
+      [
+        13.8,
+        3.4,
+        -3.1
+      ],
+      [
+        20.7,
+        -17.4,
+        -13.9
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the placement and release of the screwdriver on the tray, with no discrepancies noted."
+  },
+  "sources": {
+    "changes": "6a26b5e8de5c39f0c00b75169200d6a247c8e53b228e028c19bd11fd6bd5dd2f",
+    "cycle": "6a26b5e8de5c39f0c00b75169200d6a247c8e53b228e028c19bd11fd6bd5dd2f"
+  },
+  "grades": {
+    "6a26b5e8de5c39f0c00b75169200d6a247c8e53b228e028c19bd11fd6bd5dd2f": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly identifies, grasps, transports, and releases the red screwdriver onto the tray, matching the caption\u2019s sequence and the wrist displacement showing a rightward, upward, then downward motion consistent with the observed lift and placement."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a single hand performing the described actions with a red screwdriver and a baking tray, confirming the task flow accurately."
+      },
+      "readability": {
+        "grade": "uncertain",
+        "reason": "**GRADE: PARTIAL**\n\n**Reasoning:**\nThe student can clearly follow the high-level sequence of actions (approach, grasp, move to new location, release, retract) and the logic for calculating the relative offset (`grip_offset = grip_xyz - item_pose.center`) to maintain the tool's orientation relative to the object. However, the code relies on **implicit state** and **unexplained conventions** that prevent a full \"FULL\" rating:\n1.  **Implicit State**: The variable `grip_quat` is defined once at the start and reused for the entire sequence (including the"
+      },
+      "blind_account": "The single gripper first queries the red screwdriver's pose, samples a grasp, and moves there with a z-approach. It closes to hold the object, then calculates a release point on the baking tray. The gripper lifts, moves horizontally to the tray, descends, and opens to release the screwdriver. Finally, it retracts slightly. Only one hand acts; no human hands are specified. The object is released at the tray's surface."
+    }
+  },
+  "caption_sha256": "55fb9d4b349b4004b6b95c456960b4a3d8fa95363419e6740e97fbd1c61cf905",
+  "mixed_profile_readings": {
+    "6a26b5e8de5c39f0c00b75169200d6a247c8e53b228e028c19bd11fd6bd5dd2f": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. First, they locate a 'red screwdriver' and move to a sampled grasp pose. The grippers close to hold the screwdriver. Next, they calculate a release point on a 'baking tray' while maintaining the screwdriver's orientation. The arms lift the screwdriver to a safe transit height, move horizontally to the tray, and lower it. Finally, the grippers open to release the screwdriver onto the tray, and the arms retract slightly.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the task flow, including the objects, actions, order, and partner-hand roles. The arms correctly locate, grasp, move, and release the screwdriver onto the baking tray as shown in the video."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the intended motion or explain the hand roles because the code relies on implicit state and unexplained conventions that contradict the provided reference. Specifically, the line `grip_offset = grip_xyz - item_pose.center` calculates a relative offset based on the *grasp* position, but the subsequent logic `release_xyz = landing + grip_offset` applies this offset to the *target object's* center. Without knowing the specific geometric relationship between the \"red screwdriver\" and the \"baking tray\" (e.g., whether the screwdriver is held above the tray, to the side, or if"
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

@@ -1,0 +1,98 @@
+{
+  "key": "8860e894986f1509d3586bbaf1ff0456c91be61712c5a7cc0cda179012f0edd4",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    3,
+    5,
+    8,
+    11,
+    14,
+    16,
+    19,
+    22,
+    25,
+    27,
+    30,
+    33,
+    36,
+    38,
+    41
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        0.4,
+        -0.6,
+        0.3
+      ],
+      [
+        0.1,
+        -0.1,
+        -0.2
+      ],
+      [
+        0.1,
+        -0.0,
+        -0.0
+      ]
+    ],
+    "right": [
+      [
+        -0.2,
+        -0.0,
+        0.1
+      ],
+      [
+        -0.0,
+        0.1,
+        -0.0
+      ],
+      [
+        0.1,
+        -0.0,
+        -0.0
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the hands interacting with the small white object, including the sequence of grasping, rotating, and releasing. The object's identity as an earbud case is plausible but not confirmed, which aligns with the caption's ambiguity."
+  },
+  "sources": {
+    "changes": "3e65e9d2df7b0d14c1e873b40c9b7fd8252ba6dfd42e09a80540e229825f5177",
+    "cycle": "3e65e9d2df7b0d14c1e873b40c9b7fd8252ba6dfd42e09a80540e229825f5177"
+  },
+  "grades": {
+    "3e65e9d2df7b0d14c1e873b40c9b7fd8252ba6dfd42e09a80540e229825f5177": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The Python script correctly models the observed sequence: both hands approach the object, the left hand grasps and manipulates it while the right hand assists, and the left hand eventually releases it back onto the bedsheet with both hands withdrawing. All key stages\u2014grasp, manipulation, release, and final resting state\u2014are accurately reflected in the executable operations."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a single hand picking up a small white object, moving it to a target location, and releasing it, which aligns with the described task flow."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the \"hand roles\" or the specific \"ending\" state because the code relies on `sample_grasp_pose` to generate a grasp that is not explicitly defined by the student's prior knowledge, and the final action (`goto_pose(release_xyz + 0.065 * up, grip_quat)`) is ambiguous without knowing if the gripper remains closed or opens after the final approach, as the `open_gripper()` command was executed earlier in the sequence.\n\nSpecifically, the line `grip_xyz, grip_quat = sample_grasp_pose('airpods"
+      },
+      "blind_account": "The single gripper first queries the 'airpods' pose, samples a grasp, and moves there. It closes to hold the object, then calculates a transfer offset. Next, it moves above the 'white case' target, shifts horizontally to the calculated release point, and lowers. Finally, it opens to release the object and retreats slightly upward. The gripper starts open, closes once, and ends open after dropping the item."
+    }
+  },
+  "caption_sha256": "24a88f96a5c45ba1c7e41c64eac77e894ceb291ef86de84968c3292d6cc3d936",
+  "mixed_profile_readings": {
+    "3e65e9d2df7b0d14c1e873b40c9b7fd8252ba6dfd42e09a80540e229825f5177": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. First, the system queries the 'airpods' pose, samples a grasp, and moves Arm0 to it. Arm0 closes to hold the object. It then calculates a transfer path to the 'white case' location. The arm lifts, moves horizontally, and descends to the new spot. Finally, Arm0 opens to release the airpods and retreats slightly. Arm1 remains idle throughout.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows both arms actively participating in the task, with Arm1 assisting in holding and manipulating the object, contrary to the account stating Arm1 remains idle. The sequence of actions and object interactions aligns with the described task flow."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the intended motion or explain the hand roles because the code relies on implicit state and unexplained conventions that contradict the provided reference. Specifically, the line `grip_offset = grip_xyz - item_pose.center` calculates a relative offset, but the subsequent logic `release_xyz = landing + grip_offset` applies this offset to the *target* object's center rather than the original grasp point. Without knowing the specific geometric relationship between the two objects (e.g., whether they are stacked, side-by-side, or if the offset represents a specific hand configuration relative to the target), the student cannot predict the"
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

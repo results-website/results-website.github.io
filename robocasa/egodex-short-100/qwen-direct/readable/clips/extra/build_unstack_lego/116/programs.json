@@ -4339,6 +4339,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nitem_pose = get_object_pose('pink block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('pink block', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('green block', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm0(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(release_xyz, grip_quat)\nopen_gripper_arm0()\ngoto_pose_arm0(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('light green block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('light green block', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('pink-green tower', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm0(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(release_xyz, grip_quat)\nopen_gripper_arm0()\ngoto_pose_arm0(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('white block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('light green block', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The hands correctly stack the bricks in the described order, with the white brick placed last on top. The final stack is stable and upright, matching the video's conclusion."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The executable code correctly models the observed sequence: the left hand (arm0) first stacks the pink block on the green block, then the light green block on that tower, while the right hand (arm1) places the white block on top. All object identities, stacking order, and hand roles match the video evidence."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions, object interactions, and roles of each arm in stacking the blocks."
+      },
+      "readability": {
+        "grade": "full",
+        "reason": "The student can explain the hand roles (arm0 vs arm1), actions (grasp, move, release), relative paths (using `grip_offset` and `transit_z`), repetition (the identical block-moving sequence for three items), and ending (final approach pose). The logic relies entirely on explicit variable assignments and clear geometric formulas (e.g., `landing[2] += ...`) that are directly understandable from the object names and the provided CaP-X reference without needing external math knowledge or implicit state tracking."
+      },
+      "blind_account": "Arm 0 (left) and Arm 1 (right) act as grippers. Arm 0 first grabs the pink block, moves to a calculated landing spot above the green block, places it, and releases. Next, Arm 0 grabs the light green block, moves to the pink-green tower, places it, and releases. Finally, Arm 1 grabs the white block, moves to the light green block, places it, and releases. All arms start open, close to hold objects, and open to release them after placement. No operations are repeated beyond the defined sequence."
+    },
     "reading": "The robot uses arm0 to grasp the pink block, lift it, and place it atop the green block (one action). Then it grasps the light green block and places it atop the pink-green tower (second action). Finally, it uses arm1 to grasp the white block and place it atop the light green block (third action). Each placement involves a lift, a move to the target, and a release with a 0.065m upward offset. All objects are grasped and released; none are left in the hand."
   },
   "cycle": {
@@ -7332,6 +7351,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nitem_pose = get_object_pose('pink block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('pink block', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('green block', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm0(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(release_xyz, grip_quat)\nopen_gripper_arm0()\ngoto_pose_arm0(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('light green block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('light green block', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('pink-green tower', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm0(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(release_xyz, grip_quat)\nopen_gripper_arm0()\ngoto_pose_arm0(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('white block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('light green block', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The hands correctly stack the bricks in the described order, with the white brick placed last on top. The final stack is stable and upright, matching the video's conclusion."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The executable code correctly models the observed sequence: the left hand (arm0) first stacks the pink block on the green block, then the light green block on that tower, while the right hand (arm1) places the white block on top. All object identities, stacking order, and hand roles match the video evidence."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions, object interactions, and roles of each arm in stacking the blocks."
+      },
+      "readability": {
+        "grade": "full",
+        "reason": "The student can explain the hand roles (arm0 vs arm1), actions (grasp, move, release), relative paths (using `grip_offset` and `transit_z`), repetition (the identical block-moving sequence for three items), and ending (final approach pose). The logic relies entirely on explicit variable assignments and clear geometric formulas (e.g., `landing[2] += ...`) that are directly understandable from the object names and the provided CaP-X reference without needing external math knowledge or implicit state tracking."
+      },
+      "blind_account": "Arm 0 (left) and Arm 1 (right) act as grippers. Arm 0 first grabs the pink block, moves to a calculated landing spot above the green block, places it, and releases. Next, Arm 0 grabs the light green block, moves to the pink-green tower, places it, and releases. Finally, Arm 1 grabs the white block, moves to the light green block, places it, and releases. All arms start open, close to hold objects, and open to release them after placement. No operations are repeated beyond the defined sequence."
+    },
     "reading": "The robot uses arm0 to grasp the pink block, lift it, and place it atop the green block (one action). Then it grasps the light green block and places it atop the pink-green tower (second action). Finally, it uses arm1 to grasp the white block and place it atop the light green block (third action). Each placement involves a lift, a move to the target, and a release with a 0.065m upward offset. All objects are grasped and released; none are left in the hand."
   }
 }

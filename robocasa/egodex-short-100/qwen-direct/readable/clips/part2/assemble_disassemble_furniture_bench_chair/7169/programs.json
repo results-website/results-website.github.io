@@ -4354,6 +4354,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('white structure').center\nbrace_xyz, brace_quat = sample_grasp_pose('white structure', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('white cube', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white cube', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('top rail of white structure', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = item_pose.center - fitting_pose.center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\n# Put the leading end of the part at the opening, then advance by its visible thickness.\nentry = fitting_pose.center + axis * (part_length / 2 + fitting_pose.size[thin] / 2) + grip_offset\ngoto_pose_arm1(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose_arm1(entry + 0.04 * axis, grip_quat)\ngoto_pose_arm1(entry, grip_quat)\ngrip_xyz = entry - axis * fitting_pose.size[thin]\ngoto_pose_arm1(grip_xyz, grip_quat)\n\nopen_gripper_arm1()\n\nopen_gripper_arm0()\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": ", The caption accurately describes the assembly process, including the actions of both hands and the placement of the cubes on the model."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The executable code correctly models the observed sequence: left hand stabilizes the structure while the right hand grasps, approaches, and attaches a cube, then releases it. The wrist displacement data aligns with the right hand moving away and upward after placement, and the final state matches the partially assembled model with two cubes attached."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the actions of both arms, the objects involved, and the sequence of events, including the alignment and release of the cube onto the structure."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit geometric computations and unexplained conventions that go beyond basic loops and variables. Specifically, the line `thin = np.argmin(fitting_pose.size)` determines the robot's approach axis by finding the minimum dimension of a bounding box, but the subsequent logic using `fitting_pose.axes[:, thin]` and `item_pose.axes.T @ axis` to calculate `entry` and `grip_xyz` involves non-trivial linear algebra (dot products, matrix transposition, and coordinate frame"
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) act as grippers. Arm0 approaches the \"white structure,\" closes to hold it, then opens to release. Arm1 approaches the \"white cube,\" closes to grasp it, and moves precisely to align the cube with the structure's opening. After positioning, Arm1 opens to release the cube. Finally, Arm0 opens to release the structure. Both arms end in open states, having completed their specific transport and alignment tasks without retaining objects."
+    },
     "reading": "Arm0 grasps the white structure at its center, then Arm1 grasps the white cube. Arm1 moves the cube to align its leading end with the top rail\u2019s opening, then inserts it fully into the rail. The cube is released into the rail, and Arm0 releases its grasp on the structure. The cube remains in the rail; no part is left in hand."
   },
   "cycle": {
@@ -5567,6 +5586,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('white structure').center\nbrace_xyz, brace_quat = sample_grasp_pose('white structure', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('white cube', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white cube', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('top rail of white structure', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = item_pose.center - fitting_pose.center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\n# Put the leading end of the part at the opening, then advance by its visible thickness.\nentry = fitting_pose.center + axis * (part_length / 2 + fitting_pose.size[thin] / 2) + grip_offset\ngoto_pose_arm1(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose_arm1(entry + 0.04 * axis, grip_quat)\ngoto_pose_arm1(entry, grip_quat)\ngrip_xyz = entry - axis * fitting_pose.size[thin]\ngoto_pose_arm1(grip_xyz, grip_quat)\n\nopen_gripper_arm1()\n\nopen_gripper_arm0()\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": ", The caption accurately describes the assembly process, including the actions of both hands and the placement of the cubes on the model."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The executable code correctly models the observed sequence: left hand stabilizes the structure while the right hand grasps, approaches, and attaches a cube, then releases it. The wrist displacement data aligns with the right hand moving away and upward after placement, and the final state matches the partially assembled model with two cubes attached."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the actions of both arms, the objects involved, and the sequence of events, including the alignment and release of the cube onto the structure."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit geometric computations and unexplained conventions that go beyond basic loops and variables. Specifically, the line `thin = np.argmin(fitting_pose.size)` determines the robot's approach axis by finding the minimum dimension of a bounding box, but the subsequent logic using `fitting_pose.axes[:, thin]` and `item_pose.axes.T @ axis` to calculate `entry` and `grip_xyz` involves non-trivial linear algebra (dot products, matrix transposition, and coordinate frame"
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) act as grippers. Arm0 approaches the \"white structure,\" closes to hold it, then opens to release. Arm1 approaches the \"white cube,\" closes to grasp it, and moves precisely to align the cube with the structure's opening. After positioning, Arm1 opens to release the cube. Finally, Arm0 opens to release the structure. Both arms end in open states, having completed their specific transport and alignment tasks without retaining objects."
+    },
     "reading": "Arm0 grasps the white structure at its center, then Arm1 grasps the white cube. Arm1 moves the cube to align its leading end with the top rail\u2019s opening, then inserts it fully into the rail. The cube is released into the rail, and Arm0 releases its grasp on the structure. The cube remains in the rail; no part is left in hand."
   }
 }

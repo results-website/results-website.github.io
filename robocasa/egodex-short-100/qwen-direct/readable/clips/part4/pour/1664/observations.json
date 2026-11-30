@@ -464,5 +464,54 @@
     ],
     "api_profile": "two_arm",
     "retried": true
+  },
+  "evidence-caption": {
+    "key": "e3e009c661956f5886f5b6b6f1b4783fad8079a4d4cc6749110b81ab5302b0da",
+    "model": "Qwen3-VL-8B-Instruct",
+    "video_sha256": "fe14b31c88ee40fe9dbbbf2d66c3fd5c37a418df1b002e969a165845fd3a6a5f",
+    "frames": [
+      0,
+      15,
+      29,
+      44,
+      59,
+      73,
+      88,
+      103,
+      117,
+      132,
+      147,
+      161,
+      176
+    ],
+    "candidate_names": [
+      "gray cup",
+      "green tablecloth"
+    ],
+    "noun_response": "[\"gray cup\", \"green tablecloth\"]",
+    "intervals": [
+      {
+        "frames": [
+          0,
+          59
+        ],
+        "note": "In the first image, the left hand holds the gray cup and the right hand is near the bottle. In the last image, the left hand still holds the gray cup, while the right hand now grasps the bottle."
+      },
+      {
+        "frames": [
+          59,
+          117
+        ],
+        "note": "In the first image, the gray cup is held in the left hand and the bottle is in the right. In the last image, the bottle is being poured into the cup, which remains in the left hand, while the right hand holds the bottle steady."
+      },
+      {
+        "frames": [
+          117,
+          176
+        ],
+        "note": "In the first image, the gray cup is held and the bottle is being poured into it. In the last image, the bottle is placed on the green tablecloth while the gray cup remains held."
+      }
+    ],
+    "caption": "The person pours from the bottle into the gray cup, then sets the bottle down on the green tablecloth while still holding the cup."
   }
 }

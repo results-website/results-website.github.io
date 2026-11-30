@@ -3236,6 +3236,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('right side of the white base').center\nbrace_xyz, brace_quat = sample_grasp_pose('right side of the white base', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('white rectangular block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white rectangular block', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('circular recess on the right side of the white base', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = item_pose.center - fitting_pose.center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\n# Put the leading end of the part at the opening, then advance by its visible thickness.\nentry = fitting_pose.center + axis * (part_length / 2 + fitting_pose.size[thin] / 2) + grip_offset\ngoto_pose_arm1(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose_arm1(entry + 0.04 * axis, grip_quat)\ngoto_pose_arm1(entry, grip_quat)\ngrip_xyz = entry - axis * fitting_pose.size[thin]\ngoto_pose_arm1(grip_xyz, grip_quat)\n\nopen_gripper_arm1()\n\nopen_gripper_arm0()\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the interaction with the foam blocks, the placement of the block into the recess, and the final state of the arrangement. All key actions and outcomes are correctly identified and described."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The executable code correctly models the observed sequence: the left hand stabilizes the base while the right hand retrieves, transports, and inserts a block into the right-side recess, matching the video\u2019s hand roles, object interactions, and final placement."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the actions of both arms, including the manipulation of the white base and the block, with correct details on their movements and outcomes."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit geometric computations (e.g., `np.argmin(fitting_pose.size)` to find an approach axis, `np.dot` projections to determine orientation, and vector arithmetic like `entry = fitting_pose.center + axis * ...`) that are not explained by the variable names alone. While the high-level sequence of moving arms and closing grippers is clear, the specific \"actions\" required to align the part with the recess involve non-trivial linear algebra and conditional logic based on object properties that a first-year student would not"
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) act as grippers. Arm0 approaches the white base, closes to hold it, then opens to release. Arm1 approaches a block, closes to grasp it, then moves to a circular recess. After calculating an insertion path, Arm1 advances into the recess, retracts slightly, and finally opens to release the block. Both arms end open, having completed their specific manipulation tasks without holding objects."
+    },
     "reading": "Arm0 grasps the right side of the white base and holds it. Arm1 grasps the white rectangular block, lifts it slightly, reorients it to align with the circular recess on the right side of the base, inserts the leading end of the block into the recess, and then releases the block. The base remains held by Arm0 throughout."
   },
   "cycle": {
@@ -4451,6 +4470,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('right side of the white base').center\nbrace_xyz, brace_quat = sample_grasp_pose('right side of the white base', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('white rectangular block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white rectangular block', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('circular recess on the right side of the white base', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = item_pose.center - fitting_pose.center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\n# Put the leading end of the part at the opening, then advance by its visible thickness.\nentry = fitting_pose.center + axis * (part_length / 2 + fitting_pose.size[thin] / 2) + grip_offset\ngoto_pose_arm1(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose_arm1(entry + 0.04 * axis, grip_quat)\ngoto_pose_arm1(entry, grip_quat)\ngrip_xyz = entry - axis * fitting_pose.size[thin]\ngoto_pose_arm1(grip_xyz, grip_quat)\n\nopen_gripper_arm1()\n\nopen_gripper_arm0()\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the interaction with the foam blocks, the placement of the block into the recess, and the final state of the arrangement. All key actions and outcomes are correctly identified and described."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The executable code correctly models the observed sequence: the left hand stabilizes the base while the right hand retrieves, transports, and inserts a block into the right-side recess, matching the video\u2019s hand roles, object interactions, and final placement."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the actions of both arms, including the manipulation of the white base and the block, with correct details on their movements and outcomes."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit geometric computations (e.g., `np.argmin(fitting_pose.size)` to find an approach axis, `np.dot` projections to determine orientation, and vector arithmetic like `entry = fitting_pose.center + axis * ...`) that are not explained by the variable names alone. While the high-level sequence of moving arms and closing grippers is clear, the specific \"actions\" required to align the part with the recess involve non-trivial linear algebra and conditional logic based on object properties that a first-year student would not"
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) act as grippers. Arm0 approaches the white base, closes to hold it, then opens to release. Arm1 approaches a block, closes to grasp it, then moves to a circular recess. After calculating an insertion path, Arm1 advances into the recess, retracts slightly, and finally opens to release the block. Both arms end open, having completed their specific manipulation tasks without holding objects."
+    },
     "reading": "Arm0 grasps the right side of the white base and holds it. Arm1 grasps the white rectangular block, lifts it slightly, reorients it to align with the circular recess on the right side of the base, inserts the leading end of the block into the recess, and then releases the block. The base remains held by Arm0 throughout."
   }
 }

@@ -507,5 +507,56 @@
     ],
     "api_profile": "two_arm",
     "retried": true
+  },
+  "evidence-caption": {
+    "key": "cf9c5d4f67a99f1be997365315f7451e3b91bb10baa184059c342b51fb407981",
+    "model": "Qwen3-VL-8B-Instruct",
+    "video_sha256": "78fb7f80bf6412c1b1aedd86e0dd31b3a546d166fd060bc4dd4bd40f07c9ba4d",
+    "frames": [
+      0,
+      7,
+      14,
+      21,
+      28,
+      35,
+      42,
+      48,
+      55,
+      62,
+      69,
+      76,
+      83
+    ],
+    "candidate_names": [
+      "chair",
+      "table",
+      "tablecloth",
+      "background"
+    ],
+    "noun_response": "[\"chair\", \"table\", \"tablecloth\", \"background\"]",
+    "intervals": [
+      {
+        "frames": [
+          0,
+          28
+        ],
+        "note": "In the first image, the left hand holds a white block-like object, while the right hand holds another similar piece. In the last image, the left hand still holds the same object, and the right hand is now placing a white block onto the central structure."
+      },
+      {
+        "frames": [
+          28,
+          55
+        ],
+        "note": "The same white mechanical object is held in both hands across all frames, with no visible change in position or state. No continuous motion is discernible between the first and last image."
+      },
+      {
+        "frames": [
+          55,
+          83
+        ],
+        "note": "The white mechanical object remains in the left hand, while the right hand hovers near its top. No visible change occurs between the first and last frames."
+      }
+    ],
+    "caption": "The person stabilizes a white mechanical structure with their left hand while using their right hand to place a small white block onto its top surface, completing the action in the final frame."
   }
 }

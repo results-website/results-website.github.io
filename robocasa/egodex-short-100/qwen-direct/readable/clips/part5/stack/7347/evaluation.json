@@ -1,0 +1,98 @@
+{
+  "key": "ba13e8d21b033089aae6bdb035916dc2d2c7890689dc0ce4902a7e927c1c148b",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    30,
+    36,
+    42,
+    48,
+    54,
+    60,
+    66,
+    72,
+    78,
+    84,
+    90
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        -0.4,
+        0.3,
+        0.0
+      ],
+      [
+        -0.2,
+        -0.0,
+        0.0
+      ],
+      [
+        -0.1,
+        0.0,
+        0.0
+      ]
+    ],
+    "right": [
+      [
+        -7.6,
+        -0.0,
+        12.0
+      ],
+      [
+        -7.7,
+        5.6,
+        8.7
+      ],
+      [
+        5.3,
+        -3.9,
+        -8.3
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the placement of the white box on the brown box and the subsequent withdrawal of the hands. All key details, such as the objects' positions and the lack of further manipulation, are correctly noted."
+  },
+  "sources": {
+    "changes": "50c3c4a1eaa36f196fe1206ffde369bb5ba77ab2ecf450168041d940c93029b7",
+    "cycle": "50c3c4a1eaa36f196fe1206ffde369bb5ba77ab2ecf450168041d940c93029b7"
+  },
+  "grades": {
+    "50c3c4a1eaa36f196fe1206ffde369bb5ba77ab2ecf450168041d940c93029b7": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly grasps the white box, lifts it, and places it centered on the brown box, matching the video\u2019s observable sequence. The left hand remains stationary as described, and the final stacked configuration aligns with the caption\u2019s outcome."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a person's hands interacting with two boxes on a red surface, which aligns with the described actions of locating, grasping, rotating, and repositioning the boxes. The sequence of events and the final outcome match the account provided."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex 3D rotation mathematics (`scipy.spatial.transform.Rotation`, `np.cross`, `np.roll`, `np.linalg.norm`) and implicit coordinate system conventions that are not explained in the reference or the code comments. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` calculates a rotation vector based on the cross product of the object's long axis and the world up vector; without understanding"
+      },
+      "blind_account": "The single gripper first locates a white box, samples a grasp, and moves there. It closes to hold the box, then calculates a rotation offset. After moving to a brown box's target, it lifts the held white box, rotates it, and repositions. Finally, it moves the box to the new landing spot, opens to release the object, and retreats. The gripper starts open, closes once, and ends open."
+    }
+  },
+  "caption_sha256": "541862b425e2d540a4c4d48fdc6ca88b2f6ee30575ac2b7d99b334e89fe492bb",
+  "mixed_profile_readings": {
+    "50c3c4a1eaa36f196fe1206ffde369bb5ba77ab2ecf450168041d940c93029b7": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. They first locate a \"white box,\" move to a grasp pose, and close to hold it. After calculating a rotation offset, they reposition the box toward a \"brown cardboard box.\" The arms lift the object, translate it over the target, and place it down. Finally, they open the grippers to release the box and retreat slightly. No objects remain held after the sequence ends.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a person placing a small white box on top of a larger brown box, which aligns with the described task flow. The actions and outcomes match the account provided."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies heavily on advanced linear algebra and 3D rotation logic that exceeds the provided reference and the student's stated knowledge. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` constructs a complex 3D rotation matrix using vector cross products, normalization, and trigonometric functions to align the gripper with a new orientation. The subsequent lines involving `turn.apply`, `np.roll`, and matrix multiplication"
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

@@ -3485,6 +3485,25 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('white circular base').center\nbrace_xyz, brace_quat = sample_grasp_pose('white circular base', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('white cross-shaped object', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white cross-shaped object', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\npivot = item_pose.center.copy()\naxis = pivot - brace_center\nif np.linalg.norm(axis) < 0.005:\n    raise ValueError(\"Cannot locate the fastener axis relative to its housing\")\naxis = axis / np.linalg.norm(axis)\naxis = -axis if axis[2] < 0 else axis\nif axis[2] < 0.7:\n    raise ValueError(\"This wrist-turn estimate assumes an upright fastener\")\n# Replay one measured wrist turn around the fastener center.\nstart_rotation = Rotation.from_quat(np.roll(grip_quat, -1))\nradius = grip_xyz - pivot\nfor degrees in np.linspace(0, 26, 5):\n    twist = Rotation.from_rotvec(axis * np.deg2rad(degrees))\n    grip_xyz = pivot + twist.apply(radius)\n    grip_quat = np.roll((twist * start_rotation).as_quat(), 1)\n    goto_pose_arm1(grip_xyz, grip_quat)\ngrip_offset = twist.apply(grip_offset)\n# Withdraw along the estimated axis after the observed turn.\ngrip_xyz = grip_xyz + axis * max(item_pose.span[2], 0.025)\ngoto_pose_arm1(grip_xyz, grip_quat)\n\ngoal_pose = get_object_pose('white circular base', return_bbox_extent=True)\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([0, -1])  # right of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the manipulation and separation of the cross-shaped piece from the base, with no significant discrepancies."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the observed sequence: the left arm (arm0) secures the base while the right arm (arm1) grasps, rotates, and lifts the cross-shaped piece, then places it beside the base and releases it. All key actions\u2014grasping, rotating, lifting, placing, and releasing\u2014match the video evidence."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the actions of both arms, the objects involved, and the sequence of movements, including the rotation and release of the cross-object."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit 3D geometry operations that are not explained by the variable names alone. Specifically, the line `axis = -axis if axis[2] < 0 else axis` combined with the subsequent check `if axis[2] < 0.7` creates an unintuitive \"wrist-turn estimate\" where the direction of the rotation axis is arbitrarily flipped based on a Z-component threshold, a convention not defined in the reference or comments. Furthermore, the loop `for degrees in np.linspace(0,"
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) act as grippers. Arm0 approaches the base, moves to a grasp pose, and closes to hold it. Arm1 approaches the cross-object, closes, then rotates around the fastener axis five times while moving. After withdrawing, Arm1 lifts, shifts right, lowers, and opens to release the object. Finally, both arms open their grippers, releasing any held items."
+    },
     "reading": "Arm0 grasps the white circular base, then Arm1 grasps the white cross-shaped object. Arm1 rotates the object 26 degrees around the fastener axis (in 5 steps), then withdraws along that axis, lifts the object to a table-side landing position, releases it, and retracts. Both arms open at the end."
   },
   "cycle": {
@@ -5218,6 +5237,25 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('white circular base').center\nbrace_xyz, brace_quat = sample_grasp_pose('white circular base', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('white cross-shaped object', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white cross-shaped object', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\npivot = item_pose.center.copy()\naxis = pivot - brace_center\nif np.linalg.norm(axis) < 0.005:\n    raise ValueError(\"Cannot locate the fastener axis relative to its housing\")\naxis = axis / np.linalg.norm(axis)\naxis = -axis if axis[2] < 0 else axis\nif axis[2] < 0.7:\n    raise ValueError(\"This wrist-turn estimate assumes an upright fastener\")\n# Replay one measured wrist turn around the fastener center.\nstart_rotation = Rotation.from_quat(np.roll(grip_quat, -1))\nradius = grip_xyz - pivot\nfor degrees in np.linspace(0, 26, 5):\n    twist = Rotation.from_rotvec(axis * np.deg2rad(degrees))\n    grip_xyz = pivot + twist.apply(radius)\n    grip_quat = np.roll((twist * start_rotation).as_quat(), 1)\n    goto_pose_arm1(grip_xyz, grip_quat)\ngrip_offset = twist.apply(grip_offset)\n# Withdraw along the estimated axis after the observed turn.\ngrip_xyz = grip_xyz + axis * max(item_pose.span[2], 0.025)\ngoto_pose_arm1(grip_xyz, grip_quat)\n\ngoal_pose = get_object_pose('white circular base', return_bbox_extent=True)\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([0, -1])  # right of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the manipulation and separation of the cross-shaped piece from the base, with no significant discrepancies."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the observed sequence: the left arm (arm0) secures the base while the right arm (arm1) grasps, rotates, and lifts the cross-shaped piece, then places it beside the base and releases it. All key actions\u2014grasping, rotating, lifting, placing, and releasing\u2014match the video evidence."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the actions of both arms, the objects involved, and the sequence of movements, including the rotation and release of the cross-object."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit 3D geometry operations that are not explained by the variable names alone. Specifically, the line `axis = -axis if axis[2] < 0 else axis` combined with the subsequent check `if axis[2] < 0.7` creates an unintuitive \"wrist-turn estimate\" where the direction of the rotation axis is arbitrarily flipped based on a Z-component threshold, a convention not defined in the reference or comments. Furthermore, the loop `for degrees in np.linspace(0,"
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) act as grippers. Arm0 approaches the base, moves to a grasp pose, and closes to hold it. Arm1 approaches the cross-object, closes, then rotates around the fastener axis five times while moving. After withdrawing, Arm1 lifts, shifts right, lowers, and opens to release the object. Finally, both arms open their grippers, releasing any held items."
+    },
     "reading": "Arm0 grasps the white circular base, then Arm1 grasps the white cross-shaped object. Arm1 rotates the object 26 degrees around the fastener axis (in 5 steps), then withdraws along that axis, lifts the object to a table-side landing position, releases it, and retracts. Both arms open at the end."
   }
 }

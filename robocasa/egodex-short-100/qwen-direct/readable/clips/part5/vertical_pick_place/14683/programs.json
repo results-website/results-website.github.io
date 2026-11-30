@@ -1316,6 +1316,25 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('bread', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('bread')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('transparent plastic container', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The right hand picks up the yellow object and places it on the container's lid, while the left hand remains stationary throughout. The object is then released and left undisturbed on the lid."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly identifies the bread and container, approaches the bread with the right hand (arm1), grasps it, and moves it toward the container. The calculated landing position and release sequence match the observed action of placing the bread on the container\u2019s lid and releasing it."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the task flow, including the object (bread), actions (grasping, rotating, lifting, releasing), order, and the single hand's role. The outcome of placing the bread in the container is also correctly noted."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex 3D rotation mathematics (`scipy.spatial.transform.Rotation`, `np.cross`, `np.roll`) and implicit coordinate system conventions that are not explained in the reference or the code comments. Specifically, the block calculating `turn`, `grip_offset`, and `grip_quat` (lines 13\u201320) performs a non-trivial rotation of the gripper and offset vector based on the relative orientation of the bread and the container; without understanding 3D rotation"
+      },
+      "blind_account": "One hand acts as the gripper. It queries the 'bread' pose, samples a grasp, and moves there. It closes to hold the bread, calculating an offset. If the bread is wider than the target container, it rotates the grip and repositions. The hand lifts the bread, moves over the container, and lowers it inside. Finally, it opens to release the bread, then retreats upward. No second hand exists; the single gripper performs all actions sequentially without early release."
+    },
     "reading": "The robot grasps the bread, lifts it to a transit height, rotates it (if needed) to align with the transparent plastic container\u2019s orientation, lowers it into the container, and releases it. It leaves the bread in the container and opens the gripper above the release point."
   },
   "cycle": {
@@ -2024,6 +2043,25 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('bread', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('bread')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('transparent plastic container', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The right hand picks up the yellow object and places it on the container's lid, while the left hand remains stationary throughout. The object is then released and left undisturbed on the lid."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly identifies the bread and container, approaches the bread with the right hand (arm1), grasps it, and moves it toward the container. The calculated landing position and release sequence match the observed action of placing the bread on the container\u2019s lid and releasing it."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the task flow, including the object (bread), actions (grasping, rotating, lifting, releasing), order, and the single hand's role. The outcome of placing the bread in the container is also correctly noted."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex 3D rotation mathematics (`scipy.spatial.transform.Rotation`, `np.cross`, `np.roll`) and implicit coordinate system conventions that are not explained in the reference or the code comments. Specifically, the block calculating `turn`, `grip_offset`, and `grip_quat` (lines 13\u201320) performs a non-trivial rotation of the gripper and offset vector based on the relative orientation of the bread and the container; without understanding 3D rotation"
+      },
+      "blind_account": "One hand acts as the gripper. It queries the 'bread' pose, samples a grasp, and moves there. It closes to hold the bread, calculating an offset. If the bread is wider than the target container, it rotates the grip and repositions. The hand lifts the bread, moves over the container, and lowers it inside. Finally, it opens to release the bread, then retreats upward. No second hand exists; the single gripper performs all actions sequentially without early release."
+    },
     "proposed": {
       "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('bread', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('bread')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('transparent plastic container', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
       "sha256": "041c61ae16209dee05329d2b26edd2597daab80e8cd1e9781c48da7da87af475"

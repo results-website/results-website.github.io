@@ -1,0 +1,98 @@
+{
+  "key": "0446902c36a396aa964b76677720424cc73a80e388964f416f5e26ecf4d95e39",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    7,
+    15,
+    22,
+    30,
+    37,
+    44,
+    52,
+    59,
+    67,
+    74,
+    81,
+    89,
+    96,
+    104,
+    111
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        1.4,
+        0.7,
+        -0.2
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.1,
+        -0.1,
+        0.0
+      ]
+    ],
+    "right": [
+      [
+        -14.6,
+        1.8,
+        10.1
+      ],
+      [
+        -3.4,
+        6.6,
+        7.3
+      ],
+      [
+        10.9,
+        -6.4,
+        -6.7
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the right hand picking up the plush toy, placing it into the purple scoop, and the final positions of all objects."
+  },
+  "sources": {
+    "changes": "9cefb554349297d25e160964c723be6298327fd5249b46abc7188360979bb8fd",
+    "cycle": "9cefb554349297d25e160964c723be6298327fd5249b46abc7188360979bb8fd"
+  },
+  "grades": {
+    "9cefb554349297d25e160964c723be6298327fd5249b46abc7188360979bb8fd": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly grasps the pink plush toy, lifts it, and places it into the purple scoop as shown in the video. The left hand remains idle throughout, matching the observed behavior. All object positions and actions align with the executable plan."
+      },
+      "reconstruction": {
+        "grade": "miss",
+        "reason": "The account incorrectly states that no human hands exist and that only one gripper acts, whereas the video clearly shows two human hands interacting with the objects."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit 3D geometry and rotation logic that exceeds the scope of basic variables, functions, and loops. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` constructs a rotation based on cross products and trigonometric functions to align the object's orientation relative to the gripper, a concept not derivable from simple object names or control flow alone. Without understanding how `Rotation`"
+      },
+      "blind_account": "The robot queries the \"pink plush toy\" pose, samples a grasp, and moves there. It closes the single gripper, holding the toy. If the toy is wider than the \"purple plastic scoop,\" it rotates the grip offset. The robot lifts, moves over the scoop, and lowers the held toy inside. Finally, it opens the gripper to release the toy, then retracts upward. No human hands exist; only one gripper acts."
+    }
+  },
+  "caption_sha256": "4e9737839586c41a7ff69b8f22272b397e66d5d52d78e74a7d33458ef0e7947f",
+  "mixed_profile_readings": {
+    "9cefb554349297d25e160964c723be6298327fd5249b46abc7188360979bb8fd": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. They first locate a pink plush toy, approach it, and close to grasp it. If the toy is wider than a purple scoop, they rotate the grip mathematically before moving. The arms lift the toy, translate it over the scoop's rim, and lower it inside. Finally, they open the grippers to release the toy and retreat. No objects are permanently held; both arms release the toy at the end.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the task flow, including the objects, actions, order, and outcome. Both arms work together to grasp, lift, and place the pink plush toy into the purple scoop, then release it."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit 3D geometry and rotation logic that is not explained by the variable names alone. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` calculates a specific rotation angle and axis based on cross products and dot products to align the object with the target container's rim. A first-year student knowing only basic loops and functions would not be able to determine what this rotation achieves, how the `grip_offset` is"
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

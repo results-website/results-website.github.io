@@ -1,0 +1,98 @@
+{
+  "key": "a1452cbe7801d34b00e5b2b13303c5f11a42626c7bba658830ab5a5841b7013e",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        -0.0,
+        -0.1,
+        0.2
+      ],
+      [
+        0.0,
+        -0.0,
+        0.1
+      ],
+      [
+        0.0,
+        -0.0,
+        0.1
+      ]
+    ],
+    "right": [
+      [
+        -14.5,
+        7.5,
+        15.7
+      ],
+      [
+        5.6,
+        -0.3,
+        1.0
+      ],
+      [
+        8.6,
+        -5.5,
+        -10.8
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the movement of the right hand, the placement of the object on the box, and the final resting positions of both hands."
+  },
+  "sources": {
+    "changes": "315789110129f3c396b1e6855a61eae5833811a0fe98d8e540c1df3b066b613c",
+    "cycle": "315789110129f3c396b1e6855a61eae5833811a0fe98d8e540c1df3b066b613c"
+  },
+  "grades": {
+    "315789110129f3c396b1e6855a61eae5833811a0fe98d8e540c1df3b066b613c": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly grasps the small object, moves it to the box, places it on top, and releases it, matching the video sequence. The left hand remains stationary as observed, and the final object placement aligns with the caption."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a hand picking up a small object and placing it on a box, matching the described task flow."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the \"hand roles\" or the specific \"ending\" state because the code relies on `sample_grasp_pose` to generate a position and orientation without specifying which hand (left or right) is used, and the API documentation explicitly states it does not define a human left or right hand. Furthermore, the final motion sequence involves complex relative path calculations (e.g., `landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2` and `transit_z = max(...)`) that require understanding implicit collision avoidance logic and 3D geometry conventions"
+      },
+      "blind_account": "The unnamed gripper first queries the 'creamer' pose, samples a grasp, and moves there. It approaches, closes to hold the object, then calculates a transfer offset. Next, it queries the 'box' pose, computes a landing spot, and moves the held creamer above it. The gripper travels to the release point, opens to drop the object, and finally retreats slightly. Only the gripper is released; the objects remain on the scene."
+    }
+  },
+  "caption_sha256": "cfd705a8c02cc7a4553c1b0d49eeb1bad9298404180e5f987c8075491623a85b",
+  "mixed_profile_readings": {
+    "315789110129f3c396b1e6855a61eae5833811a0fe98d8e540c1df3b066b613c": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. They locate a 'creamer', approach it, and close to grasp it. The robot calculates a transfer path to a 'box'. It moves the held object to the box's center, releases the gripper, and retracts. Arm0 and Arm1 remain engaged until the open_gripper() call, which releases the object. The arms then move away from the box.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a single hand picking up an object and placing it on a box, which aligns with the described task flow. The dual-gripper system and specific arm roles are not visually confirmed but the main action is accurate."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the intended motion or explain the hand roles because the code relies on implicit state and unexplained conventions that contradict the provided reference. Specifically, the line `grip_offset = grip_xyz - item_pose.center` calculates a relative offset based on the *gripper's* position at the time of grasping, but the reference states that `get_object_pose` returns the object's axes and size, not the gripper's frame. Without knowing the specific coordinate transformation logic (e.g., whether the offset is applied in the object frame or world frame) or the initial orientation of the gripper relative"
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

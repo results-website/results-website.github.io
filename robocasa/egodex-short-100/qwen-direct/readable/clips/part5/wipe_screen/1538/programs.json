@@ -2351,6 +2351,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('wipe', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('wipe')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nsurface_pose = get_object_pose('phone', return_bbox_extent=True)\n# Bind right and far to the observed face in the robot workspace.\nnormal_index = np.argmin(surface_pose.size)\nplane_a = (normal_index + 1) % 3\nplane_b = (normal_index + 2) % 3\nif abs(surface_pose.axes[1, plane_a]) < abs(surface_pose.axes[1, plane_b]):\n    plane_a, plane_b = plane_b, plane_a\nwidth = surface_pose.axes[:, plane_a] * surface_pose.size[plane_a]\ndepth = surface_pose.axes[:, plane_b] * surface_pose.size[plane_b]\nwidth = -width if width[1] > 0 else width\ndepth = -depth if depth[0] < 0 else depth\nnormal = surface_pose.axes[:, normal_index]\nnormal = -normal if normal[2] < 0 else normal\nnear_left = surface_pose.center + normal * surface_pose.size[normal_index] / 2 - (width + depth) / 2\n# Put the underside of the tool on the face.\ncontact_offset = grip_offset + normal * (np.dot(np.abs(item_pose.axes.T @ normal), item_pose.size) / 2)\nstart = near_left + 0 * width + 0 * depth\ngoto_pose(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose(start + contact_offset, grip_quat, z_approach=0.065)\nturning_points = [(0.9, 0.6), (0.4, 0.2), (0.7, 0.3)]\nfor from_left, from_near in turning_points:\n    grip_xyz = near_left + from_left * width + from_near * depth + contact_offset\n    goto_pose(grip_xyz, grip_quat)\n\n# The clip ends while this hand still holds the part.\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the use of the cloth to wipe the phone and the subsequent placement of both items back on the table."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the observed sequence: the right hand (arm1) grasps the cloth, moves to the phone held by the left hand, wipes it, and releases the cloth back on the table, matching the video\u2019s actions and hand-object relations."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a hand wiping a phone with a cloth, which aligns with the described actions of querying poses, moving to grasp, and iterating through positions while holding the cloth."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit geometric conventions and unexplained variable assignments that are not defined in the provided reference. Specifically, the line `width = -width if width[1] > 0 else width` performs a conditional vector negation based on an arbitrary axis component, which requires understanding a specific coordinate system convention (likely aligning the tool's local \"width\" vector with the global \"right\" direction) that is not explained. Without knowing which global axis corresponds to the robot's \"right\" or"
+      },
+      "blind_account": "The single gripper hand first queries the 'wipe' pose, samples a grasp, moves there, and closes to hold it. It calculates offsets relative to the wipe's center. Next, it queries the 'phone', computes a surface normal and contact point, moves to an approach pose, then travels to the calculated contact location. Finally, it iterates three times through defined turning points, moving to each new position while still holding the wipe. The sequence ends with the hand retaining the object; no release occurs."
+    },
     "reading": "The robot grasps the 'wipe' object, then moves to a series of 3 precise contact points on the 'phone' surface, sliding the wipe across it while maintaining grip. It leaves the 'wipe' in its hand at the end."
   },
   "cycle": {
@@ -3149,6 +3168,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('wipe', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('wipe')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nsurface_pose = get_object_pose('phone', return_bbox_extent=True)\n# Bind right and far to the observed face in the robot workspace.\nnormal_index = np.argmin(surface_pose.size)\nplane_a = (normal_index + 1) % 3\nplane_b = (normal_index + 2) % 3\nif abs(surface_pose.axes[1, plane_a]) < abs(surface_pose.axes[1, plane_b]):\n    plane_a, plane_b = plane_b, plane_a\nwidth = surface_pose.axes[:, plane_a] * surface_pose.size[plane_a]\ndepth = surface_pose.axes[:, plane_b] * surface_pose.size[plane_b]\nwidth = -width if width[1] > 0 else width\ndepth = -depth if depth[0] < 0 else depth\nnormal = surface_pose.axes[:, normal_index]\nnormal = -normal if normal[2] < 0 else normal\nnear_left = surface_pose.center + normal * surface_pose.size[normal_index] / 2 - (width + depth) / 2\n# Put the underside of the tool on the face.\ncontact_offset = grip_offset + normal * (np.dot(np.abs(item_pose.axes.T @ normal), item_pose.size) / 2)\nstart = near_left + 0 * width + 0 * depth\ngoto_pose(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose(start + contact_offset, grip_quat, z_approach=0.065)\nturning_points = [(0.9, 0.6), (0.4, 0.2), (0.7, 0.3)]\nfor from_left, from_near in turning_points:\n    grip_xyz = near_left + from_left * width + from_near * depth + contact_offset\n    goto_pose(grip_xyz, grip_quat)\n\n# The clip ends while this hand still holds the part.\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the use of the cloth to wipe the phone and the subsequent placement of both items back on the table."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the observed sequence: the right hand (arm1) grasps the cloth, moves to the phone held by the left hand, wipes it, and releases the cloth back on the table, matching the video\u2019s actions and hand-object relations."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a hand wiping a phone with a cloth, which aligns with the described actions of querying poses, moving to grasp, and iterating through positions while holding the cloth."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit geometric conventions and unexplained variable assignments that are not defined in the provided reference. Specifically, the line `width = -width if width[1] > 0 else width` performs a conditional vector negation based on an arbitrary axis component, which requires understanding a specific coordinate system convention (likely aligning the tool's local \"width\" vector with the global \"right\" direction) that is not explained. Without knowing which global axis corresponds to the robot's \"right\" or"
+      },
+      "blind_account": "The single gripper hand first queries the 'wipe' pose, samples a grasp, moves there, and closes to hold it. It calculates offsets relative to the wipe's center. Next, it queries the 'phone', computes a surface normal and contact point, moves to an approach pose, then travels to the calculated contact location. Finally, it iterates three times through defined turning points, moving to each new position while still holding the wipe. The sequence ends with the hand retaining the object; no release occurs."
+    },
     "reading": "The robot grasps the 'wipe' object, then moves to a series of 3 precise contact points on the 'phone' surface, sliding the wipe across it while maintaining grip. It leaves the 'wipe' in its hand at the end."
   }
 }

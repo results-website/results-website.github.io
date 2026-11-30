@@ -1596,6 +1596,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('table near red book').center\nbrace_xyz, brace_quat = sample_grasp_pose('table near red book', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('spine of book', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('spine of book', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('right compartment of white corner shelf', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = fitting_pose.center - brace_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_pose.size[thin])\ngoto_pose_arm1(grip_xyz, grip_quat)\n\ngoal_pose = get_object_pose('red book', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the retrieval and stacking of books from the shelf onto the table. Each step is clearly depicted and matches the visual content."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the observed sequence: the left hand stabilizes the red book while the right hand repeatedly retrieves books from the shelf and stacks them on top, matching the video\u2019s repeated right-hand actions and the final tall stack."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a single hand interacting with books, not two arms. The actions involve picking up and placing books, but there is no mention of calculations or sequential arm movements."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit geometric computations that are not directly understandable from object names alone. Specifically, the line `axis = -axis if facing < 0 else axis` requires the student to mentally simulate a 3D dot product and vector negation to determine the correct \"outward\" direction for the shelf compartment, a step that involves non-trivial spatial reasoning beyond simple variable assignment or loop iteration. Without understanding how `fitting_pose.axes` and `outward` interact in 3D space"
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) act sequentially. Arm0 approaches the table near a red book, closes its gripper, then opens it. Arm1 approaches the book's spine, closes, then calculates a lift offset. It moves to a shelf compartment, adjusts its position based on geometric calculations, lifts the book vertically, and places it on the red book. Finally, Arm1 opens its gripper to release the book and retreats. Arm0 opens its gripper to release its empty hold. Both arms end in open states after completing their tasks."
+    },
     "reading": "Arm0 grasps the table near red book, then Arm1 grasps the spine of the book. Arm1 lifts the book, reorients it to fit into the right compartment of the white corner shelf, and places it there, leaving the book in the shelf. Arm0 releases its grasp after the book is placed."
   },
   "cycle": {
@@ -3190,6 +3209,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('table near red book').center\nbrace_xyz, brace_quat = sample_grasp_pose('table near red book', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('spine of book', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('spine of book', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('right compartment of white corner shelf', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = fitting_pose.center - brace_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_pose.size[thin])\ngoto_pose_arm1(grip_xyz, grip_quat)\n\ngoal_pose = get_object_pose('red book', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the retrieval and stacking of books from the shelf onto the table. Each step is clearly depicted and matches the visual content."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the observed sequence: the left hand stabilizes the red book while the right hand repeatedly retrieves books from the shelf and stacks them on top, matching the video\u2019s repeated right-hand actions and the final tall stack."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a single hand interacting with books, not two arms. The actions involve picking up and placing books, but there is no mention of calculations or sequential arm movements."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit geometric computations that are not directly understandable from object names alone. Specifically, the line `axis = -axis if facing < 0 else axis` requires the student to mentally simulate a 3D dot product and vector negation to determine the correct \"outward\" direction for the shelf compartment, a step that involves non-trivial spatial reasoning beyond simple variable assignment or loop iteration. Without understanding how `fitting_pose.axes` and `outward` interact in 3D space"
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) act sequentially. Arm0 approaches the table near a red book, closes its gripper, then opens it. Arm1 approaches the book's spine, closes, then calculates a lift offset. It moves to a shelf compartment, adjusts its position based on geometric calculations, lifts the book vertically, and places it on the red book. Finally, Arm1 opens its gripper to release the book and retreats. Arm0 opens its gripper to release its empty hold. Both arms end in open states after completing their tasks."
+    },
     "proposed": {
       "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('table near red book').center\nbrace_xyz, brace_quat = sample_grasp_pose('table near red book', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('spine of book', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('spine of book', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('top of stack', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n",
       "sha256": "6793420f7a3c51c7fb1f701699fe55b0b1043e9d0709129f39a4f6e92f73b7e9"

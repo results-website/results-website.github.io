@@ -1,0 +1,84 @@
+{
+  "key": "d3edcd7da4adcfb031180dbc6cef5376597e79f902353ca40107d2af9e96c2d5",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    11,
+    22,
+    33,
+    44,
+    55,
+    66,
+    77,
+    89,
+    100,
+    111,
+    122,
+    133,
+    144,
+    155,
+    166
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        -0.0,
+        -0.0,
+        0.1
+      ],
+      [
+        -0.0,
+        0.1,
+        0.0
+      ],
+      [
+        -0.0,
+        -0.0,
+        -0.1
+      ]
+    ],
+    "right": [
+      [
+        -3.5,
+        2.1,
+        4.3
+      ],
+      [
+        -1.9,
+        6.5,
+        6.0
+      ],
+      [
+        6.1,
+        -9.7,
+        -10.2
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the retrieval and stacking of books from the shelf onto the table. Each step is clearly depicted and matches the visual content."
+  },
+  "sources": {
+    "changes": "9fbd32575db0072d3b47e869ff11260cf9271ab6b6bbbe9ff0d0d6bbaf0344a7",
+    "cycle": "9fbd32575db0072d3b47e869ff11260cf9271ab6b6bbbe9ff0d0d6bbaf0344a7"
+  },
+  "grades": {
+    "9fbd32575db0072d3b47e869ff11260cf9271ab6b6bbbe9ff0d0d6bbaf0344a7": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the observed sequence: the left hand stabilizes the red book while the right hand repeatedly retrieves books from the shelf and stacks them on top, matching the video\u2019s repeated right-hand actions and the final tall stack."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a single hand interacting with books, not two arms. The actions involve picking up and placing books, but there is no mention of calculations or sequential arm movements."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit geometric computations that are not directly understandable from object names alone. Specifically, the line `axis = -axis if facing < 0 else axis` requires the student to mentally simulate a 3D dot product and vector negation to determine the correct \"outward\" direction for the shelf compartment, a step that involves non-trivial spatial reasoning beyond simple variable assignment or loop iteration. Without understanding how `fitting_pose.axes` and `outward` interact in 3D space"
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) act sequentially. Arm0 approaches the table near a red book, closes its gripper, then opens it. Arm1 approaches the book's spine, closes, then calculates a lift offset. It moves to a shelf compartment, adjusts its position based on geometric calculations, lifts the book vertically, and places it on the red book. Finally, Arm1 opens its gripper to release the book and retreats. Arm0 opens its gripper to release its empty hold. Both arms end in open states after completing their tasks."
+    }
+  },
+  "caption_sha256": "e8611038a3918a722d157c790a6ce5ef9ff9253836d7208d2b485b442698bd4e"
+}

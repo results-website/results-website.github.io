@@ -4665,6 +4665,43 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('coca-cola bottle').center\nbrace_xyz, brace_quat = sample_grasp_pose('coca-cola bottle', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('coca-cola bottle cap', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('coca-cola bottle cap', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\npivot = item_pose.center.copy()\naxis = pivot - brace_center\nif np.linalg.norm(axis) < 0.005:\n    raise ValueError(\"Cannot locate the fastener axis relative to its housing\")\naxis = axis / np.linalg.norm(axis)\naxis = -axis if axis[2] < 0 else axis\nif axis[2] < 0.7:\n    raise ValueError(\"This wrist-turn estimate assumes an upright fastener\")\n# Replay one measured wrist turn around the fastener center.\nstart_rotation = Rotation.from_quat(np.roll(grip_quat, -1))\nradius = grip_xyz - pivot\nfor degrees in np.linspace(0, 14, 3):\n    twist = Rotation.from_rotvec(axis * np.deg2rad(degrees))\n    grip_xyz = pivot + twist.apply(radius)\n    grip_quat = np.roll((twist * start_rotation).as_quat(), 1)\n    goto_pose_arm1(grip_xyz, grip_quat)\ngrip_offset = twist.apply(grip_offset)\n# Withdraw along the estimated axis after the observed turn.\ngrip_xyz = grip_xyz + axis * max(item_pose.span[2], 0.025)\ngoto_pose_arm1(grip_xyz, grip_quat)\n\ngoal_pose = get_object_pose('coca-cola bottle', return_bbox_extent=True)\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([0, -1])  # right of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the removal of the cap and the final resting positions of the bottle and cap."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The executable code correctly models the observed sequence: it first grasps the bottle with the left arm, then uses the right arm to grasp, twist, and release the cap onto the table, matching the video\u2019s actions and final state."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions, including the roles of each arm, the manipulation of the bottle and cap, and the final release."
+      },
+      "readability": {
+        "grade": "full",
+        "reason": "The student can explain the hand roles (`arm0` for left, `arm1` for right), actions (grasp, rotate, withdraw, release), relative paths (calculated via `item_pose.center` and `brace_center`), repetition (the `for` loop rotating the wrist), and ending (opening grippers and retracting). The code relies entirely on the provided CaP-X reference for high-level semantics (e.g., `get_object_pose`, `sample_grasp_pose`, `goto_pose`), and the geometric calculations (axis normalization, rotation application via `scipy`, coordinate adjustments)"
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) act as manipulators. Arm0 moves to a Coca-Cola bottle, approaches, and closes its gripper to hold it. Arm1 moves to the bottle cap, approaches, and closes. It then rotates around the cap's axis three times via calculated poses, withdraws along the axis, and moves to a release point above the table. Arm1 opens to release the cap. Finally, both arms open their grippers to release the bottle and cap respectively."
+    },
+    "spotCheck": {
+      "caption": {
+        "grade": "full",
+        "reason": "The left hand tips the bottle, the right hand takes the cap off, and the bottle and cap end separately on the table. The caption preserves the central order, roles and outcome."
+      },
+      "code_fidelity": {
+        "grade": "partial",
+        "reason": "The code braces the bottle upright and rejects a nearly horizontal bottle axis. The demonstrator tips it almost horizontal before separating the cap, then returns it upright. The cap placement at the right is correct."
+      },
+      "reconstruction": {
+        "grade": "partial",
+        "reason": "The reader identifies bracing, turning and removing the cap. It calls three sampled poses three rotations and omits the bottle tilting sideways and back. A person following that account would miss how the separation was performed."
+      },
+      "readability": {
+        "grade": "partial",
+        "reason": "The hand-role comment, grasp calls and release are readable. The three samples between zero and fourteen degrees mean one small turn. Explaining the pivot and quaternion math requires care."
+      }
+    },
     "reading": "Arm0 grasps the coca-cola bottle at the brace pose, then Arm1 grasps the bottle cap. Arm1 rotates the cap 14 degrees around the bottle\u2019s axis (in 3 steps), then withdraws along the axis before lifting and transporting the cap to a landing spot beside the bottle on the tabletop, releasing it and opening its gripper. Arm0 releases the bottle and opens its gripper."
   },
   "cycle": {
@@ -6230,6 +6267,100 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('coca-cola bottle').center\nbrace_xyz, brace_quat = sample_grasp_pose('coca-cola bottle', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('coca-cola bottle cap', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('coca-cola bottle cap', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\npivot = item_pose.center.copy()\naxis = pivot - brace_center\nif np.linalg.norm(axis) < 0.005:\n    raise ValueError(\"Cannot locate the fastener axis relative to its housing\")\naxis = axis / np.linalg.norm(axis)\naxis = -axis if axis[2] < 0 else axis\nif axis[2] < 0.7:\n    raise ValueError(\"This wrist-turn estimate assumes an upright fastener\")\n# Replay one measured wrist turn around the fastener center.\nstart_rotation = Rotation.from_quat(np.roll(grip_quat, -1))\nradius = grip_xyz - pivot\nfor degrees in np.linspace(0, 14, 3):\n    twist = Rotation.from_rotvec(axis * np.deg2rad(degrees))\n    grip_xyz = pivot + twist.apply(radius)\n    grip_quat = np.roll((twist * start_rotation).as_quat(), 1)\n    goto_pose_arm1(grip_xyz, grip_quat)\ngrip_offset = twist.apply(grip_offset)\n# Withdraw along the estimated axis after the observed turn.\ngrip_xyz = grip_xyz + axis * max(item_pose.span[2], 0.025)\ngoto_pose_arm1(grip_xyz, grip_quat)\n\ngoal_pose = get_object_pose('coca-cola bottle', return_bbox_extent=True)\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([0, -1])  # right of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n",
-    "reading": "Arm0 grasps the coca-cola bottle at the brace pose, then Arm1 grasps the bottle cap. Arm1 rotates the cap 14 degrees around the bottle\u2019s axis (in 3 steps), then withdraws along the axis before lifting and transporting the cap to a landing spot beside the bottle on the tabletop, releasing it and opening its gripper. Arm0 releases the bottle and opens its gripper."
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the removal of the cap and the final resting positions of the bottle and cap."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The executable code correctly models the observed sequence: it first grasps the bottle with the left arm, then uses the right arm to grasp, twist, and release the cap onto the table, matching the video\u2019s actions and final state."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions, including the roles of each arm, the manipulation of the bottle and cap, and the final release."
+      },
+      "readability": {
+        "grade": "full",
+        "reason": "The student can explain the hand roles (`arm0` for left, `arm1` for right), actions (grasp, rotate, withdraw, release), relative paths (calculated via `item_pose.center` and `brace_center`), repetition (the `for` loop rotating the wrist), and ending (opening grippers and retracting). The code relies entirely on the provided CaP-X reference for high-level semantics (e.g., `get_object_pose`, `sample_grasp_pose`, `goto_pose`), and the geometric calculations (axis normalization, rotation application via `scipy`, coordinate adjustments)"
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) act as manipulators. Arm0 moves to a Coca-Cola bottle, approaches, and closes its gripper to hold it. Arm1 moves to the bottle cap, approaches, and closes. It then rotates around the cap's axis three times via calculated poses, withdraws along the axis, and moves to a release point above the table. Arm1 opens to release the cap. Finally, both arms open their grippers to release the bottle and cap respectively."
+    },
+    "spotCheck": {
+      "caption": {
+        "grade": "full",
+        "reason": "The left hand tips the bottle, the right hand takes the cap off, and the bottle and cap end separately on the table. The caption preserves the central order, roles and outcome."
+      },
+      "code_fidelity": {
+        "grade": "partial",
+        "reason": "The code braces the bottle upright and rejects a nearly horizontal bottle axis. The demonstrator tips it almost horizontal before separating the cap, then returns it upright. The cap placement at the right is correct."
+      },
+      "reconstruction": {
+        "grade": "partial",
+        "reason": "The reader identifies bracing, turning and removing the cap. It calls three sampled poses three rotations and omits the bottle tilting sideways and back. A person following that account would miss how the separation was performed."
+      },
+      "readability": {
+        "grade": "partial",
+        "reason": "The hand-role comment, grasp calls and release are readable. The three samples between zero and fourteen degrees mean one small turn. Explaining the pivot and quaternion math requires care."
+      }
+    },
+    "reading": "Arm0 grasps the coca-cola bottle at the brace pose, then Arm1 grasps the bottle cap. Arm1 rotates the cap 14 degrees around the bottle\u2019s axis (in 3 steps), then withdraws along the axis before lifting and transporting the cap to a landing spot beside the bottle on the tabletop, releasing it and opening its gripper. Arm0 releases the bottle and opens its gripper.",
+    "captionPilot": {
+      "key": "8e7dedbd945065f5d7196c1010b2161f4b073954599179dfc7dbf52c94fea7aa",
+      "model": "Qwen3-VL-8B-Instruct",
+      "video_sha256": "3f87ded45370357d3597f46f8231959a08832f1ffaf3b212aa22e0a1f1cd9e4f",
+      "frames": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        57,
+        65,
+        73,
+        81,
+        89,
+        97
+      ],
+      "candidate_names": [
+        "cap",
+        "coke bottle",
+        "wooden table",
+        "white background"
+      ],
+      "noun_response": "[\"cap\", \"coke bottle\", \"wooden table\", \"white background\"]",
+      "intervals": [
+        {
+          "frames": [
+            0,
+            32
+          ],
+          "note": "In the first image, the coke bottle rests on the wooden table, held by the left hand. In the last image, the bottle is being rotated by both hands, with the cap still on."
+        },
+        {
+          "frames": [
+            32,
+            65
+          ],
+          "note": "In the first image, the cap is held in the right hand and the coke bottle is held in the left. In the last image, the cap rests on the wooden table and the coke bottle is held in the left hand."
+        },
+        {
+          "frames": [
+            65,
+            97
+          ],
+          "note": "In the first and last photos, the coke bottle is held in the left hand and the cap rests on the wooden table. No continuous motion is visible between them."
+        }
+      ],
+      "caption": "The person rotates the Coke bottle with both hands, then unscrews the red cap with their right hand, placing it on the table. They stabilize the bottle with their left hand while holding the cap in their right. The bottle remains upright on the table, cap beside it, as both hands rest on the surface.",
+      "review": {
+        "original_sha256": "b9d94f103719b82ee02ea883844f3626302e9d174055ffd9802fa582fd66a8c4",
+        "revised_sha256": "5b5c19976fc819c124c09c140e7191bf6a13113e95df49afea9bd9b754e5ada8",
+        "judgment": "regressed",
+        "reason": "The earlier caption explicitly describes tipping the bottle horizontal. The new one reduces this to a generic rotation and says the cap is held after saying it was placed. Both identify the main unscrewing and the separate final objects."
+      }
+    }
   }
 }

@@ -6684,6 +6684,25 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('cup').center\nbrace_xyz, brace_quat = sample_grasp_pose('cup', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('bottle', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('bottle', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\ncup_pose = get_object_pose('cup', return_bbox_extent=True)\n# Approximate the lip and opening by the tops of the two upright vessels.\nlip_from_grip = up * item_pose.span[2] / 2 - grip_offset\npivot = cup_pose.center + up * (cup_pose.span[2] / 2 + 0.045)\ndirection = cup_pose.center - item_pose.center\naxis = np.cross(up, direction)\nif np.linalg.norm(axis) < 0.001:\n    raise ValueError(\"Cannot determine which way to tilt toward the receiver\")\naxis = axis / np.linalg.norm(axis)\nupright = Rotation.from_quat(np.roll(grip_quat, -1))\ngoto_pose_arm1(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose_arm1(pivot - lip_from_grip, grip_quat, z_approach=0.065)\ntilt_angles = np.linspace(0, 70, 8)\ntilt_angles = [*tilt_angles, *tilt_angles[-2::-1]]\nfor degrees in tilt_angles:\n    tilt = Rotation.from_rotvec(axis * np.deg2rad(degrees))\n    grip_xyz = pivot - tilt.apply(lip_from_grip)\n    grip_quat = np.roll((tilt * upright).as_quat(), 1)\n    goto_pose_arm1(grip_xyz, grip_quat)\ngrip_offset = tilt.apply(grip_offset)\n\nrelease_xyz = item_pose.center + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the pouring of liquid from the bottle into the cup, with both hands returning to their initial positions. The details about the objects and their states align well with the video content."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the observed sequence: the left hand (arm0) holds the cup steady while the right hand (arm1) grasps the bottle, tilts it to pour liquid into the cup, and then releases both objects back to their initial positions. All key actions\u2014grasping, tilting, pouring, and releasing\u2014are accurately represented in the executable logic."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the actions of both arms, the sequence of events, and the final outcome of the demonstration."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex 3D vector mathematics and implicit coordinate transformations that are not explained by the variable names alone. Specifically, the line `lip_from_grip = up * item_pose.span[2] / 2 - grip_offset` requires understanding how to derive a specific geometric offset (the cup lip) from a generic grasp point and object span, a concept not covered by basic loops or variables. Furthermore, the loop `for degrees in tilt_angles:` combined with `tilt = Rotation.from_rotvec(axis * np.deg2rad(deg"
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) act as grippers. Arm0 queries the cup, samples a pose, moves there, and closes to hold it. Arm1 queries the bottle, samples a pose, moves there, and closes. Calculations determine a tilt axis and path. Arm1 moves to a pivot, tilts the bottle eight times forward and back, then lifts and moves to the cup's center. Arm1 opens to release the bottle. Finally, Arm0 opens to release the cup. Both arms end open at their final positions."
+    },
     "reading": "Arm0 grasps the cup, then Arm1 grasps the bottle. Arm1 lifts the bottle, tilts it in an arc toward the cup\u2019s center (8 steps, 0\u00b0 to 70\u00b0 and back), then releases the bottle into the cup while keeping the gripper open. The bottle is left in the cup; Arm0 releases the cup afterward."
   },
   "cycle": {
@@ -8922,6 +8941,80 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('cup').center\nbrace_xyz, brace_quat = sample_grasp_pose('cup', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('bottle', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('bottle', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\ncup_pose = get_object_pose('cup', return_bbox_extent=True)\n# Approximate the lip and opening by the tops of the two upright vessels.\nlip_from_grip = up * item_pose.span[2] / 2 - grip_offset\npivot = cup_pose.center + up * (cup_pose.span[2] / 2 + 0.045)\ndirection = cup_pose.center - item_pose.center\naxis = np.cross(up, direction)\nif np.linalg.norm(axis) < 0.001:\n    raise ValueError(\"Cannot determine which way to tilt toward the receiver\")\naxis = axis / np.linalg.norm(axis)\nupright = Rotation.from_quat(np.roll(grip_quat, -1))\ngoto_pose_arm1(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose_arm1(pivot - lip_from_grip, grip_quat, z_approach=0.065)\ntilt_angles = np.linspace(0, 70, 8)\ntilt_angles = [*tilt_angles, *tilt_angles[-2::-1]]\nfor degrees in tilt_angles:\n    tilt = Rotation.from_rotvec(axis * np.deg2rad(degrees))\n    grip_xyz = pivot - tilt.apply(lip_from_grip)\n    grip_quat = np.roll((tilt * upright).as_quat(), 1)\n    goto_pose_arm1(grip_xyz, grip_quat)\ngrip_offset = tilt.apply(grip_offset)\n\nrelease_xyz = item_pose.center + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n",
-    "reading": "Arm0 grasps the cup, then Arm1 grasps the bottle. Arm1 lifts the bottle, tilts it in an arc toward the cup\u2019s center (8 steps, 0\u00b0 to 70\u00b0 and back), then releases the bottle into the cup while keeping the gripper open. The bottle is left in the cup; Arm0 releases the cup afterward."
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the pouring of liquid from the bottle into the cup, with both hands returning to their initial positions. The details about the objects and their states align well with the video content."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the observed sequence: the left hand (arm0) holds the cup steady while the right hand (arm1) grasps the bottle, tilts it to pour liquid into the cup, and then releases both objects back to their initial positions. All key actions\u2014grasping, tilting, pouring, and releasing\u2014are accurately represented in the executable logic."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the actions of both arms, the sequence of events, and the final outcome of the demonstration."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex 3D vector mathematics and implicit coordinate transformations that are not explained by the variable names alone. Specifically, the line `lip_from_grip = up * item_pose.span[2] / 2 - grip_offset` requires understanding how to derive a specific geometric offset (the cup lip) from a generic grasp point and object span, a concept not covered by basic loops or variables. Furthermore, the loop `for degrees in tilt_angles:` combined with `tilt = Rotation.from_rotvec(axis * np.deg2rad(deg"
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) act as grippers. Arm0 queries the cup, samples a pose, moves there, and closes to hold it. Arm1 queries the bottle, samples a pose, moves there, and closes. Calculations determine a tilt axis and path. Arm1 moves to a pivot, tilts the bottle eight times forward and back, then lifts and moves to the cup's center. Arm1 opens to release the bottle. Finally, Arm0 opens to release the cup. Both arms end open at their final positions."
+    },
+    "reading": "Arm0 grasps the cup, then Arm1 grasps the bottle. Arm1 lifts the bottle, tilts it in an arc toward the cup\u2019s center (8 steps, 0\u00b0 to 70\u00b0 and back), then releases the bottle into the cup while keeping the gripper open. The bottle is left in the cup; Arm0 releases the cup afterward.",
+    "captionPilot": {
+      "key": "e3e009c661956f5886f5b6b6f1b4783fad8079a4d4cc6749110b81ab5302b0da",
+      "model": "Qwen3-VL-8B-Instruct",
+      "video_sha256": "fe14b31c88ee40fe9dbbbf2d66c3fd5c37a418df1b002e969a165845fd3a6a5f",
+      "frames": [
+        0,
+        15,
+        29,
+        44,
+        59,
+        73,
+        88,
+        103,
+        117,
+        132,
+        147,
+        161,
+        176
+      ],
+      "candidate_names": [
+        "gray cup",
+        "green tablecloth"
+      ],
+      "noun_response": "[\"gray cup\", \"green tablecloth\"]",
+      "intervals": [
+        {
+          "frames": [
+            0,
+            59
+          ],
+          "note": "In the first image, the left hand holds the gray cup and the right hand is near the bottle. In the last image, the left hand still holds the gray cup, while the right hand now grasps the bottle."
+        },
+        {
+          "frames": [
+            59,
+            117
+          ],
+          "note": "In the first image, the gray cup is held in the left hand and the bottle is in the right. In the last image, the bottle is being poured into the cup, which remains in the left hand, while the right hand holds the bottle steady."
+        },
+        {
+          "frames": [
+            117,
+            176
+          ],
+          "note": "In the first image, the gray cup is held and the bottle is being poured into it. In the last image, the bottle is placed on the green tablecloth while the gray cup remains held."
+        }
+      ],
+      "caption": "The person pours from the bottle into the gray cup, then sets the bottle down on the green tablecloth while still holding the cup.",
+      "review": {
+        "original_sha256": "ed6eb041a12778de4443dabd24a6ed4e82a88fd767cc2dc3000368e2f5a4b824",
+        "revised_sha256": "3d8f9147f7dddb9501b513b14a044bbecedae34cd99d45bcbb773fc627871706",
+        "judgment": "improved",
+        "reason": "Both recognize tilting the bottle to the cup. The new caption correctly keeps the cup in hand at the ending and drops the original's unsupported claim that the cup is full. Liquid flow itself is hard to see, and the new caption omits the cup tilt."
+      }
+    }
   }
 }

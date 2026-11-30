@@ -7696,6 +7696,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('power strip').center\nbrace_xyz, brace_quat = sample_grasp_pose('power strip', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('plug', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('plug', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('socket on power strip', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = item_pose.center - fitting_pose.center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\n# Put the leading end of the part at the opening, then advance by its visible thickness.\nentry = fitting_pose.center + axis * (part_length / 2 + fitting_pose.size[thin] / 2) + grip_offset\ngoto_pose_arm1(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose_arm1(entry + 0.04 * axis, grip_quat)\ngoto_pose_arm1(entry, grip_quat)\ngrip_xyz = entry - axis * fitting_pose.size[thin]\ngoto_pose_arm1(grip_xyz, grip_quat)\n\nopen_gripper_arm1()\n\nopen_gripper_arm0()\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The video accurately depicts the hands interacting with the power strip and charger as described. The sequence of actions, including grasping, inserting, adjusting, and releasing, matches the visual evidence."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the observed sequence: the left hand stabilizes the power strip while the right hand grasps and inserts the plug, with final release and withdrawal matching the video\u2019s hand tracks and object changes."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows both arms interacting with the power strip and plug, aligning and inserting the plug into the socket, then releasing both objects, matching the described task flow."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit geometric computations that are not explained by simple object names or basic control flow. Specifically, the line `entry = fitting_pose.center + axis * (part_length / 2 + fitting_pose.size[thin] / 2) + grip_offset` requires understanding how to construct a specific insertion point by combining object centers, calculated axes, relative offsets, and half-lengths, which exceeds the \"simple geometry\" threshold for a first-year student with only basic variable and loop knowledge."
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) both start open. Arm0 moves to the power strip, approaches, and closes to hold it. Arm1 moves to the plug, approaches, and closes. Calculations determine the plug's offset relative to the strip's socket opening. Arm1 advances precisely to align the plug with the socket, then retracts slightly before opening to release the plug. Finally, Arm0 opens to release the power strip. Both arms end in open states, having completed their specific grasping and insertion tasks."
+    },
     "reading": "Arm0 grasps the power strip at its center and holds it. Arm1 grasps the plug, then moves it to align its leading end with the socket\u2019s opening, inserts it fully, and releases it. The plug is left in the socket after insertion."
   },
   "cycle": {
@@ -8911,6 +8930,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('power strip').center\nbrace_xyz, brace_quat = sample_grasp_pose('power strip', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('plug', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('plug', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('socket on power strip', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = item_pose.center - fitting_pose.center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\n# Put the leading end of the part at the opening, then advance by its visible thickness.\nentry = fitting_pose.center + axis * (part_length / 2 + fitting_pose.size[thin] / 2) + grip_offset\ngoto_pose_arm1(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose_arm1(entry + 0.04 * axis, grip_quat)\ngoto_pose_arm1(entry, grip_quat)\ngrip_xyz = entry - axis * fitting_pose.size[thin]\ngoto_pose_arm1(grip_xyz, grip_quat)\n\nopen_gripper_arm1()\n\nopen_gripper_arm0()\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The video accurately depicts the hands interacting with the power strip and charger as described. The sequence of actions, including grasping, inserting, adjusting, and releasing, matches the visual evidence."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the observed sequence: the left hand stabilizes the power strip while the right hand grasps and inserts the plug, with final release and withdrawal matching the video\u2019s hand tracks and object changes."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows both arms interacting with the power strip and plug, aligning and inserting the plug into the socket, then releasing both objects, matching the described task flow."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit geometric computations that are not explained by simple object names or basic control flow. Specifically, the line `entry = fitting_pose.center + axis * (part_length / 2 + fitting_pose.size[thin] / 2) + grip_offset` requires understanding how to construct a specific insertion point by combining object centers, calculated axes, relative offsets, and half-lengths, which exceeds the \"simple geometry\" threshold for a first-year student with only basic variable and loop knowledge."
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) both start open. Arm0 moves to the power strip, approaches, and closes to hold it. Arm1 moves to the plug, approaches, and closes. Calculations determine the plug's offset relative to the strip's socket opening. Arm1 advances precisely to align the plug with the socket, then retracts slightly before opening to release the plug. Finally, Arm0 opens to release the power strip. Both arms end in open states, having completed their specific grasping and insertion tasks."
+    },
     "reading": "Arm0 grasps the power strip at its center and holds it. Arm1 grasps the plug, then moves it to align its leading end with the socket\u2019s opening, inserts it fully, and releases it. The plug is left in the socket after insertion."
   }
 }

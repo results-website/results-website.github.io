@@ -2520,6 +2520,25 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('hand sanitizer bottle', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('hand sanitizer bottle')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('clear plastic container', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the placement of the bottle into the container and the subsequent resting positions of the hands. All key elements and movements are correctly identified and ordered."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly grasps the bottle, moves it toward the container, and places it inside as shown in the video, matching the script\u2019s sequence of approach, placement, and release. The final resting position of the bottle inside the container aligns with both the visual evidence and the code\u2019s intended outcome."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions, including the manipulation of the sanitizer bottle, its placement into the container, and the hand's movements. The roles and outcomes are clearly depicted without discrepancies."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex 3D rotation mathematics (`scipy.spatial.transform.Rotation`, `np.cross`, `np.roll`, `np.linalg.norm`) to calculate a \"turn\" and apply it to the gripper offset. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` performs a non-intuitive geometric calculation to align the object, and the subsequent application `grip_offset = turn.apply(grip"
+      },
+      "blind_account": "One hand acts as the manipulator. It queries the sanitizer bottle's pose, samples a grasp, and moves there. The gripper closes to hold the bottle. If the bottle is wider than the target container, the hand rotates the bottle, recalculates its offset, and repositions. The hand then lifts the bottle, moves over the container, lowers it inside, and releases the gripper. Finally, the hand retracts upward. The gripper starts open and ends open; the hand is never released."
+    },
     "reading": "The robot grasps the hand sanitizer bottle, orients it to align with the clear plastic container\u2019s dimensions (if needed), and transports it to the container\u2019s interior, releasing it with the gripper open. It leaves the bottle in the container."
   },
   "cycle": {
@@ -3173,6 +3192,25 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('hand sanitizer bottle', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('hand sanitizer bottle')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('clear plastic container', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the placement of the bottle into the container and the subsequent resting positions of the hands. All key elements and movements are correctly identified and ordered."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly grasps the bottle, moves it toward the container, and places it inside as shown in the video, matching the script\u2019s sequence of approach, placement, and release. The final resting position of the bottle inside the container aligns with both the visual evidence and the code\u2019s intended outcome."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions, including the manipulation of the sanitizer bottle, its placement into the container, and the hand's movements. The roles and outcomes are clearly depicted without discrepancies."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex 3D rotation mathematics (`scipy.spatial.transform.Rotation`, `np.cross`, `np.roll`, `np.linalg.norm`) to calculate a \"turn\" and apply it to the gripper offset. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` performs a non-intuitive geometric calculation to align the object, and the subsequent application `grip_offset = turn.apply(grip"
+      },
+      "blind_account": "One hand acts as the manipulator. It queries the sanitizer bottle's pose, samples a grasp, and moves there. The gripper closes to hold the bottle. If the bottle is wider than the target container, the hand rotates the bottle, recalculates its offset, and repositions. The hand then lifts the bottle, moves over the container, lowers it inside, and releases the gripper. Finally, the hand retracts upward. The gripper starts open and ends open; the hand is never released."
+    },
     "reading": "The robot grasps the hand sanitizer bottle, orients it to align with the clear plastic container\u2019s dimensions (if needed), and transports it to the container\u2019s interior, releasing it with the gripper open. It leaves the bottle in the container."
   }
 }

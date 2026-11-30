@@ -1,0 +1,84 @@
+{
+  "key": "de575c68e907e6cc492548f9571632ce31f3900fb6c214267c892fce61ce92a8",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    7,
+    13,
+    20,
+    27,
+    33,
+    40,
+    47,
+    53,
+    60,
+    67,
+    73,
+    80,
+    87,
+    93,
+    100
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        17.1,
+        14.0,
+        0.9
+      ],
+      [
+        -4.4,
+        -7.1,
+        1.8
+      ],
+      [
+        -12.8,
+        -6.3,
+        0.4
+      ]
+    ],
+    "right": [
+      [
+        -3.3,
+        13.1,
+        0.3
+      ],
+      [
+        0.0,
+        -0.2,
+        -0.1
+      ],
+      [
+        2.8,
+        -12.1,
+        1.7
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the hands' interactions with the power strip and USB adapter, their movements, and the final state of the objects."
+  },
+  "sources": {
+    "changes": "5737bbe08b290f574ee82cbdada953a48f4e4571edd9cdf3e5a30121a955551f",
+    "cycle": "5737bbe08b290f574ee82cbdada953a48f4e4571edd9cdf3e5a30121a955551f"
+  },
+  "grades": {
+    "5737bbe08b290f574ee82cbdada953a48f4e4571edd9cdf3e5a30121a955551f": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the observed sequence: both hands grasp the power strip, the left hand unplugs the USB cable, the strip is rotated and repositioned, and finally both hands release the objects. All key actions\u2014grasping, unplugging, rotating, releasing, and final placement\u2014match the video evidence."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions, including the roles of each arm, the objects involved, and the final outcome."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit geometric computations that are not directly understandable from object names alone. Specifically, the line `axis = -axis if facing < 0 else axis` requires the student to mentally simulate a 3D dot product and vector negation to determine the correct \"outward\" direction for insertion, a step that depends on unexplained conventions of the `fitting_pose` coordinate system and the specific logic of the `facing` check. Without seeing the video or understanding the specific spatial relationship"
+      },
+      "blind_account": "Arm 1 (right) moves to the black power strip, closes, then opens. Arm 0 (left) moves to the white USB cable connector, closes, then opens. Arm 0 calculates a new position to align the cable with the power strip's USB port, moves there, and closes again. It then lifts, moves to a release point on the table, opens, and retracts. Arm 1 finally opens. Both arms end open, released from objects, and return to safe poses."
+    }
+  },
+  "caption_sha256": "eb6b9a2ffb35441398c73c02ae9f554316d316856c7971ef50872d1c6a3ef458"
+}

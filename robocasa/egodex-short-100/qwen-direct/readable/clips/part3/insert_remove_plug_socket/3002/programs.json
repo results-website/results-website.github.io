@@ -1463,6 +1463,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('plug', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('plug')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('socket on power strip', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\nhousing_center = get_object_pose('power strip').center\noutward = fitting_pose.center - housing_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_pose.size[thin])\ngoto_pose(grip_xyz, grip_quat)\n\n# The clip ends while this hand still holds the part.\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the hands manipulating the power strip and cord, with no significant discrepancies."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly identifies the power strip and cord, approaches the cord end, and closes the gripper to hold it. The subsequent logic computes an outward normal and extends the cord along that axis, matching the observed uncoiling and straightening motion. The final state\u2014cord extended and both hands releasing\u2014aligns with the video\u2019s conclusion."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows one hand holding a power strip and moving it towards a socket, with no second hand involved. The hand successfully positions the power strip near the socket but does not plug it in, aligning with the account's description of the task flow."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the \"hand roles\" or the specific \"ending\" state because the code relies on an API (`CaP-X`) that explicitly does not specify which hand is being used (\"The API does not specify a human left or right hand\"), and the final comment (\"The clip ends while this hand still holds the part\") describes a state that is not explicitly confirmed by a command in the provided snippet (e.g., no `open_gripper()` or `release()` call follows the final `goto_pose`). Without knowing which hand is active or seeing the explicit release command, the student cannot fully explain the"
+      },
+      "blind_account": "One hand holds the 'plug' after closing the gripper. It moves to the 'socket on power strip', calculating a new position based on the plug's length and the socket's thin axis. The hand travels to this new location while still gripping the plug. The code ends here; the hand remains holding the part. No release occurs. The second hand is never mentioned or used in this sequence."
+    },
     "reading": "The robot grasps the plug, then moves it to a position aligned with the socket on the power strip, inserting the plug\u2019s length plus the socket\u2019s thin dimension into the fitting. The plug remains in the gripper after insertion."
   },
   "cycle": {
@@ -1965,6 +1984,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('plug', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('plug')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('socket on power strip', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\nhousing_center = get_object_pose('power strip').center\noutward = fitting_pose.center - housing_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_pose.size[thin])\ngoto_pose(grip_xyz, grip_quat)\n\n# The clip ends while this hand still holds the part.\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the hands manipulating the power strip and cord, with no significant discrepancies."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly identifies the power strip and cord, approaches the cord end, and closes the gripper to hold it. The subsequent logic computes an outward normal and extends the cord along that axis, matching the observed uncoiling and straightening motion. The final state\u2014cord extended and both hands releasing\u2014aligns with the video\u2019s conclusion."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows one hand holding a power strip and moving it towards a socket, with no second hand involved. The hand successfully positions the power strip near the socket but does not plug it in, aligning with the account's description of the task flow."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the \"hand roles\" or the specific \"ending\" state because the code relies on an API (`CaP-X`) that explicitly does not specify which hand is being used (\"The API does not specify a human left or right hand\"), and the final comment (\"The clip ends while this hand still holds the part\") describes a state that is not explicitly confirmed by a command in the provided snippet (e.g., no `open_gripper()` or `release()` call follows the final `goto_pose`). Without knowing which hand is active or seeing the explicit release command, the student cannot fully explain the"
+      },
+      "blind_account": "One hand holds the 'plug' after closing the gripper. It moves to the 'socket on power strip', calculating a new position based on the plug's length and the socket's thin axis. The hand travels to this new location while still gripping the plug. The code ends here; the hand remains holding the part. No release occurs. The second hand is never mentioned or used in this sequence."
+    },
     "reading": "The robot grasps the plug, then moves it to a position aligned with the socket on the power strip, inserting the plug\u2019s length plus the socket\u2019s thin dimension into the fitting. The plug remains in the gripper after insertion."
   }
 }

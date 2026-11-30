@@ -3765,6 +3765,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('cloth', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('cloth')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nsurface_pose = get_object_pose('phone', return_bbox_extent=True)\n# Bind right and far to the observed face in the robot workspace.\nnormal_index = np.argmin(surface_pose.size)\nplane_a = (normal_index + 1) % 3\nplane_b = (normal_index + 2) % 3\nif abs(surface_pose.axes[1, plane_a]) < abs(surface_pose.axes[1, plane_b]):\n    plane_a, plane_b = plane_b, plane_a\nwidth = surface_pose.axes[:, plane_a] * surface_pose.size[plane_a]\ndepth = surface_pose.axes[:, plane_b] * surface_pose.size[plane_b]\nwidth = -width if width[1] > 0 else width\ndepth = -depth if depth[0] < 0 else depth\nnormal = surface_pose.axes[:, normal_index]\nnormal = -normal if normal[2] < 0 else normal\nnear_left = surface_pose.center + normal * surface_pose.size[normal_index] / 2 - (width + depth) / 2\n# Put the underside of the tool on the face.\ncontact_offset = grip_offset + normal * (np.dot(np.abs(item_pose.axes.T @ normal), item_pose.size) / 2)\nstart = near_left + 0.25 * width + 0.5 * depth\ngoto_pose(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose(start + contact_offset, grip_quat, z_approach=0.065)\n# Measured stroke turns in metres, along the width and depth from the starting region.\nstroke_turns = [(0.03, 0.02), (-0.0, -0.09), (0.04, -0.03), (0.05, -0.05), (-0.02, 0.0)]\nscale = 1.0\nfor right_m, away_m in stroke_turns:\n    for offset, length, fraction in [(right_m, np.linalg.norm(width), 0.25), (away_m, np.linalg.norm(depth), 0.5)]:\n        if offset > 0:\n            scale = min(scale, (1 - fraction) * length / offset)\n        if offset < 0:\n            scale = min(scale, fraction * length / -offset)\nfor right_m, away_m in stroke_turns:\n    stroke_offset = right_m * width / np.linalg.norm(width) + away_m * depth / np.linalg.norm(depth)\n    grip_xyz = start + scale * stroke_offset + contact_offset\n    goto_pose(grip_xyz, grip_quat)\n\nrelease_xyz = item_pose.center + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the cleaning of the phone with the cloth and the final placement of both items on the bed."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The executable code correctly models the observed sequence: the right hand grasps the phone, the left hand picks up the cloth, the cloth is wrapped around and rubbed on the phone, then both are released and returned to the bed. All key actions\u2014grasping, cleaning motion, and final placement\u2014align with the video evidence."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a person cleaning a phone with a cloth, which aligns with the described task flow. The actions and outcomes match the account provided."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit geometric conventions and unexplained variable transformations that go beyond basic loops and functions. Specifically, the line `width = -width if width[1] > 0 else width` and the subsequent logic involving `normal_index`, `plane_a`, and `plane_b` require understanding how the robot interprets \"right\" and \"far\" relative to an object's local axes and the camera view, which is not defined in the reference or the code comments. Without knowing the specific coordinate"
+      },
+      "blind_account": "The robot's single gripper first locates a cloth, samples a grasp, moves there, and closes to hold it. It calculates offsets relative to the cloth and a phone's surface. The gripper moves to the phone, then executes scaled linear strokes along the phone's width and depth while holding the cloth. Finally, it lifts above the cloth's center, moves to the cloth's original location, opens to release the cloth, and retreats upward."
+    },
     "reading": "The robot grasps the cloth, lifts it, and then moves it in a series of five precise strokes across the phone\u2019s surface (right/away directions) while maintaining grip orientation. It then lifts and places the cloth onto the phone\u2019s surface, releasing it and lifting slightly afterward. The program requires an initial grasp and leaves the cloth in the hand during the stroke motions, but releases it at the end."
   },
   "cycle": {
@@ -5017,6 +5036,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('cloth', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('cloth')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nsurface_pose = get_object_pose('phone', return_bbox_extent=True)\n# Bind right and far to the observed face in the robot workspace.\nnormal_index = np.argmin(surface_pose.size)\nplane_a = (normal_index + 1) % 3\nplane_b = (normal_index + 2) % 3\nif abs(surface_pose.axes[1, plane_a]) < abs(surface_pose.axes[1, plane_b]):\n    plane_a, plane_b = plane_b, plane_a\nwidth = surface_pose.axes[:, plane_a] * surface_pose.size[plane_a]\ndepth = surface_pose.axes[:, plane_b] * surface_pose.size[plane_b]\nwidth = -width if width[1] > 0 else width\ndepth = -depth if depth[0] < 0 else depth\nnormal = surface_pose.axes[:, normal_index]\nnormal = -normal if normal[2] < 0 else normal\nnear_left = surface_pose.center + normal * surface_pose.size[normal_index] / 2 - (width + depth) / 2\n# Put the underside of the tool on the face.\ncontact_offset = grip_offset + normal * (np.dot(np.abs(item_pose.axes.T @ normal), item_pose.size) / 2)\nstart = near_left + 0.25 * width + 0.5 * depth\ngoto_pose(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose(start + contact_offset, grip_quat, z_approach=0.065)\n# Measured stroke turns in metres, along the width and depth from the starting region.\nstroke_turns = [(0.03, 0.02), (-0.0, -0.09), (0.04, -0.03), (0.05, -0.05), (-0.02, 0.0)]\nscale = 1.0\nfor right_m, away_m in stroke_turns:\n    for offset, length, fraction in [(right_m, np.linalg.norm(width), 0.25), (away_m, np.linalg.norm(depth), 0.5)]:\n        if offset > 0:\n            scale = min(scale, (1 - fraction) * length / offset)\n        if offset < 0:\n            scale = min(scale, fraction * length / -offset)\nfor right_m, away_m in stroke_turns:\n    stroke_offset = right_m * width / np.linalg.norm(width) + away_m * depth / np.linalg.norm(depth)\n    grip_xyz = start + scale * stroke_offset + contact_offset\n    goto_pose(grip_xyz, grip_quat)\n\nrelease_xyz = item_pose.center + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the cleaning of the phone with the cloth and the final placement of both items on the bed."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The executable code correctly models the observed sequence: the right hand grasps the phone, the left hand picks up the cloth, the cloth is wrapped around and rubbed on the phone, then both are released and returned to the bed. All key actions\u2014grasping, cleaning motion, and final placement\u2014align with the video evidence."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a person cleaning a phone with a cloth, which aligns with the described task flow. The actions and outcomes match the account provided."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit geometric conventions and unexplained variable transformations that go beyond basic loops and functions. Specifically, the line `width = -width if width[1] > 0 else width` and the subsequent logic involving `normal_index`, `plane_a`, and `plane_b` require understanding how the robot interprets \"right\" and \"far\" relative to an object's local axes and the camera view, which is not defined in the reference or the code comments. Without knowing the specific coordinate"
+      },
+      "blind_account": "The robot's single gripper first locates a cloth, samples a grasp, moves there, and closes to hold it. It calculates offsets relative to the cloth and a phone's surface. The gripper moves to the phone, then executes scaled linear strokes along the phone's width and depth while holding the cloth. Finally, it lifts above the cloth's center, moves to the cloth's original location, opens to release the cloth, and retreats upward."
+    },
     "reading": "The robot grasps the cloth, lifts it, and then moves it in a series of five precise strokes across the phone\u2019s surface (right/away directions) while maintaining grip orientation. It then lifts and places the cloth onto the phone\u2019s surface, releasing it and lifting slightly afterward. The program requires an initial grasp and leaves the cloth in the hand during the stroke motions, but releases it at the end."
   }
 }

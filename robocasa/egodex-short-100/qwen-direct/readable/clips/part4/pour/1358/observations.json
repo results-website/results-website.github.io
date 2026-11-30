@@ -371,5 +371,54 @@
     "status": "invalid edit",
     "reason": "No supported stroke longer than the measurement tolerance.",
     "retried": true
+  },
+  "evidence-caption": {
+    "key": "926525c6ca9224fc67363a23651ce0a448ea3040b42d07252c8f71974b7e9e94",
+    "model": "Qwen3-VL-8B-Instruct",
+    "video_sha256": "f1297a34f97e16c92aa9a117ac0a30cee9758c32534a47c4ef2926e0b0ed4191",
+    "frames": [
+      0,
+      11,
+      21,
+      32,
+      42,
+      53,
+      64,
+      74,
+      85,
+      95,
+      106,
+      116,
+      127
+    ],
+    "candidate_names": [
+      "gray cup",
+      "green tablecloth"
+    ],
+    "noun_response": "[\"gray cup\", \"green tablecloth\"]",
+    "intervals": [
+      {
+        "frames": [
+          0,
+          42
+        ],
+        "note": "In the first and last photos, the gray cup is held in the left hand, and the bottle is in the right hand. No change is visible between them."
+      },
+      {
+        "frames": [
+          42,
+          85
+        ],
+        "note": "The gray cup is held in the left hand and the bottle is in the right hand in both the first and last images. The bottle is tilted to pour into the cup, and the cup is held steady throughout."
+      },
+      {
+        "frames": [
+          85,
+          127
+        ],
+        "note": "In the first image, the gray cup is held in the left hand and the bottle is in the right. In the last, the gray cup rests on the green tablecloth, and the bottle is held in the right hand."
+      }
+    ],
+    "caption": "The person pours from the bottle into the gray cup, then sets the cup down and holds the bottle."
   }
 }

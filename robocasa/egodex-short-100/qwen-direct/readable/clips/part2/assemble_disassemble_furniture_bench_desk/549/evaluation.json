@@ -1,0 +1,98 @@
+{
+  "key": "d12640aef24e4388007c8458e378808defa516754085d156b59bd7fcf5c009a0",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    9,
+    19,
+    28,
+    37,
+    46,
+    56,
+    65,
+    74,
+    83,
+    93,
+    102,
+    111,
+    120,
+    130,
+    139
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        1.4,
+        -1.4,
+        -1.1
+      ],
+      [
+        -1.1,
+        1.6,
+        0.1
+      ],
+      [
+        -1.7,
+        1.0,
+        1.2
+      ]
+    ],
+    "right": [
+      [
+        0.0,
+        -0.0,
+        -0.0
+      ],
+      [
+        0.0,
+        0.1,
+        -0.0
+      ],
+      [
+        -0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the hands' movements and the detachment of the block from the structure."
+  },
+  "sources": {
+    "changes": "28b9f67003e726f75918d44524fdbaa3788f677154d7e5b37173253c6d866d49",
+    "cycle": "28b9f67003e726f75918d44524fdbaa3788f677154d7e5b37173253c6d866d49"
+  },
+  "grades": {
+    "28b9f67003e726f75918d44524fdbaa3788f677154d7e5b37173253c6d866d49": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the sequence: the left hand (arm0) approaches, grasps, lifts, rotates, and releases the white block, while the right hand (arm1) remains stationary to steady the base, matching the observed actions and final state."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a human hand interacting with white blocks and a plastic base, which contradicts the account of a robot's single gripper performing the actions."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the \"hand roles\" or the specific \"actions\" (grasp vs. release) because the code uses unsuffixed commands (`close_gripper`, `open_gripper`) without context on which hand is being controlled, and the API reference explicitly states it \"does not specify a human left or right hand.\" Furthermore, the logic for the \"ending\" and \"relative path\" relies on implicit state (the `grip_offset` calculated from the first object) and a specific geometric convention (adding half-spans to find a landing spot) that is not explained in the reference, making"
+      },
+      "blind_account": "The robot's single gripper first queries the \"white block\" pose, samples a grasp, and moves there. It approaches, closes to hold the block, then calculates a transfer offset. Next, it targets the \"white plastic base,\" computes a landing spot, and moves the held block above it. The gripper opens to release the block, then retracts slightly. No human hands exist; the tool starts open and ends open after dropping the object."
+    }
+  },
+  "caption_sha256": "d5e2f1fbbae6e8bfaf54e7cb39076f147edcd9778565049fd102b1e3efe8df92",
+  "mixed_profile_readings": {
+    "28b9f67003e726f75918d44524fdbaa3788f677154d7e5b37173253c6d866d49": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. First, they locate a \"white block,\" approach it, and close to grasp it. The code calculates a transfer path to a \"white plastic base.\" The arms move up, shift laterally, and descend to place the block. Finally, they open to release the object and retreat slightly. Both arms coordinate via shared gripper commands; no explicit release of the robot arms themselves occurs.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a single hand placing a white block into a white plastic base, which aligns with the described task flow. The dual-gripper system and coordinated arm movements are not visible, but the main action and outcome are accurately represented."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the intended motion or explain the hand roles because the code relies on implicit state and unexplained conventions that contradict the provided reference. Specifically, the line `grip_offset = grip_xyz - item_pose.center` calculates a relative offset based on the *gripper's* grasp point versus the *object's* center, but the reference states that `get_object_pose` returns axes and spans, not necessarily the center of the object's bounding box in a way that guarantees a stable grasp offset without knowing the object's geometry or the specific grasp strategy used in the recording. Furthermore, the sequence `goto"
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

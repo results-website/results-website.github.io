@@ -1,0 +1,98 @@
+{
+  "key": "ff7c6770fa28995c31870eb74861723fd6dcadbad84e62c0ca36a3ef96114533",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    6,
+    11,
+    17,
+    22,
+    28,
+    34,
+    39,
+    45,
+    50,
+    56,
+    62,
+    67,
+    73,
+    78,
+    84
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        -0.0,
+        -0.2,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.1,
+        -0.0
+      ],
+      [
+        0.1,
+        -0.0,
+        -0.1
+      ]
+    ],
+    "right": [
+      [
+        -9.2,
+        2.6,
+        11.0
+      ],
+      [
+        -2.5,
+        11.8,
+        10.5
+      ],
+      [
+        11.8,
+        -15.1,
+        -20.3
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the placement of the bottle into the container and the subsequent resting positions of the hands. All key elements and movements are correctly identified and ordered."
+  },
+  "sources": {
+    "changes": "be28b5f41bd55ef04b6d702b50900be4e8374101b191d580235beaf50672591d",
+    "cycle": "be28b5f41bd55ef04b6d702b50900be4e8374101b191d580235beaf50672591d"
+  },
+  "grades": {
+    "be28b5f41bd55ef04b6d702b50900be4e8374101b191d580235beaf50672591d": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly grasps the bottle, moves it toward the container, and places it inside as shown in the video, matching the script\u2019s sequence of approach, placement, and release. The final resting position of the bottle inside the container aligns with both the visual evidence and the code\u2019s intended outcome."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions, including the manipulation of the sanitizer bottle, its placement into the container, and the hand's movements. The roles and outcomes are clearly depicted without discrepancies."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex 3D rotation mathematics (`scipy.spatial.transform.Rotation`, `np.cross`, `np.roll`, `np.linalg.norm`) to calculate a \"turn\" and apply it to the gripper offset. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` performs a non-intuitive geometric calculation to align the object, and the subsequent application `grip_offset = turn.apply(grip"
+      },
+      "blind_account": "One hand acts as the manipulator. It queries the sanitizer bottle's pose, samples a grasp, and moves there. The gripper closes to hold the bottle. If the bottle is wider than the target container, the hand rotates the bottle, recalculates its offset, and repositions. The hand then lifts the bottle, moves over the container, lowers it inside, and releases the gripper. Finally, the hand retracts upward. The gripper starts open and ends open; the hand is never released."
+    }
+  },
+  "caption_sha256": "96c09b7490e40544502e21d536d9ed7050bf1deed71b1bc19f6205991dd3d012",
+  "mixed_profile_readings": {
+    "be28b5f41bd55ef04b6d702b50900be4e8374101b191d580235beaf50672591d": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. They first locate a sanitizer bottle, approach it, and close to grasp it. If the bottle is wider than a target container, they rotate the grip mathematically before repositioning. The arms then lift the bottle, move it over the container, and lower it inside. Finally, they open the grippers to release the bottle and retreat. No objects are permanently held; all parts are released at the end.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows the arms locating, grasping, lifting, and placing the sanitizer bottle into the container, matching the described task flow."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit 3D geometry and rotation logic that is not explained by the variable names alone. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` calculates a specific rotation angle and axis based on cross products and dot products to align the object with a container rim. A first-year student knowing only basic loops and functions would not be able to determine what this rotation achieves, how the `grip_offset` is transformed by"
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

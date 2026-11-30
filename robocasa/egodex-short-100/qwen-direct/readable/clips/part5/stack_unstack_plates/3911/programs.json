@@ -181,7 +181,13 @@
       "error": "The resting place or final grasp state is unresolved. The before-and-after reading did not confirm the proposed sequence.",
       "sha256": null
     },
-    "source": null
+    "source": null,
+    "evaluation": {
+      "caption": {
+        "grade": "miss",
+        "reason": "The caption describes a sequence of actions involving multiple plates, but the video only shows a hand interacting with a yellow plate and then a red plate. The detailed adjustments and movements of other plates (green, blue) are not depicted in the video."
+      }
+    }
   },
   "cycle": {
     "result": {
@@ -214,6 +220,67 @@
         "match": null
       }
     },
-    "source": null
+    "source": null,
+    "evaluation": {
+      "caption": {
+        "grade": "miss",
+        "reason": "The caption describes a sequence of actions involving multiple plates, but the video only shows a hand interacting with a yellow plate and then a red plate. The detailed adjustments and movements of other plates (green, blue) are not depicted in the video."
+      }
+    },
+    "captionPilot": {
+      "key": "73f53acdc81967905f7c54c17fe7f52a8e523692dce75d97bf9e6dddce4fa21e",
+      "model": "Qwen3-VL-8B-Instruct",
+      "video_sha256": "967568f84ef53bf0978d2bbadaf506f2b0798084e9665e43c8f1bba90346ee4d",
+      "frames": [
+        0,
+        5,
+        11,
+        16,
+        21,
+        27,
+        32,
+        37,
+        43,
+        48,
+        53,
+        59,
+        64
+      ],
+      "candidate_names": [
+        "green tablecloth",
+        "brown background"
+      ],
+      "noun_response": "[\"green tablecloth\", \"brown background\"]",
+      "intervals": [
+        {
+          "frames": [
+            0,
+            21
+          ],
+          "note": "The hand holds a yellow plate in the first image and a red plate in the last. The yellow plate was lifted, revealing the red plate underneath, and the hand now holds the red plate."
+        },
+        {
+          "frames": [
+            21,
+            43
+          ],
+          "note": "The red plate is picked up and held, while the yellow plate remains on the green tablecloth. The hand continuously rotates the red plate slightly."
+        },
+        {
+          "frames": [
+            43,
+            64
+          ],
+          "note": "The hand moves the green plate slightly, revealing a blue plate underneath. No object is enclosed at the end."
+        }
+      ],
+      "caption": "The hand lifts a yellow plate, revealing a red plate beneath it, then places the red plate down. The hand rotates the red plate slightly while holding it. Next, the hand moves a green plate, uncovering a blue plate underneath, and the video ends with the green plate partially covering the blue one.",
+      "review": {
+        "original_sha256": "8aec3227a8e556788a0dfafaead12fb90281080fcc438993d0a1dbd38689e9c8",
+        "revised_sha256": "67ea9717be4987b3f7892766ce8d925b09cc31c576f0a43a30ce90e8e0d52f50",
+        "judgment": "improved",
+        "reason": "The new caption gets the yellow, red and green order and ends as green exposes the blue bottom plate. The original moved blue and invented several further adjustments. The new one could still be clearer about where yellow and red land."
+      }
+    }
   }
 }

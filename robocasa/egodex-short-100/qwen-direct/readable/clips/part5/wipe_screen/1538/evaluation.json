@@ -1,0 +1,98 @@
+{
+  "key": "0dff66b8679a3aac28ca1588ef73b7ce7710bae5738cc10e04c5efd449c8335c",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    8,
+    15,
+    23,
+    31,
+    39,
+    46,
+    54,
+    62,
+    70,
+    77,
+    85,
+    93,
+    101,
+    108,
+    116
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        -0.6,
+        1.3,
+        -1.2
+      ],
+      [
+        0.5,
+        -0.3,
+        -0.2
+      ],
+      [
+        -5.4,
+        2.9,
+        -0.6
+      ]
+    ],
+    "right": [
+      [
+        -9.8,
+        -2.9,
+        0.7
+      ],
+      [
+        6.5,
+        2.3,
+        -0.3
+      ],
+      [
+        3.1,
+        0.3,
+        -0.9
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the use of the cloth to wipe the phone and the subsequent placement of both items back on the table."
+  },
+  "sources": {
+    "changes": "ec88f4f58575a7f1c500f681f9bc3ae32f6485e04a75e17e709b4824edfcf3d3",
+    "cycle": "ec88f4f58575a7f1c500f681f9bc3ae32f6485e04a75e17e709b4824edfcf3d3"
+  },
+  "grades": {
+    "ec88f4f58575a7f1c500f681f9bc3ae32f6485e04a75e17e709b4824edfcf3d3": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the observed sequence: the right hand (arm1) grasps the cloth, moves to the phone held by the left hand, wipes it, and releases the cloth back on the table, matching the video\u2019s actions and hand-object relations."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a hand wiping a phone with a cloth, which aligns with the described actions of querying poses, moving to grasp, and iterating through positions while holding the cloth."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit geometric conventions and unexplained variable assignments that are not defined in the provided reference. Specifically, the line `width = -width if width[1] > 0 else width` performs a conditional vector negation based on an arbitrary axis component, which requires understanding a specific coordinate system convention (likely aligning the tool's local \"width\" vector with the global \"right\" direction) that is not explained. Without knowing which global axis corresponds to the robot's \"right\" or"
+      },
+      "blind_account": "The single gripper hand first queries the 'wipe' pose, samples a grasp, moves there, and closes to hold it. It calculates offsets relative to the wipe's center. Next, it queries the 'phone', computes a surface normal and contact point, moves to an approach pose, then travels to the calculated contact location. Finally, it iterates three times through defined turning points, moving to each new position while still holding the wipe. The sequence ends with the hand retaining the object; no release occurs."
+    }
+  },
+  "caption_sha256": "e2ba81d3db2210f0a3126e7570bfe1b6b79b071194d62e2ed8276499069afcd9",
+  "mixed_profile_readings": {
+    "ec88f4f58575a7f1c500f681f9bc3ae32f6485e04a75e17e709b4824edfcf3d3": {
+      "blind_account": "Arm0 (left) holds the wipe. It moves to the wipe, closes, then calculates a contact offset. Arm1 (right) is not used. The wipe ends held by Arm0. No release occurs. The code queries the wipe and phone, computes a surface normal and contact point, moves to an approach pose, then iterates three times to move to calculated positions while maintaining the grip. The final state leaves the wipe grasped by Arm0.",
+      "reconstruction": {
+        "grade": "miss",
+        "reason": "The account incorrectly states that Arm0 holds the wipe and does not mention the phone, which is a main object in the video. Additionally, the account mentions calculations and iterations not visible in the video, leading to discrepancies in the described actions."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit geometric conventions that are not explained in the reference or obvious from the variable names. Specifically, the line `width = -width if width[1] > 0 else width` and the subsequent logic for `depth` and `normal` require understanding how the robot's coordinate system maps to the object's local axes and how \"far\" and \"near\" are defined relative to the camera/robot view, which constitutes difficult math and implicit state beyond simple geometry."
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

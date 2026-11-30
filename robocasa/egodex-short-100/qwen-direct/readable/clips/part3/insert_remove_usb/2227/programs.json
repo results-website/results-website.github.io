@@ -3885,6 +3885,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('black power strip').center\nbrace_xyz, brace_quat = sample_grasp_pose('black power strip', arm_name='arm1')\ngoto_pose_arm1(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm1()\n\nitem_pose = get_object_pose('rigid connector of white usb cable', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('rigid connector of white usb cable', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('usb port on black power strip', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = fitting_pose.center - brace_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_pose.size[thin])\ngoto_pose_arm0(grip_xyz, grip_quat)\n\ngoal_pose = get_object_pose('black power strip', return_bbox_extent=True)\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([0, -1])  # right of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm0(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(release_xyz, grip_quat)\nopen_gripper_arm0()\ngoto_pose_arm0(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm1()\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the hands' interactions with the power strip and USB adapter, their movements, and the final state of the objects."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the observed sequence: both hands grasp the power strip, the left hand unplugs the USB cable, the strip is rotated and repositioned, and finally both hands release the objects. All key actions\u2014grasping, unplugging, rotating, releasing, and final placement\u2014match the video evidence."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions, including the roles of each arm, the objects involved, and the final outcome."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit geometric computations that are not directly understandable from object names alone. Specifically, the line `axis = -axis if facing < 0 else axis` requires the student to mentally simulate a 3D dot product and vector negation to determine the correct \"outward\" direction for insertion, a step that depends on unexplained conventions of the `fitting_pose` coordinate system and the specific logic of the `facing` check. Without seeing the video or understanding the specific spatial relationship"
+      },
+      "blind_account": "Arm 1 (right) moves to the black power strip, closes, then opens. Arm 0 (left) moves to the white USB cable connector, closes, then opens. Arm 0 calculates a new position to align the cable with the power strip's USB port, moves there, and closes again. It then lifts, moves to a release point on the table, opens, and retracts. Arm 1 finally opens. Both arms end open, released from objects, and return to safe poses."
+    },
     "reading": "Arm1 grasps the black power strip, then Arm0 grasps the white USB cable connector. Arm0 moves the connector to align with the USB port on the power strip, then lifts it to a transit height, moves it to a landing position on the table, releases it, and retracts slightly upward. Arm1 is opened after grasping the power strip, leaving it in the hand."
   },
   "cycle": {
@@ -5190,6 +5209,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('black power strip').center\nbrace_xyz, brace_quat = sample_grasp_pose('black power strip', arm_name='arm1')\ngoto_pose_arm1(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm1()\n\nitem_pose = get_object_pose('rigid connector of white usb cable', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('rigid connector of white usb cable', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('usb port on black power strip', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = fitting_pose.center - brace_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_pose.size[thin])\ngoto_pose_arm0(grip_xyz, grip_quat)\n\ngoal_pose = get_object_pose('black power strip', return_bbox_extent=True)\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([0, -1])  # right of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm0(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(release_xyz, grip_quat)\nopen_gripper_arm0()\ngoto_pose_arm0(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm1()\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the hands' interactions with the power strip and USB adapter, their movements, and the final state of the objects."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the observed sequence: both hands grasp the power strip, the left hand unplugs the USB cable, the strip is rotated and repositioned, and finally both hands release the objects. All key actions\u2014grasping, unplugging, rotating, releasing, and final placement\u2014match the video evidence."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions, including the roles of each arm, the objects involved, and the final outcome."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit geometric computations that are not directly understandable from object names alone. Specifically, the line `axis = -axis if facing < 0 else axis` requires the student to mentally simulate a 3D dot product and vector negation to determine the correct \"outward\" direction for insertion, a step that depends on unexplained conventions of the `fitting_pose` coordinate system and the specific logic of the `facing` check. Without seeing the video or understanding the specific spatial relationship"
+      },
+      "blind_account": "Arm 1 (right) moves to the black power strip, closes, then opens. Arm 0 (left) moves to the white USB cable connector, closes, then opens. Arm 0 calculates a new position to align the cable with the power strip's USB port, moves there, and closes again. It then lifts, moves to a release point on the table, opens, and retracts. Arm 1 finally opens. Both arms end open, released from objects, and return to safe poses."
+    },
     "reading": "Arm1 grasps the black power strip, then Arm0 grasps the white USB cable connector. Arm0 moves the connector to align with the USB port on the power strip, then lifts it to a transit height, moves it to a landing position on the table, releases it, and retracts slightly upward. Arm1 is opened after grasping the power strip, leaving it in the hand."
   }
 }

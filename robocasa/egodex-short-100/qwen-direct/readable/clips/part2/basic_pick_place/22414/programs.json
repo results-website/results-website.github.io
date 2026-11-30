@@ -2768,6 +2768,25 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('yellow die', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow die')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('tub', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the movement of the right hand to pick up the yellow die, place it in the container, and the subsequent positions of both hands."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly picks up the yellow die, moves it to the gray container, and releases it inside as shown in the video. The left hand remains stationary near the hammer throughout, matching the observed behavior. All object interactions and final positions align with the executable plan."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions, including the object interaction, movement, and placement within the tub."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit 3D rotation logic and coordinate transformations that are not explained by the provided reference. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` constructs a rotation based on vector cross products and trigonometric functions to align the gripper with the object's orientation relative to the target tub. Without explicit documentation on how `Rotation` objects interact with the robot's kinematic chain or"
+      },
+      "blind_account": "The robot's single gripper first queries the \"yellow die\" pose, samples a grasp, and moves there. It closes to hold the die, calculating an offset. If the die is larger than the target \"tub,\" it rotates the gripper and repositions. The gripper then lifts the die, moves over the tub, and lowers it inside. Finally, the gripper opens to release the die, retracts slightly, and the sequence ends."
+    },
     "reading": "The robot grasps the yellow die, orients it to align with the tub\u2019s dimensions (if necessary), lifts it to a transit height, moves it horizontally over the tub, lowers it through the tub\u2019s rim, and releases it. It leaves the die in the hand after release, then retracts slightly upward.",
     "physics": [
       {
@@ -3453,6 +3472,25 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('yellow die', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow die')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('tub', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the movement of the right hand to pick up the yellow die, place it in the container, and the subsequent positions of both hands."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly picks up the yellow die, moves it to the gray container, and releases it inside as shown in the video. The left hand remains stationary near the hammer throughout, matching the observed behavior. All object interactions and final positions align with the executable plan."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions, including the object interaction, movement, and placement within the tub."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit 3D rotation logic and coordinate transformations that are not explained by the provided reference. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` constructs a rotation based on vector cross products and trigonometric functions to align the gripper with the object's orientation relative to the target tub. Without explicit documentation on how `Rotation` objects interact with the robot's kinematic chain or"
+      },
+      "blind_account": "The robot's single gripper first queries the \"yellow die\" pose, samples a grasp, and moves there. It closes to hold the die, calculating an offset. If the die is larger than the target \"tub,\" it rotates the gripper and repositions. The gripper then lifts the die, moves over the tub, and lowers it inside. Finally, the gripper opens to release the die, retracts slightly, and the sequence ends."
+    },
     "reading": "The robot grasps the yellow die, orients it to align with the tub\u2019s dimensions (if necessary), lifts it to a transit height, moves it horizontally over the tub, lowers it through the tub\u2019s rim, and releases it. It leaves the die in the hand after release, then retracts slightly upward.",
     "physics": [
       {

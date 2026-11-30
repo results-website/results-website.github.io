@@ -1,0 +1,98 @@
+{
+  "key": "849b7ca210ddd04a2d0964ee3e66aa8be8b68bee2316bfef6ab4283ad34f5c0c",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    6,
+    12,
+    18,
+    23,
+    29,
+    35,
+    41,
+    47,
+    53,
+    59,
+    65,
+    70,
+    76,
+    82,
+    88
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        0.0,
+        0.1,
+        0.0
+      ],
+      [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.1
+      ]
+    ],
+    "right": [
+      [
+        -7.7,
+        -2.4,
+        -2.9
+      ],
+      [
+        6.0,
+        3.1,
+        2.7
+      ],
+      [
+        3.0,
+        2.7,
+        -2.6
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the hand's interaction with the green die and its placement on the blue plate. All objects are correctly identified, and the final state matches the video content."
+  },
+  "sources": {
+    "changes": "4566330cca8279688ac62e62ec36896f61ac13698b1fc7faeabaefa88b50a9d9",
+    "cycle": "4566330cca8279688ac62e62ec36896f61ac13698b1fc7faeabaefa88b50a9d9"
+  },
+  "grades": {
+    "4566330cca8279688ac62e62ec36896f61ac13698b1fc7faeabaefa88b50a9d9": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly grasps the green die, moves it to the blue plate, and releases it as described. The sequence of actions matches the video evidence, with the die ending up on the plate."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions, including querying the dice pose, grasping it, moving to the plate, and releasing it. The partner-hand role and outcome are also correctly identified."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the \"hand roles\" or the specific \"ending\" state because the code relies on `sample_grasp_pose` to generate a WXYZ orientation that is not defined by the student's prior knowledge or the provided reference. The reference explicitly states the API \"does not specify a human left or right hand,\" and without knowing the specific WXYZ convention used by `sample_grasp_pose` (e.g., whether it aligns with the object's local axes or a global frame), the student cannot explain the hand's orientation or verify if the grasp is physically valid. Furthermore, the final motion sequence"
+      },
+      "blind_account": "The single gripper first queries the green dice pose, samples a grasp, and moves there. It approaches, closes to hold the dice, then calculates a transfer offset. Next, it queries the blue plate, computes a safe landing height, and moves the held dice above it. The gripper travels horizontally to the plate's center, descends to release the dice, opens to release the object, and finally retracts upward."
+    }
+  },
+  "caption_sha256": "c93392b5194845df6d72ba8ba11bb8c2ccd53942c02c0566c89bdc53e655096b",
+  "mixed_profile_readings": {
+    "4566330cca8279688ac62e62ec36896f61ac13698b1fc7faeabaefa88b50a9d9": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. First, they locate the 'green dice' and move to a sampled grasp pose. The grippers close to hold the dice. Next, they calculate a transfer path to the 'blue plate'. The arms move up, shift horizontally to the plate's center, and descend. Finally, the grippers open to release the dice onto the plate, and the arms retract slightly upward.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a single hand (right) performing the task, not a dual-gripper system. The hand picks up the green dice and places it on the blue plate, matching the described actions but with one hand instead of two."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the intended motion or explain the hand roles because the code relies on implicit state and unexplained conventions that contradict the provided reference. Specifically, the line `grip_offset = grip_xyz - item_pose.center` calculates a relative offset based on the gripper's position at the time of grasping, but the reference states that \"Grippers start open\" and does not define how the gripper's orientation or the specific grasp point relates to the object's center to create a valid offset for a subsequent placement. Without knowing the initial grasp configuration or the definition of `item_pose.center` relative to"
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

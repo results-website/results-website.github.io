@@ -1,0 +1,124 @@
+{
+  "key": "30b3eb87f7de20d5de4fb5bd2a5d01998f58dbc0379c1288c6cf11e9693caae1",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    5,
+    11,
+    16,
+    22,
+    27,
+    32,
+    38,
+    43,
+    49,
+    54,
+    59,
+    65,
+    70,
+    76,
+    81
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        0.1,
+        -0.1,
+        0.0
+      ],
+      [
+        0.1,
+        0.2,
+        -0.1
+      ],
+      [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    ],
+    "right": [
+      [
+        -0.4,
+        1.6,
+        -0.3
+      ],
+      [
+        -2.4,
+        -30.9,
+        -14.3
+      ],
+      [
+        -0.0,
+        0.1,
+        0.1
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the positioning and release of the lint roller, the stabilization of the shirt by the left hand, and the final static state of the scene."
+  },
+  "sources": {
+    "changes": "2561ca2e08fbc8bd87b753c4189d367d7be7440d2de2b3ce6809586d3170c8c9",
+    "cycle": "06505d4ba0cb84f8586a943e4647da24707664c04b93ab9371753e5e26bea795"
+  },
+  "grades": {
+    "2561ca2e08fbc8bd87b753c4189d367d7be7440d2de2b3ce6809586d3170c8c9": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the observed sequence: it picks up the lint roller, moves it to the shirt\u2019s side, releases it upright, and leaves both hands idle as seen in the video. The wrist displacement data matches the right hand\u2019s initial approach and release motion, and the final static state aligns with the caption\u2019s description."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions, including querying poses, moving to the shirt, applying the offset, and releasing the lint roller. The shirt remains stationary throughout, and the robot hand's movements are clearly detailed."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit geometric conventions and unexplained variable states that are not defined in the reference or the code itself. Specifically, the line `width = -width if width[1] > 0 else width` and `depth = -depth if depth[0] < 0 else depth` performs an arbitrary coordinate system flip based on sign checks that have no explanation in the provided text, making it impossible to determine the actual orientation of the \"width\" and \"depth\" vectors relative to the robot or the object. Furthermore,"
+      },
+      "blind_account": "The robot hand first queries the lint roller's pose, samples a grasp, moves there, and closes to hold it. It then queries a shirt's pose to calculate a placement offset. The hand moves to the shirt, applies the offset, and executes a calculated stroke path while holding the roller. Finally, it lifts above the roller's center, moves to the release point, opens the gripper to release the tool, and retreats upward. Only the lint roller is held; the shirt remains stationary."
+    },
+    "06505d4ba0cb84f8586a943e4647da24707664c04b93ab9371753e5e26bea795": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the sequence: it picks up the lint roller, moves it to a position beside the shirt, and releases it upright while the left hand stabilizes the shirt, matching the observed hand tracks and final static state."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a human hand placing a lint roller on a shirt, which aligns with the account's description of the gripper's actions. The sequence of locating, grasping, moving, and releasing the roller is accurately depicted."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit 3D rotation logic and coordinate frame transformations that are not explained by the provided reference. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` calculates a rotation vector based on cross products and dot products to align the gripper with the object's orientation, but the reference does not define how to interpret `Rotation` objects, `rotvec`, or how to apply these rotations"
+      },
+      "blind_account": "The single gripper first locates a lint roller, samples a grasp, moves there, and closes to hold it. It calculates a rotation offset, re-grasps the roller, then moves to a shirt's landing spot. The gripper lifts the roller above the shirt, shifts horizontally, lowers to the target, and opens to release the roller. Finally, it retreats slightly. No human hands exist; only one gripper acts sequentially without release until the final drop."
+    }
+  },
+  "caption_sha256": "02bc15cc9c7144c1d6181636fc4a0d9f496d3424b9c3d73106251e73cd322a58",
+  "mixed_profile_readings": {
+    "2561ca2e08fbc8bd87b753c4189d367d7be7440d2de2b3ce6809586d3170c8c9": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-arm system. They first locate a lint roller and shirt, then move to grasp the roller. After closing the gripper, they calculate a precise placement on the shirt's surface. The arms move to this spot, execute a calculated stroke pattern while holding the roller, then lift, reposition, and lower to the shirt's center. Finally, they open the gripper to release the roller and retreat upward.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a single person using one hand to roll a lint roller over a shirt, which aligns with the described actions of locating, grasping, and using the roller. The dual-arm system mentioned in the account is not present, but the main task flow is accurately depicted."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit geometric conventions and unexplained variable transformations that go beyond basic loops and functions. Specifically, the line `width = -width if width[1] > 0 else width` and the subsequent calculation of `contact_offset` using `np.dot(np.abs(item_pose.axes.T @ normal), item_pose.size)` require understanding how the robot's coordinate frame aligns with the object's local axes and how negative signs are used to flip directions based on arbitrary axis orientations. A first-year student would not be able to determine the"
+      }
+    },
+    "06505d4ba0cb84f8586a943e4647da24707664c04b93ab9371753e5e26bea795": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. They first locate a lint roller, approach it, and close to grasp it. After calculating a rotation offset, they move the roller to a shirt's landing spot on a table. The arms travel to a high transit point, move horizontally to the target, descend, and release the object by opening the grippers. Finally, they retreat slightly upward. Both arms end in an open state, having successfully transferred the tool.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a single hand placing a lint roller on a table next to a shirt, which aligns with the described task flow of transferring the tool. The dual-gripper system and arm movements are not visible, but the outcome matches."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit 3D rotation mathematics and coordinate frame transformations that are not explained by the reference or basic geometry. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` calculates a rotation vector based on cross products and trigonometric functions to align the gripper with the object's orientation. A first-year student knowing only variables, functions, and loops would not be able to determine how this"
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

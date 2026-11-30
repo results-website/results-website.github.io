@@ -208,7 +208,13 @@
       "error": "The operator would have to choose the release location. The before-and-after reading did not confirm the proposed sequence.",
       "sha256": null
     },
-    "source": null
+    "source": null,
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the placement and arrangement of the plates on the green cloth surface."
+      }
+    }
   },
   "cycle": {
     "result": {
@@ -241,6 +247,67 @@
         "match": null
       }
     },
-    "source": null
+    "source": null,
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the placement and arrangement of the plates on the green cloth surface."
+      }
+    },
+    "captionPilot": {
+      "key": "122b2e59624dc75585ad0b55c4c771d55e460ae93c596b559bff36c31f028381",
+      "model": "Qwen3-VL-8B-Instruct",
+      "video_sha256": "baf844c0826124aaa1688d762a0d2180c32404636aad6baf56dd31095e9eeebf",
+      "frames": [
+        0,
+        8,
+        17,
+        25,
+        34,
+        42,
+        50,
+        59,
+        67,
+        76,
+        84,
+        93,
+        101
+      ],
+      "candidate_names": [
+        "green tablecloth",
+        "white background"
+      ],
+      "noun_response": "[\"green tablecloth\", \"white background\"]",
+      "intervals": [
+        {
+          "frames": [
+            0,
+            34
+          ],
+          "note": "The hand moves the yellow plate away, leaving the red plate on the green tablecloth. No object is enclosed at the end."
+        },
+        {
+          "frames": [
+            34,
+            67
+          ],
+          "note": "The hand moves the red plate to the right, then the blue plate, while the yellow plate remains stationary. The green tablecloth and white background stay unchanged."
+        },
+        {
+          "frames": [
+            67,
+            101
+          ],
+          "note": "The hand holds the blue plate in the first frame and releases it onto the green tablecloth in the last. The blue plate moves from being held to resting on the tablecloth."
+        }
+      ],
+      "caption": "The hand places a yellow plate, then a red plate, followed by a blue plate, and finally a green plate on the green tablecloth, arranging them in a row. The hand stabilizes each plate before releasing it. The white background and green tablecloth remain unchanged throughout. The final frame shows all four plates resting on the tablecloth.",
+      "review": {
+        "original_sha256": "d99317e0bfc9ce622cd1dc569476ddd899934e9e93a2bef0cb1bc8e0b960a9f8",
+        "revised_sha256": "e32e27e96e4f1d0b8b5bfc5d42ca7f5b1314a3afc65c0cbc3bb1f078df3c7597",
+        "judgment": "tied",
+        "reason": "Both captions claim the bottom green plate was transferred and the plates were arranged in a row. The green plate is exposed in place when the hand moves blue off it. The shorter account retains the same counting error."
+      }
+    }
   }
 }

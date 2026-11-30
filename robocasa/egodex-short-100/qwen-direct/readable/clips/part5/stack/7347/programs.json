@@ -3224,6 +3224,25 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('white box', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white box')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('brown cardboard box', return_bbox_extent=True)\nlanding_span = item_pose.span\nlong_axis = item_pose.axes[:, np.argmax(item_pose.size)]\nvertical = up if long_axis[2] >= 0 else -up\nturn_axis = np.cross(long_axis, vertical)\nsine = np.linalg.norm(turn_axis)\nif sine > 0.001:\n    turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n    grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n    goto_pose(grip_xyz, grip_quat)\n    grip_offset = turn.apply(grip_offset)\n    grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n    goto_pose(grip_xyz, grip_quat)\n    landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + landing_span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the placement of the white box on the brown box and the subsequent withdrawal of the hands. All key details, such as the objects' positions and the lack of further manipulation, are correctly noted."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly grasps the white box, lifts it, and places it centered on the brown box, matching the video\u2019s observable sequence. The left hand remains stationary as described, and the final stacked configuration aligns with the caption\u2019s outcome."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a person's hands interacting with two boxes on a red surface, which aligns with the described actions of locating, grasping, rotating, and repositioning the boxes. The sequence of events and the final outcome match the account provided."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex 3D rotation mathematics (`scipy.spatial.transform.Rotation`, `np.cross`, `np.roll`, `np.linalg.norm`) and implicit coordinate system conventions that are not explained in the reference or the code comments. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` calculates a rotation vector based on the cross product of the object's long axis and the world up vector; without understanding"
+      },
+      "blind_account": "The single gripper first locates a white box, samples a grasp, and moves there. It closes to hold the box, then calculates a rotation offset. After moving to a brown box's target, it lifts the held white box, rotates it, and repositions. Finally, it moves the box to the new landing spot, opens to release the object, and retreats. The gripper starts open, closes once, and ends open."
+    },
     "reading": "The robot grasps the white box, lifts it, rotates it to align its long axis vertically (if needed), and transports it to the brown cardboard box, placing it on top with a 0.065m clearance above the landing surface. It leaves the white box in the hand after release."
   },
   "cycle": {
@@ -3993,6 +4012,25 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('white box', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white box')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('brown cardboard box', return_bbox_extent=True)\nlanding_span = item_pose.span\nlong_axis = item_pose.axes[:, np.argmax(item_pose.size)]\nvertical = up if long_axis[2] >= 0 else -up\nturn_axis = np.cross(long_axis, vertical)\nsine = np.linalg.norm(turn_axis)\nif sine > 0.001:\n    turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n    grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n    goto_pose(grip_xyz, grip_quat)\n    grip_offset = turn.apply(grip_offset)\n    grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n    goto_pose(grip_xyz, grip_quat)\n    landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + landing_span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the placement of the white box on the brown box and the subsequent withdrawal of the hands. All key details, such as the objects' positions and the lack of further manipulation, are correctly noted."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly grasps the white box, lifts it, and places it centered on the brown box, matching the video\u2019s observable sequence. The left hand remains stationary as described, and the final stacked configuration aligns with the caption\u2019s outcome."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a person's hands interacting with two boxes on a red surface, which aligns with the described actions of locating, grasping, rotating, and repositioning the boxes. The sequence of events and the final outcome match the account provided."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex 3D rotation mathematics (`scipy.spatial.transform.Rotation`, `np.cross`, `np.roll`, `np.linalg.norm`) and implicit coordinate system conventions that are not explained in the reference or the code comments. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` calculates a rotation vector based on the cross product of the object's long axis and the world up vector; without understanding"
+      },
+      "blind_account": "The single gripper first locates a white box, samples a grasp, and moves there. It closes to hold the box, then calculates a rotation offset. After moving to a brown box's target, it lifts the held white box, rotates it, and repositions. Finally, it moves the box to the new landing spot, opens to release the object, and retreats. The gripper starts open, closes once, and ends open."
+    },
     "reading": "The robot grasps the white box, lifts it, rotates it to align its long axis vertically (if needed), and transports it to the brown cardboard box, placing it on top with a 0.065m clearance above the landing surface. It leaves the white box in the hand after release."
   }
 }

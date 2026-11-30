@@ -2674,6 +2674,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('white block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('threaded neck on white block', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = item_pose.center - fitting_pose.center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\n# Put the leading end of the part at the opening, then advance by its visible thickness.\nentry = fitting_pose.center + axis * (part_length / 2 + fitting_pose.size[thin] / 2) + grip_offset\ngoto_pose(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose(entry + 0.04 * axis, grip_quat)\ngoto_pose(entry, grip_quat)\ngrip_xyz = entry - axis * fitting_pose.size[thin]\ngoto_pose(grip_xyz, grip_quat)\n\nopen_gripper()\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the manipulation of the 3D-printed model and the placement of blocks."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The person successfully assembles the white block into the model\u2019s upper slot, matching the video\u2019s observed sequence of stabilization, pickup, insertion, and release. The second block is handled but not attached, consistent with the final state described."
+      },
+      "reconstruction": {
+        "grade": "miss",
+        "reason": "The video shows human hands manipulating blocks on a bed, while the account describes a robotic gripper performing actions with a \"white block\" and \"threaded neck.\" The objects, actions, and participants are entirely different."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The code relies on complex vector algebra (dot products, axis selection via `np.argmin`, and coordinate frame transformations) to determine the \"outward\" direction of a threaded neck and calculate a specific insertion path. A first-year student with only basic loop/function knowledge cannot deduce the geometric intent of lines like `axis = -axis if facing < 0 else axis` or `entry = fitting_pose.center + axis * ...` without expert-level understanding of 3D geometry and the specific semantics of the `axes` and `size` attributes in the CaP-X reference. The sequence of \"hand roles"
+      },
+      "blind_account": "The single gripper first queries the \"white block\" pose, samples a grasp, moves there, and closes to hold it. It calculates an offset, then queries the \"threaded neck\" pose. After validating axes, it moves the held block toward the neck, aligns the block's end with the neck opening, advances slightly, and retracts. Finally, it moves to a new calculated position and opens the gripper, releasing the block. No human hands are involved; only one robotic gripper executes these sequential actions."
+    },
     "reading": "The robot grasps the white block, then moves to insert the threaded neck into the block\u2019s opening by advancing the part\u2019s leading end to the entry point and retracting slightly to align. It leaves the threaded neck in the hand after insertion."
   },
   "cycle": {
@@ -3327,6 +3346,82 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('white block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('threaded neck on white block', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = item_pose.center - fitting_pose.center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\n# Put the leading end of the part at the opening, then advance by its visible thickness.\nentry = fitting_pose.center + axis * (part_length / 2 + fitting_pose.size[thin] / 2) + grip_offset\ngoto_pose(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose(entry + 0.04 * axis, grip_quat)\ngoto_pose(entry, grip_quat)\ngrip_xyz = entry - axis * fitting_pose.size[thin]\ngoto_pose(grip_xyz, grip_quat)\n\nopen_gripper()\n",
-    "reading": "The robot grasps the white block, then moves to insert the threaded neck into the block\u2019s opening by advancing the part\u2019s leading end to the entry point and retracting slightly to align. It leaves the threaded neck in the hand after insertion."
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the manipulation of the 3D-printed model and the placement of blocks."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The person successfully assembles the white block into the model\u2019s upper slot, matching the video\u2019s observed sequence of stabilization, pickup, insertion, and release. The second block is handled but not attached, consistent with the final state described."
+      },
+      "reconstruction": {
+        "grade": "miss",
+        "reason": "The video shows human hands manipulating blocks on a bed, while the account describes a robotic gripper performing actions with a \"white block\" and \"threaded neck.\" The objects, actions, and participants are entirely different."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The code relies on complex vector algebra (dot products, axis selection via `np.argmin`, and coordinate frame transformations) to determine the \"outward\" direction of a threaded neck and calculate a specific insertion path. A first-year student with only basic loop/function knowledge cannot deduce the geometric intent of lines like `axis = -axis if facing < 0 else axis` or `entry = fitting_pose.center + axis * ...` without expert-level understanding of 3D geometry and the specific semantics of the `axes` and `size` attributes in the CaP-X reference. The sequence of \"hand roles"
+      },
+      "blind_account": "The single gripper first queries the \"white block\" pose, samples a grasp, moves there, and closes to hold it. It calculates an offset, then queries the \"threaded neck\" pose. After validating axes, it moves the held block toward the neck, aligns the block's end with the neck opening, advances slightly, and retracts. Finally, it moves to a new calculated position and opens the gripper, releasing the block. No human hands are involved; only one robotic gripper executes these sequential actions."
+    },
+    "reading": "The robot grasps the white block, then moves to insert the threaded neck into the block\u2019s opening by advancing the part\u2019s leading end to the entry point and retracting slightly to align. It leaves the threaded neck in the hand after insertion.",
+    "captionPilot": {
+      "key": "cf9c5d4f67a99f1be997365315f7451e3b91bb10baa184059c342b51fb407981",
+      "model": "Qwen3-VL-8B-Instruct",
+      "video_sha256": "78fb7f80bf6412c1b1aedd86e0dd31b3a546d166fd060bc4dd4bd40f07c9ba4d",
+      "frames": [
+        0,
+        7,
+        14,
+        21,
+        28,
+        35,
+        42,
+        48,
+        55,
+        62,
+        69,
+        76,
+        83
+      ],
+      "candidate_names": [
+        "chair",
+        "table",
+        "tablecloth",
+        "background"
+      ],
+      "noun_response": "[\"chair\", \"table\", \"tablecloth\", \"background\"]",
+      "intervals": [
+        {
+          "frames": [
+            0,
+            28
+          ],
+          "note": "In the first image, the left hand holds a white block-like object, while the right hand holds another similar piece. In the last image, the left hand still holds the same object, and the right hand is now placing a white block onto the central structure."
+        },
+        {
+          "frames": [
+            28,
+            55
+          ],
+          "note": "The same white mechanical object is held in both hands across all frames, with no visible change in position or state. No continuous motion is discernible between the first and last image."
+        },
+        {
+          "frames": [
+            55,
+            83
+          ],
+          "note": "The white mechanical object remains in the left hand, while the right hand hovers near its top. No visible change occurs between the first and last frames."
+        }
+      ],
+      "caption": "The person stabilizes a white mechanical structure with their left hand while using their right hand to place a small white block onto its top surface, completing the action in the final frame.",
+      "review": {
+        "original_sha256": "0e8bd3d7492d2701ecafa431309a18ebd35384a12ff1f8d14f4bc81b28b76105",
+        "revised_sha256": "21a29097e4d4e6c752b237a4a12894552cab406674fc092c8b097129d54446b0",
+        "judgment": "improved",
+        "reason": "The right hand fits one loose block to the structure held by the left. The old caption invented picking up and repositioning a second loose block. The new one avoids that extra event, although it calls the placement a surface rather than a fitting."
+      }
+    }
   }
 }

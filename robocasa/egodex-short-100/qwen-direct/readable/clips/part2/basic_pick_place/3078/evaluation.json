@@ -1,0 +1,98 @@
+{
+  "key": "8dbf7595898383c1e5a42a65dce08fa5d2147569efe4efa3e26616d44fed970c",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    7,
+    14,
+    21,
+    28,
+    35,
+    42,
+    49,
+    56,
+    63,
+    70,
+    77,
+    84,
+    91,
+    98,
+    105
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        0.0,
+        -0.1,
+        0.0
+      ],
+      [
+        -0.0,
+        -0.1,
+        -0.1
+      ],
+      [
+        -0.0,
+        -0.1,
+        -0.0
+      ]
+    ],
+    "right": [
+      [
+        -13.4,
+        17.6,
+        15.6
+      ],
+      [
+        -3.9,
+        -8.8,
+        4.2
+      ],
+      [
+        18.6,
+        -11.7,
+        -19.0
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the right hand picking up the yellow sponge, placing it in the blue bowl, and releasing it. The left hand remains stationary, and no other objects are manipulated."
+  },
+  "sources": {
+    "changes": "ec0f66c8c652910a7f3adb63877e2a04659927b755a8f63e9722539b0c199df4",
+    "cycle": "ec0f66c8c652910a7f3adb63877e2a04659927b755a8f63e9722539b0c199df4"
+  },
+  "grades": {
+    "ec0f66c8c652910a7f3adb63877e2a04659927b755a8f63e9722539b0c199df4": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly picks up the yellow sponge, moves it to the blue bowl, and places it inside, matching the video\u2019s sequence and outcome. The left hand remains stationary as described, and no additional manipulation occurs."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video confirms the robot's actions: querying, grasping, rotating, lowering, releasing, and retreating with the bread inside the bowl."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit 3D rotation logic and coordinate frame transformations that are not explained by the provided reference. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` calculates a rotation vector based on cross products and dot products to align the gripper with the bowl's rim, but the reference does not define how to interpret `Rotation` objects, `rotvec`, or the resulting coordinate transformation."
+      },
+      "blind_account": "The robot's single gripper first queries a bread slice's pose, samples a grasp, and moves there. It closes to hold the bread, then calculates a rotation offset. If the bread is larger than a blue bowl, it rotates the gripper and repositions. The gripper lowers the bread through the bowl's rim, moves to a release point, opens to drop the bread, and finally retreats. The bread ends inside the bowl; the gripper remains open and unattached."
+    }
+  },
+  "caption_sha256": "357101d2fe408a391c828b24e58fc61ee0657b3f3b7775af4f7ce094bc759b57",
+  "mixed_profile_readings": {
+    "ec0f66c8c652910a7f3adb63877e2a04659927b755a8f63e9722539b0c199df4": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. They first locate a bread slice, approach it, and close to grasp it. If the slice is larger than the target blue bowl, they calculate a rotation, reorient the gripper, and move to a new position. The arms then lift the bread, translate it over the bowl's rim, lower it inside, and finally open the grippers to release the object before retracting.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions, including locating, grasping, rotating, lifting, translating, lowering, and releasing the bread slice into the bowl."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit 3D geometry and rotation logic that is not explained by the variable names alone. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` calculates a rotation angle using `arctan2` and a cross product, which determines the final orientation of the bread slice relative to the bowl. A first-year student knowing only basic loops and functions would not be able to predict the resulting `grip_quat`"
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

@@ -272,5 +272,55 @@
     "caption_sha256": "cbe43769fc1d833869d5f898eb7ebdb0314c9899c1d9b9938fb90b55e8c74f01",
     "status": "no baseline",
     "reason": "There is no emitted program to edit."
+  },
+  "evidence-caption": {
+    "key": "118c2e1fe623d2ae58a0175dc58201faefbe047e0ebaa7ab8e9c6494ef6ef3ae",
+    "model": "Qwen3-VL-8B-Instruct",
+    "video_sha256": "98dbaa035c5b89c3e302ca9efec78f7bded4ac1601ee3c481ab6e3a85a2f66a2",
+    "frames": [
+      0,
+      8,
+      15,
+      22,
+      30,
+      38,
+      45,
+      52,
+      60,
+      68,
+      75,
+      82,
+      90
+    ],
+    "candidate_names": [
+      "bench stool",
+      "green tablecloth",
+      "blue background"
+    ],
+    "noun_response": "[\"bench stool\", \"green tablecloth\", \"blue background\"]",
+    "intervals": [
+      {
+        "frames": [
+          0,
+          30
+        ],
+        "note": "In the first image, the left hand is near the base of the spherical object, and the right hand is near the cylindrical object. In the last image, the left hand is still near the spherical object's base, while the right hand now holds the cylindrical object."
+      },
+      {
+        "frames": [
+          30,
+          60
+        ],
+        "note": "In the first image, the white cup is held in the right hand and the white figurine is held by the left. In the last image, the cup is placed on top of the figurine, and both hands are open and resting on the bed."
+      },
+      {
+        "frames": [
+          60,
+          90
+        ],
+        "note": "The white object remains centered on the green surface, with both hands open and resting on either side. No change is visible between the first and last frames."
+      }
+    ],
+    "caption": "The person picks up the cylindrical object with their right hand and places it atop the spherical figurine, stabilizing it with their left hand before releasing both hands to rest on the bed. The combined object remains centered on the green surface."
   }
 }

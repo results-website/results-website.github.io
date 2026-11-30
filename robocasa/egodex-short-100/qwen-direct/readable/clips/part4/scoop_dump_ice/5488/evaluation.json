@@ -1,0 +1,84 @@
+{
+  "key": "f18551456659207c00f420abf9b7ae576d905e0ad1c89af33f487e2fa907cabd",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    11,
+    22,
+    33,
+    45,
+    56,
+    67,
+    78,
+    89,
+    100,
+    111,
+    122,
+    134,
+    145,
+    156,
+    167
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        9.2,
+        1.1,
+        7.1
+      ],
+      [
+        1.2,
+        2.9,
+        -0.4
+      ],
+      [
+        -10.1,
+        -3.7,
+        -7.0
+      ]
+    ],
+    "right": [
+      [
+        -0.4,
+        11.2,
+        10.2
+      ],
+      [
+        2.3,
+        -0.4,
+        13.1
+      ],
+      [
+        8.4,
+        -4.7,
+        -18.0
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the use of the purple scoop to transfer cubes from the gray container to the yellow cup. Each step is clearly depicted, with no unsupported details or missing actions."
+  },
+  "sources": {
+    "changes": "39119b2050d91ff2a9c1ed93c56d7377610f6c4978452378773cc1e730994f73",
+    "cycle": "39119b2050d91ff2a9c1ed93c56d7377610f6c4978452378773cc1e730994f73"
+  },
+  "grades": {
+    "39119b2050d91ff2a9c1ed93c56d7377610f6c4978452378773cc1e730994f73": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the sequence: right hand scoops ice from the tray, left hand positions the cup, ice is poured into the cup, and both tools are returned to the table. All object identities, hand roles, and the final arrangement match the video evidence."
+      },
+      "reconstruction": {
+        "grade": "miss",
+        "reason": "The account incorrectly states that Arm 0 places the yellow cup on the tray and then grabs the ice beside the cup. In the video, the yellow cup is placed on the table, not the tray, and the ice is scooped into the cup, not placed beside it."
+      },
+      "readability": {
+        "grade": "full",
+        "reason": "The student can explain the hand roles (arm0=left, arm1=right), actions (grasp, move, release), relative paths (offsets from object centers), repetition (three identical blocks for different items), and ending (retracting above the target). The code relies entirely on explicit variable names (`grip_offset`, `transit_z`, `landing`) and clear arithmetic operations (vector addition, `max` for height) that map directly to the described physical motions without requiring implicit state tracking or complex, unexplained math."
+      },
+      "blind_account": "Arm 1 (right) grabs the purple scoop, moves it to the tray, and releases it. Arm 0 (left) then grabs the yellow cup, places it on the tray, and releases it. Finally, Arm 0 grabs the ice, positions it beside the cup on the table, and releases it. Each sequence involves approaching, closing the gripper, calculating a release point, moving there, opening the gripper, and retracting. All objects end placed; grippers start and finish open."
+    }
+  },
+  "caption_sha256": "758aefaeafd085a8a7f2abd325726d8cf1c4d1e4d371669d39b6d70a0c722970"
+}

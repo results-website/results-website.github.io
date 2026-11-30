@@ -1942,6 +1942,25 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('grapes', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('grapes')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('refrigerator door', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": ", The caption accurately describes the sequence of actions, including the placement of grapes into the refrigerator and the closing of the door. All key elements and motions are correctly identified and ordered."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The Python script correctly models the observed sequence: the right hand (arm1) opens the refrigerator door, moves to grasp the grapes, places them inside, and closes the door, matching the video\u2019s actions and object interactions."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a human hand placing grapes into a toy refrigerator, which contradicts the account's description of a robot performing the task. The account incorrectly states that only one gripper acts and no human hands exist, while the video clearly shows human hands involved."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex 3D rotation mathematics (using `scipy.spatial.transform.Rotation`, `np.cross`, `np.roll`, and `np.linalg.norm`) to calculate a \"turn\" and apply it to the gripper offset. While the high-level sequence (grasp, check size, adjust, release) is clear, the specific material action of rotating the object to fit through the refrigerator door rim depends on implicit conventions of coordinate system alignment and vector math that are not explained in the comments or obvious"
+      },
+      "blind_account": "The robot queries 'grapes' and samples a grasp. It moves there, closes the single gripper, and calculates offsets. If the grapes are larger than the 'refrigerator door', it rotates the approach. The gripper lifts, moves above the door, and lowers the grapes inside. Finally, it opens the gripper to release the grapes, then retreats. Only one gripper acts; no human hands exist."
+    },
     "reading": "The robot grasps the grapes, lifts them to a transit height, rotates them (if needed) to align with the refrigerator door\u2019s orientation, and places them inside the refrigerator door\u2019s opening while leaving the grapes in the hand after release."
   },
   "cycle": {
@@ -2595,6 +2614,25 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('grapes', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('grapes')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('refrigerator door', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": ", The caption accurately describes the sequence of actions, including the placement of grapes into the refrigerator and the closing of the door. All key elements and motions are correctly identified and ordered."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The Python script correctly models the observed sequence: the right hand (arm1) opens the refrigerator door, moves to grasp the grapes, places them inside, and closes the door, matching the video\u2019s actions and object interactions."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a human hand placing grapes into a toy refrigerator, which contradicts the account's description of a robot performing the task. The account incorrectly states that only one gripper acts and no human hands exist, while the video clearly shows human hands involved."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex 3D rotation mathematics (using `scipy.spatial.transform.Rotation`, `np.cross`, `np.roll`, and `np.linalg.norm`) to calculate a \"turn\" and apply it to the gripper offset. While the high-level sequence (grasp, check size, adjust, release) is clear, the specific material action of rotating the object to fit through the refrigerator door rim depends on implicit conventions of coordinate system alignment and vector math that are not explained in the comments or obvious"
+      },
+      "blind_account": "The robot queries 'grapes' and samples a grasp. It moves there, closes the single gripper, and calculates offsets. If the grapes are larger than the 'refrigerator door', it rotates the approach. The gripper lifts, moves above the door, and lowers the grapes inside. Finally, it opens the gripper to release the grapes, then retreats. Only one gripper acts; no human hands exist."
+    },
     "reading": "The robot grasps the grapes, lifts them to a transit height, rotates them (if needed) to align with the refrigerator door\u2019s orientation, and places them inside the refrigerator door\u2019s opening while leaving the grapes in the hand after release."
   }
 }

@@ -1920,6 +1920,25 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('utensils', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('utensils')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('container', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The hand reaches for and picks up the colorful plastic utensils, placing them into the metal container. The hand then adjusts and releases the utensils, leaving them settled in the container."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The left hand correctly picks up the utensils, moves them to the metal container, and places them inside, matching the video\u2019s sequence and outcome. The gripper logic (grasp, approach, release) aligns with the observed hand actions and object transitions."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a human hand performing the task, not a robot gripper. The hand picks up utensils and places them in a container, matching the described actions but with a human instead of a robotic arm."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit 3D rotation logic and coordinate transformations that are not explained by the provided reference. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` constructs a rotation based on vector cross products and trigonometric functions to align the object with the container, a concept far beyond simple geometry or explicit state updates described in the reference. Without understanding how `Rotation.from_rotvec` and `"
+      },
+      "blind_account": "The robot's single gripper first queries the 'utensils' pose, samples a grasp, and moves there. It closes to hold the item, calculating an offset. If the item is wider than the 'container', it rotates the gripper and repositions. The gripper then lifts, moves over the container, and lowers the item inside. Finally, it opens to release the utensils and retreats upward. No human hands exist; only one gripper acts throughout."
+    },
     "reading": "The robot grasps an item from the 'utensils' object, lifts it to a transit height, rotates it if needed to align with the 'container' orientation, and places it inside the container while leaving the item in the hand after release."
   },
   "cycle": {
@@ -2628,6 +2647,25 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('utensils', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('utensils')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('container', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The hand reaches for and picks up the colorful plastic utensils, placing them into the metal container. The hand then adjusts and releases the utensils, leaving them settled in the container."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The left hand correctly picks up the utensils, moves them to the metal container, and places them inside, matching the video\u2019s sequence and outcome. The gripper logic (grasp, approach, release) aligns with the observed hand actions and object transitions."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a human hand performing the task, not a robot gripper. The hand picks up utensils and places them in a container, matching the described actions but with a human instead of a robotic arm."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit 3D rotation logic and coordinate transformations that are not explained by the provided reference. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` constructs a rotation based on vector cross products and trigonometric functions to align the object with the container, a concept far beyond simple geometry or explicit state updates described in the reference. Without understanding how `Rotation.from_rotvec` and `"
+      },
+      "blind_account": "The robot's single gripper first queries the 'utensils' pose, samples a grasp, and moves there. It closes to hold the item, calculating an offset. If the item is wider than the 'container', it rotates the gripper and repositions. The gripper then lifts, moves over the container, and lowers the item inside. Finally, it opens to release the utensils and retreats upward. No human hands exist; only one gripper acts throughout."
+    },
     "proposed": {
       "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('container').center\nbrace_xyz, brace_quat = sample_grasp_pose('container', arm_name='arm1')\ngoto_pose_arm1(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm1()\n\nitem_pose = get_object_pose('utensils', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('utensils', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('container', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose_arm0(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose_arm0(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm0(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(release_xyz, grip_quat)\nopen_gripper_arm0()\ngoto_pose_arm0(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm1()\n",
       "sha256": "6d56843d8f5446a1b6737788496ce268f8115e8e0d3cdffea4d71cb698271bc2"

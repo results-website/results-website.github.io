@@ -2612,6 +2612,25 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('bread slice', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('bread slice')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('blue bowl', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the right hand picking up the yellow sponge, placing it in the blue bowl, and releasing it. The left hand remains stationary, and no other objects are manipulated."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly picks up the yellow sponge, moves it to the blue bowl, and places it inside, matching the video\u2019s sequence and outcome. The left hand remains stationary as described, and no additional manipulation occurs."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video confirms the robot's actions: querying, grasping, rotating, lowering, releasing, and retreating with the bread inside the bowl."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit 3D rotation logic and coordinate frame transformations that are not explained by the provided reference. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` calculates a rotation vector based on cross products and dot products to align the gripper with the bowl's rim, but the reference does not define how to interpret `Rotation` objects, `rotvec`, or the resulting coordinate transformation."
+      },
+      "blind_account": "The robot's single gripper first queries a bread slice's pose, samples a grasp, and moves there. It closes to hold the bread, then calculates a rotation offset. If the bread is larger than a blue bowl, it rotates the gripper and repositions. The gripper lowers the bread through the bowl's rim, moves to a release point, opens to drop the bread, and finally retreats. The bread ends inside the bowl; the gripper remains open and unattached."
+    },
     "reading": "The robot grasps a bread slice, lifts it to a transit height, rotates it (if needed) to align with the blue bowl\u2019s orientation, lowers it into the bowl, and releases it. It leaves the bread slice in the bowl, with no part remaining in the hand.",
     "physics": [
       {
@@ -3350,6 +3369,25 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('bread slice', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('bread slice')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('blue bowl', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the right hand picking up the yellow sponge, placing it in the blue bowl, and releasing it. The left hand remains stationary, and no other objects are manipulated."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly picks up the yellow sponge, moves it to the blue bowl, and places it inside, matching the video\u2019s sequence and outcome. The left hand remains stationary as described, and no additional manipulation occurs."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video confirms the robot's actions: querying, grasping, rotating, lowering, releasing, and retreating with the bread inside the bowl."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit 3D rotation logic and coordinate frame transformations that are not explained by the provided reference. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` calculates a rotation vector based on cross products and dot products to align the gripper with the bowl's rim, but the reference does not define how to interpret `Rotation` objects, `rotvec`, or the resulting coordinate transformation."
+      },
+      "blind_account": "The robot's single gripper first queries a bread slice's pose, samples a grasp, and moves there. It closes to hold the bread, then calculates a rotation offset. If the bread is larger than a blue bowl, it rotates the gripper and repositions. The gripper lowers the bread through the bowl's rim, moves to a release point, opens to drop the bread, and finally retreats. The bread ends inside the bowl; the gripper remains open and unattached."
+    },
     "proposed": {
       "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('yellow sponge', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow sponge')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('blue bowl', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
       "sha256": "6d30bdd3f78d2289e930b5a8827d7296b32a0702271bf969cd2318686f1b4c96"

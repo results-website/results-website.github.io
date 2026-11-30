@@ -1316,6 +1316,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('creamer', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('creamer')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('box', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the movement of the right hand, the placement of the object on the box, and the final resting positions of both hands."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly grasps the small object, moves it to the box, places it on top, and releases it, matching the video sequence. The left hand remains stationary as observed, and the final object placement aligns with the caption."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a hand picking up a small object and placing it on a box, matching the described task flow."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the \"hand roles\" or the specific \"ending\" state because the code relies on `sample_grasp_pose` to generate a position and orientation without specifying which hand (left or right) is used, and the API documentation explicitly states it does not define a human left or right hand. Furthermore, the final motion sequence involves complex relative path calculations (e.g., `landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2` and `transit_z = max(...)`) that require understanding implicit collision avoidance logic and 3D geometry conventions"
+      },
+      "blind_account": "The unnamed gripper first queries the 'creamer' pose, samples a grasp, and moves there. It approaches, closes to hold the object, then calculates a transfer offset. Next, it queries the 'box' pose, computes a landing spot, and moves the held creamer above it. The gripper travels to the release point, opens to drop the object, and finally retreats slightly. Only the gripper is released; the objects remain on the scene."
+    },
     "reading": "The robot grasps the creamer, lifts it to a transit height, moves it horizontally to a calculated release position above the box, and places it down while opening the gripper. It leaves the creamer in the hand after release, not dropping it."
   },
   "cycle": {
@@ -1971,6 +1990,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('creamer', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('creamer')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('box', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the movement of the right hand, the placement of the object on the box, and the final resting positions of both hands."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly grasps the small object, moves it to the box, places it on top, and releases it, matching the video sequence. The left hand remains stationary as observed, and the final object placement aligns with the caption."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a hand picking up a small object and placing it on a box, matching the described task flow."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the \"hand roles\" or the specific \"ending\" state because the code relies on `sample_grasp_pose` to generate a position and orientation without specifying which hand (left or right) is used, and the API documentation explicitly states it does not define a human left or right hand. Furthermore, the final motion sequence involves complex relative path calculations (e.g., `landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2` and `transit_z = max(...)`) that require understanding implicit collision avoidance logic and 3D geometry conventions"
+      },
+      "blind_account": "The unnamed gripper first queries the 'creamer' pose, samples a grasp, and moves there. It approaches, closes to hold the object, then calculates a transfer offset. Next, it queries the 'box' pose, computes a landing spot, and moves the held creamer above it. The gripper travels to the release point, opens to drop the object, and finally retreats slightly. Only the gripper is released; the objects remain on the scene."
+    },
     "reading": "The robot grasps the creamer, lifts it to a transit height, moves it horizontally to a calculated release position above the box, and places it down while opening the gripper. It leaves the creamer in the hand after release, not dropping it."
   }
 }

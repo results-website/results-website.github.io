@@ -59,7 +59,13 @@
       "error": "The video readings disagree on whether the part is attached to a fitting. The change is visible but its mating feature is unidentified.",
       "sha256": null
     },
-    "source": null
+    "source": null,
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the manipulation and detachment of the column from the base. All key stages and outcomes are correctly identified and described."
+      }
+    }
   },
   "cycle": {
     "result": {
@@ -92,6 +98,69 @@
         "match": null
       }
     },
-    "source": null
+    "source": null,
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the manipulation and detachment of the column from the base. All key stages and outcomes are correctly identified and described."
+      }
+    },
+    "captionPilot": {
+      "key": "efe05050400fb9d38e8a26b805f51d145351662f58379dd5689a046c045c3514",
+      "model": "Qwen3-VL-8B-Instruct",
+      "video_sha256": "6f1a971e6bf925876074bc94047c0673800dc93687b862c822f3594e9cfb789f",
+      "frames": [
+        0,
+        13,
+        26,
+        39,
+        52,
+        65,
+        78,
+        90,
+        103,
+        116,
+        129,
+        142,
+        155
+      ],
+      "candidate_names": [
+        "desk",
+        "table",
+        "tablecloth",
+        "background"
+      ],
+      "noun_response": "[\"desk\", \"table\", \"tablecloth\", \"background\"]",
+      "intervals": [
+        {
+          "frames": [
+            0,
+            52
+          ],
+          "note": "The white block structure remains in both hands across the frames, with no visible change in position or enclosure. Continuous motion is minimal, showing slight hand adjustment around the same object."
+        },
+        {
+          "frames": [
+            52,
+            103
+          ],
+          "note": "The same white block structure is held by both hands in the first and last photos, with no visible change in position or orientation. No continuous tool motion is evident across the sequence."
+        },
+        {
+          "frames": [
+            103,
+            155
+          ],
+          "note": "In the first image, the left hand holds a white block while the right hand steadies the base. In the last image, the left hand has released the block, which now rests on the green tablecloth, while the right hand remains on the base."
+        }
+      ],
+      "caption": "The person adjusts the white block structure slightly with both hands, then releases one block onto the green surface while stabilizing the base with the other hand.",
+      "review": {
+        "original_sha256": "0ff7648e1efeef4cff0b217dbf867560fb044438bdbae82dd328b5654adca2a1",
+        "revised_sha256": "69502dff2204a6124631a6232e733fdeb818ae0e5ef48bfeb1f5da3b59bf23e8",
+        "judgment": "regressed",
+        "reason": "The original adds an unverified direction of rotation, but it identifies the left hand detaching a vertical post while the right steadies the base. The new caption reduces that disassembly to adjusting the whole structure and loses which hand extracts the post."
+      }
+    }
   }
 }

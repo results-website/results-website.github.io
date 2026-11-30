@@ -1,0 +1,84 @@
+{
+  "key": "80d1e92622ac9d00a509f788d0e2245491215d25834d49a258a0b1c3d15f1fc4",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    3,
+    7,
+    10,
+    14,
+    17,
+    21,
+    24,
+    28,
+    31,
+    35,
+    38,
+    42,
+    45,
+    49,
+    52
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    ],
+    "right": [
+      [
+        -0.3,
+        0.4,
+        -0.6
+      ],
+      [
+        -2.1,
+        -0.8,
+        1.8
+      ],
+      [
+        0.3,
+        -0.2,
+        0.3
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the interaction with the foam blocks, the placement of the block into the recess, and the final state of the arrangement. All key actions and outcomes are correctly identified and described."
+  },
+  "sources": {
+    "changes": "0caafe77f1143cdec7ed5033d5d34fc7d731010e6b81c624dea2914a2ce677f7",
+    "cycle": "0caafe77f1143cdec7ed5033d5d34fc7d731010e6b81c624dea2914a2ce677f7"
+  },
+  "grades": {
+    "0caafe77f1143cdec7ed5033d5d34fc7d731010e6b81c624dea2914a2ce677f7": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The executable code correctly models the observed sequence: the left hand stabilizes the base while the right hand retrieves, transports, and inserts a block into the right-side recess, matching the video\u2019s hand roles, object interactions, and final placement."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the actions of both arms, including the manipulation of the white base and the block, with correct details on their movements and outcomes."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit geometric computations (e.g., `np.argmin(fitting_pose.size)` to find an approach axis, `np.dot` projections to determine orientation, and vector arithmetic like `entry = fitting_pose.center + axis * ...`) that are not explained by the variable names alone. While the high-level sequence of moving arms and closing grippers is clear, the specific \"actions\" required to align the part with the recess involve non-trivial linear algebra and conditional logic based on object properties that a first-year student would not"
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) act as grippers. Arm0 approaches the white base, closes to hold it, then opens to release. Arm1 approaches a block, closes to grasp it, then moves to a circular recess. After calculating an insertion path, Arm1 advances into the recess, retracts slightly, and finally opens to release the block. Both arms end open, having completed their specific manipulation tasks without holding objects."
+    }
+  },
+  "caption_sha256": "519c7df6c0175ed82ca3c8baeb4e6805832ec150910313361d68eda6d96d21fd"
+}

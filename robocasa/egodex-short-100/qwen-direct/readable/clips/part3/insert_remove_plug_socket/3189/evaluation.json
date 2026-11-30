@@ -1,0 +1,98 @@
+{
+  "key": "c36b240671368f5e83f3f9ffd4b64f3dc0958840a5d23fdf83f2b51e41f0c10e",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    6,
+    11,
+    17,
+    23,
+    28,
+    34,
+    40,
+    45,
+    51,
+    57,
+    62,
+    68,
+    74,
+    79,
+    85
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        -0.1,
+        -0.1,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.1,
+        0.0
+      ],
+      [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    ],
+    "right": [
+      [
+        -11.4,
+        7.8,
+        1.9
+      ],
+      [
+        -7.8,
+        3.1,
+        8.2
+      ],
+      [
+        -2.2,
+        -2.1,
+        -3.1
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the insertion of the plug into the power strip and the subsequent release of both hands."
+  },
+  "sources": {
+    "changes": "5440246131cb79c3a064cd714e6ecb9521a6b4749299fa71abad02e0a25b986e",
+    "cycle": "5440246131cb79c3a064cd714e6ecb9521a6b4749299fa71abad02e0a25b986e"
+  },
+  "grades": {
+    "5440246131cb79c3a064cd714e6ecb9521a6b4749299fa71abad02e0a25b986e": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The video shows the right hand lifting and inserting the plug into the power strip while the left hand steadies it, matching the caption\u2019s sequence of grasp, lift, insert, press, and release. The wrist displacement data confirms the right hand moves away and upward initially, then returns to complete the insertion, consistent with the observed actions."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a person plugging in an electrical device, which aligns with the described task flow of querying, grasping, and releasing the plug."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The code relies on complex, implicit geometric reasoning and specific conventions not explained in the reference or code comments that a first-year student cannot deduce. Specifically, the line `part_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)` calculates a projection length using matrix transposes and dot products to determine how far to insert the plug, but the student has no way to know what `item_pose.axes` represents (local vs global frame) or why this specific projection formula yields the \"visible thickness\" required for the motion. Without understanding the hidden coordinate system conventions and the geometric logic behind the"
+      },
+      "blind_account": "The single gripper first queries the plug's pose, samples a grasp, moves there, and closes to hold it. It calculates an offset, then queries the socket's pose. After validating the socket's thin axis and outward direction, it computes an entry point. The gripper moves to an approach pose, advances along the socket's axis to the entry, retracts slightly, and finally moves to the calculated grip position before opening to release the plug."
+    }
+  },
+  "caption_sha256": "ae8303e974fc6fcf2f935c4fec69e1e33c1877ad44203804b036983d8d2d2a71",
+  "mixed_profile_readings": {
+    "5440246131cb79c3a064cd714e6ecb9521a6b4749299fa71abad02e0a25b986e": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. First, they locate a plug, approach it, and close to grasp it. The code calculates a target insertion point for a socket using geometric offsets. The arms then move the plug toward the socket, aligning the plug's leading end with the socket opening. Finally, the arms retract slightly and open the grippers to release the plug, completing the insertion sequence.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a person plugging in a power strip, which aligns with the described task flow of locating, grasping, aligning, and inserting the plug into a socket."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The code relies on complex, implicit geometric reasoning and specific conventions from the CaP-X reference that are not self-explanatory to a first-year student. Specifically, the line `thin = np.argmin(fitting_pose.size)` requires the student to infer that the \"thin\" axis of a socket is the one with the minimum dimension, and subsequently understand how `fitting_pose.size[thin]` is used to calculate an insertion depth (`entry`) without any explicit comments explaining the physical logic of \"leading end\" or \"visible thickness\" in relation to the object's local frame. A student knowing only basic"
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

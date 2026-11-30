@@ -1,0 +1,84 @@
+{
+  "key": "7ad28ad71582cc2c287c9808a65bb712100cb9f367fa7ac380cc74533a081b8c",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    13,
+    26,
+    39,
+    52,
+    65,
+    78,
+    91,
+    105,
+    118,
+    131,
+    144,
+    157,
+    170,
+    183,
+    196
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        7.0,
+        -3.6,
+        2.0
+      ],
+      [
+        3.4,
+        -0.8,
+        -2.0
+      ],
+      [
+        -0.3,
+        0.1,
+        0.1
+      ]
+    ],
+    "right": [
+      [
+        -0.1,
+        0.1,
+        0.2
+      ],
+      [
+        -4.7,
+        -1.1,
+        -0.1
+      ],
+      [
+        -1.3,
+        0.5,
+        2.7
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The hands correctly stack the bricks in the described order, with the white brick placed last on top. The final stack is stable and upright, matching the video's conclusion."
+  },
+  "sources": {
+    "changes": "ac730e50cb20408952bae0766006f4bed7f3c56b6341b3572f59716e7b0ef9dd",
+    "cycle": "ac730e50cb20408952bae0766006f4bed7f3c56b6341b3572f59716e7b0ef9dd"
+  },
+  "grades": {
+    "ac730e50cb20408952bae0766006f4bed7f3c56b6341b3572f59716e7b0ef9dd": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The executable code correctly models the observed sequence: the left hand (arm0) first stacks the pink block on the green block, then the light green block on that tower, while the right hand (arm1) places the white block on top. All object identities, stacking order, and hand roles match the video evidence."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions, object interactions, and roles of each arm in stacking the blocks."
+      },
+      "readability": {
+        "grade": "full",
+        "reason": "The student can explain the hand roles (arm0 vs arm1), actions (grasp, move, release), relative paths (using `grip_offset` and `transit_z`), repetition (the identical block-moving sequence for three items), and ending (final approach pose). The logic relies entirely on explicit variable assignments and clear geometric formulas (e.g., `landing[2] += ...`) that are directly understandable from the object names and the provided CaP-X reference without needing external math knowledge or implicit state tracking."
+      },
+      "blind_account": "Arm 0 (left) and Arm 1 (right) act as grippers. Arm 0 first grabs the pink block, moves to a calculated landing spot above the green block, places it, and releases. Next, Arm 0 grabs the light green block, moves to the pink-green tower, places it, and releases. Finally, Arm 1 grabs the white block, moves to the light green block, places it, and releases. All arms start open, close to hold objects, and open to release them after placement. No operations are repeated beyond the defined sequence."
+    }
+  },
+  "caption_sha256": "c896c6890950cb267dde61989f6f274689734ca3ffeb10fa6e39eaff333166c5"
+}

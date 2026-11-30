@@ -1,0 +1,84 @@
+{
+  "key": "9538fe1ffabab78005a3f4878fe9062f7ec3ae4206914c02929e17b27a5cfb64",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    8,
+    17,
+    25,
+    34,
+    42,
+    51,
+    59,
+    68,
+    76,
+    85,
+    93,
+    102,
+    110,
+    119,
+    127
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        -0.0,
+        0.0,
+        -0.1
+      ],
+      [
+        0.2,
+        -0.0,
+        -0.1
+      ],
+      [
+        -0.0,
+        0.0,
+        0.1
+      ]
+    ],
+    "right": [
+      [
+        0.3,
+        0.1,
+        0.0
+      ],
+      [
+        1.1,
+        -0.3,
+        0.9
+      ],
+      [
+        -1.5,
+        0.2,
+        -1.0
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the handling of the cup and bottle, the pouring process, and the final placement of both objects. All key details align with the video content."
+  },
+  "sources": {
+    "changes": "51920c356ce1c63815afc3d494d5ca8552e1b57c10adbd51e928287bcf0dd121",
+    "cycle": "51920c356ce1c63815afc3d494d5ca8552e1b57c10adbd51e928287bcf0dd121"
+  },
+  "grades": {
+    "51920c356ce1c63815afc3d494d5ca8552e1b57c10adbd51e928287bcf0dd121": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the observed sequence: left hand grasps and holds the cup, right hand grasps the bottle, tilts it to pour into the cup, then releases the bottle back on the surface and opens the gripper, matching the video\u2019s actions and final state."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the actions of both arms, including the sequence of holding, tilting, and releasing the objects. The relative motion and final positions are consistent with the video."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex 3D vector mathematics and implicit coordinate transformations that are not explained by the variable names alone. Specifically, the line `lip_from_grip = up * item_pose.span[2] / 2 - grip_offset` requires understanding how to derive a specific geometric offset (the cup lip) from a generic grasp point and object span, a concept not covered by basic loops or variables. Furthermore, the loop `for degrees in tilt_angles:` combined with `tilt = Rotation.from_rotvec(axis * np.deg2rad(deg"
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) act as grippers. Arm0 queries the cup, samples a pose, moves there, and closes to hold it. Arm1 queries the bottle, samples a pose, moves there, and closes. Calculations determine a tilt axis and path. Arm1 moves to a pivot, tilts the bottle eight times forward and back, then lifts and moves to the cup's center. Arm1 opens to release the bottle. Finally, Arm0 opens to release the cup. Both arms end open at their final positions."
+    }
+  },
+  "caption_sha256": "1f336219316b8335663bebce7d2dd9f6977b206ff2052545a4a84c2d1db4caba"
+}

@@ -1,0 +1,98 @@
+{
+  "key": "37c3dd226a6159bdbcb90bb4d0aca8f573dee0b9fffa591c7479ed8c17c5c0dd",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    9,
+    17,
+    26,
+    34,
+    43,
+    52,
+    60,
+    69,
+    77,
+    86,
+    95,
+    103,
+    112,
+    120,
+    129
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        0.0,
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0,
+        -0.0
+      ]
+    ],
+    "right": [
+      [
+        -0.4,
+        0.3,
+        -0.5
+      ],
+      [
+        -4.0,
+        -1.6,
+        0.6
+      ],
+      [
+        5.1,
+        1.5,
+        0.0
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The hand with a red bracelet correctly manipulates the stack of colorful plastic plates on the green bedsheet, separating and arranging them as described. The sequence of actions, including lifting and sliding plates, aligns with the visual evidence."
+  },
+  "sources": {
+    "changes": "d8fd50314d71ae5294b4d8709ae769fa74560f4429b056a3470b7328afab899e",
+    "cycle": "d8fd50314d71ae5294b4d8709ae769fa74560f4429b056a3470b7328afab899e"
+  },
+  "grades": {
+    "d8fd50314d71ae5294b4d8709ae769fa74560f4429b056a3470b7328afab899e": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly sequences the unstacking and lateral placement of each plate, matching the observed hand motions and final arrangement. The wrist displacement data confirms the right hand\u2019s approach, lift, and release trajectory consistent with the video."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a hand manipulating three colored plates on a bed, stacking them in a specific order. The account accurately describes the actions of querying poses, sampling grasps, moving, and placing items, which aligns with the visual sequence of stacking the plates."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the intended motion or explain the hand roles because the code relies on `sample_grasp_pose` to generate a specific gripper orientation (WXYZ) and position that is not defined by the student's known variables or the provided reference. The reference explicitly states the API \"does not specify a human left or right hand,\" and without knowing the specific orientation returned by `sample_grasp_pose` for each object, the student cannot judge whether the gripper is holding the plate correctly, which side is facing up, or how the object will be oriented upon release. The complex calculation of `landing` coordinates"
+      },
+      "blind_account": "The robot hand acts as a single manipulator. It first queries the 'green plate' and 'tabletop' poses. For each item in the loop, it samples a grasp, moves there, and closes the gripper. It calculates a new landing spot on the stack, lifts high, moves horizontally, descends to place the item, opens the gripper to release it, and retracts. This repeats for all three plates, ending with the hand open and retracted above the final stack."
+    }
+  },
+  "caption_sha256": "ec5494a2ad5a2a7b673d025bc1c0d2041725a53fb69b8f1bc8f5e2b5cf7a6a96",
+  "mixed_profile_readings": {
+    "d8fd50314d71ae5294b4d8709ae769fa74560f4429b056a3470b7328afab899e": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as grippers. The script queries the 'green plate' and 'tabletop' poses first. For each item in the list, it samples a grasp, moves to it, and closes the gripper. It calculates a new landing spot on the table, lifts the object, moves to the landing, and opens the gripper to release. Finally, it retracts slightly. The loop repeats for all three plates. Objects end stacked on the table; grippers open after release.",
+      "reconstruction": {
+        "grade": "miss",
+        "reason": "The video shows only one hand interacting with the plates, not two arms as described. The plates are moved individually rather than being stacked, and there is no mention of querying poses or calculating landing spots."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit vector arithmetic and state management that exceeds the \"simple geometry\" threshold for a first-year student. Specifically, the line `landing[:2] += np.array(side_offsets[side]) * ((original_stack_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)` requires understanding how to slice arrays (`[:2]`), perform element-wise multiplication with a dictionary lookup, and interpret the resulting offset logic to determine where the object will be placed relative to the stack."
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

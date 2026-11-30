@@ -2614,6 +2614,25 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('yellow duck', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow duck')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('white dustpan', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The hand interacts with the dustpan and duck as described, placing the duck into the dustpan and withdrawing. The sequence of actions and object interactions aligns with the video content."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The Python script correctly models the observed sequence: it identifies the yellow duck, approaches and grasps it, moves to the dustpan, lowers the duck into the pan, releases it, and withdraws\u2014all matching the hand\u2019s actions and final state."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a hand picking up a yellow duck toy and placing it into a white dustpan, matching the described task flow."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex 3D rotation mathematics (`scipy.spatial.transform.Rotation`, `np.cross`, `np.roll`) and implicit coordinate system conventions (e.g., `z_approach`, `WXYZ` orientation, `axes` vs `size`) that are not explained in the provided reference. Specifically, the block calculating `turn = Rotation.from_rotvec(...)` and the subsequent quaternion manipulation `np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat"
+      },
+      "blind_account": "The robot's single gripper first queries the \"yellow duck\" pose, samples a grasp, and moves there. It closes to hold the duck, then calculates a rotation offset. If the duck is larger than the \"white dustpan,\" it rotates the duck and repositions. The gripper lifts the duck above the dustpan, moves over the rim, and lowers the duck inside. Finally, it opens to release the duck and retreats upward."
+    },
     "reading": "The robot grasps the yellow duck, lifts it, rotates it to align with the white dustpan\u2019s orientation if needed, and places it inside the dustpan with a slight downward offset. It releases the duck, opens the gripper, and lifts the hand away. The duck is left in the dustpan.",
     "physics": [
       {
@@ -3299,6 +3318,25 @@
       }
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('yellow duck', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow duck')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('white dustpan', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The hand interacts with the dustpan and duck as described, placing the duck into the dustpan and withdrawing. The sequence of actions and object interactions aligns with the video content."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The Python script correctly models the observed sequence: it identifies the yellow duck, approaches and grasps it, moves to the dustpan, lowers the duck into the pan, releases it, and withdraws\u2014all matching the hand\u2019s actions and final state."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a hand picking up a yellow duck toy and placing it into a white dustpan, matching the described task flow."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex 3D rotation mathematics (`scipy.spatial.transform.Rotation`, `np.cross`, `np.roll`) and implicit coordinate system conventions (e.g., `z_approach`, `WXYZ` orientation, `axes` vs `size`) that are not explained in the provided reference. Specifically, the block calculating `turn = Rotation.from_rotvec(...)` and the subsequent quaternion manipulation `np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat"
+      },
+      "blind_account": "The robot's single gripper first queries the \"yellow duck\" pose, samples a grasp, and moves there. It closes to hold the duck, then calculates a rotation offset. If the duck is larger than the \"white dustpan,\" it rotates the duck and repositions. The gripper lifts the duck above the dustpan, moves over the rim, and lowers the duck inside. Finally, it opens to release the duck and retreats upward."
+    },
     "reading": "The robot grasps the yellow duck, lifts it, rotates it to align with the white dustpan\u2019s orientation if needed, and places it inside the dustpan with a slight downward offset. It releases the duck, opens the gripper, and lifts the hand away. The duck is left in the dustpan.",
     "physics": [
       {

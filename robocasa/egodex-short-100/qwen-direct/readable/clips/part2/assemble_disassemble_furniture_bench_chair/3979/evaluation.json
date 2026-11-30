@@ -1,0 +1,94 @@
+{
+  "key": "4706489a04b5009a75b815aab2cccf180ad606f2b6ac7d748a9e4831b072deb4",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    10,
+    20,
+    30,
+    41,
+    51,
+    61,
+    71,
+    81,
+    91,
+    101,
+    111,
+    122,
+    132,
+    142,
+    152
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      null
+    ],
+    "right": [
+      [
+        -4.3,
+        -0.4,
+        -2.4
+      ],
+      [
+        0.4,
+        0.2,
+        -0.1
+      ],
+      [
+        -0.9,
+        0.3,
+        -0.4
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the manipulation of white interlocking blocks by both hands, with the right hand attaching a cube to the structure and the left hand providing stability. The final state of the structure is correctly noted as stable and integrated."
+  },
+  "sources": {
+    "changes": "da6b5b4459432b3ea8e5747d684b0bbd4720fcff1b49afdb4ff5a334eaa7a9d9",
+    "cycle": "da6b5b4459432b3ea8e5747d684b0bbd4720fcff1b49afdb4ff5a334eaa7a9d9"
+  },
+  "grades": {
+    "da6b5b4459432b3ea8e5747d684b0bbd4720fcff1b49afdb4ff5a334eaa7a9d9": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly models the right hand\u2019s approach, grasp, and placement of the small cube onto the structure, matching the observed sequence of picking up the cube, positioning it, and releasing it while the left hand stabilizes. The final state of the cube being attached and the structure remaining upright aligns with the video evidence."
+      },
+      "reconstruction": {
+        "grade": "miss",
+        "reason": "The video shows human hands manipulating a white object, not a robotic gripper. The actions involve assembling or adjusting the object, not the described sequence of locating, grasping, rotating, and releasing a cube."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex 3D rotation mathematics (`scipy.spatial.transform.Rotation`, `np.cross`, `np.linalg.norm`, `np.roll`) and implicit coordinate system conventions (e.g., `z_approach`, `WXYZ` orientation, `as_matrix` vs `as_quat`) that are not explained in the provided CaP-X reference. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))"
+      },
+      "blind_account": "The single gripper first locates a cube, samples a grasp, and moves there. It closes to hold the cube, then calculates a rotation offset. After moving to a chair's target, it lifts the cube, rotates it, and repositions. Finally, it moves to the release point, opens to drop the cube, and retreats. The gripper starts open, closes once, and ends open. No human hands are involved; only one robotic gripper manipulates the object."
+    }
+  },
+  "caption_sha256": "886ccef8693d93f93a4764b6eb1aefe05a528200324717dd044a207c5575418c",
+  "mixed_profile_readings": {
+    "da6b5b4459432b3ea8e5747d684b0bbd4720fcff1b49afdb4ff5a334eaa7a9d9": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. They locate a \"small white cube,\" approach it, and close to grasp it. The code calculates a rotation to align the cube's orientation before moving it toward a \"chair.\" The arms lift the object, translate it over the chair, and place it at a calculated landing spot. Finally, the grippers open to release the cube, and the arms retract slightly. No objects are released prematurely; the sequence ends only after the drop and retraction.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows the arms grasping a small white cube, moving it towards a chair-like structure, and placing it there. The sequence ends with the arms retracting after releasing the cube, matching the described task flow."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies heavily on advanced linear algebra and 3D rotation logic that exceeds the provided reference and the student's stated knowledge. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` constructs a complex 3D rotation matrix using vector cross products, normalization, and trigonometric functions to align the object's local axes with the world vertical. Without explicit documentation on how `Rotation.from_rotvec` works or"
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

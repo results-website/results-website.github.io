@@ -1,0 +1,86 @@
+{
+  "key": "1eb4a2bb821245dcf3f9636fa95185f83d0cb031a67fa0f189efd788fd7df471",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    5,
+    9,
+    14,
+    19,
+    23,
+    28,
+    33,
+    37,
+    42,
+    47,
+    51,
+    56,
+    61,
+    65,
+    70
+  ],
+  "track_displacement_cm": {
+    "left": [
+      null,
+      null,
+      null
+    ],
+    "right": [
+      [
+        -11.7,
+        1.2,
+        8.5
+      ],
+      [
+        -19.1,
+        -2.0,
+        4.6
+      ],
+      [
+        31.8,
+        0.2,
+        -13.7
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the hand's interaction with the toy hamburger, its placement in the basket, and the final static scene."
+  },
+  "sources": {
+    "changes": "cebe7e08e9a1163d37884d2c4a441375eec244b7ce9e2646ce72491a34563c74",
+    "cycle": "cebe7e08e9a1163d37884d2c4a441375eec244b7ce9e2646ce72491a34563c74"
+  },
+  "grades": {
+    "cebe7e08e9a1163d37884d2c4a441375eec244b7ce9e2646ce72491a34563c74": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The robot successfully grasps the hamburger, moves it to the basket, and releases it inside, matching the observed sequence of actions and final object placement."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions: querying the hamburger's pose, grasping it, rotating if necessary, lifting, moving over the basket, lowering inside, releasing, and retreating."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit 3D rotation logic and coordinate transformations that are not explained by the provided reference. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` constructs a rotation based on vector cross products and trigonometric functions to align the object with the basket, a concept far beyond simple geometry or high-level sequencing. Furthermore, the subsequent line `grip_quat = np.roll((turn"
+      },
+      "blind_account": "One hand acts as the manipulator. It queries the hamburger's pose, samples a grasp, and moves there. The gripper closes to hold the item. If the item is wider than the basket, the hand rotates the object, recalculates the offset, and repositions. The hand lifts the hamburger above the basket rim, moves horizontally over the opening, lowers the item inside, and opens the gripper to release it. Finally, the hand retreats upward."
+    }
+  },
+  "caption_sha256": "85457330c8957b4c3f78bc4d12e105fc96a3bb261a3ab9d20c62fe32e4e5f41c",
+  "mixed_profile_readings": {
+    "cebe7e08e9a1163d37884d2c4a441375eec244b7ce9e2646ce72491a34563c74": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. They first locate a hamburger, approach it, and close to grasp it. If the item is too large for the basket, they calculate a rotation, reorient the grip, and move again. The arms then lift the hamburger, translate it over the basket, and lower it inside. Finally, they open the grippers to release the item and retreat.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a single hand (right) picking up a hamburger and placing it into a basket, which aligns with the described task flow. The dual-gripper system and rotation are not depicted, but the main action and outcome are accurately represented."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies heavily on advanced linear algebra and 3D rotation logic that exceeds the stated prerequisites. Specifically, the block calculating `turn = Rotation.from_rotvec(...)` and the subsequent application of this rotation to the offset (`grip_offset = turn.apply(grip_offset)`) and quaternion manipulation (`np.roll((turn * Rotation.from_quat(...))...`) requires deep understanding of vector cross products, rotation vectors, and quaternion algebra to determine the actual physical orientation and position of the gripper. Without this mathematical"
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

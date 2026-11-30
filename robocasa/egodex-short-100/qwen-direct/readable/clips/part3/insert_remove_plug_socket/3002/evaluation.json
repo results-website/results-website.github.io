@@ -1,0 +1,98 @@
+{
+  "key": "0d9f29416533dbaeb08980cbeb42e62f978a2ffcfcf3d0fe4ef13384bbc91fc7",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    9,
+    18,
+    27,
+    36,
+    45,
+    54,
+    63,
+    73,
+    82,
+    91,
+    100,
+    109,
+    118,
+    127,
+    136
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        0.0,
+        -0.0,
+        0.1
+      ],
+      [
+        4.7,
+        20.0,
+        2.5
+      ],
+      [
+        -0.7,
+        -1.7,
+        2.2
+      ]
+    ],
+    "right": [
+      [
+        -12.1,
+        17.5,
+        2.0
+      ],
+      [
+        4.4,
+        -5.6,
+        -4.9
+      ],
+      [
+        3.4,
+        -10.8,
+        0.7
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the hands manipulating the power strip and cord, with no significant discrepancies."
+  },
+  "sources": {
+    "changes": "52cf8a025b592805d66b0ad92e1f2254dd62afd7f2d596c5e3ab5c1e5575bd51",
+    "cycle": "52cf8a025b592805d66b0ad92e1f2254dd62afd7f2d596c5e3ab5c1e5575bd51"
+  },
+  "grades": {
+    "52cf8a025b592805d66b0ad92e1f2254dd62afd7f2d596c5e3ab5c1e5575bd51": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The code correctly identifies the power strip and cord, approaches the cord end, and closes the gripper to hold it. The subsequent logic computes an outward normal and extends the cord along that axis, matching the observed uncoiling and straightening motion. The final state\u2014cord extended and both hands releasing\u2014aligns with the video\u2019s conclusion."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows one hand holding a power strip and moving it towards a socket, with no second hand involved. The hand successfully positions the power strip near the socket but does not plug it in, aligning with the account's description of the task flow."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the \"hand roles\" or the specific \"ending\" state because the code relies on an API (`CaP-X`) that explicitly does not specify which hand is being used (\"The API does not specify a human left or right hand\"), and the final comment (\"The clip ends while this hand still holds the part\") describes a state that is not explicitly confirmed by a command in the provided snippet (e.g., no `open_gripper()` or `release()` call follows the final `goto_pose`). Without knowing which hand is active or seeing the explicit release command, the student cannot fully explain the"
+      },
+      "blind_account": "One hand holds the 'plug' after closing the gripper. It moves to the 'socket on power strip', calculating a new position based on the plug's length and the socket's thin axis. The hand travels to this new location while still gripping the plug. The code ends here; the hand remains holding the part. No release occurs. The second hand is never mentioned or used in this sequence."
+    }
+  },
+  "caption_sha256": "dfc6d1a6f0847b5f87137b7c463fc97e00562e6d1a116086881cb98bf41d9b89",
+  "mixed_profile_readings": {
+    "52cf8a025b592805d66b0ad92e1f2254dd62afd7f2d596c5e3ab5c1e5575bd51": {
+      "blind_account": "Arm0 (left) holds the plug. It moves to a grasp pose, approaches, and closes the gripper to hold the object. The code calculates a new position based on the plug's length and the socket's orientation. Arm0 moves to this new location while still gripping the plug. The script ends here; the plug remains held by Arm0 and is not released. Arm1 (right) is not used in this sequence.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a hand (Arm0) picking up a power strip and moving it slightly, which aligns with the account. The description of the plug's length and socket orientation is not visually confirmed but does not contradict the observed actions."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit geometric reasoning that exceeds the scope of basic variables, functions, and loops. Specifically, the line `part_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)` requires understanding how to project a local object axis onto a global direction, compute a dot product with absolute values to handle orientation, and then scale by local box dimensions to determine a physical insertion depth. A first-year student with only basic knowledge would not be able to deduce the \"hand roles\" (left vs. right)"
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

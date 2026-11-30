@@ -1,0 +1,84 @@
+{
+  "key": "307e8514b15a0028b39608fcd2372fa9b3128306b08c2859c27fa5047b46e385",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    6,
+    13,
+    19,
+    26,
+    32,
+    39,
+    45,
+    52,
+    58,
+    65,
+    71,
+    78,
+    84,
+    91,
+    97
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        2.7,
+        -1.7,
+        -1.4
+      ],
+      [
+        -0.2,
+        0.0,
+        0.1
+      ],
+      [
+        -4.0,
+        2.3,
+        2.0
+      ]
+    ],
+    "right": [
+      [
+        -0.1,
+        0.1,
+        -0.6
+      ],
+      [
+        -0.6,
+        -0.2,
+        -0.3
+      ],
+      [
+        0.0,
+        0.1,
+        0.2
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the removal of the cap and the final resting positions of the bottle and cap."
+  },
+  "sources": {
+    "changes": "50cd2777cdd756cf043dce508e98a36bc6e28023ce0bd4310ca98d81fa072af5",
+    "cycle": "50cd2777cdd756cf043dce508e98a36bc6e28023ce0bd4310ca98d81fa072af5"
+  },
+  "grades": {
+    "50cd2777cdd756cf043dce508e98a36bc6e28023ce0bd4310ca98d81fa072af5": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The executable code correctly models the observed sequence: it first grasps the bottle with the left arm, then uses the right arm to grasp, twist, and release the cap onto the table, matching the video\u2019s actions and final state."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions, including the roles of each arm, the manipulation of the bottle and cap, and the final release."
+      },
+      "readability": {
+        "grade": "full",
+        "reason": "The student can explain the hand roles (`arm0` for left, `arm1` for right), actions (grasp, rotate, withdraw, release), relative paths (calculated via `item_pose.center` and `brace_center`), repetition (the `for` loop rotating the wrist), and ending (opening grippers and retracting). The code relies entirely on the provided CaP-X reference for high-level semantics (e.g., `get_object_pose`, `sample_grasp_pose`, `goto_pose`), and the geometric calculations (axis normalization, rotation application via `scipy`, coordinate adjustments)"
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) act as manipulators. Arm0 moves to a Coca-Cola bottle, approaches, and closes its gripper to hold it. Arm1 moves to the bottle cap, approaches, and closes. It then rotates around the cap's axis three times via calculated poses, withdraws along the axis, and moves to a release point above the table. Arm1 opens to release the cap. Finally, both arms open their grippers to release the bottle and cap respectively."
+    }
+  },
+  "caption_sha256": "b9d94f103719b82ee02ea883844f3626302e9d174055ffd9802fa582fd66a8c4"
+}

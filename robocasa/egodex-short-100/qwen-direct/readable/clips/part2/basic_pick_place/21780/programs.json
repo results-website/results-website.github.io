@@ -2614,6 +2614,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('red screwdriver', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('red screwdriver')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('baking tray', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the placement and release of the screwdriver on the tray, with no discrepancies noted."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly identifies, grasps, transports, and releases the red screwdriver onto the tray, matching the caption\u2019s sequence and the wrist displacement showing a rightward, upward, then downward motion consistent with the observed lift and placement."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a single hand performing the described actions with a red screwdriver and a baking tray, confirming the task flow accurately."
+      },
+      "readability": {
+        "grade": "uncertain",
+        "reason": "**GRADE: PARTIAL**\n\n**Reasoning:**\nThe student can clearly follow the high-level sequence of actions (approach, grasp, move to new location, release, retract) and the logic for calculating the relative offset (`grip_offset = grip_xyz - item_pose.center`) to maintain the tool's orientation relative to the object. However, the code relies on **implicit state** and **unexplained conventions** that prevent a full \"FULL\" rating:\n1.  **Implicit State**: The variable `grip_quat` is defined once at the start and reused for the entire sequence (including the"
+      },
+      "blind_account": "The single gripper first queries the red screwdriver's pose, samples a grasp, and moves there with a z-approach. It closes to hold the object, then calculates a release point on the baking tray. The gripper lifts, moves horizontally to the tray, descends, and opens to release the screwdriver. Finally, it retracts slightly. Only one hand acts; no human hands are specified. The object is released at the tray's surface."
+    },
     "reading": "The robot grasps the red screwdriver, lifts it to a transit height, transports it to the baking tray, and releases it above the tray\u2019s center. It leaves the screwdriver in the hand after release, with no further action to place it.",
     "physics": [
       {
@@ -3299,6 +3318,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('red screwdriver', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('red screwdriver')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('baking tray', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the placement and release of the screwdriver on the tray, with no discrepancies noted."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly identifies, grasps, transports, and releases the red screwdriver onto the tray, matching the caption\u2019s sequence and the wrist displacement showing a rightward, upward, then downward motion consistent with the observed lift and placement."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a single hand performing the described actions with a red screwdriver and a baking tray, confirming the task flow accurately."
+      },
+      "readability": {
+        "grade": "uncertain",
+        "reason": "**GRADE: PARTIAL**\n\n**Reasoning:**\nThe student can clearly follow the high-level sequence of actions (approach, grasp, move to new location, release, retract) and the logic for calculating the relative offset (`grip_offset = grip_xyz - item_pose.center`) to maintain the tool's orientation relative to the object. However, the code relies on **implicit state** and **unexplained conventions** that prevent a full \"FULL\" rating:\n1.  **Implicit State**: The variable `grip_quat` is defined once at the start and reused for the entire sequence (including the"
+      },
+      "blind_account": "The single gripper first queries the red screwdriver's pose, samples a grasp, and moves there with a z-approach. It closes to hold the object, then calculates a release point on the baking tray. The gripper lifts, moves horizontally to the tray, descends, and opens to release the screwdriver. Finally, it retracts slightly. Only one hand acts; no human hands are specified. The object is released at the tray's surface."
+    },
     "reading": "The robot grasps the red screwdriver, lifts it to a transit height, transports it to the baking tray, and releases it above the tray\u2019s center. It leaves the screwdriver in the hand after release, with no further action to place it.",
     "physics": [
       {

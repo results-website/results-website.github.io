@@ -2978,6 +2978,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('power strip plug', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('power strip plug')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('socket on power strip', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = item_pose.center - fitting_pose.center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\n# Put the leading end of the part at the opening, then advance by its visible thickness.\nentry = fitting_pose.center + axis * (part_length / 2 + fitting_pose.size[thin] / 2) + grip_offset\ngoto_pose(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose(entry + 0.04 * axis, grip_quat)\ngoto_pose(entry, grip_quat)\ngrip_xyz = entry - axis * fitting_pose.size[thin]\ngoto_pose(grip_xyz, grip_quat)\n\nopen_gripper()\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the insertion of the plug into the power strip and the subsequent release of both hands."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The video shows the right hand lifting and inserting the plug into the power strip while the left hand steadies it, matching the caption\u2019s sequence of grasp, lift, insert, press, and release. The wrist displacement data confirms the right hand moves away and upward initially, then returns to complete the insertion, consistent with the observed actions."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a person plugging in an electrical device, which aligns with the described task flow of querying, grasping, and releasing the plug."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The code relies on complex, implicit geometric reasoning and specific conventions not explained in the reference or code comments that a first-year student cannot deduce. Specifically, the line `part_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)` calculates a projection length using matrix transposes and dot products to determine how far to insert the plug, but the student has no way to know what `item_pose.axes` represents (local vs global frame) or why this specific projection formula yields the \"visible thickness\" required for the motion. Without understanding the hidden coordinate system conventions and the geometric logic behind the"
+      },
+      "blind_account": "The single gripper first queries the plug's pose, samples a grasp, moves there, and closes to hold it. It calculates an offset, then queries the socket's pose. After validating the socket's thin axis and outward direction, it computes an entry point. The gripper moves to an approach pose, advances along the socket's axis to the entry, retracts slightly, and finally moves to the calculated grip position before opening to release the plug."
+    },
     "reading": "The robot grasps the power strip plug, moves it to align with the socket on the power strip, inserts the plug\u2019s leading end into the socket, and then repositions the gripper to fully seat the plug. It leaves the plug inserted in the socket, with the gripper open."
   },
   "cycle": {
@@ -3631,6 +3650,25 @@
       }
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('power strip plug', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('power strip plug')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('socket on power strip', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = item_pose.center - fitting_pose.center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\n# Put the leading end of the part at the opening, then advance by its visible thickness.\nentry = fitting_pose.center + axis * (part_length / 2 + fitting_pose.size[thin] / 2) + grip_offset\ngoto_pose(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose(entry + 0.04 * axis, grip_quat)\ngoto_pose(entry, grip_quat)\ngrip_xyz = entry - axis * fitting_pose.size[thin]\ngoto_pose(grip_xyz, grip_quat)\n\nopen_gripper()\n",
+    "evaluation": {
+      "caption": {
+        "grade": "full",
+        "reason": "The caption accurately describes the sequence of actions, including the insertion of the plug into the power strip and the subsequent release of both hands."
+      },
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The video shows the right hand lifting and inserting the plug into the power strip while the left hand steadies it, matching the caption\u2019s sequence of grasp, lift, insert, press, and release. The wrist displacement data confirms the right hand moves away and upward initially, then returns to complete the insertion, consistent with the observed actions."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a person plugging in an electrical device, which aligns with the described task flow of querying, grasping, and releasing the plug."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The code relies on complex, implicit geometric reasoning and specific conventions not explained in the reference or code comments that a first-year student cannot deduce. Specifically, the line `part_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)` calculates a projection length using matrix transposes and dot products to determine how far to insert the plug, but the student has no way to know what `item_pose.axes` represents (local vs global frame) or why this specific projection formula yields the \"visible thickness\" required for the motion. Without understanding the hidden coordinate system conventions and the geometric logic behind the"
+      },
+      "blind_account": "The single gripper first queries the plug's pose, samples a grasp, moves there, and closes to hold it. It calculates an offset, then queries the socket's pose. After validating the socket's thin axis and outward direction, it computes an entry point. The gripper moves to an approach pose, advances along the socket's axis to the entry, retracts slightly, and finally moves to the calculated grip position before opening to release the plug."
+    },
     "reading": "The robot grasps the power strip plug, moves it to align with the socket on the power strip, inserts the plug\u2019s leading end into the socket, and then repositions the gripper to fully seat the plug. It leaves the plug inserted in the socket, with the gripper open."
   }
 }

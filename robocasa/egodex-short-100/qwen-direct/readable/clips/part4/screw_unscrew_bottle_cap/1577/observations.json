@@ -320,5 +320,56 @@
     "status": "invalid edit",
     "reason": "Invalid or repeated baseline step.",
     "retried": true
+  },
+  "evidence-caption": {
+    "key": "8e7dedbd945065f5d7196c1010b2161f4b073954599179dfc7dbf52c94fea7aa",
+    "model": "Qwen3-VL-8B-Instruct",
+    "video_sha256": "3f87ded45370357d3597f46f8231959a08832f1ffaf3b212aa22e0a1f1cd9e4f",
+    "frames": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      57,
+      65,
+      73,
+      81,
+      89,
+      97
+    ],
+    "candidate_names": [
+      "cap",
+      "coke bottle",
+      "wooden table",
+      "white background"
+    ],
+    "noun_response": "[\"cap\", \"coke bottle\", \"wooden table\", \"white background\"]",
+    "intervals": [
+      {
+        "frames": [
+          0,
+          32
+        ],
+        "note": "In the first image, the coke bottle rests on the wooden table, held by the left hand. In the last image, the bottle is being rotated by both hands, with the cap still on."
+      },
+      {
+        "frames": [
+          32,
+          65
+        ],
+        "note": "In the first image, the cap is held in the right hand and the coke bottle is held in the left. In the last image, the cap rests on the wooden table and the coke bottle is held in the left hand."
+      },
+      {
+        "frames": [
+          65,
+          97
+        ],
+        "note": "In the first and last photos, the coke bottle is held in the left hand and the cap rests on the wooden table. No continuous motion is visible between them."
+      }
+    ],
+    "caption": "The person rotates the Coke bottle with both hands, then unscrews the red cap with their right hand, placing it on the table. They stabilize the bottle with their left hand while holding the cap in their right. The bottle remains upright on the table, cap beside it, as both hands rest on the surface."
   }
 }

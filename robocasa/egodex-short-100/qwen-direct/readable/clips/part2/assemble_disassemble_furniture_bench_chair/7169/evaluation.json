@@ -1,0 +1,84 @@
+{
+  "key": "2faaa41c32e528b629b995724fbf239ea9a7f5b6b084a5b1879fad5ebbc7a4a1",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    5,
+    11,
+    16,
+    22,
+    27,
+    33,
+    38,
+    44,
+    49,
+    55,
+    60,
+    66,
+    71,
+    77,
+    82
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        -0.0,
+        -0.1,
+        0.0
+      ],
+      [
+        0.0,
+        -0.0,
+        -0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "right": [
+      [
+        -2.5,
+        12.9,
+        0.2
+      ],
+      [
+        1.2,
+        1.2,
+        -0.0
+      ],
+      [
+        -4.2,
+        -1.1,
+        1.8
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": ", The caption accurately describes the assembly process, including the actions of both hands and the placement of the cubes on the model."
+  },
+  "sources": {
+    "changes": "4e53af87d462e3a42bff96d0c0d08c12a7edc98ff5e1821e3ff7754048c5e626",
+    "cycle": "4e53af87d462e3a42bff96d0c0d08c12a7edc98ff5e1821e3ff7754048c5e626"
+  },
+  "grades": {
+    "4e53af87d462e3a42bff96d0c0d08c12a7edc98ff5e1821e3ff7754048c5e626": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The executable code correctly models the observed sequence: left hand stabilizes the structure while the right hand grasps, approaches, and attaches a cube, then releases it. The wrist displacement data aligns with the right hand moving away and upward after placement, and the final state matches the partially assembled model with two cubes attached."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the actions of both arms, the objects involved, and the sequence of events, including the alignment and release of the cube onto the structure."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit geometric computations and unexplained conventions that go beyond basic loops and variables. Specifically, the line `thin = np.argmin(fitting_pose.size)` determines the robot's approach axis by finding the minimum dimension of a bounding box, but the subsequent logic using `fitting_pose.axes[:, thin]` and `item_pose.axes.T @ axis` to calculate `entry` and `grip_xyz` involves non-trivial linear algebra (dot products, matrix transposition, and coordinate frame"
+      },
+      "blind_account": "Arm0 (left) and Arm1 (right) act as grippers. Arm0 approaches the \"white structure,\" closes to hold it, then opens to release. Arm1 approaches the \"white cube,\" closes to grasp it, and moves precisely to align the cube with the structure's opening. After positioning, Arm1 opens to release the cube. Finally, Arm0 opens to release the structure. Both arms end in open states, having completed their specific transport and alignment tasks without retaining objects."
+    }
+  },
+  "caption_sha256": "45e716c2ed18316acb700d66fbf63cc087a8d8f436107203b081f5a0f68d75fd"
+}

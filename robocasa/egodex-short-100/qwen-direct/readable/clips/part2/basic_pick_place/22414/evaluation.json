@@ -1,0 +1,98 @@
+{
+  "key": "9e39aa5579ba868d6ee4ad1f35bb64b9e4196255e6ceddaadcf3b357d27859e6",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    4,
+    8,
+    12,
+    17,
+    21,
+    25,
+    29,
+    33,
+    37,
+    41,
+    45,
+    50,
+    54,
+    58,
+    62
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        0.1,
+        -0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      [
+        0.1,
+        0.4,
+        -0.1
+      ]
+    ],
+    "right": [
+      [
+        -21.1,
+        -1.1,
+        13.0
+      ],
+      [
+        -11.5,
+        13.3,
+        1.7
+      ],
+      [
+        10.5,
+        -2.8,
+        -0.1
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the movement of the right hand to pick up the yellow die, place it in the container, and the subsequent positions of both hands."
+  },
+  "sources": {
+    "changes": "664965d77d425c6db37edf52a7b86fb317c3606c51f59c06e1fb259e0b25d234",
+    "cycle": "664965d77d425c6db37edf52a7b86fb317c3606c51f59c06e1fb259e0b25d234"
+  },
+  "grades": {
+    "664965d77d425c6db37edf52a7b86fb317c3606c51f59c06e1fb259e0b25d234": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly picks up the yellow die, moves it to the gray container, and releases it inside as shown in the video. The left hand remains stationary near the hammer throughout, matching the observed behavior. All object interactions and final positions align with the executable plan."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the sequence of actions, including the object interaction, movement, and placement within the tub."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex, implicit 3D rotation logic and coordinate transformations that are not explained by the provided reference. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` constructs a rotation based on vector cross products and trigonometric functions to align the gripper with the object's orientation relative to the target tub. Without explicit documentation on how `Rotation` objects interact with the robot's kinematic chain or"
+      },
+      "blind_account": "The robot's single gripper first queries the \"yellow die\" pose, samples a grasp, and moves there. It closes to hold the die, calculating an offset. If the die is larger than the target \"tub,\" it rotates the gripper and repositions. The gripper then lifts the die, moves over the tub, and lowers it inside. Finally, the gripper opens to release the die, retracts slightly, and the sequence ends."
+    }
+  },
+  "caption_sha256": "4ebd2b5cbfc1bb0f49de06ce1ec8e0ac59dbafd35a076c92bd19144571b2d76b",
+  "mixed_profile_readings": {
+    "664965d77d425c6db37edf52a7b86fb317c3606c51f59c06e1fb259e0b25d234": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. They locate a \"yellow die,\" approach it, and close to grasp it. If the die is larger than the target \"tub,\" the arms rotate the die to fit. They lift the die, move over the tub, and lower it inside. Finally, the arms open to release the die into the tub and retreat.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The account accurately describes the task flow, including the objects, actions, order, and outcome. The arms successfully grasp, rotate, lift, and place the yellow die into the tub as described."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit 3D geometry and rotation logic that is not explained by the variable names alone. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` calculates a rotation angle using `arctan2` and a cross product, which determines the final placement of the object inside the tub. A first-year student knowing only basic loops and functions would not be able to predict the resulting orientation or the \"judgment\" required"
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

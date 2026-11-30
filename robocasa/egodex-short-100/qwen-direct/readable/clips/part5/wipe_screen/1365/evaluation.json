@@ -1,0 +1,98 @@
+{
+  "key": "c34b260008bfda2abd86ec6e34b7c234d6e31b1274af22393dc76d4b41ed0d28",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    11,
+    23,
+    34,
+    46,
+    57,
+    68,
+    80,
+    91,
+    103,
+    114,
+    125,
+    137,
+    148,
+    160,
+    171
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        1.7,
+        7.3,
+        8.5
+      ],
+      [
+        9.5,
+        -6.6,
+        5.7
+      ],
+      [
+        -11.9,
+        -0.6,
+        -15.2
+      ]
+    ],
+    "right": [
+      [
+        1.0,
+        10.1,
+        4.5
+      ],
+      [
+        -4.8,
+        -0.9,
+        5.9
+      ],
+      [
+        5.7,
+        0.5,
+        -9.0
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the use of the cloth to clean the phone and the final resting positions of both objects."
+  },
+  "sources": {
+    "changes": "1d43f85e773b89f4383c2852fec1f9a7daede88b936e646548a904c666bdc64f",
+    "cycle": "1d43f85e773b89f4383c2852fec1f9a7daede88b936e646548a904c666bdc64f"
+  },
+  "grades": {
+    "1d43f85e773b89f4383c2852fec1f9a7daede88b936e646548a904c666bdc64f": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The video shows a person cleaning a smartphone with a cloth, matching the caption\u2019s sequence of grasping, wiping, and releasing both objects. Hand tracks confirm the left hand handles the cloth and the right the phone, with motion consistent with the described cleaning action."
+      },
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a person cleaning a phone with a cloth, which aligns with the described task flow. The actions and outcomes match the account provided."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, or carry out the intended motion because the code relies on complex, implicit geometric conventions and unexplained variable naming that contradict the provided reference. Specifically, the line `# Bind right and far to the observed face in the robot workspace` combined with the subsequent logic using `normal_index`, `plane_a`, and `plane_b` to calculate `width` and `depth` vectors implies a specific coordinate system mapping (e.g., which axis corresponds to \"right\" vs \"far\") that is not defined in the CaP-X reference. Without knowing how the robot's"
+      },
+      "blind_account": "The robot's single gripper first locates a cloth, samples a grasp, moves there, and closes to hold it. It then finds a phone, calculates a specific surface orientation, and moves the cloth to contact the phone. The gripper executes a scaled, multi-step stroke pattern along the phone's surface while maintaining contact. Finally, the gripper lifts the cloth, moves to the cloth's original center, opens to release the object, and retreats upward."
+    }
+  },
+  "caption_sha256": "9c02cc736235eb273aa7c80b828af13e184b5f64846b16b45d75776d1be8324e",
+  "mixed_profile_readings": {
+    "1d43f85e773b89f4383c2852fec1f9a7daede88b936e646548a904c666bdc64f": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-arm system. They first locate a cloth, grasp it, and move to a phone. After calculating a precise contact point on the phone's surface, they approach, close the gripper, and execute a scaled stroke pattern. Finally, they lift the phone, move to the cloth's center, open the gripper to release the object, and retreat upward.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows a person cleaning a phone with a cloth, which aligns with the described task flow. The actions and outcomes match the account provided."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit geometric conventions and unexplained variable states that go beyond basic loops and functions. Specifically, the nested loop logic for `stroke_turns` combined with the dynamic `scale` calculation (`scale = min(scale, ...)` inside the inner loop) creates a non-intuitive trajectory where the final position depends on the cumulative minimum of ratios between arbitrary constants and object dimensions. A first-year student would not be able to predict the exact path of the robot arm or the final `grip_xyz` location without understanding the specific \""
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}

@@ -283,5 +283,119 @@
     "status": "invalid edit",
     "reason": "The operator would have to choose the release location.",
     "retried": true
+  },
+  "evidence-caption": {
+    "key": "4c3d48d039a8bc8a77c79afc5f4ca995cdad1e3dfc880d0252792345f8f40fb9",
+    "model": "Qwen3-VL-8B-Instruct",
+    "video_sha256": "f890d17b590d609107b519c5c13127f4e5836c3aa7041e09ba232643679a9a3f",
+    "frames": [
+      0,
+      11,
+      22,
+      32,
+      43,
+      54,
+      64,
+      75,
+      86,
+      97,
+      108,
+      118,
+      129
+    ],
+    "candidate_names": [
+      "green tablecloth",
+      "brown background"
+    ],
+    "noun_response": "[\"green tablecloth\", \"brown background\"]",
+    "intervals": [
+      {
+        "frames": [
+          0,
+          43
+        ],
+        "note": "The hand holds a stack of colorful plates on the green tablecloth. No change is visible between the first and last photo."
+      },
+      {
+        "frames": [
+          43,
+          86
+        ],
+        "note": "The hand moves the green plate away from the stack, revealing a blue plate underneath, then places a yellow plate beside them on the green tablecloth. The brown background remains unchanged."
+      },
+      {
+        "frames": [
+          86,
+          129
+        ],
+        "note": "The hand moves from touching the blue plate to the yellow plate, then to the red plate, while the green plate remains untouched. The hand is no longer enclosing any object at the end."
+      }
+    ],
+    "caption": "The hand separates a green plate from a stack, revealing a blue plate beneath, then places a yellow plate beside them on the green tablecloth. The hand then moves to touch the red plate, leaving the green plate untouched and the brown background unchanged."
+  },
+  "measured-caption": {
+    "caption": "Right hand moves green plate to the right. Right hand moves blue plate to the left. Right hand moves yellow plate toward the person. Red plate stays in place.",
+    "measurements": {
+      "stationary": "red plate",
+      "trace": [
+        {
+          "part": "green",
+          "first_visible_frame": 0,
+          "final_right_forward_cm": [
+            18.3,
+            -7.3
+          ],
+          "closest_fingertip_cm": 10.0
+        },
+        {
+          "part": "blue",
+          "first_visible_frame": 50,
+          "final_right_forward_cm": [
+            -16.0,
+            -10.3
+          ],
+          "closest_fingertip_cm": 7.0
+        },
+        {
+          "part": "yellow",
+          "first_visible_frame": 84,
+          "final_right_forward_cm": [
+            -1.3,
+            -12.0
+          ],
+          "closest_fingertip_cm": 2.0
+        }
+      ]
+    },
+    "moves": [
+      {
+        "hand": "right",
+        "item": "green plate",
+        "side": "RIGHT"
+      },
+      {
+        "hand": "right",
+        "item": "blue plate",
+        "side": "LEFT"
+      },
+      {
+        "hand": "right",
+        "item": "yellow plate",
+        "side": "NEAR"
+      }
+    ],
+    "frames": [
+      0,
+      16,
+      32,
+      48,
+      64,
+      81,
+      97,
+      113,
+      129
+    ],
+    "model": "Qwen3-VL-8B-Instruct",
+    "video_sha256": "f890d17b590d609107b519c5c13127f4e5836c3aa7041e09ba232643679a9a3f"
   }
 }

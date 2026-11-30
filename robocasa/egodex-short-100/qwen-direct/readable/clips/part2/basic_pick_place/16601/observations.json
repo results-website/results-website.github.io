@@ -513,5 +513,56 @@
     "caption_preferred": true,
     "video_preference": "baseline",
     "joint_agreement": false
+  },
+  "evidence-caption": {
+    "key": "06837c65d5bb3d465c1711d7a899fa4c15b58391905368e132c536978bb91b9e",
+    "model": "Qwen3-VL-8B-Instruct",
+    "video_sha256": "28de671cb63a535d7ab7d3e03656daad31c0e72a8665ad581239c12c6a61214a",
+    "frames": [
+      0,
+      6,
+      12,
+      17,
+      23,
+      29,
+      34,
+      40,
+      46,
+      52,
+      58,
+      63,
+      69
+    ],
+    "candidate_names": [
+      "brown egg",
+      "wood table",
+      "right hand",
+      "yellow bowl"
+    ],
+    "noun_response": "[\"brown egg\", \"wood table\", \"right hand\", \"yellow bowl\"]",
+    "intervals": [
+      {
+        "frames": [
+          0,
+          23
+        ],
+        "note": "In the first image, the right hand is near the yellow bowl, while the left hand rests beside a small cup. In the last image, the right hand has grasped the brown egg, and the left hand remains still."
+      },
+      {
+        "frames": [
+          23,
+          46
+        ],
+        "note": "The right hand holds the brown egg over the yellow bowl in both the first and last frames. The egg is lifted and moved toward the bowl, with continuous motion visible as it is raised."
+      },
+      {
+        "frames": [
+          46,
+          69
+        ],
+        "note": "The right hand holds the brown egg over the yellow bowl in both the first and last frames. The egg is released into the bowl in the last frame, while in the first it is still being held."
+      }
+    ],
+    "caption": "The right hand picks up the brown egg from the table and moves it toward the yellow bowl, eventually placing it inside. The left hand remains stationary beside the small cup throughout. The egg is fully deposited into the bowl in the final frame."
   }
 }

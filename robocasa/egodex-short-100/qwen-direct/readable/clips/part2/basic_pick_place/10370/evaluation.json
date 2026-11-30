@@ -1,0 +1,124 @@
+{
+  "key": "0d4f50a688a1b405c3d43ba6470d52efb3d42d21eadad0c459c29f34fb8b727b",
+  "model": "Qwen3.5-9B",
+  "video_frames": [
+    0,
+    9,
+    18,
+    27,
+    36,
+    45,
+    54,
+    63,
+    73,
+    82,
+    91,
+    100,
+    109,
+    118,
+    127,
+    136
+  ],
+  "track_displacement_cm": {
+    "left": [
+      [
+        0.8,
+        1.1,
+        -0.1
+      ],
+      [
+        -0.0,
+        0.1,
+        0.1
+      ],
+      [
+        0.0,
+        0.1,
+        -0.0
+      ]
+    ],
+    "right": [
+      [
+        -14.8,
+        11.8,
+        9.4
+      ],
+      [
+        -8.2,
+        6.7,
+        3.9
+      ],
+      [
+        25.0,
+        -18.8,
+        -13.4
+      ]
+    ]
+  },
+  "caption": {
+    "grade": "full",
+    "reason": "The caption accurately describes the sequence of actions, including the right hand picking up the purple block, placing it in the bowl, and the subsequent idle state of both hands. All objects and their positions are correctly identified and described."
+  },
+  "sources": {
+    "changes": "263d1ad2c14dc742b9816838e28ea56bfa8fd065cbbdd3577e55170ed0dccdea",
+    "cycle": "6591d6ac917e6b00c346f10c6319651840a8029bad0b2a5b93cf0992414279ad"
+  },
+  "grades": {
+    "263d1ad2c14dc742b9816838e28ea56bfa8fd065cbbdd3577e55170ed0dccdea": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly picks up the purple block, moves it to the bowl, and places it inside, matching the video\u2019s observable sequence. The left hand remains stationary as described, and the final state aligns with the caption."
+      },
+      "reconstruction": {
+        "grade": "miss",
+        "reason": "The account incorrectly states that no human hands are involved, while the video clearly shows human hands interacting with the objects. Additionally, the account mentions a robot's single gripper, which is not present in the video."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot determine the \"hand roles\" or the specific \"ending\" action because the code relies on the `CaP-X` reference stating that \"The API does not specify a human left or right hand,\" leaving the physical identity of the actor ambiguous. Furthermore, the sequence of actions (specifically the complex calculation of `landing` coordinates and the multi-step `goto_pose` sequence involving `transit_z`) relies on implicit geometric conventions (e.g., how `span` relates to the object's center vs. edges) that are not explicitly defined in the provided text, making it impossible to judge the"
+      },
+      "blind_account": "The robot's single gripper first queries the \"purple block\" pose, samples a grasp, and moves there via `goto_pose` with `z_approach`. It closes (`close_gripper`) to hold the block. After calculating offsets and a bowl landing spot, the gripper lifts, moves horizontally, and descends to release the block (`open_gripper`). Finally, it retracts upward. The gripper starts open, closes to grasp, opens to release, and ends open. No human hands are involved."
+    },
+    "6591d6ac917e6b00c346f10c6319651840a8029bad0b2a5b93cf0992414279ad": {
+      "code_fidelity": {
+        "grade": "full",
+        "reason": "The right hand correctly picks up the purple block, moves it toward the bowl, and places it inside, matching the video\u2019s observable sequence. The left hand remains stationary as described, and the final state aligns with the caption\u2019s conclusion."
+      },
+      "reconstruction": {
+        "grade": "miss",
+        "reason": "The video shows human hands interacting with objects, not a robot. The actions described in the account do not match the visual content of the video."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies on complex 3D rotation mathematics (`scipy.spatial.transform.Rotation`, `np.cross`, `np.roll`) and implicit coordinate system conventions (e.g., `z_approach`, `WXYZ` orientation, `axes` vs `size`) that are not explained in the provided reference. Specifically, the block `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` performs a non-intuitive rotation calculation to align the"
+      },
+      "blind_account": "The robot's single gripper first queries the \"purple block\" pose, samples a grasp, and moves there. It closes to hold the block, calculating an offset. If the block is wider than the \"bowl,\" it rotates the gripper and repositions. The gripper then lifts the block, moves over the bowl, and lowers it inside. Finally, it opens to release the block, retreats slightly, and ends open. No human hands are involved."
+    }
+  },
+  "caption_sha256": "0cad2f9135a2c744093c47243883b620ef19fd6b1be78e4e519b09eed0acebcf",
+  "mixed_profile_readings": {
+    "263d1ad2c14dc742b9816838e28ea56bfa8fd065cbbdd3577e55170ed0dccdea": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. First, they locate the 'purple block' and move to a sampled grasp pose. They close to hold the block, then calculate a safe transit height. Moving upward, they shift laterally to a calculated landing spot above the 'bowl'. Finally, they descend to release the block into the bowl and retract slightly. The grippers remain closed during transport and open only at the final drop location.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows the right hand picking up a purple block and placing it into a bowl, while the left hand remains stationary. The account accurately describes the actions and outcomes, including the movement of the block and its placement in the bowl."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot explain the hand roles, actions, relative path, repetition, or ending with judgment because the code relies heavily on implicit state and unexplained conventions that are not defined in the provided reference. Specifically, the line `grip_offset = grip_xyz - item_pose.center` calculates a relative offset, but the student cannot determine if this offset is intended to be preserved for the final placement (`release_xyz = landing + grip_offset`) or if the `item_pose` center changes after the object is moved, making the relative positioning logic opaque without understanding the robot's internal coordinate transformations or the specific \"setup grasp\""
+      }
+    },
+    "6591d6ac917e6b00c346f10c6319651840a8029bad0b2a5b93cf0992414279ad": {
+      "blind_account": "Arm0 (left) and Arm1 (right) act as a dual-gripper system. They query the \"purple block,\" sample a grasp, and move there. If the block is wider than the \"bowl,\" they rotate the block to align. They lower the block through the bowl's rim, then move away. Finally, they open the grippers to release the block. The arms end at a safe distance above the release point, no longer holding the object.",
+      "reconstruction": {
+        "grade": "full",
+        "reason": "The video shows the right arm (Arm1) picking up a purple block, rotating it, and placing it into a bowl. The left arm (Arm0) remains stationary. The block is successfully placed in the bowl, and the right arm moves away, releasing the block."
+      },
+      "readability": {
+        "grade": "miss",
+        "reason": "The student cannot follow the main sequence or destinations without expert help because the code relies on complex, implicit 3D geometry and rotation logic that is not explained by the variable names alone. Specifically, the line `turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))` calculates a rotation angle using `arctan2` and a cross product, which determines the final placement of the object inside the bowl. A first-year student knowing only basic loops and functions would not be able to predict the resulting orientation or the \"landing\" position without"
+      }
+    }
+  },
+  "reader_api_guide": "CaP-X reference: get_object_pose queries a named object in the execution scene; .axes are object axes, .size local box lengths, .span lengths along robot axes. sample_grasp_pose returns a position and WXYZ gripper orientation. goto_pose moves to that pose; z_approach adds an approach and finishes at the requested pose. Closing holds a part and opening releases it. These unsuffixed commands control a single gripper. It starts open. The API does not specify a human left or right hand. A setup grasp can initialize a tool already held in the recording."
+}
