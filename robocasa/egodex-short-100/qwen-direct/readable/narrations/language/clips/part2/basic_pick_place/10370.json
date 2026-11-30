@@ -1,0 +1,211 @@
+{
+  "id": "part2/basic_pick_place/10370",
+  "model": "Qwen2.5-Coder-7B-Instruct",
+  "calls": [
+    "attempt0-compare",
+    "attempt0-read",
+    "compact",
+    "draft"
+  ],
+  "cues": [
+    {
+      "segment_id": 0,
+      "clip_id": "egodex/basic_pick_place-part3_v2.1/episode_000370",
+      "start_f": 0,
+      "end_f": 30,
+      "start_s": 0.0,
+      "end_s": 1.0,
+      "lh_text": null,
+      "rh_text": "reach toward the purple block",
+      "ego_text": "look down",
+      "text": "[right hand] reach toward the purple block | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 1,
+      "clip_id": "egodex/basic_pick_place-part3_v2.1/episode_000370",
+      "start_f": 30,
+      "end_f": 60,
+      "start_s": 1.0,
+      "end_s": 2.0,
+      "lh_text": null,
+      "rh_text": "grasp the purple block",
+      "ego_text": null,
+      "text": "[right hand] grasp the purple block",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 2,
+      "clip_id": "egodex/basic_pick_place-part3_v2.1/episode_000370",
+      "start_f": 60,
+      "end_f": 90,
+      "start_s": 2.0,
+      "end_s": 3.0,
+      "lh_text": null,
+      "rh_text": "lift the purple block toward the bowl",
+      "ego_text": null,
+      "text": "[right hand] lift the purple block toward the bowl",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 3,
+      "clip_id": "egodex/basic_pick_place-part3_v2.1/episode_000370",
+      "start_f": 90,
+      "end_f": 120,
+      "start_s": 3.0,
+      "end_s": 4.0,
+      "lh_text": null,
+      "rh_text": "place the purple block into the pink bowl",
+      "ego_text": null,
+      "text": "[right hand] place the purple block into the pink bowl",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 4,
+      "clip_id": "egodex/basic_pick_place-part3_v2.1/episode_000370",
+      "start_f": 120,
+      "end_f": 138,
+      "start_s": 4.0,
+      "end_s": 4.6,
+      "lh_text": null,
+      "rh_text": "retract",
+      "ego_text": null,
+      "text": "[right hand] retract",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    }
+  ],
+  "selected": 0,
+  "attempts": [
+    {
+      "plan": "right|purple block|MOVE|-|IN|pink bowl|-|-|1|4",
+      "attempt": 0,
+      "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('purple block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('purple block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('pink bowl', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+      "sha256": "7dc571d859b774d449a0e85b8e8aad8726f76a339a6a87a341cc81f274c1b9a6",
+      "profile": "single",
+      "stages": [
+        {
+          "op": "MOVE",
+          "hand": "right",
+          "part": "purple block",
+          "feature": null,
+          "dest": "pink bowl",
+          "brace": null,
+          "support_end": null,
+          "relation": "IN",
+          "work_cue": 1,
+          "end_cue": 4,
+          "starts": "take"
+        }
+      ],
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in pink bowl",
+              true
+            ],
+            [
+              "final ownership of purple block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "purple block"
+            ],
+            [
+              "open",
+              "right",
+              "purple block"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in pink bowl",
+              true
+            ],
+            [
+              "final ownership of purple block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "purple block"
+            ],
+            [
+              "open",
+              "right",
+              "purple block"
+            ]
+          ]
+        }
+      ],
+      "omitted": [],
+      "grade": {
+        "account": "- The single gripper picks up the purple block at its current pose and moves it towards the center of the pink bowl. (Lines 9-22)\n- The single gripper places the purple block inside the pink bowl, adjusting its position slightly to ensure stability. (Lines 15-22)",
+        "source_facts": "L9 single gripper closes on purple block.\nL15 Landing puts the item inside pink bowl.\nL21 single gripper releases purple block.",
+        "cues": [
+          {
+            "id": 1,
+            "grade": "yes",
+            "reason": "The code clearly shows the right hand reaching toward the purple block."
+          },
+          {
+            "id": 2,
+            "grade": "yes",
+            "reason": "The code indicates that the right hand grasps the purple block."
+          },
+          {
+            "id": 3,
+            "grade": "yes",
+            "reason": "The code shows the right hand lifting the purple block toward the bowl."
+          },
+          {
+            "id": 4,
+            "grade": "yes",
+            "reason": "The code confirms that the right hand places the purple block into the pink bowl."
+          },
+          {
+            "id": 5,
+            "grade": "yes",
+            "reason": "The code demonstrates that the right hand retracts after placing the purple block."
+          }
+        ],
+        "extras": [],
+        "points": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "review": {
+    "sha256": "7dc571d859b774d449a0e85b8e8aad8726f76a339a6a87a341cc81f274c1b9a6",
+    "prior_sha256": "6591d6ac917e6b00c346f10c6319651840a8029bad0b2a5b93cf0992414279ad",
+    "outcome": "Matches",
+    "note": "The gripper collects the purple block, deposits it inside the pink bowl and retracts.",
+    "prior": "Partial",
+    "prior_note": "The transfer and retraction are present. The query for \u201cbowl\u201d loses the narrated pink identifier, which matters if there is another bowl."
+  }
+}

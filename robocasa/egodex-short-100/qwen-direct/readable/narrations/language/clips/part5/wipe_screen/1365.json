@@ -1,0 +1,282 @@
+{
+  "id": "part5/wipe_screen/1365",
+  "model": "Qwen2.5-Coder-7B-Instruct",
+  "calls": [
+    "attempt0-compare",
+    "attempt0-read",
+    "compact",
+    "draft"
+  ],
+  "cues": [
+    {
+      "segment_id": 0,
+      "clip_id": "egodex/wipe_screen_v2.1/episode_000408",
+      "start_f": 0,
+      "end_f": 60,
+      "start_s": 0.0,
+      "end_s": 2.0,
+      "lh_text": "grasp the blue cloth",
+      "rh_text": "grasp the phone",
+      "ego_text": "look down",
+      "text": "[left hand] grasp the blue cloth | [right hand] grasp the phone | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 1,
+      "clip_id": "egodex/wipe_screen_v2.1/episode_000408",
+      "start_f": 60,
+      "end_f": 120,
+      "start_s": 2.0,
+      "end_s": 4.0,
+      "lh_text": "wipe the phone screen with the cloth",
+      "rh_text": "hold the phone",
+      "ego_text": "look down",
+      "text": "[left hand] wipe the phone screen with the cloth | [right hand] hold the phone | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 2,
+      "clip_id": "egodex/wipe_screen_v2.1/episode_000408",
+      "start_f": 120,
+      "end_f": 171,
+      "start_s": 4.0,
+      "end_s": 5.7,
+      "lh_text": "place the cloth on the table",
+      "rh_text": "place the phone on the table",
+      "ego_text": "look down",
+      "text": "[left hand] place the cloth on the table | [right hand] place the phone on the table | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    }
+  ],
+  "selected": 0,
+  "attempts": [
+    {
+      "plan": "left|blue cloth|GRASP|-|HELD|-|-|HELD|1|-\nright|phone|GRASP|-|HELD|-|-|HELD|1|-\nleft|blue cloth|WIPE|phone|ON|-|-|HELD|2|-\nright|phone|HOLD|-|HELD|-|-|HELD|2|-\nleft|blue cloth|TRANSFER|table|ON|-|-|TABLE|3|-\nright|phone|TRANSFER|table|ON|-|-|TABLE|3|-",
+      "attempt": 0,
+      "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('phone').center\nbrace_xyz, brace_quat = sample_grasp_pose('phone', arm_name='arm1')\ngoto_pose_arm1(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm1()\n\nitem_pose = get_object_pose('blue cloth', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('blue cloth', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\nsurface_pose = get_object_pose('phone', return_bbox_extent=True)\n# Bind right and far to the observed face in the robot workspace.\nnormal_index = np.argmin(surface_pose.size)\nplane_a = (normal_index + 1) % 3\nplane_b = (normal_index + 2) % 3\nif abs(surface_pose.axes[1, plane_a]) < abs(surface_pose.axes[1, plane_b]):\n    plane_a, plane_b = plane_b, plane_a\nwidth = surface_pose.axes[:, plane_a] * surface_pose.size[plane_a]\ndepth = surface_pose.axes[:, plane_b] * surface_pose.size[plane_b]\nwidth = -width if width[1] > 0 else width\ndepth = -depth if depth[0] < 0 else depth\nnormal = surface_pose.axes[:, normal_index]\nnormal = -normal if normal[2] < 0 else normal\nnear_left = surface_pose.center + normal * surface_pose.size[normal_index] / 2 - (width + depth) / 2\n# Put the underside of the tool on the face.\ncontact_offset = grip_offset + normal * (np.dot(np.abs(item_pose.axes.T @ normal), item_pose.size) / 2)\nstart = near_left + 0.5 * width + 0.5 * depth\ngoto_pose_arm0(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose_arm0(start + contact_offset, grip_quat, z_approach=0.065)\n# Measured stroke turns in metres, along the width and depth from the starting region.\nstroke_turns = [(0.06, 0.01), (0.04, -0.08), (0.06, 0.01)]\nscale = 1.0\nfor right_m, away_m in stroke_turns:\n    for offset, length, fraction in [(right_m, np.linalg.norm(width), 0.5), (away_m, np.linalg.norm(depth), 0.5)]:\n        if offset > 0:\n            scale = min(scale, (1 - fraction) * length / offset)\n        if offset < 0:\n            scale = min(scale, fraction * length / -offset)\nfor right_m, away_m in stroke_turns:\n    stroke_offset = right_m * width / np.linalg.norm(width) + away_m * depth / np.linalg.norm(depth)\n    grip_xyz = start + scale * stroke_offset + contact_offset\n    goto_pose_arm0(grip_xyz, grip_quat)\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([-0.063, 0.157])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm0(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(release_xyz, grip_quat)\nopen_gripper_arm0()\ngoto_pose_arm0(release_xyz + 0.065 * up, grip_quat)\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\n\nsupport_pose = get_object_pose('phone', return_bbox_extent=True)\n\nbrace_xyz = brace_xyz.copy()\nbrace_xyz[2] += table_z + support_pose.span[2] / 2 - support_pose.center[2]\n\ngoto_pose_arm1(brace_xyz, brace_quat)\n\nopen_gripper_arm1()\n\ngoto_pose_arm1(brace_xyz + 0.065 * up, brace_quat)\n",
+      "sha256": "82de1e60559a3fb933d796cf821f09b67c73dddfb835068a931a7344dbbb4459",
+      "profile": "two_arm",
+      "stages": [
+        {
+          "op": "WIPE",
+          "hand": "left",
+          "part": "blue cloth",
+          "feature": "phone",
+          "dest": null,
+          "brace": "phone",
+          "support_end": "TABLE",
+          "relation": "TABLE",
+          "work_cue": 2,
+          "end_cue": 3,
+          "starts": "take",
+          "table_offset_m": [
+            -0.063,
+            0.157
+          ],
+          "table_estimate": "End-cue net horizontal hand displacement from pickup, clipped to tabletop; zero if unavailable.",
+          "stroke": {
+            "handheld_translation_compensated": true,
+            "edge_passes": [
+              {
+                "toward": "right edge",
+                "cm": 6
+              },
+              {
+                "toward": "near edge",
+                "cm": 9
+              },
+              {
+                "toward": "far edge",
+                "cm": 9
+              }
+            ],
+            "units": "cm",
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                6.0,
+                1.0
+              ],
+              [
+                4.0,
+                -8.0
+              ],
+              [
+                6.0,
+                1.0
+              ]
+            ],
+            "endpoints": [
+              [
+                2.0,
+                -4.0
+              ],
+              [
+                6.0,
+                1.0
+              ]
+            ],
+            "alternating": false,
+            "frames": [
+              77,
+              83,
+              108,
+              120
+            ],
+            "span_cm": 12.2
+          }
+        }
+      ],
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "in-contact passes",
+              true
+            ],
+            [
+              "stayed inside surface bounds",
+              true
+            ],
+            [
+              "resting on tabletop",
+              true
+            ],
+            [
+              "support ownership of phone",
+              true
+            ],
+            [
+              "support placed on table",
+              true
+            ],
+            [
+              "final ownership of blue cloth",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "phone"
+            ],
+            [
+              "close",
+              "left",
+              "blue cloth"
+            ],
+            [
+              "open",
+              "left",
+              "blue cloth"
+            ],
+            [
+              "open",
+              "right",
+              "phone"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "in-contact passes",
+              true
+            ],
+            [
+              "stayed inside surface bounds",
+              true
+            ],
+            [
+              "resting on tabletop",
+              true
+            ],
+            [
+              "support ownership of phone",
+              true
+            ],
+            [
+              "support placed on table",
+              true
+            ],
+            [
+              "final ownership of blue cloth",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "phone"
+            ],
+            [
+              "close",
+              "left",
+              "blue cloth"
+            ],
+            [
+              "open",
+              "left",
+              "blue cloth"
+            ],
+            [
+              "open",
+              "right",
+              "phone"
+            ]
+          ]
+        }
+      ],
+      "omitted": [],
+      "grade": {
+        "account": "- Right gripper closes on phone. [L10]\n- Left gripper closes on blue cloth. [L16]\n- Left gripper moves blue cloth across phone following the measured stroke turns. [L50]\n- Left gripper lowers blue cloth to tabletop height. [L63]\n- Left gripper releases blue cloth. [L64]\n- Right gripper releases phone. [L77]",
+        "source_facts": "L10 right gripper closes on phone.\nL16 left gripper closes on blue cloth.\nL50 left gripper moves blue cloth across phone following the measured stroke turns.\nL63 left gripper lowers blue cloth to tabletop height.\nL64 left gripper releases blue cloth.\nL77 right gripper releases phone.",
+        "cues": [
+          {
+            "id": 1,
+            "grade": "yes",
+            "reason": "Both the caption and the code specify that the left hand grasps the blue cloth and the right hand grasps the phone."
+          },
+          {
+            "id": 2,
+            "grade": "yes",
+            "reason": "The caption states that the left hand wipes the phone screen with the cloth, which aligns with the code where the left gripper moves the blue cloth across the phone."
+          },
+          {
+            "id": 3,
+            "grade": "yes",
+            "reason": "The caption indicates that both the left and right hands place their respective items on the table, which matches the code where the left gripper lowers the blue cloth to tabletop height and the right gripper releases the phone."
+          }
+        ],
+        "extras": [],
+        "points": [
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "review": {
+    "sha256": "82de1e60559a3fb933d796cf821f09b67c73dddfb835068a931a7344dbbb4459",
+    "prior_sha256": "1d43f85e773b89f4383c2852fec1f9a7daede88b936e646548a904c666bdc64f",
+    "outcome": "Matches",
+    "note": "The right gripper holds the phone while the left moves the blue cloth across its face. The source commands a tabletop placement and release for each item.",
+    "prior": "Partial",
+    "prior_note": "A single gripper wipes a stationary phone with a cloth and returns the cloth. The right-hand grasp and placement of the phone are missing."
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "id": "part2/assemble_disassemble_furniture_bench_chair/2406",
+  "model": "Qwen2.5-Coder-7B-Instruct",
+  "calls": [
+    "attempt0-compare",
+    "attempt0-read",
+    "compact",
+    "draft"
+  ],
+  "cues": [
+    {
+      "segment_id": 0,
+      "clip_id": "egodex/assemble_disassemble_furniture_bench_chair_v2.1/episode_001565",
+      "start_f": 0,
+      "end_f": 81,
+      "start_s": 0.0,
+      "end_s": 2.7,
+      "lh_text": "hold the white chair frame",
+      "rh_text": "grasp and place a white block onto the frame",
+      "ego_text": "look down at the assembly",
+      "text": "[left hand] hold the white chair frame | [right hand] grasp and place a white block onto the frame | [ego] look down at the assembly",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    }
+  ],
+  "selected": 0,
+  "attempts": [
+    {
+      "plan": "left|white chair frame|HOLD|-|HELD|-|-|HELD|1|1\nright|white block|GRASP|-|HELD|-|-|HELD|1|1\nright|white block|TRANSFER|white chair frame|ON|-|-|HELD|1|1",
+      "attempt": 0,
+      "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('white chair frame').center\nbrace_xyz, brace_quat = sample_grasp_pose('white chair frame', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('white block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('white chair frame', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n",
+      "sha256": "51f65fc077db98c6c222648694054f6ef1b008a993de5b1a518a16334a9eefa4",
+      "profile": "two_arm",
+      "stages": [
+        {
+          "op": "MOVE",
+          "hand": "right",
+          "part": "white block",
+          "feature": null,
+          "dest": "white chair frame",
+          "brace": "white chair frame",
+          "support_end": "HELD",
+          "relation": "ON",
+          "work_cue": 1,
+          "end_cue": 1,
+          "starts": "take"
+        }
+      ],
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on white chair frame",
+              true
+            ],
+            [
+              "support ownership of white chair frame",
+              true
+            ],
+            [
+              "final ownership of white block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "white chair frame"
+            ],
+            [
+              "close",
+              "right",
+              "white block"
+            ],
+            [
+              "open",
+              "right",
+              "white block"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on white chair frame",
+              true
+            ],
+            [
+              "support ownership of white chair frame",
+              true
+            ],
+            [
+              "final ownership of white block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "white chair frame"
+            ],
+            [
+              "close",
+              "right",
+              "white block"
+            ],
+            [
+              "open",
+              "right",
+              "white block"
+            ]
+          ]
+        }
+      ],
+      "omitted": [],
+      "grade": {
+        "account": "Left gripper picks up white chair frame. [L10]\nRight gripper picks up white block. [L16]\nRight gripper moves white block above white chair frame. [L24-25]\nRight gripper releases white block on top of white chair frame. [L27]\nLeft gripper still holds white chair frame at exit. [END]",
+        "source_facts": "L10 left gripper closes on white chair frame.\nL16 right gripper closes on white block.\nL21 Landing places the item on top of white chair frame.\nL27 right gripper releases white block.\nAt exit left gripper still holds white chair frame.",
+        "cues": [
+          {
+            "id": 1,
+            "grade": "yes",
+            "reason": "Both the narration and the code specify that the left hand holds the white chair frame while the right hand grasps and places a white block onto the frame."
+          }
+        ],
+        "extras": [],
+        "points": [
+          2
+        ]
+      }
+    }
+  ],
+  "review": {
+    "sha256": "51f65fc077db98c6c222648694054f6ef1b008a993de5b1a518a16334a9eefa4",
+    "prior_sha256": "3b392473d6be07915a05583de7606f9c57811075693a8261497f5d80f252839d",
+    "outcome": "Matches",
+    "note": "The left gripper holds the white chair frame while the right puts the white block on top.",
+    "prior": "Partial",
+    "prior_note": "The single gripper lowers the block inside the frame and omits the left-hand support."
+  }
+}

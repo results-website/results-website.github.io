@@ -1,0 +1,239 @@
+{
+  "id": "part2/assemble_disassemble_furniture_bench_stool/3246",
+  "model": "Qwen2.5-Coder-7B-Instruct",
+  "calls": [
+    "attempt0-compare",
+    "attempt0-read",
+    "compact",
+    "draft"
+  ],
+  "cues": [
+    {
+      "segment_id": 0,
+      "clip_id": "egodex/assemble_disassemble_furniture_bench_stool_v2.1/episode_002498",
+      "start_f": 0,
+      "end_f": 18,
+      "start_s": 0.0,
+      "end_s": 0.6,
+      "lh_text": "reach toward the base",
+      "rh_text": "reach toward the cylinder",
+      "ego_text": "look down",
+      "text": "[left hand] reach toward the base | [right hand] reach toward the cylinder | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 1,
+      "clip_id": "egodex/assemble_disassemble_furniture_bench_stool_v2.1/episode_002498",
+      "start_f": 18,
+      "end_f": 30,
+      "start_s": 0.6,
+      "end_s": 1.0,
+      "lh_text": "grasp the base",
+      "rh_text": "grasp the cylinder",
+      "ego_text": "look down",
+      "text": "[left hand] grasp the base | [right hand] grasp the cylinder | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 2,
+      "clip_id": "egodex/assemble_disassemble_furniture_bench_stool_v2.1/episode_002498",
+      "start_f": 30,
+      "end_f": 48,
+      "start_s": 1.0,
+      "end_s": 1.6,
+      "lh_text": "hold the base",
+      "rh_text": "lift the cylinder",
+      "ego_text": "look down",
+      "text": "[right hand] lift the cylinder | [left hand] hold the base | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 3,
+      "clip_id": "egodex/assemble_disassemble_furniture_bench_stool_v2.1/episode_002498",
+      "start_f": 48,
+      "end_f": 66,
+      "start_s": 1.6,
+      "end_s": 2.2,
+      "lh_text": "hold the base",
+      "rh_text": "place the cylinder onto the base",
+      "ego_text": "look down",
+      "text": "[right hand] place the cylinder onto the base | [left hand] hold the base | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 4,
+      "clip_id": "egodex/assemble_disassemble_furniture_bench_stool_v2.1/episode_002498",
+      "start_f": 66,
+      "end_f": 90,
+      "start_s": 2.2,
+      "end_s": 3.0,
+      "lh_text": null,
+      "rh_text": null,
+      "ego_text": "look down",
+      "text": "[both hands] retract | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    }
+  ],
+  "selected": 0,
+  "attempts": [
+    {
+      "plan": "left|base|GRASP|-|HELD|-|-|HELD|1|1  \nright|cylinder|GRASP|-|HELD|-|-|HELD|1|1  \nright|cylinder|LIFT|-|NEAR|base|base|HELD|3|3  \nright|cylinder|TRANSFER|base|ON|base|base|HELD|4|4  \nboth|base,cylinder|RETRACT|-|TABLE|-|-|TABLE|5|5",
+      "attempt": 0,
+      "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('base').center\nbrace_xyz, brace_quat = sample_grasp_pose('base', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('cylinder', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('cylinder', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('base', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n\ngoto_pose_arm0(brace_xyz + 0.065 * up, brace_quat)\n",
+      "sha256": "7ff8c7d4d14aae10bcabd50a74f00069366f29209d99aaf58dfcecf23cb243a1",
+      "profile": "two_arm",
+      "stages": [
+        {
+          "op": "MOVE",
+          "hand": "right",
+          "part": "cylinder",
+          "feature": null,
+          "dest": "base",
+          "brace": "base",
+          "support_end": "RETRACT",
+          "relation": "ON",
+          "work_cue": 3,
+          "end_cue": 4,
+          "starts": "take"
+        }
+      ],
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on base",
+              true
+            ],
+            [
+              "support ownership of base",
+              true
+            ],
+            [
+              "final ownership of cylinder",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "base"
+            ],
+            [
+              "close",
+              "right",
+              "cylinder"
+            ],
+            [
+              "open",
+              "right",
+              "cylinder"
+            ],
+            [
+              "open",
+              "left",
+              "base"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on base",
+              true
+            ],
+            [
+              "support ownership of base",
+              true
+            ],
+            [
+              "final ownership of cylinder",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "base"
+            ],
+            [
+              "close",
+              "right",
+              "cylinder"
+            ],
+            [
+              "open",
+              "right",
+              "cylinder"
+            ],
+            [
+              "open",
+              "left",
+              "base"
+            ]
+          ]
+        }
+      ],
+      "omitted": [],
+      "grade": {
+        "account": "Left gripper picks up base [L10].  \nRight gripper picks up cylinder [L16].  \nCylinder is placed on top of base [L21].  \nRight gripper releases cylinder [L27].  \nLeft gripper releases base [L30].",
+        "source_facts": "L10 left gripper closes on base.\nL16 right gripper closes on cylinder.\nL21 Landing places the item on top of base.\nL27 right gripper releases cylinder.\nL30 left gripper releases base.",
+        "cues": [
+          {
+            "id": 1,
+            "grade": "yes",
+            "reason": "Both hands correctly reach towards their respective objects."
+          },
+          {
+            "id": 2,
+            "grade": "yes",
+            "reason": "Both hands correctly grasp their respective objects."
+          },
+          {
+            "id": 3,
+            "grade": "yes",
+            "reason": "The right hand lifts the cylinder while the left hand holds the base."
+          },
+          {
+            "id": 4,
+            "grade": "yes",
+            "reason": "The cylinder is placed onto the base with both hands holding their respective objects."
+          },
+          {
+            "id": 5,
+            "grade": "yes",
+            "reason": "Both hands retract after completing the task."
+          }
+        ],
+        "extras": [],
+        "points": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "review": {
+    "sha256": "7ff8c7d4d14aae10bcabd50a74f00069366f29209d99aaf58dfcecf23cb243a1",
+    "prior_sha256": null,
+    "outcome": "Matches",
+    "note": "The left gripper holds the base, the right lifts the cylinder onto it, and both grippers release and retract.",
+    "prior": "No program",
+    "prior_note": "The earlier run did not select a program."
+  }
+}

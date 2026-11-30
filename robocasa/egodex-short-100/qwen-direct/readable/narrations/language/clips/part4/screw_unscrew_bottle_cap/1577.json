@@ -1,0 +1,114 @@
+{
+  "id": "part4/screw_unscrew_bottle_cap/1577",
+  "model": "Qwen2.5-Coder-7B-Instruct",
+  "calls": [
+    "compact",
+    "draft",
+    "revision1",
+    "revision2",
+    "revision3"
+  ],
+  "cues": [
+    {
+      "segment_id": 0,
+      "clip_id": "egodex/screw_unscrew_bottle_cap_v2.1/episode_000643",
+      "start_f": 0,
+      "end_f": 18,
+      "start_s": 0.0,
+      "end_s": 0.6,
+      "lh_text": "reach toward the bottle",
+      "rh_text": "reach toward the cap",
+      "ego_text": "look down",
+      "text": "[left hand] reach toward the bottle | [right hand] reach toward the cap | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 1,
+      "clip_id": "egodex/screw_unscrew_bottle_cap_v2.1/episode_000643",
+      "start_f": 18,
+      "end_f": 30,
+      "start_s": 0.6,
+      "end_s": 1.0,
+      "lh_text": "grasp the bottle",
+      "rh_text": "grasp the cap",
+      "ego_text": "look down",
+      "text": "[left hand] grasp the bottle | [right hand] grasp the cap | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 2,
+      "clip_id": "egodex/screw_unscrew_bottle_cap_v2.1/episode_000643",
+      "start_f": 30,
+      "end_f": 48,
+      "start_s": 1.0,
+      "end_s": 1.6,
+      "lh_text": "tilt the bottle sideways",
+      "rh_text": "unscrew the cap",
+      "ego_text": "look down",
+      "text": "[left hand] tilt the bottle sideways | [right hand] unscrew the cap | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 3,
+      "clip_id": "egodex/screw_unscrew_bottle_cap_v2.1/episode_000643",
+      "start_f": 48,
+      "end_f": 63,
+      "start_s": 1.6,
+      "end_s": 2.1,
+      "lh_text": "place the bottle upright",
+      "rh_text": "place the cap on the table",
+      "ego_text": "look down",
+      "text": "[left hand] place the bottle upright | [right hand] place the cap on the table | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 4,
+      "clip_id": "egodex/screw_unscrew_bottle_cap_v2.1/episode_000643",
+      "start_f": 63,
+      "end_f": 99,
+      "start_s": 2.1,
+      "end_s": 3.3,
+      "lh_text": "release the bottle",
+      "rh_text": "release the cap",
+      "ego_text": "look down",
+      "text": "[left hand] release the bottle | [right hand] release the cap | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    }
+  ],
+  "selected": null,
+  "attempts": [
+    {
+      "plan": "left|bottle|REACH|-|NEAR|-|-|NEAR|1|1  \nright|cap|REACH|-|NEAR|-|-|NEAR|1|1  \nleft|bottle|GRASP|-|HELD|-|-|HELD|2|2  \nright|cap|GRASP|-|HELD|-|-|HELD|2|2  \nleft|bottle|TILT|mug|LEFT|-|-|LEFT|3|3  \nright|cap|UNSCREW|-|RELEASED|-|-|RELEASED|3|3  \nleft|bottle|PLACE|-|UPRIGHT|-|-|UPRIGHT|4|4  \nright|cap|PLACE|table|ON|-|-|ON|4|4  \nleft|bottle|RELEASE|-|TABLE|-|-|TABLE|5|5  \nright|cap|RELEASE|-|TABLE|-|-|TABLE|5|5",
+      "attempt": 0,
+      "error": "Independent tilting of a second item needs an OMIT row or a supported motion"
+    },
+    {
+      "plan": "left|bottle|REACH|-|NEAR|-|-|NEAR|1|1  \nright|cap|REACH|-|NEAR|-|-|NEAR|1|1  \nleft|bottle|GRASP|-|HELD|-|-|HELD|2|2  \nright|cap|GRASP|-|HELD|-|-|HELD|2|2  \nleft|bottle|TILT|mug|LEFT|-|-|LEFT|3|3  \nright|cap|UNSCREW|-|RELEASED|-|-|RELEASED|3|3  \nleft|bottle|PLACE|-|UPRIGHT|-|-|UPRIGHT|4|4  \nright|cap|PLACE|table|ON|-|-|ON|4|4  \nleft|bottle|RELEASE|-|TABLE|-|-|TABLE|5|5  \nright|cap|RELEASE|-|TABLE|-|-|TABLE|5|5",
+      "attempt": 1,
+      "error": "Independent tilting of a second item needs an OMIT row or a supported motion"
+    },
+    {
+      "plan": "left|bottle|REACH|-|NEAR|-|-|NEAR|1|1  \nright|cap|REACH|-|NEAR|-|-|NEAR|1|1  \nleft|bottle|GRASP|-|HELD|-|-|HELD|2|2  \nright|cap|GRASP|-|HELD|-|-|HELD|2|2  \nleft|bottle|TILT|mug|LEFT|-|-|LEFT|3|3  \nright|cap|UNSCREW|-|RELEASED|-|-|RELEASED|3|3  \nleft|bottle|PLACE|-|UPRIGHT|-|-|UPRIGHT|4|4  \nright|cap|PLACE|table|ON|-|-|ON|4|4  \nleft|bottle|RELEASE|-|TABLE|-|-|TABLE|5|5  \nright|cap|RELEASE|-|TABLE|-|-|TABLE|5|5",
+      "attempt": 2,
+      "error": "Independent tilting of a second item needs an OMIT row or a supported motion"
+    },
+    {
+      "plan": "left|bottle|REACH|-|NEAR|-|-|NEAR|1|1  \nright|cap|REACH|-|NEAR|-|-|NEAR|1|1  \nleft|bottle|GRASP|-|HELD|-|-|HELD|2|2  \nright|cap|GRASP|-|HELD|-|-|HELD|2|2  \nleft|bottle|TILT|mug|LEFT|-|-|LEFT|3|3  \nright|cap|UNSCREW|-|RELEASED|-|-|RELEASED|3|3  \nleft|bottle|PLACE|-|UPRIGHT|-|-|UPRIGHT|4|4  \nright|cap|PLACE|table|ON|-|-|ON|4|4  \nleft|bottle|RELEASE|-|TABLE|-|-|TABLE|5|5  \nright|cap|RELEASE|-|TABLE|-|-|TABLE|5|5",
+      "attempt": 3,
+      "error": "Independent tilting of a second item needs an OMIT row or a supported motion"
+    }
+  ],
+  "review": {
+    "sha256": null,
+    "prior_sha256": null,
+    "outcome": "No program",
+    "note": "The narration specifies two concurrent rotations. The compiler could not express a sideways bottle tilt and return alongside the cap turn.",
+    "prior": "No program",
+    "prior_note": "The earlier run did not select a program."
+  }
+}

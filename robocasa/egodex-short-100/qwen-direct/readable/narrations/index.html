@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../readable.css">
   <link rel="stylesheet" href="narrations.css">
   <script defer src="../copy-code.js"></script>
+  <script defer src="language.js"></script>
   <script defer src="repair.js"></script>
   <script defer src="narrations.js"></script>
 </head>
@@ -16,7 +17,7 @@
   <header>
     <h1>Hand-by-hand narrations</h1>
     <p>Watch an EgoDex recording alongside the timed actions published by VR-VLA. Select a timestamp to inspect what the hands actually do.</p>
-    <p><a href="#repairPanel">CaP-X repair experiment</a> · <a href="#findings">Findings across 16 recordings</a> · <a href="sample.json" download>Download the sample and reviews</a></p>
+    <p><a href="#languagePanel">Caption-first programs</a> · <a href="#repairPanel">Earlier visual repair experiment</a> · <a href="#findings">Findings across 16 recordings</a> · <a href="sample.json" download>Download the sample and reviews</a></p>
   </header>
   <div class="taskbar">
     <label for="clip">Recording <select id="clip"></select></label>
@@ -45,6 +46,23 @@
         <p class="sub">Times and wording come from the release. An omitted hand has no description in that cue.</p>
         <details id="source"><summary>Source record</summary><p id="source-id"></p><a id="shard">Original Parquet shard</a></details>
       </section>
+    </div>
+  </section>
+  <section class="card" id="languagePanel" aria-labelledby="languageTitle">
+    <h2 id="languageTitle">Caption-first CaP-X programs</h2>
+    <p id="languageSummary"></p>
+    <p>Qwen2.5-Coder-7B reads the published hand-by-hand cues. Wrist tracks supply movement estimates. A fresh language-model call reads the executable code alone, and another compares its account with the cues. The compiler can try up to three revisions. The caption stays fixed throughout. The review below compares both pipelines against that same caption. It checks named objects, order, hand roles and final placements. A commanded withdrawal can match the narration and still fail the geometric check.</p>
+    <p id="languageStatus" role="status"></p>
+    <div id="languageContent" hidden>
+      <h3 id="languageHeading"></h3>
+      <p id="languageReview"></p>
+      <label for="languageStage">Version</label> <select id="languageStage"></select>
+      <p id="languageChecks"></p>
+      <details open><summary>CaP-X Python</summary><pre id="languageSource" tabindex="0"></pre></details>
+      <details><summary>What Qwen read from the code alone</summary><p id="languageReading"></p></details>
+      <details><summary>Caption comparison by cue</summary><ol id="languageCues"></ol></details>
+      <details><summary>Object plan and wrist measurements</summary><pre id="languagePlan"></pre></details>
+      <p><a id="languageRecord" download>Download this clip’s results</a> · <a href="language/audit.zip" download>Download programs, model calls, compiler and checks</a></p>
     </div>
   </section>
   <section class="card" id="repairPanel" aria-labelledby="repairTitle">

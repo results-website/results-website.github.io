@@ -1,0 +1,191 @@
+{
+  "id": "part2/basic_pick_place/16601",
+  "model": "Qwen2.5-Coder-7B-Instruct",
+  "calls": [
+    "attempt0-compare",
+    "attempt0-read",
+    "compact",
+    "draft"
+  ],
+  "cues": [
+    {
+      "segment_id": 0,
+      "clip_id": "egodex/basic_pick_place-part4_v2.1/episode_002891",
+      "start_f": 0,
+      "end_f": 18,
+      "start_s": 0.0,
+      "end_s": 0.6,
+      "lh_text": "rest on table",
+      "rh_text": "reach toward the brown egg",
+      "ego_text": "look down",
+      "text": "[right hand] reach toward the brown egg | [left hand] rest on table | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 1,
+      "clip_id": "egodex/basic_pick_place-part4_v2.1/episode_002891",
+      "start_f": 18,
+      "end_f": 30,
+      "start_s": 0.6,
+      "end_s": 1.0,
+      "lh_text": null,
+      "rh_text": "grasp the brown egg",
+      "ego_text": "look down",
+      "text": "[right hand] grasp the brown egg | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 2,
+      "clip_id": "egodex/basic_pick_place-part4_v2.1/episode_002891",
+      "start_f": 30,
+      "end_f": 48,
+      "start_s": 1.0,
+      "end_s": 1.6,
+      "lh_text": null,
+      "rh_text": "lift the brown egg toward the yellow bowl",
+      "ego_text": "look down",
+      "text": "[right hand] lift the brown egg toward the yellow bowl | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 3,
+      "clip_id": "egodex/basic_pick_place-part4_v2.1/episode_002891",
+      "start_f": 48,
+      "end_f": 69,
+      "start_s": 1.6,
+      "end_s": 2.3,
+      "lh_text": null,
+      "rh_text": "place the brown egg into the yellow bowl",
+      "ego_text": "look down",
+      "text": "[right hand] place the brown egg into the yellow bowl | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    }
+  ],
+  "selected": 0,
+  "attempts": [
+    {
+      "plan": "right|brown egg|REACH|-|NEAR|-|-|NEAR|1|-\nright|brown egg|GRASP|-|HELD|-|-|HELD|2|-\nright|brown egg|LIFT|-|UP|-|-|UP|3|-\nright|brown egg|TRANSFER|yellow bowl|IN|-|-|IN|4|-",
+      "attempt": 0,
+      "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('brown egg', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('brown egg')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('yellow bowl', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+      "sha256": "a1aed00bf335f7d1ea72c4745b7ec29f3d702461fc3d117cb0639a33d84c16cf",
+      "profile": "single",
+      "stages": [
+        {
+          "op": "MOVE",
+          "hand": "right",
+          "part": "brown egg",
+          "feature": null,
+          "dest": "yellow bowl",
+          "brace": null,
+          "support_end": null,
+          "relation": "IN",
+          "work_cue": 3,
+          "end_cue": 4,
+          "starts": "take"
+        }
+      ],
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in yellow bowl",
+              true
+            ],
+            [
+              "final ownership of brown egg",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "brown egg"
+            ],
+            [
+              "open",
+              "right",
+              "brown egg"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in yellow bowl",
+              true
+            ],
+            [
+              "final ownership of brown egg",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "brown egg"
+            ],
+            [
+              "open",
+              "right",
+              "brown egg"
+            ]
+          ]
+        }
+      ],
+      "omitted": [],
+      "grade": {
+        "account": "- The single gripper closed on the brown egg (Line 9).\n- The brown egg was moved to be centered above the yellow bowl (Lines 10-16).\n- The single gripper released the brown egg into the yellow bowl (Line 21).",
+        "source_facts": "L9 single gripper closes on brown egg.\nL15 Landing puts the item inside yellow bowl.\nL21 single gripper releases brown egg.",
+        "cues": [
+          {
+            "id": 1,
+            "grade": "yes",
+            "reason": "The right hand reaches toward the brown egg, and the left hand rests on the table."
+          },
+          {
+            "id": 2,
+            "grade": "yes",
+            "reason": "The right hand grasps the brown egg."
+          },
+          {
+            "id": 3,
+            "grade": "yes",
+            "reason": "The right hand lifts the brown egg toward the yellow bowl."
+          },
+          {
+            "id": 4,
+            "grade": "yes",
+            "reason": "The right hand places the brown egg into the yellow bowl."
+          }
+        ],
+        "extras": [],
+        "points": [
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "review": {
+    "sha256": "a1aed00bf335f7d1ea72c4745b7ec29f3d702461fc3d117cb0639a33d84c16cf",
+    "prior_sha256": "d33f2dc6c4d5058fe5ae3898778904af27ac51b0c279f5b833c100d08fc18470",
+    "outcome": "Matches",
+    "note": "The gripper picks up the brown egg, carries it above the named yellow bowl, lowers it inside, and opens.",
+    "prior": "Matches",
+    "prior_note": "The egg and bowl are both specifically identified, and the egg is deposited inside the bowl."
+  }
+}

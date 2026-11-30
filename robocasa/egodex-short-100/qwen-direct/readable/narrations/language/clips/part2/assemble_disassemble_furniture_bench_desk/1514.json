@@ -1,0 +1,232 @@
+{
+  "id": "part2/assemble_disassemble_furniture_bench_desk/1514",
+  "model": "Qwen2.5-Coder-7B-Instruct",
+  "calls": [
+    "attempt0-compare",
+    "attempt0-read",
+    "compact",
+    "draft"
+  ],
+  "cues": [
+    {
+      "segment_id": 0,
+      "clip_id": "egodex/assemble_disassemble_furniture_bench_desk_v2.1/episode_000574",
+      "start_f": 0,
+      "end_f": 30,
+      "start_s": 0.0,
+      "end_s": 1.0,
+      "lh_text": "reach toward the white structure",
+      "rh_text": "reach toward the white structure",
+      "ego_text": "look down",
+      "text": "[left hand] reach toward the white structure | [right hand] reach toward the white structure | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 1,
+      "clip_id": "egodex/assemble_disassemble_furniture_bench_desk_v2.1/episode_000574",
+      "start_f": 30,
+      "end_f": 90,
+      "start_s": 1.0,
+      "end_s": 3.0,
+      "lh_text": "hold the base",
+      "rh_text": "grasp the front right leg",
+      "ego_text": null,
+      "text": "[left hand] hold the base | [right hand] grasp the front right leg",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 2,
+      "clip_id": "egodex/assemble_disassemble_furniture_bench_desk_v2.1/episode_000574",
+      "start_f": 90,
+      "end_f": 120,
+      "start_s": 3.0,
+      "end_s": 4.0,
+      "lh_text": "hold the base",
+      "rh_text": "pull the leg out of the base",
+      "ego_text": null,
+      "text": "[right hand] pull the leg out of the base | [left hand] hold the base",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 3,
+      "clip_id": "egodex/assemble_disassemble_furniture_bench_desk_v2.1/episode_000574",
+      "start_f": 120,
+      "end_f": 159,
+      "start_s": 4.0,
+      "end_s": 5.3,
+      "lh_text": "retract",
+      "rh_text": "place the leg on the table",
+      "ego_text": null,
+      "text": "[right hand] place the leg on the table | [left hand] retract",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    }
+  ],
+  "selected": 0,
+  "attempts": [
+    {
+      "plan": "left|base|GRASP|-|HELD|-|-|HELD|2|2  \nright|front right leg|GRASP|-|HELD|-|-|HELD|2|2  \nright|front right leg|PULL|table|ON|table|base|HELD|3|3  \nleft|base|RETRACT|-|RELEASED|-|-|-|4|4",
+      "attempt": 0,
+      "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('base').center\nbrace_xyz, brace_quat = sample_grasp_pose('base', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('front right leg', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('front right leg', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('opening for front right leg on base', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = fitting_pose.center - brace_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_pose.size[thin])\ngoto_pose_arm1(grip_xyz, grip_quat)\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([-0.038, 0.069])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n\ngoto_pose_arm0(brace_xyz + 0.065 * up, brace_quat)\n",
+      "sha256": "30a30c9ce31eccadde9ae2853bd37aac3c62eaca686fc050928796e8e4aa45d9",
+      "profile": "two_arm",
+      "stages": [
+        {
+          "op": "EXTRACT",
+          "hand": "right",
+          "part": "front right leg",
+          "feature": "opening for front right leg on base",
+          "dest": null,
+          "brace": "base",
+          "support_end": "RETRACT",
+          "relation": "TABLE",
+          "work_cue": 3,
+          "end_cue": 3,
+          "starts": "take",
+          "table_offset_m": [
+            -0.038,
+            0.069
+          ],
+          "table_estimate": "End-cue net horizontal hand displacement from pickup, clipped to tabletop; zero if unavailable."
+        }
+      ],
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": false,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              false
+            ],
+            [
+              "resting on tabletop",
+              true
+            ],
+            [
+              "support ownership of base",
+              true
+            ],
+            [
+              "final ownership of front right leg",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "base"
+            ],
+            [
+              "close",
+              "right",
+              "front right leg"
+            ],
+            [
+              "open",
+              "right",
+              "front right leg"
+            ],
+            [
+              "open",
+              "left",
+              "base"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": false,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              false
+            ],
+            [
+              "resting on tabletop",
+              true
+            ],
+            [
+              "support ownership of base",
+              true
+            ],
+            [
+              "final ownership of front right leg",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "base"
+            ],
+            [
+              "close",
+              "right",
+              "front right leg"
+            ],
+            [
+              "open",
+              "right",
+              "front right leg"
+            ],
+            [
+              "open",
+              "left",
+              "base"
+            ]
+          ]
+        }
+      ],
+      "omitted": [],
+      "grade": {
+        "account": "Left gripper closes on base. [L10]\nRight gripper closes on front right leg. [L16]\nRight gripper lowers front right leg to tabletop height. [L45]\nRight gripper releases front right leg. [L46]\nLeft gripper releases base. [L49]",
+        "source_facts": "L10 left gripper closes on base.\nL16 right gripper closes on front right leg.\nL45 right gripper lowers front right leg to tabletop height.\nL46 right gripper releases front right leg.\nL49 left gripper releases base.",
+        "cues": [
+          {
+            "id": 1,
+            "grade": "yes",
+            "reason": "Both hands reach towards the white structure as specified."
+          },
+          {
+            "id": 2,
+            "grade": "yes",
+            "reason": "The left hand holds the base and the right hand grasps the front right leg as specified."
+          },
+          {
+            "id": 3,
+            "grade": "yes",
+            "reason": "The right hand pulls the leg out of the base and the left hand continues holding the base as specified."
+          },
+          {
+            "id": 4,
+            "grade": "yes",
+            "reason": "The right hand places the leg on the table and the left hand retracts as specified."
+          }
+        ],
+        "extras": [],
+        "points": [
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "review": {
+    "sha256": "30a30c9ce31eccadde9ae2853bd37aac3c62eaca686fc050928796e8e4aa45d9",
+    "prior_sha256": null,
+    "outcome": "Matches",
+    "note": "The left gripper holds the base while the right pulls the front right leg along an estimated outward axis and sets it on the table. The left retracts. This matches the narrated command sequence; the geometric withdrawal check failed in both layouts.",
+    "prior": "No program",
+    "prior_note": "The earlier run did not select a program."
+  }
+}

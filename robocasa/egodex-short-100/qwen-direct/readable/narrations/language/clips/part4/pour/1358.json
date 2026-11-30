@@ -1,0 +1,252 @@
+{
+  "id": "part4/pour/1358",
+  "model": "Qwen2.5-Coder-7B-Instruct",
+  "calls": [
+    "attempt0-compare",
+    "attempt0-read",
+    "compact",
+    "draft"
+  ],
+  "cues": [
+    {
+      "segment_id": 0,
+      "clip_id": "egodex/pour_v2.1/episode_000400",
+      "start_f": 0,
+      "end_f": 30,
+      "start_s": 0.0,
+      "end_s": 1.0,
+      "lh_text": "hold the gray cup",
+      "rh_text": "reach for the bottle",
+      "ego_text": "look down",
+      "text": "[left hand] hold the gray cup | [right hand] reach for the bottle | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 1,
+      "clip_id": "egodex/pour_v2.1/episode_000400",
+      "start_f": 30,
+      "end_f": 60,
+      "start_s": 1.0,
+      "end_s": 2.0,
+      "lh_text": "hold the cup",
+      "rh_text": "grasp the bottle",
+      "ego_text": "look down",
+      "text": "[right hand] grasp the bottle | [left hand] hold the cup | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 2,
+      "clip_id": "egodex/pour_v2.1/episode_000400",
+      "start_f": 60,
+      "end_f": 90,
+      "start_s": 2.0,
+      "end_s": 3.0,
+      "lh_text": "hold the cup",
+      "rh_text": "lift and tilt the bottle toward the cup",
+      "ego_text": "look down",
+      "text": "[right hand] lift and tilt the bottle toward the cup | [left hand] hold the cup | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 3,
+      "clip_id": "egodex/pour_v2.1/episode_000400",
+      "start_f": 90,
+      "end_f": 120,
+      "start_s": 3.0,
+      "end_s": 4.0,
+      "lh_text": "hold the cup",
+      "rh_text": "pour liquid into the cup",
+      "ego_text": "look down",
+      "text": "[right hand] pour liquid into the cup | [left hand] hold the cup | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 4,
+      "clip_id": "egodex/pour_v2.1/episode_000400",
+      "start_f": 120,
+      "end_f": 126,
+      "start_s": 4.0,
+      "end_s": 4.2,
+      "lh_text": "hold the cup",
+      "rh_text": "place the bottle on the table",
+      "ego_text": "look down",
+      "text": "[right hand] place the bottle on the table | [left hand] hold the cup | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    }
+  ],
+  "selected": 0,
+  "attempts": [
+    {
+      "plan": "left|gray cup|HOLD|-|HELD|-|-|HELD|1|1  \nright|bottle|REACH|-|NEAR|-|-|NEAR|1|1  \nright|bottle|GRASP|-|HELD|-|-|HELD|2|2  \nleft|gray cup|HOLD|-|HELD|-|-|HELD|2|2  \nright|bottle|LIFT|table|ON|table|-|ON|3|3  \nright|bottle|TILT|table|ON|table|-|ON|3|3  \nright|bottle|POUR|gray cup|ON|table|-|ON|4|4  \nright|bottle|PLACE|table|ON|table|-|ON|5|5",
+      "attempt": 0,
+      "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('gray cup').center\nbrace_xyz, brace_quat = sample_grasp_pose('gray cup', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('bottle', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('bottle', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\ncup_pose = get_object_pose('gray cup', return_bbox_extent=True)\n# Approximate the lip and opening by the tops of the two upright vessels.\nlip_from_grip = up * item_pose.span[2] / 2 - grip_offset\npivot = cup_pose.center + up * (cup_pose.span[2] / 2 + 0.045)\ndirection = cup_pose.center - item_pose.center\naxis = np.cross(up, direction)\nif np.linalg.norm(axis) < 0.001:\n    raise ValueError(\"Cannot determine which way to tilt toward the receiver\")\naxis = axis / np.linalg.norm(axis)\nupright = Rotation.from_quat(np.roll(grip_quat, -1))\ngoto_pose_arm1(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose_arm1(pivot - lip_from_grip, grip_quat, z_approach=0.065)\ntilt_angles = np.linspace(0, 65, 8)\ntilt_angles = [*tilt_angles, *tilt_angles[-2::-1]]\nfor degrees in tilt_angles:\n    tilt = Rotation.from_rotvec(axis * np.deg2rad(degrees))\n    grip_xyz = pivot - tilt.apply(lip_from_grip)\n    grip_quat = np.roll((tilt * upright).as_quat(), 1)\n    goto_pose_arm1(grip_xyz, grip_quat)\ngrip_offset = tilt.apply(grip_offset)\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0.002, 0.002])\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n",
+      "sha256": "812054b67884c2f2afb8be56206e118aefa82ecdf8d2acc0896bdc475dcc53c2",
+      "profile": "two_arm",
+      "stages": [
+        {
+          "op": "POUR",
+          "hand": "right",
+          "part": "bottle",
+          "feature": "gray cup",
+          "dest": null,
+          "brace": "gray cup",
+          "support_end": "HELD",
+          "relation": "TABLE",
+          "work_cue": 4,
+          "end_cue": 5,
+          "starts": "take",
+          "table_offset_m": [
+            0.002,
+            0.002
+          ],
+          "table_estimate": "End-cue net horizontal hand displacement from pickup, clipped to tabletop; zero if unavailable.",
+          "restore": true,
+          "degrees": 65
+        }
+      ],
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "tilted over receiver",
+              true
+            ],
+            [
+              "restored upright",
+              true
+            ],
+            [
+              "resting on tabletop",
+              true
+            ],
+            [
+              "support ownership of gray cup",
+              true
+            ],
+            [
+              "final ownership of bottle",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "gray cup"
+            ],
+            [
+              "close",
+              "right",
+              "bottle"
+            ],
+            [
+              "open",
+              "right",
+              "bottle"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "tilted over receiver",
+              true
+            ],
+            [
+              "restored upright",
+              true
+            ],
+            [
+              "resting on tabletop",
+              true
+            ],
+            [
+              "support ownership of gray cup",
+              true
+            ],
+            [
+              "final ownership of bottle",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "gray cup"
+            ],
+            [
+              "close",
+              "right",
+              "bottle"
+            ],
+            [
+              "open",
+              "right",
+              "bottle"
+            ]
+          ]
+        }
+      ],
+      "omitted": [],
+      "grade": {
+        "account": "- Left gripper holds gray cup. [L11]\n- Right gripper closes on bottle. [L17]\n- Right gripper tilts bottle around gray cup. [L38]\n- Right gripper lowers bottle to tabletop height. [L52]\n- Right gripper releases bottle. [L53]\n- Left gripper still holds gray cup. [END]",
+        "source_facts": "L11 left gripper closes on gray cup.\nL17 right gripper closes on bottle.\nL38 right gripper moves bottle with the changing wrist tilt about a pivot above gray cup.\nL52 right gripper lowers bottle to tabletop height.\nL53 right gripper releases bottle.\nAt exit left gripper still holds gray cup.",
+        "cues": [
+          {
+            "id": 1,
+            "grade": "yes",
+            "reason": "Both the caption and the code specify that the left hand holds the gray cup and the right hand reaches for the bottle."
+          },
+          {
+            "id": 2,
+            "grade": "yes",
+            "reason": "Both the caption and the code specify that the right hand grasps the bottle and the left hand holds the cup."
+          },
+          {
+            "id": 3,
+            "grade": "yes",
+            "reason": "Both the caption and the code specify that the right hand lifts and tilts the bottle toward the cup while the left hand holds the cup."
+          },
+          {
+            "id": 4,
+            "grade": "yes",
+            "reason": "Both the caption and the code specify that the right hand pours liquid into the cup while the left hand holds the cup."
+          },
+          {
+            "id": 5,
+            "grade": "yes",
+            "reason": "Both the caption and the code specify that the right hand places the bottle on the table while the left hand holds the cup."
+          }
+        ],
+        "extras": [],
+        "points": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "review": {
+    "sha256": "812054b67884c2f2afb8be56206e118aefa82ecdf8d2acc0896bdc475dcc53c2",
+    "prior_sha256": "51920c356ce1c63815afc3d494d5ca8552e1b57c10adbd51e928287bcf0dd121",
+    "outcome": "Matches",
+    "note": "The gray cup remains held in the left gripper while the right grasps, tilts and restores the bottle, then sets it on the table.",
+    "prior": "Partial",
+    "prior_note": "The pour and bottle return are present. The supporting gripper opens on the cup at the end and the cup query omits gray."
+  }
+}

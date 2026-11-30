@@ -1,0 +1,299 @@
+{
+  "id": "part5/stack_unstack_plates/3911",
+  "model": "Qwen2.5-Coder-7B-Instruct",
+  "calls": [
+    "attempt0-compare",
+    "attempt0-read",
+    "compact",
+    "draft"
+  ],
+  "cues": [
+    {
+      "segment_id": 0,
+      "clip_id": "egodex/stack_unstack_plates_v2.1/episode_003237",
+      "start_f": 0,
+      "end_f": 15,
+      "start_s": 0.0,
+      "end_s": 0.5,
+      "lh_text": null,
+      "rh_text": "grasp the yellow plate and move it rightward",
+      "ego_text": "look down",
+      "text": "[right hand] grasp the yellow plate and move it rightward | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 1,
+      "clip_id": "egodex/stack_unstack_plates_v2.1/episode_003237",
+      "start_f": 15,
+      "end_f": 45,
+      "start_s": 0.5,
+      "end_s": 1.5,
+      "lh_text": null,
+      "rh_text": "grasp the red plate and move it leftward",
+      "ego_text": "look down",
+      "text": "[right hand] grasp the red plate and move it leftward | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 2,
+      "clip_id": "egodex/stack_unstack_plates_v2.1/episode_003237",
+      "start_f": 45,
+      "end_f": 63,
+      "start_s": 1.5,
+      "end_s": 2.1,
+      "lh_text": null,
+      "rh_text": "grasp the green plate and move it rightward",
+      "ego_text": "look down",
+      "text": "[right hand] grasp the green plate and move it rightward | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    }
+  ],
+  "selected": 0,
+  "attempts": [
+    {
+      "plan": "right|yellow plate|MOVE|-|RIGHT|-|-|RIGHT|1|1\nright|red plate|MOVE|-|LEFT|-|-|LEFT|2|2\nright|green plate|MOVE|-|RIGHT|-|-|RIGHT|3|3",
+      "attempt": 0,
+      "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('yellow plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, -1]) * 0.04  # right of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('red plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('red plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, 1]) * 0.04  # left of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('green plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('green plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, -1]) * 0.04  # right of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+      "sha256": "732d9146435f86797a95dcb63cfe4f1a4a39c6b5b2b29241c4dc4280a43a12a9",
+      "profile": "single",
+      "stages": [
+        {
+          "op": "MOVE",
+          "hand": "right",
+          "part": "yellow plate",
+          "feature": null,
+          "dest": null,
+          "brace": null,
+          "support_end": null,
+          "relation": "RIGHT",
+          "work_cue": 1,
+          "end_cue": 1,
+          "starts": "take",
+          "from_item_start": true,
+          "travel_m": 0.04
+        },
+        {
+          "op": "MOVE",
+          "hand": "right",
+          "part": "red plate",
+          "feature": null,
+          "dest": null,
+          "brace": null,
+          "support_end": null,
+          "relation": "LEFT",
+          "work_cue": 2,
+          "end_cue": 2,
+          "starts": "take",
+          "from_item_start": true,
+          "travel_m": 0.04
+        },
+        {
+          "op": "MOVE",
+          "hand": "right",
+          "part": "green plate",
+          "feature": null,
+          "dest": null,
+          "brace": null,
+          "support_end": null,
+          "relation": "RIGHT",
+          "work_cue": 3,
+          "end_cue": 3,
+          "starts": "take",
+          "from_item_start": true,
+          "travel_m": 0.04
+        }
+      ],
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed right of pickup",
+              true
+            ],
+            [
+              "resting on tabletop",
+              true
+            ],
+            [
+              "final ownership of yellow plate",
+              true
+            ],
+            [
+              "placed left of pickup",
+              true
+            ],
+            [
+              "resting on tabletop",
+              true
+            ],
+            [
+              "final ownership of red plate",
+              true
+            ],
+            [
+              "placed right of pickup",
+              true
+            ],
+            [
+              "resting on tabletop",
+              true
+            ],
+            [
+              "final ownership of green plate",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "yellow plate"
+            ],
+            [
+              "open",
+              "right",
+              "yellow plate"
+            ],
+            [
+              "close",
+              "right",
+              "red plate"
+            ],
+            [
+              "open",
+              "right",
+              "red plate"
+            ],
+            [
+              "close",
+              "right",
+              "green plate"
+            ],
+            [
+              "open",
+              "right",
+              "green plate"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed right of pickup",
+              true
+            ],
+            [
+              "resting on tabletop",
+              true
+            ],
+            [
+              "final ownership of yellow plate",
+              true
+            ],
+            [
+              "placed left of pickup",
+              true
+            ],
+            [
+              "resting on tabletop",
+              true
+            ],
+            [
+              "final ownership of red plate",
+              true
+            ],
+            [
+              "placed right of pickup",
+              true
+            ],
+            [
+              "resting on tabletop",
+              true
+            ],
+            [
+              "final ownership of green plate",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "yellow plate"
+            ],
+            [
+              "open",
+              "right",
+              "yellow plate"
+            ],
+            [
+              "close",
+              "right",
+              "red plate"
+            ],
+            [
+              "open",
+              "right",
+              "red plate"
+            ],
+            [
+              "close",
+              "right",
+              "green plate"
+            ],
+            [
+              "open",
+              "right",
+              "green plate"
+            ]
+          ]
+        }
+      ],
+      "omitted": [],
+      "grade": {
+        "account": "The single gripper closed on the yellow plate and moved it to the right of its original position, lowering it to the tabletop height and releasing it there. Lines 9-25.\n\nThe single gripper then closed on the red plate and moved it to the left of its original position, lowering it to the tabletop height and releasing it there. Lines 31-47.\n\nFinally, the single gripper closed on the green plate and moved it to the right of its original position, lowering it to the tabletop height and releasing it there. Lines 53-69.",
+        "source_facts": "L9 single gripper closes on yellow plate.\nL15 Landing is right relative to yellow plate's position at query time.\nL23 single gripper lowers yellow plate to tabletop height.\nL24 single gripper releases yellow plate.\nL31 single gripper closes on red plate.\nL37 Landing is left relative to red plate's position at query time.\nL45 single gripper lowers red plate to tabletop height.\nL46 single gripper releases red plate.\nL53 single gripper closes on green plate.\nL59 Landing is right relative to green plate's position at query time.\nL67 single gripper lowers green plate to tabletop height.\nL68 single gripper releases green plate.",
+        "cues": [
+          {
+            "id": 1,
+            "grade": "yes",
+            "reason": "The code correctly describes the right hand grasping the yellow plate and moving it rightward."
+          },
+          {
+            "id": 2,
+            "grade": "yes",
+            "reason": "The code correctly describes the right hand grasping the red plate and moving it leftward."
+          },
+          {
+            "id": 3,
+            "grade": "yes",
+            "reason": "The code correctly describes the right hand grasping the green plate and moving it rightward."
+          }
+        ],
+        "extras": [],
+        "points": [
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "review": {
+    "sha256": "732d9146435f86797a95dcb63cfe4f1a4a39c6b5b2b29241c4dc4280a43a12a9",
+    "prior_sha256": null,
+    "outcome": "Matches",
+    "note": "The gripper sends yellow right, red left, and green right in that order. Directions are relative to each pickup position.",
+    "prior": "No program",
+    "prior_note": "The earlier run did not select a program."
+  }
+}

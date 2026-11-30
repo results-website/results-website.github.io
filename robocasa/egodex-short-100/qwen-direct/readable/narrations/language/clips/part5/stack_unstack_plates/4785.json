@@ -1,0 +1,368 @@
+{
+  "id": "part5/stack_unstack_plates/4785",
+  "model": "Qwen2.5-Coder-7B-Instruct",
+  "calls": [
+    "attempt0-compare",
+    "attempt0-read",
+    "compact",
+    "draft"
+  ],
+  "cues": [
+    {
+      "segment_id": 0,
+      "clip_id": "egodex/stack_unstack_plates_v2.1/episode_004207",
+      "start_f": 0,
+      "end_f": 30,
+      "start_s": 0.0,
+      "end_s": 1.0,
+      "lh_text": null,
+      "rh_text": "lift green plate and place to the right",
+      "ego_text": "look down",
+      "text": "[right hand] lift green plate and place to the right | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 1,
+      "clip_id": "egodex/stack_unstack_plates_v2.1/episode_004207",
+      "start_f": 30,
+      "end_f": 60,
+      "start_s": 1.0,
+      "end_s": 2.0,
+      "lh_text": null,
+      "rh_text": "lift blue plate and place to the left",
+      "ego_text": "look down",
+      "text": "[right hand] lift blue plate and place to the left | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 2,
+      "clip_id": "egodex/stack_unstack_plates_v2.1/episode_004207",
+      "start_f": 60,
+      "end_f": 90,
+      "start_s": 2.0,
+      "end_s": 3.0,
+      "lh_text": null,
+      "rh_text": "lift yellow plate and place in front",
+      "ego_text": "look down",
+      "text": "[right hand] lift yellow plate and place in front | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 3,
+      "clip_id": "egodex/stack_unstack_plates_v2.1/episode_004207",
+      "start_f": 90,
+      "end_f": 129,
+      "start_s": 3.0,
+      "end_s": 4.3,
+      "lh_text": null,
+      "rh_text": "lift red plate and place behind yellow plate",
+      "ego_text": "look down",
+      "text": "[right hand] lift red plate and place behind yellow plate | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    }
+  ],
+  "selected": 0,
+  "attempts": [
+    {
+      "plan": "right|green plate|LIFT|-|RIGHT|-|-|RETRACT|1|1  \nright|blue plate|LIFT|-|LEFT|-|-|RETRACT|2|2  \nright|yellow plate|LIFT|-|NEAR|-|-|RETRACT|3|3  \nright|red plate|LIFT|yellow plate|BEHIND|-|-|RETRACT|4|4",
+      "attempt": 0,
+      "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('green plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('green plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, -1]) * 0.061  # right of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('blue plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('blue plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([0, 1]) * 0.071  # left of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('yellow plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nlanding = item_pose.center.copy()\nlanding[:2] += np.array([-1, 0]) * 0.041  # near of the pickup\nmargin = (table_pose.span[:2] - item_pose.span[:2]) / 2\nlanding[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('red plate', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('red plate')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('yellow plate', return_bbox_extent=True)\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([1, 0])  # far of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+      "sha256": "325a64ad4aa11a60342081dc5799ed245303948cd258583685742c3348fc9dcc",
+      "profile": "single",
+      "stages": [
+        {
+          "op": "MOVE",
+          "hand": "right",
+          "part": "green plate",
+          "feature": null,
+          "dest": null,
+          "brace": null,
+          "support_end": null,
+          "relation": "RIGHT",
+          "work_cue": 1,
+          "end_cue": 1,
+          "starts": "take",
+          "from_item_start": true,
+          "travel_m": 0.061
+        },
+        {
+          "op": "MOVE",
+          "hand": "right",
+          "part": "blue plate",
+          "feature": null,
+          "dest": null,
+          "brace": null,
+          "support_end": null,
+          "relation": "LEFT",
+          "work_cue": 2,
+          "end_cue": 2,
+          "starts": "take",
+          "from_item_start": true,
+          "travel_m": 0.071
+        },
+        {
+          "op": "MOVE",
+          "hand": "right",
+          "part": "yellow plate",
+          "feature": null,
+          "dest": null,
+          "brace": null,
+          "support_end": null,
+          "relation": "NEAR",
+          "work_cue": 3,
+          "end_cue": 3,
+          "starts": "take",
+          "from_item_start": true,
+          "travel_m": 0.041
+        },
+        {
+          "op": "MOVE",
+          "hand": "right",
+          "part": "red plate",
+          "feature": null,
+          "dest": "yellow plate",
+          "brace": null,
+          "support_end": null,
+          "relation": "FAR",
+          "work_cue": 4,
+          "end_cue": 4,
+          "starts": "take"
+        }
+      ],
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed right of pickup",
+              true
+            ],
+            [
+              "resting on tabletop",
+              true
+            ],
+            [
+              "final ownership of green plate",
+              true
+            ],
+            [
+              "placed left of pickup",
+              true
+            ],
+            [
+              "resting on tabletop",
+              true
+            ],
+            [
+              "final ownership of blue plate",
+              true
+            ],
+            [
+              "placed near of pickup",
+              true
+            ],
+            [
+              "resting on tabletop",
+              true
+            ],
+            [
+              "final ownership of yellow plate",
+              true
+            ],
+            [
+              "placed far yellow plate",
+              true
+            ],
+            [
+              "final ownership of red plate",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "green plate"
+            ],
+            [
+              "open",
+              "right",
+              "green plate"
+            ],
+            [
+              "close",
+              "right",
+              "blue plate"
+            ],
+            [
+              "open",
+              "right",
+              "blue plate"
+            ],
+            [
+              "close",
+              "right",
+              "yellow plate"
+            ],
+            [
+              "open",
+              "right",
+              "yellow plate"
+            ],
+            [
+              "close",
+              "right",
+              "red plate"
+            ],
+            [
+              "open",
+              "right",
+              "red plate"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed right of pickup",
+              true
+            ],
+            [
+              "resting on tabletop",
+              true
+            ],
+            [
+              "final ownership of green plate",
+              true
+            ],
+            [
+              "placed left of pickup",
+              true
+            ],
+            [
+              "resting on tabletop",
+              true
+            ],
+            [
+              "final ownership of blue plate",
+              true
+            ],
+            [
+              "placed near of pickup",
+              true
+            ],
+            [
+              "resting on tabletop",
+              true
+            ],
+            [
+              "final ownership of yellow plate",
+              true
+            ],
+            [
+              "placed far yellow plate",
+              true
+            ],
+            [
+              "final ownership of red plate",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "green plate"
+            ],
+            [
+              "open",
+              "right",
+              "green plate"
+            ],
+            [
+              "close",
+              "right",
+              "blue plate"
+            ],
+            [
+              "open",
+              "right",
+              "blue plate"
+            ],
+            [
+              "close",
+              "right",
+              "yellow plate"
+            ],
+            [
+              "open",
+              "right",
+              "yellow plate"
+            ],
+            [
+              "close",
+              "right",
+              "red plate"
+            ],
+            [
+              "open",
+              "right",
+              "red plate"
+            ]
+          ]
+        }
+      ],
+      "omitted": [],
+      "grade": {
+        "account": "The single gripper closed on the green plate and placed it on the tabletop to its right. [L9-L24]\nThe single gripper closed on the blue plate and placed it on the tabletop to its left. [L31-L46]\nThe single gripper closed on the yellow plate and placed it on the tabletop near the robot. [L53-L68]\nThe single gripper closed on the red plate and placed it on the tabletop far from the robot. [L75-L90]",
+        "source_facts": "L9 single gripper closes on green plate.\nL15 Landing is right relative to green plate's position at query time.\nL23 single gripper lowers green plate to tabletop height.\nL24 single gripper releases green plate.\nL31 single gripper closes on blue plate.\nL37 Landing is left relative to blue plate's position at query time.\nL45 single gripper lowers blue plate to tabletop height.\nL46 single gripper releases blue plate.\nL53 single gripper closes on yellow plate.\nL59 Landing is nearer the robot relative to yellow plate's position at query time.\nL67 single gripper lowers yellow plate to tabletop height.\nL68 single gripper releases yellow plate.\nL75 single gripper closes on red plate.\nL83 Landing is farther from the robot relative to yellow plate's position at query time.\nL89 single gripper lowers red plate to tabletop height.\nL90 single gripper releases red plate.",
+        "cues": [
+          {
+            "id": 1,
+            "grade": "yes",
+            "reason": "The code correctly identifies the right hand lifting the green plate and placing it to the right."
+          },
+          {
+            "id": 2,
+            "grade": "yes",
+            "reason": "The code correctly identifies the right hand lifting the blue plate and placing it to the left."
+          },
+          {
+            "id": 3,
+            "grade": "yes",
+            "reason": "The code correctly identifies the right hand lifting the yellow plate and placing it in front of the robot."
+          },
+          {
+            "id": 4,
+            "grade": "yes",
+            "reason": "The code correctly identifies the right hand lifting the red plate and placing it behind the yellow plate."
+          }
+        ],
+        "extras": [],
+        "points": [
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "review": {
+    "sha256": "325a64ad4aa11a60342081dc5799ed245303948cd258583685742c3348fc9dcc",
+    "prior_sha256": "d8fd50314d71ae5294b4d8709ae769fa74560f4429b056a3470b7328afab899e",
+    "outcome": "Matches",
+    "note": "The placements are green right, blue left, yellow nearer, then red behind yellow. I credited the fourth transfer because it is in the published caption.",
+    "prior": "Partial",
+    "prior_note": "The first three transfers are present. Red acts as the reference and is never transferred behind yellow."
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "part2/basic_pick_place/3886",
+  "model": "Qwen2.5-Coder-7B-Instruct",
+  "calls": [
+    "attempt0-compare",
+    "attempt0-read",
+    "compact",
+    "draft"
+  ],
+  "cues": [
+    {
+      "segment_id": 0,
+      "clip_id": "egodex/basic_pick_place-part1_v2.1/episode_003208",
+      "start_f": 0,
+      "end_f": 30,
+      "start_s": 0.0,
+      "end_s": 1.0,
+      "lh_text": null,
+      "rh_text": "reach toward the green die",
+      "ego_text": "look down",
+      "text": "[right hand] reach toward the green die | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 1,
+      "clip_id": "egodex/basic_pick_place-part1_v2.1/episode_003208",
+      "start_f": 30,
+      "end_f": 48,
+      "start_s": 1.0,
+      "end_s": 1.6,
+      "lh_text": null,
+      "rh_text": "grasp the green die",
+      "ego_text": "look down",
+      "text": "[right hand] grasp the green die | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    },
+    {
+      "segment_id": 2,
+      "clip_id": "egodex/basic_pick_place-part1_v2.1/episode_003208",
+      "start_f": 48,
+      "end_f": 87,
+      "start_s": 1.6,
+      "end_s": 2.9,
+      "lh_text": null,
+      "rh_text": "lift and place the green die into the blue plate",
+      "ego_text": "look down",
+      "text": "[right hand] lift and place the green die into the blue plate | [ego] look down",
+      "rephrasings": [],
+      "gen_model": "egodex_srt_v1"
+    }
+  ],
+  "selected": 0,
+  "attempts": [
+    {
+      "plan": "right|green die|REACH|-|NEAR|-|-|NEAR|1|-\nright|green die|GRASP|-|HELD|-|-|HELD|2|-\nright|green die|LIFT|-|UP|-|-|UP|3|-\nright|green die|TRANSFER|blue plate|ON|-|-|ON|4|-",
+      "attempt": 0,
+      "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('green die', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('green die')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('blue plate', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+      "sha256": "ba7dedacb038319eb40d5bdb90182ea8897140fdf3dc4b96a70afbf6ca00a6c1",
+      "profile": "single",
+      "stages": [
+        {
+          "op": "MOVE",
+          "hand": "right",
+          "part": "green die",
+          "feature": null,
+          "dest": "blue plate",
+          "brace": null,
+          "support_end": null,
+          "relation": "ON",
+          "work_cue": 3,
+          "end_cue": 3,
+          "starts": "take"
+        }
+      ],
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on blue plate",
+              true
+            ],
+            [
+              "final ownership of green die",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "green die"
+            ],
+            [
+              "open",
+              "right",
+              "green die"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on blue plate",
+              true
+            ],
+            [
+              "final ownership of green die",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "green die"
+            ],
+            [
+              "open",
+              "right",
+              "green die"
+            ]
+          ]
+        }
+      ],
+      "omitted": [],
+      "grade": {
+        "account": "The green die is closed by the single gripper at its initial pose. The green die is then moved above the center of the blue plate. The green die is released onto the blue plate, centered above it. The green die remains stationary on the blue plate.",
+        "source_facts": "L9 single gripper closes on green die.\nL14 Landing places the item on top of blue plate.\nL20 single gripper releases green die.",
+        "cues": [
+          {
+            "id": 1,
+            "grade": "yes",
+            "reason": "The right hand reaches toward the green die."
+          },
+          {
+            "id": 2,
+            "grade": "yes",
+            "reason": "The right hand grasps the green die."
+          },
+          {
+            "id": 3,
+            "grade": "yes",
+            "reason": "The right hand lifts and places the green die into the blue plate."
+          }
+        ],
+        "extras": [],
+        "points": [
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "review": {
+    "sha256": "ba7dedacb038319eb40d5bdb90182ea8897140fdf3dc4b96a70afbf6ca00a6c1",
+    "prior_sha256": "4566330cca8279688ac62e62ec36896f61ac13698b1fc7faeabaefa88b50a9d9",
+    "outcome": "Matches",
+    "note": "The gripper picks up the green die and releases it at the center of the blue plate. I accepted the upper surface as the landing site on a shallow plate.",
+    "prior": "Matches",
+    "prior_note": "The program also releases the green die at the center of the upper face of the blue plate."
+  }
+}
