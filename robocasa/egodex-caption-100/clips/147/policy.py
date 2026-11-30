@@ -14,9 +14,14 @@ landing = goal_pose.center.copy()
 # Lower the item through the rim. The box gives an approximate interior.
 landing[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004
 release_xyz = landing + grip_offset
-transit_z = max(grip_xyz[2], release_xyz[2]) + 0.065
-goto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)
-goto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)
-goto_pose(release_xyz, grip_quat)
+carry_vector = release_xyz - grip_xyz
+carry_distance = np.linalg.norm(carry_vector[:2])
+carry_apex = grip_xyz + 0.506 * carry_vector
+entry_clearance = goal_pose.span[2] + 0.01
+measured_rise = 0.774 * carry_distance
+peak_z = max(grip_xyz[2], release_xyz[2]) + measured_rise
+carry_apex[2] = max(peak_z, release_xyz[2] + entry_clearance)
+goto_pose(carry_apex, grip_quat)
+goto_pose(release_xyz, grip_quat, z_approach=entry_clearance)
 open_gripper()
 goto_pose(release_xyz + 0.065 * up, grip_quat)

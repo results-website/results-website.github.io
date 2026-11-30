@@ -9,7 +9,7 @@ function renderList(){
   box.replaceChildren();
   for(const [isReviewed, label] of [[true,"Presampled review set"],[false,"Remaining programs"]]){
     const filter=el("checkFilter").value;
-    const group=index.clips.filter(c=>c.review===isReviewed && (filter==="" || (filter==="repaired" ? c.repaired : ["Reviewed discrepancy","Possible discrepancy","Uncertain"].includes(c.videoStatus))) && (!query || [c.id,pretty(c.family),c.title,c.label,c.actionLabel,c.review_grade,c.videoStatus].join(" ").toLowerCase().includes(query)));
+    const group=index.clips.filter(c=>c.review===isReviewed && (filter==="" || (filter==="carry" ? c.measuredCarry : filter==="repaired" ? c.repaired : ["Reviewed discrepancy","Possible discrepancy","Uncertain"].includes(c.videoStatus))) && (!query || [c.id,pretty(c.family),c.title,c.label,c.actionLabel,c.review_grade,c.videoStatus].join(" ").toLowerCase().includes(query)));
     if(!group.length)continue;
     box.append(make("h3",label+" ("+group.length+")"));
     for(const c of group){
@@ -165,9 +165,11 @@ function render(){
   renderExtras(d,base);el("cues").replaceChildren();setMovie(trackMode,0,false);
   d.cues.forEach((cue,i)=>{const b=make("button",(i+1)+". "+cue.start_s.toFixed(1)+"–"+cue.end_s.toFixed(1)+" s · "+cue.text);b.onclick=()=>seek(cue.start_s);el("cues").append(b);});
   const audit=d.comparison;
-  el("currentStatus").textContent=(audit.changed?"Repaired program":"Original program retained")+" · "+audit.videoStatus;
+  el("currentStatus").textContent=(audit.changed?"Reviewed plan repair":"Original action plan")+(audit.measuredCarry?" · measured carry arc":"")+" · "+audit.videoStatus+(audit.measuredCarry?" (earlier policy)":"");
+  el("carryComparison").hidden=!audit.measuredCarry;
+  el("carryComparison").href="carry/#draw-"+card.draw;
   el("oldCaption").textContent=audit.originalLabel;
-  el("oldPython").href=base+(audit.changed?"baseline.py":"policy.py");
+  el("oldPython").href=base+(audit.changed?"baseline.py":audit.measuredCarry?"before-carry.py":"policy.py");
   el("visualReading").textContent="Qwen’s independent reading of 16 frames · "+audit.observation;
   el("modelVerdict").textContent="Model check against the earlier program · "+audit.modelDecision+" · "+audit.modelReason;
   el("previous").open=false;
@@ -185,7 +187,7 @@ function render(){
     });
     el("rowMethod").textContent=row.reference?"Final-frame positions use separately marked object centers and the camera pose. The layout columns use the final object centers after executing the Python, with a larger, rotated receiver in the second layout.":"The two hands and their selected samples can be inspected in Track evidence.";
   }
-  el("review").hidden=!d.review;if(d.review){el("grade").textContent=d.review.grade;el("reviewtext").textContent=d.review.note;}
+  el("review").hidden=!d.review;if(d.review){el("grade").textContent=d.review.grade+(d.review.sha256!==d.program.sha256?" · earlier policy":"");el("reviewtext").textContent=d.review.note;}
   el("download").href=base+"policy.py";el("data").href=base+"data.json";el("plan").textContent=d.plan;
   const ms=el("measurements");ms.replaceChildren();
   d.provenance.measurements.forEach((items,i)=>Object.entries(items).forEach(([key,m])=>{
@@ -229,7 +231,7 @@ window.addEventListener("hashchange",()=>{if(index)select();});
 (async()=>{
   index=await getJSON("index.json");
   const grades=index.clips.filter(c=>c.review).reduce((out,c)=>{out[c.review_grade]=(out[c.review_grade]||0)+1;return out;},{});
-  el("summary").textContent=index.attempted+" draws yielded 100 executable CaP-X programs across "+index.families+" EgoDex task categories. The ten clips selected in advance appear first. Their current programs have "+(grades.Matches||0)+" matches, "+(grades.Partial||0)+" partial matches and "+(grades["Misses goal"]||0)+" missed goals. Across the gallery, "+index.repaired+" programs have visually reviewed repairs.";
+  el("summary").textContent=index.attempted+" draws yielded 100 executable CaP-X programs across "+index.families+" EgoDex task categories. The ten clips selected in advance appear first. Their recorded visual reviews gave "+(grades.Matches||0)+" matches, "+(grades.Partial||0)+" partial matches and "+(grades["Misses goal"]||0)+" missed goals. Across the gallery, "+index.repaired+" programs have visually reviewed repairs. The regenerated policies use measured carry arcs in "+index.measuredCarries+" clips.";
   const r=index.rejections;
   el("method").textContent="We shuffled "+index.sampling.pool.toLocaleString()+" original clips under seven seconds, excluding the 16-clip pilot (seed "+index.sampling.seed+"). Each draw had equal initial probability. We stopped at the 100th program that passed its API contract and ran in both geometric layouts. "+r.matching+" draws lacked a unique narrated match, "+r.compilation+" failed compilation, and "+r.execution+" failed execution. "+index.effects+" of the 100 passed every geometric effect check. Review positions were sampled in advance with seed "+index.sampling.review_seed+". " + index.measured + " programs contain a measured motion value from the tracks. The planner was Qwen2.5-Coder-7B using the same two text-only calls as the pilot. Qwen3.5-9B independently described sampled frames and checked the original program. Automatic repair proposals came from the frames or the timed narration. Review selected proposals with a visible improvement. Every displayed caption was generated from the selected executable Python.";
   await select();
