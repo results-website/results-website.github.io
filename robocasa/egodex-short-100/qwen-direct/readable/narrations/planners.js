@@ -20,7 +20,7 @@ async function displayPlannerComparison(id, title) {
       select.replaceChildren(...modes.map(k => new Option(data.totals[k].label, k)));
       select.value = 'bounded';
       for (const [body, keys] of [
-        ['plannerCounts',['label','correct_width','executed','matches','effects']],
+        ['plannerCounts',['label','plan_matches','correct_width','executed','matches','effects']],
         ['plannerFieldCounts',['label','padded_executed','padded_matches']]
       ]) {
         for (const row of Object.values(data.totals)) {
@@ -41,7 +41,8 @@ async function displayPlannerComparison(id, title) {
       const fields = node('plannerFields');
       node('plannerFieldsChoice').hidden = !original.fields;
       const r = original.fields && fields.checked ? original.fields : original;
-      node('plannerReview').textContent = r.outcome + ' · ' + r.note;
+      node('plannerPlanReview').textContent = 'Raw plan · ' + original.plan_note;
+      node('plannerReview').textContent = 'Program · ' + r.outcome + ' · ' + r.note;
       node('plannerChecks').textContent = r.error || (r.effects ? 'All checked effects passed in both layouts.' : r.executed ? 'Ran in both layouts. Some geometric effects failed.' : 'Execution stopped in a test layout.');
       node('plannerPlan').textContent = r.plan || 'No final plan was returned.';
       setPanelCode(node('plannerSource'), r.source, 'No compiled program.');

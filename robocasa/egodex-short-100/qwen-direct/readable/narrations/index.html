@@ -55,10 +55,10 @@
     <p id="plannerStatus" role="status">Loading the comparison…</p>
     <div id="plannerContent" hidden>
       <table class="plannerStats"><caption>Results across the 16 pilot clips</caption>
-        <thead><tr><th scope="col">Planner</th><th scope="col">Row widths correct</th><th scope="col">Ran in both layouts</th><th scope="col">Main flow matches caption</th><th scope="col">All effects passed</th></tr></thead>
+        <thead><tr><th scope="col">Planner</th><th scope="col">Plan conveys main flow</th><th scope="col">Row widths correct</th><th scope="col">Ran in both layouts</th><th scope="col">Main flow matches caption</th><th scope="col">All effects passed</th></tr></thead>
         <tbody id="plannerCounts"></tbody>
       </table>
-      <p>Row width checks only the number of fields. Codex reviewed the frozen programs for object identity, hand roles, action order and final placements. Execution and geometry checks used the exact displayed source.</p>
+      <p>Codex assessed whether a person could recover the named objects, hand roles, work, order and ending from the returned plan, allowing formatting and cue-number errors. The code review applied the same main-flow criteria to the frozen Python. Row width checks only the number of fields. Execution and geometry checks used the exact displayed source.</p>
       <details><summary>How much did missing columns cost?</summary>
         <p>We also tested inserting a dash when exactly one arrangement of empty fields satisfies the plan format. This preserves the model’s words, action order and cue numbers. The table counts all clips, including plans that needed no change.</p>
         <table class="plannerStats"><thead><tr><th scope="col">Planner</th><th scope="col">Ran with blank fields restored</th><th scope="col">Main flow matches caption</th></tr></thead><tbody id="plannerFieldCounts"></tbody></table>
@@ -66,7 +66,7 @@
       <h3 id="plannerClip"></h3>
       <label for="plannerChoice">Planner</label> <select id="plannerChoice"></select>
       <label id="plannerFieldsChoice" hidden><input type="checkbox" id="plannerFields"> Show the blank-field diagnostic</label>
-      <p id="plannerReview"></p><p id="plannerChecks"></p>
+      <p id="plannerPlanReview"></p><p id="plannerReview"></p><p id="plannerChecks"></p>
       <details open><summary>Object plan passed to the compiler</summary><pre id="plannerPlan" tabindex="0"></pre></details>
       <details><summary>Compiled CaP-X Python</summary><pre id="plannerSource" tabindex="0"></pre></details>
       <p><a href="planners/audit.zip" download>Download the model calls, code, execution checks and reviews</a></p>

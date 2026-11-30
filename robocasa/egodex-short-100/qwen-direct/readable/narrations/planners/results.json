@@ -3,6 +3,7 @@
     "coder": {
       "label": "Qwen2.5-Coder-7B",
       "correct_width": 16,
+      "plan_matches": 11,
       "executed": 14,
       "matches": 13,
       "effects": 12,
@@ -12,6 +13,7 @@
     "direct": {
       "label": "Qwen3.5-9B \u00b7 thinking off",
       "correct_width": 3,
+      "plan_matches": 6,
       "executed": 1,
       "matches": 1,
       "effects": 1,
@@ -21,6 +23,7 @@
     "sampled": {
       "label": "Qwen3.5-9B \u00b7 sampled, thinking off",
       "correct_width": 2,
+      "plan_matches": 6,
       "executed": 1,
       "matches": 1,
       "effects": 1,
@@ -30,6 +33,7 @@
     "thinking": {
       "label": "Qwen3.5-9B \u00b7 shared reasoning budget",
       "correct_width": 0,
+      "plan_matches": 0,
       "executed": 0,
       "matches": 0,
       "effects": 0,
@@ -39,6 +43,7 @@
     "bounded": {
       "label": "Qwen3.5-9B \u00b7 reserved answer budget",
       "correct_width": 4,
+      "plan_matches": 10,
       "executed": 3,
       "matches": 3,
       "effects": 3,
@@ -57,6 +62,8 @@
         "effects": false,
         "error": "Use OMIT for unrepresentable operations: SMOOTH",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "The support hand is missing and smoothing is assigned to a gripped shirt.",
         "note": "The generator could not express rolling the tool on the shirt followed by bare-hand smoothing while the other hand holds the shirt."
       },
       "direct": {
@@ -68,6 +75,8 @@
         "effects": false,
         "error": "'ROLL' cannot run as its own operation. Fold reaching/grasping into the main row, fold holding into its support column, and use OMIT for unsupported actions.",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "Rolling and the supporting shirt appear, but the final row turns the shirt into a wiping tool.",
         "note": "The newer plan identifies the shirt as a held support during rolling. The backend has no rolling implementation, and the smoothing row also lacks a worked surface."
       },
       "sampled": {
@@ -79,6 +88,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|lint roller|ROLL|-|ON|shirt|HELD|1|2",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "The roller is used to wipe after its placement. The bare-hand smoothing step is missing.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
       },
       "thinking": {
@@ -90,6 +101,8 @@
         "effects": false,
         "error": "No final answer within the reasoning and answer token budget.",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "No final plan was returned.",
         "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
       },
       "bounded": {
@@ -101,6 +114,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: Wait, I need to check the column definitions again.",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "The rows include rolling and the supporting shirt, then use the shirt to wipe itself.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
       }
     },
@@ -114,6 +129,8 @@
         "effects": true,
         "error": null,
         "outcome": "Matches",
+        "plan_matches": true,
+        "plan_note": "Brown egg into the yellow bowl with the right hand.",
         "note": "The gripper picks up the brown egg, carries it above the named yellow bowl, lowers it inside, and opens."
       },
       "direct": {
@@ -125,6 +142,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|brown egg|MOVE|-|IN|yellow bowl|-|3|4",
         "outcome": "No program",
+        "plan_matches": true,
+        "plan_note": "Brown egg into the yellow bowl is clear despite a missing placeholder.",
         "note": "The plan names the brown egg, yellow bowl and IN relation. It is one field short. Inspect the blank-field diagnostic to see the recovered program.",
         "fields": {
           "changed_rows": 1,
@@ -146,6 +165,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|brown egg|LIFT|-|HELD|-|2|3",
         "outcome": "No program",
+        "plan_matches": true,
+        "plan_note": "The right hand lifts the brown egg and inserts it into the named bowl. A human can read this as an ordinary bowl transfer.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
         "fields": {
           "changed_rows": 1,
@@ -167,6 +188,8 @@
         "effects": false,
         "error": "No final answer within the reasoning and answer token budget.",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "No final plan was returned.",
         "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
       },
       "bounded": {
@@ -178,6 +201,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: ), the worked-on object is the target container (yellow bowl).",
         "outcome": "No program",
+        "plan_matches": true,
+        "plan_note": "The explanation explicitly identifies the right hand, brown egg, pick-and-place action, and yellow bowl.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
       }
     },
@@ -191,6 +216,8 @@
         "effects": true,
         "error": null,
         "outcome": "Matches",
+        "plan_matches": true,
+        "plan_note": "The purple block goes into the pink bowl. Retraction is an incidental controller detail.",
         "note": "The gripper collects the purple block, deposits it inside the pink bowl and retracts."
       },
       "direct": {
@@ -202,6 +229,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|purple block|INSERT|-|IN|pink bowl|-|3|4",
         "outcome": "No program",
+        "plan_matches": true,
+        "plan_note": "The purple block and pink bowl are explicit. In ordinary language, inserting a block into a bowl conveys the transfer.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
       },
       "sampled": {
@@ -213,6 +242,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|purple block|MOVE|-|IN|pink bowl|-|3|4",
         "outcome": "No program",
+        "plan_matches": true,
+        "plan_note": "The block, bowl and containment relation are clear.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
         "fields": {
           "changed_rows": 1,
@@ -234,6 +265,8 @@
         "effects": false,
         "error": "No final answer within the reasoning and answer token budget.",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "No final plan was returned.",
         "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
       },
       "bounded": {
@@ -245,6 +278,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|purple block|INSERT|-|IN|-|-|3|5",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "It calls for insertion but omits the identity of the receiving bowl.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
       }
     },
@@ -258,6 +293,8 @@
         "effects": true,
         "error": null,
         "outcome": "Matches",
+        "plan_matches": true,
+        "plan_note": "The left holds the base, the right lifts the cylinder onto it, and both hands retract.",
         "note": "The left gripper holds the base, the right lifts the cylinder onto it, and both grippers release and retract."
       },
       "direct": {
@@ -269,6 +306,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|cylinder|MOVE|-|ON|base|HELD|3|4",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "The second row turns the held base into a separate lift and leaves it held at the end.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
       },
       "sampled": {
@@ -280,6 +319,8 @@
         "effects": false,
         "error": "Give the final relation and a named landing landmark for cylinder (ON)",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "The base is lifted and the cylinder has no explicit landing landmark.",
         "note": "The compiler stopped before it could emit a policy for this plan."
       },
       "thinking": {
@@ -291,6 +332,8 @@
         "effects": false,
         "error": "No final answer within the reasoning and answer token budget.",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "No final plan was returned.",
         "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
       },
       "bounded": {
@@ -302,6 +345,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: Output pipe-separated rows, no header, markdown, bullets or commentary.\"",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "The returned text starts reciting the reaching and grasping cues and ends before specifying the decisive cylinder placement.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
       }
     },
@@ -315,6 +360,8 @@
         "effects": true,
         "error": null,
         "outcome": "Matches",
+        "plan_matches": true,
+        "plan_note": "The cloth wipes the phone, the right hand holds the phone, and both items go on the table.",
         "note": "The right gripper holds the phone while the left moves the blue cloth across its face. The source commands a tabletop placement and release for each item."
       },
       "direct": {
@@ -326,6 +373,8 @@
         "effects": false,
         "error": "Give the named worked-on surface, vessel or housing for WIPE",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "The right hand is told to wipe with the phone as well. Its working surface is missing.",
         "note": "A right-hand row makes the phone a second wiping tool and supplies no surface for it. The caption assigns the right hand to holding the phone."
       },
       "sampled": {
@@ -337,6 +386,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: left|blue cloth|WIPE|phone|TABLE|-|HELD|2|3",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "The plan gives both the cloth and the phone a wiping operation.",
         "note": "Two WIPE rows assign wiping to both the cloth and the phone. The caption specifies a cloth stroke with the other hand holding the phone."
       },
       "thinking": {
@@ -348,6 +399,8 @@
         "effects": false,
         "error": "No final answer within the reasoning and answer token budget.",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "No final plan was returned.",
         "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
       },
       "bounded": {
@@ -359,6 +412,8 @@
         "effects": false,
         "error": "Continuous grasp across these stages needs a shared pose binding",
         "outcome": "No program",
+        "plan_matches": true,
+        "plan_note": "One hand wipes with the cloth while the other holds the phone. Both items have a final tabletop placement.",
         "note": "The compiler stopped before it could emit a policy for this plan."
       }
     },
@@ -372,6 +427,8 @@
         "effects": false,
         "error": "Independent tilting of a second item needs an OMIT row or a supported motion",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "The cap turn and bottle reorientation appear, but the bottle tilt targets an unmentioned mug.",
         "note": "The narration specifies two concurrent rotations. The compiler could not express a sideways bottle tilt and return alongside the cap turn."
       },
       "direct": {
@@ -383,6 +440,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: left|bottle|LIFT|-|HELD|-|-|3|4",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "A lift replaces the sideways tilt and upright return.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
         "fields": {
           "changed_rows": 3,
@@ -404,6 +463,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: left|bottle|UNSCREW|-|HELD|-|2|4",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "It asks both hands to unscrew their items, including the bottle.",
         "note": "The plan asks the left hand to unscrew the bottle and the right to unscrew the cap. The caption calls for a left-hand bottle tilt and a right-hand cap turn."
       },
       "thinking": {
@@ -415,6 +476,8 @@
         "effects": false,
         "error": "No final answer within the reasoning and answer token budget.",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "No final plan was returned.",
         "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
       },
       "bounded": {
@@ -426,6 +489,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: left|bottle|LIFT|-|HELD|-|-|2|3",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "It replaces the bottle tilt with a lift and repeats the placements.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
         "fields": {
           "changed_rows": 34,
@@ -449,6 +514,8 @@
         "effects": true,
         "error": null,
         "outcome": "Matches",
+        "plan_matches": true,
+        "plan_note": "All four named plates, the three directions and red behind yellow are present.",
         "note": "The placements are green right, blue left, yellow nearer, then red behind yellow. I credited the fourth transfer because it is in the published caption."
       },
       "direct": {
@@ -460,6 +527,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|green plate|MOVE|-|RIGHT|-|-|1|1",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "The yellow plate loses its forward direction.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
         "fields": {
           "changed_rows": 4,
@@ -481,6 +550,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|green plate|MOVE|-|RIGHT|-|-|1|1",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "The yellow plate loses its direction and red loses its reference to yellow.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
         "fields": {
           "changed_rows": 4,
@@ -502,6 +573,8 @@
         "effects": false,
         "error": "No final answer within the reasoning and answer token budget.",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "No final plan was returned.",
         "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
       },
       "bounded": {
@@ -513,6 +586,8 @@
         "effects": true,
         "error": null,
         "outcome": "Matches",
+        "plan_matches": true,
+        "plan_note": "All four transfers and the red-to-yellow reference are explicit.",
         "note": "The placements are green right, blue left, yellow nearer, then red behind yellow. I credited the fourth transfer because it is in the published caption."
       }
     },
@@ -526,6 +601,8 @@
         "effects": true,
         "error": null,
         "outcome": "Matches",
+        "plan_matches": true,
+        "plan_note": "The green die lands on the blue plate. One cue index exceeds the caption length, a timing/format issue.",
         "note": "The gripper picks up the green die and releases it at the center of the blue plate. I accepted the upper surface as the landing site on a shallow plate."
       },
       "direct": {
@@ -537,6 +614,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|green die|MOVE|-|IN|blue plate|-|3|3",
         "outcome": "No program",
+        "plan_matches": true,
+        "plan_note": "The green die and blue plate are clear.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
         "fields": {
           "changed_rows": 1,
@@ -558,6 +637,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|green die|MOVE|-|IN|blue plate|-|2|3",
         "outcome": "No program",
+        "plan_matches": true,
+        "plan_note": "The right hand moves the green die into the blue plate.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
         "fields": {
           "changed_rows": 1,
@@ -579,6 +660,8 @@
         "effects": false,
         "error": "No final answer within the reasoning and answer token budget.",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "No final plan was returned.",
         "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
       },
       "bounded": {
@@ -590,6 +673,8 @@
         "effects": true,
         "error": null,
         "outcome": "Matches",
+        "plan_matches": true,
+        "plan_note": "The right hand moves the green die into the blue plate.",
         "note": "The gripper lifts the green die and releases it at the center of the blue plate, using its bounding box to approximate the landing height."
       }
     },
@@ -603,6 +688,8 @@
         "effects": true,
         "error": null,
         "outcome": "Matches",
+        "plan_matches": true,
+        "plan_note": "The plan includes a held gray cup, bottle tilt and pour, and release of the bottle onto the table. The release cue is early.",
         "note": "The left gripper holds the gray cup throughout. The right tilts and restores the bottle over it, then puts the bottle on the table."
       },
       "direct": {
@@ -614,6 +701,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|bottle|POUR|gray cup|IN|gray cup|HELD|2|2",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "The bottle has an explicit IN-cup end relation, and the supporting cup identity is missing from the support column.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
         "fields": {
           "changed_rows": 1,
@@ -635,6 +724,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: left|gray cup|LIFT|-|HELD|-|-|1|3",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "The left holds the cup, but the pour row also gives the bottle an IN-cup end relation.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
         "fields": {
           "changed_rows": 2,
@@ -656,6 +747,8 @@
         "effects": false,
         "error": "No final answer within the reasoning and answer token budget.",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "No final plan was returned.",
         "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
       },
       "bounded": {
@@ -667,6 +760,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|bottle|POUR|gray cup|IN|gray cup|HELD|2|3",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "The cup hold and table return are present, but the pour also specifies placing the bottle IN the cup.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
       }
     },
@@ -680,6 +775,8 @@
         "effects": true,
         "error": null,
         "outcome": "Matches",
+        "plan_matches": true,
+        "plan_note": "Yellow, red, blue are placed on the tabletop in order.",
         "note": "The program transfers yellow, red and blue plates onto the table in that order. The caption leaves all three horizontal destinations unspecified."
       },
       "direct": {
@@ -691,6 +788,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|yellow plate|MOVE|-|TABLE|-|-|1|1",
         "outcome": "No program",
+        "plan_matches": true,
+        "plan_note": "Yellow, red, blue are placed on the tabletop in order.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
         "fields": {
           "changed_rows": 3,
@@ -712,6 +811,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|yellow plate|MOVE|-|TABLE|-|-|1|1",
         "outcome": "No program",
+        "plan_matches": true,
+        "plan_note": "Yellow, red, blue are placed on the tabletop in order.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
         "fields": {
           "changed_rows": 3,
@@ -733,6 +834,8 @@
         "effects": false,
         "error": "No final answer within the reasoning and answer token budget.",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "No final plan was returned.",
         "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
       },
       "bounded": {
@@ -744,6 +847,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|yellow plate|MOVE|-|TABLE|-|-|1|1",
         "outcome": "No program",
+        "plan_matches": true,
+        "plan_note": "Yellow, red, blue are placed on the tabletop in order.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
         "fields": {
           "changed_rows": 3,
@@ -767,6 +872,8 @@
         "effects": true,
         "error": null,
         "outcome": "Matches",
+        "plan_matches": true,
+        "plan_note": "The left lifts the white block while the right holds the base. Its cue window misses the narrated lift.",
         "note": "The right gripper keeps holding the base while the left raises the white block and holds it. The 1.5 cm lift is the compiler minimum; the caption does not give a height."
       },
       "direct": {
@@ -778,6 +885,8 @@
         "effects": true,
         "error": null,
         "outcome": "Matches",
+        "plan_matches": true,
+        "plan_note": "The left lifts the white block while the right holds the base.",
         "note": "The right gripper keeps holding the base while the left raises the white block and holds it. The 1.5 cm lift is the compiler minimum; the caption does not give a height."
       },
       "sampled": {
@@ -789,6 +898,8 @@
         "effects": true,
         "error": null,
         "outcome": "Matches",
+        "plan_matches": true,
+        "plan_note": "The left lifts the block, and the right holds the base.",
         "note": "The right gripper keeps holding the base while the left raises the white block and holds it. The 1.5 cm lift is the compiler minimum; the caption does not give a height."
       },
       "thinking": {
@@ -800,6 +911,8 @@
         "effects": false,
         "error": "No final answer within the reasoning and answer token budget.",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "No final plan was returned.",
         "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
       },
       "bounded": {
@@ -811,6 +924,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: Wait, looking closer at the constraints: \"Do not give a supporting item its own separate row if the acting item already lists it.\"",
         "outcome": "No program",
+        "plan_matches": true,
+        "plan_note": "The first two rows explicitly assign the block lift and base hold to the correct hands.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
       }
     },
@@ -824,6 +939,8 @@
         "effects": true,
         "error": null,
         "outcome": "Matches",
+        "plan_matches": true,
+        "plan_note": "The left holds the white chair frame, and the right places the block on it.",
         "note": "The left gripper holds the white chair frame while the right puts the white block on top."
       },
       "direct": {
@@ -835,6 +952,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|white block|INSERT|-|ON|white chair frame|HELD|1|1",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "It requests insertion while also specifying ON the frame. The caption only calls for placing the block onto it.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
       },
       "sampled": {
@@ -846,6 +965,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|white block|INSERT|-|ON|white chair frame|HELD|1|1",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "The right is instructed to INSERT the block while its final relation is ON. The connection mechanics are unspecified in the caption.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
       },
       "thinking": {
@@ -857,6 +978,8 @@
         "effects": false,
         "error": "No final answer within the reasoning and answer token budget.",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "No final plan was returned.",
         "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
       },
       "bounded": {
@@ -868,6 +991,8 @@
         "effects": true,
         "error": null,
         "outcome": "Matches",
+        "plan_matches": true,
+        "plan_note": "The left holds the frame while the right places the block onto it. The extra lift of the support leaves the main interaction intact.",
         "note": "The left hand holds the frame while the right places the block on top. The program adds a 1.5 cm lift of the frame, a small adjustment the caption leaves unspecified."
       }
     },
@@ -881,6 +1006,8 @@
         "effects": false,
         "error": null,
         "outcome": "Partial",
+        "plan_matches": false,
+        "plan_note": "It adds a table placement of the battery after extraction.",
         "note": "The left gripper holds the remote while the right withdraws the cover, sets it down, then withdraws one battery. The source adds a tabletop destination and release for the battery. Neither withdrawal passed the geometric path check."
       },
       "direct": {
@@ -892,6 +1019,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|battery cover|MOVE|-|TABLE|-|-|1|2",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "It makes the cover a transfer and moves the remote to the table with the right hand.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
         "fields": {
           "changed_rows": 2,
@@ -913,6 +1042,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: left|remote|LIFT|-|HELD|-|-|1|1",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "It leaves the battery held, but the cover is only moved to the table; its extraction is missing.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
         "fields": {
           "changed_rows": 2,
@@ -934,6 +1065,8 @@
         "effects": false,
         "error": "No final answer within the reasoning and answer token budget.",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "No final plan was returned.",
         "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
       },
       "bounded": {
@@ -945,6 +1078,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: left|remote|LIFT|-|HELD|-|-|1|1",
         "outcome": "No program",
+        "plan_matches": true,
+        "plan_note": "The left holds the remote. The right extracts the cover, puts it down, extracts one battery and holds it.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
         "fields": {
           "changed_rows": 1,
@@ -968,6 +1103,8 @@
         "effects": false,
         "error": null,
         "outcome": "Matches",
+        "plan_matches": false,
+        "plan_note": "The leg, its table landing, the base and the retraction are present. The PULL row incorrectly identifies the table as the worked-on object.",
         "note": "The left gripper holds the base while the right pulls the front right leg along an estimated outward axis and sets it on the table. The left retracts. This matches the narrated command sequence; the geometric withdrawal check failed in both layouts."
       },
       "direct": {
@@ -979,6 +1116,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|front right leg|EXTRACT|white structure|TABLE|-|HELD|3|4",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "The leg and its table landing are identified. The supporting base and left-hand retraction are missing.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
       },
       "sampled": {
@@ -990,6 +1129,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|front right leg|EXTRACT|-|HELD|white structure|HELD|3|4",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "The leg is extracted and put down, but the left-hand release/retraction is missing.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
         "fields": {
           "changed_rows": 1,
@@ -1011,6 +1152,8 @@
         "effects": false,
         "error": "No final answer within the reasoning and answer token budget.",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "No final plan was returned.",
         "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
       },
       "bounded": {
@@ -1022,6 +1165,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: left|base|MOVE|-|TABLE|-|-|TABLE",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "The right-hand extraction is present, but a long sequence of extra base placements replaces the retraction.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
       }
     },
@@ -1035,6 +1180,8 @@
         "effects": true,
         "error": null,
         "outcome": "Matches",
+        "plan_matches": true,
+        "plan_note": "Yellow right, red left and green right are explicit.",
         "note": "The gripper sends yellow right, red left, and green right in that order. Directions are relative to each pickup position."
       },
       "direct": {
@@ -1046,6 +1193,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|yellow plate|MOVE|-|RIGHT|-|-|1|1",
         "outcome": "No program",
+        "plan_matches": true,
+        "plan_note": "Yellow right, red left and green right are explicit.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
         "fields": {
           "changed_rows": 3,
@@ -1067,6 +1216,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|yellow plate|MOVE|-|RIGHT|-|-|1|1",
         "outcome": "No program",
+        "plan_matches": true,
+        "plan_note": "Yellow right, red left and green right are explicit.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
         "fields": {
           "changed_rows": 3,
@@ -1088,6 +1239,8 @@
         "effects": false,
         "error": "No final answer within the reasoning and answer token budget.",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "No final plan was returned.",
         "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
       },
       "bounded": {
@@ -1099,6 +1252,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|yellow plate|MOVE|-|RIGHT|-|-|1|1",
         "outcome": "No program",
+        "plan_matches": true,
+        "plan_note": "Yellow right, red left and green right are explicit.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped.",
         "fields": {
           "changed_rows": 3,
@@ -1122,6 +1277,8 @@
         "effects": true,
         "error": null,
         "outcome": "Matches",
+        "plan_matches": false,
+        "plan_note": "It eventually pours into the gray cup and returns the bottle, but the earlier tilt explicitly targets the table.",
         "note": "The gray cup remains held in the left gripper while the right grasps, tilts and restores the bottle, then sets it on the table."
       },
       "direct": {
@@ -1133,6 +1290,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|bottle|POUR|gray cup|IN|gray cup|HELD|3|5",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "The plan identifies the pouring roles but omits the bottle\u2019s return to the table.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
       },
       "sampled": {
@@ -1144,6 +1303,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: right|bottle|POUR|gray cup|HELD|-|HELD|3|4",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "The bottle\u2019s pour and return are present. The separate supporting-hand role and its final ownership are ambiguous.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
       },
       "thinking": {
@@ -1155,6 +1316,8 @@
         "effects": false,
         "error": "No final answer within the reasoning and answer token budget.",
         "outcome": "No program",
+        "plan_matches": false,
+        "plan_note": "No final plan was returned.",
         "note": "The model returned no delimited final answer within the configured budget. There was no plan to compile."
       },
       "bounded": {
@@ -1166,6 +1329,8 @@
         "effects": false,
         "error": "Each episode needs ten pipe-separated columns: : \"worked-on object for an operation or - for MOVE/LIFT\"). Landmark: `TABLE`. Final relation: `ON`. Support: Left hand holds cup (`HELD`).",
         "outcome": "No program",
+        "plan_matches": true,
+        "plan_note": "The explanation explicitly says the left hand holds the gray cup and the right tilts and pours the bottle, then puts it back on the table.",
         "note": "The formatter supplied a row the compiler could not read. The raw plan and the diagnostic below show where it stopped."
       }
     }
