@@ -1,0 +1,1591 @@
+{
+  "sampling": {
+    "seed": 20261130,
+    "pool": 189424,
+    "review_positions": [
+      8,
+      11,
+      21,
+      35,
+      51,
+      72,
+      80,
+      83,
+      84,
+      91
+    ],
+    "review_seed": 11030,
+    "catalog_sha256": "ba634847cd3c228eaf24105bbf16fb2631ab2581495333a081e41b496767ffea",
+    "revision": "732b0a9c53a90578406c9c382a29a9579219f5d2"
+  },
+  "attempts": [
+    {
+      "draw": 1,
+      "id": "part2/basic_pick_place/20791",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Each episode needs ten pipe-separated columns: right|white AirPods case|GRASP|-|HELD|-|-|2|2",
+      "plan": "right|white AirPods case|REACH|-|NEAR|dresser|-|-|2|2  \nright|white AirPods case|GRASP|-|HELD|-|-|2|2  \nright|white AirPods case|LIFT|-|ON|dresser|-|-|2|2  \nright|white AirPods case|TRANSFER|dresser|IN|dresser|-|-|2|2"
+    },
+    {
+      "draw": 2,
+      "id": "part3/insert_remove_utensils/2687",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|colorful utensils|REACH|-|NEAR|-|-|HELD|1|-\nleft|colorful utensils|GRASP|-|HELD|-|-|HELD|2|-\nleft|colorful utensils|LIFT|-|UP|-|-|HELD|3|-\nleft|colorful utensils|INSERT|metal container|ON|-|-|HELD|4|-"
+    },
+    {
+      "draw": 3,
+      "id": "part2/assemble_disassemble_furniture_bench_drawer/4739",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|white box|GRASP|-|HELD|-|-|HELD|1|1  \nright|drawer piece|GRASP|-|HELD|-|-|HELD|1|1  \nright|drawer piece|LIFT|-|UP|-|-|UP|2|2  \nleft|white box|HOLD|-|HELD|-|-|HELD|2|2  \nright|drawer piece|INSERT|white box|IN|-|-|IN|3|3"
+    },
+    {
+      "draw": 4,
+      "id": "part3/peel_place_sticker/153",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: PEEL",
+      "plan": "left|sticker book|HOLD|-|HELD|-|-|HELD|1|1  \nright|sticker sheet|REACH|-|NEAR|-|-|NEAR|1|1  \nright|sticker sheet|PEEL|-|HELD|-|-|HELD|2|2  \nleft|sticker book|HOLD|-|HELD|-|-|HELD|2|2  \nright|sticker|TRANSFER|character's head|ON|-|-|ON|3|3"
+    },
+    {
+      "draw": 5,
+      "id": "part2/assemble_disassemble_furniture_bench_chair/7123",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "The supporting gripper already holds a part",
+      "plan": "left|white structure|HOLD|-|HELD|-|-|HELD|1|1\nright|small white block|REACH|-|NEAR|-|-|NEAR|1|1\nright|small white block|GRASP|-|HELD|-|-|HELD|1|1\nright|small white block|INSERT|white structure|IN|-|left|HELD|1|1"
+    },
+    {
+      "draw": 6,
+      "id": "part5/zip_unzip_bag/2061",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: OPEN, UNZIP",
+      "plan": "right|plastic bag|UNZIP|-|HELD|-|plastic bag|HELD|1|1\nright|plastic bag|OPEN|-|HELD|-|plastic bag|HELD|2|2\nright|pink donut|EXTRACT|plastic bag|HELD|-|plastic bag|HELD|3|3\nleft|red marker|EXTRACT|plastic bag|HELD|-|plastic bag|HELD|4|4"
+    },
+    {
+      "draw": 7,
+      "id": "part3/insert_remove_usb/4213",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Specify the supporting object's final disposition",
+      "plan": "left|power strip|REACH|-|Held|-|-|Held|1|1  \nright|white USB cable|REACH|-|Held|-|-|Held|1|1  \nright|white USB cable|PULL|power strip|ON|power strip|left|RELEASED|3|3"
+    },
+    {
+      "draw": 8,
+      "id": "part2/basic_pick_place/1430",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|clear jar|REACH|-|NEAR|-|-|NEAR|1|-\nright|clear jar|GRASP|-|HELD|-|-|HELD|2|-\nright|clear jar|LIFT|-|UP|-|-|UP|3|-\nright|clear jar|TRANSFER|orange plate|ON|-|-|ON|3|4"
+    },
+    {
+      "draw": 9,
+      "id": "part2/assemble_disassemble_furniture_bench_lamp/1608",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|lamp shade|REACH|-|NEAR|-|-|HELD|1|1  \nright|lamp shade|GRASP|-|HELD|-|-|HELD|1|1  \nright|lamp shade|LIFT|-|UP|-|-|HELD|1|1"
+    },
+    {
+      "draw": 10,
+      "id": "part4/pour/1599",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|gray cup|HOLD|-|HELD|-|-|HELD|1|1\nright|bottle|REACH|-|NEAR|-|-|NEAR|1|1\nright|bottle|GRASP|-|HELD|-|-|HELD|2|2\nleft|gray cup|TRANSFER|-|HELD|-|-|HELD|2|2\nright|bottle|LIFT|-|UP|-|-|UP|3|3\nright|bottle|TILT|mug|LEFT|-|mug|HELD|3|3\nright|bottle|POUR|gray cup|ON|-|gray cup|HELD|3|3\nright|bottle|PLACE|table|ON|-|-|ON|4|4\nleft|gray cup|TRANSFER|-|HELD|-|-|HELD|4|4"
+    },
+    {
+      "draw": 11,
+      "id": "part2/assemble_disassemble_furniture_bench_square_table/1576",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Multiple work phases in a held episode need separate representation",
+      "plan": "right|white leg piece|GRASP|-|HELD|-|-|HELD|1|1\nleft|base|HOLD|-|HELD|-|-|HELD|1|1\nright|white leg piece|INSERT|base|ON|base|left|HELD|2|2\nleft|base|HOLD|-|HELD|-|-|HELD|2|2\nright|white leg piece|UNSCREW|base|HELD|-|left|HELD|3|3\nleft|base|HOLD|-|HELD|-|-|HELD|3|3"
+    },
+    {
+      "draw": 12,
+      "id": "part2/basic_pick_place/14941",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|blue brush|MOVE|-|ON|baking tray|-|-|1|3"
+    },
+    {
+      "draw": 13,
+      "id": "part2/assemble_disassemble_furniture_bench_drawer/3265",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|white box|HOLD|-|HELD|-|-|HELD|1|1\nright|drawer handle|REACH|-|NEAR|-|-|NEAR|1|1\nright|drawer handle|PULL|drawer|ON|drawer|-|ON|2|2\nleft|white box|HOLD|-|HELD|-|-|HELD|2|2"
+    },
+    {
+      "draw": 14,
+      "id": "part5/vertical_pick_place/9696",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|white plush object|REACH|-|NEAR|-|-|NEAR|1|3  \nright|white plush object|GRASP|-|HELD|-|-|HELD|2|3  \nright|white plush object|LIFT|-|UP|-|-|UP|3|3  \nright|white plush object|MOVE|container|IN|-|-|IN|4|4"
+    },
+    {
+      "draw": 15,
+      "id": "part2/basic_pick_place/7715",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Each episode needs ten pipe-separated columns: left|yellow swiss cheese|GRASP|-|HELD|-|-|1|2",
+      "plan": "left|yellow swiss cheese|REACH|-|NEAR|bacon|-|-|1|1  \nleft|yellow swiss cheese|GRASP|-|HELD|-|-|1|2  \nleft|yellow swiss cheese|LIFT|-|UP|-|-|1|3  \nleft|yellow swiss cheese|TRANSFER|pink bowl|ON|-|-|1|4"
+    },
+    {
+      "draw": 16,
+      "id": "part2/assemble_disassemble_furniture_bench_chair/2492",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|white chair frame|HOLD|-|HELD|-|-|HELD|1|1  \nright|white block|REACH|-|NEAR|-|-|NEAR|1|1  \nright|white block|TRANSFER|white chair frame|ON|-|white chair frame|ON|2|2  \nleft|white chair frame|HOLD|-|HELD|-|-|HELD|2|2"
+    },
+    {
+      "draw": 17,
+      "id": "extra/makeup/187",
+      "accepted": false,
+      "phase": "matching",
+      "reason": "0 wrist matches within 0.1 mm",
+      "plan": null
+    },
+    {
+      "draw": 18,
+      "id": "part5/stack/4982",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Each episode needs ten pipe-separated columns: right|creamer|REACH|-|NEAR|-|-|2|3",
+      "plan": "right|creamer|REACH|-|NEAR|-|-|2|3  \nright|creamer|GRASP|-|HELD|-|-|2|3  \nright|creamer|TRANSFER|box|ON|-|-|3|3"
+    },
+    {
+      "draw": 19,
+      "id": "part1/charge_uncharge_airpods/4840",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: DISCONNECT",
+      "plan": "left|AirPods case|REACH|-|NEAR|-|-|NEAR|1|-\nright|cable|REACH|-|NEAR|-|-|NEAR|1|-\nright|lightning connector|GRASP|-|HELD|-|-|HELD|2|-\nleft|AirPods case|GRASP|-|HELD|-|-|HELD|2|-\nright|lightning connector|DISCONNECT|-|RELEASED|-|-|-|3|-\nleft|AirPods case|PLACE|table|ON|table|-|ON|4|-"
+    },
+    {
+      "draw": 20,
+      "id": "extra/stack_unstack_tupperware/506",
+      "accepted": false,
+      "phase": "matching",
+      "reason": "0 wrist matches within 0.1 mm",
+      "plan": null
+    },
+    {
+      "draw": 21,
+      "id": "part5/vertical_pick_place/4909",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|creamer|REACH|-|NEAR|-|-|NEAR|1|3  \nright|creamer|GRASP|-|HELD|-|-|HELD|2|3  \nright|creamer|LIFT|-|UP|-|-|UP|3|3  \nright|creamer|TRANSFER|container|ON|-|-|ON|4|4"
+    },
+    {
+      "draw": 22,
+      "id": "part2/basic_pick_place/26989",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|ice cube|LIFT|-|TABLE|-|-|HELD|2|3"
+    },
+    {
+      "draw": 23,
+      "id": "part2/assemble_disassemble_furniture_bench_lamp/59",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: REST, TOUCH",
+      "plan": "right|lamp shade|REACH|-|NEAR|-|-|NEAR|1|1  \nleft|lamp base|REST|-|ON|-|-|ON|1|1  \nright|lamp shade|GRASP|-|HELD|-|-|HELD|2|2  \nleft|lamp base|TOUCH|-|HELD|-|-|HELD|2|2  \nright|lamp shade|LIFT|-|IN|lamp base|-|IN|3|3  \nright|lamp shade|TRANSFER|lamp base|ON|-|-|ON|3|3"
+    },
+    {
+      "draw": 24,
+      "id": "part2/assemble_disassemble_furniture_bench_chair/2236",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|white structure|GRASP|-|HELD|-|-|HELD|1|1\nright|piece of the structure|REACH|white structure|NEAR|white structure|-|NEAR|2|2\nright|piece of the structure|GRASP|-|HELD|-|-|HELD|2|2\nleft|white structure|LIFT|-|ON|table|-|ON|2|2\nright|piece of the structure|TRANSFER|table|ON|table|-|ON|2|2"
+    },
+    {
+      "draw": 25,
+      "id": "part5/stack_unstack_bowls/1760",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|bowl|LIFT|-|Held|-|-|Held|1|1\nright|bowl|MOVE|-|Right|-|-|Held|2|2\nright|bowl|LIFT|-|Held|-|-|Held|3|3\nright|bowl|MOVE|-|Left|-|-|Held|4|4\nright|bowl|LIFT|-|Held|-|-|Held|5|5"
+    },
+    {
+      "draw": 26,
+      "id": "part2/basic_pick_place/10570",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|blue scrub|REACH|-|NEAR|-|-|NEAR|1|-\nright|blue scrub|GRASP|-|HELD|-|-|HELD|2|-\nright|blue scrub|LIFT|-|UP|-|-|UP|3|-\nright|blue scrub|TRANSFER|pink bowl|IN|-|-|IN|4|-"
+    },
+    {
+      "draw": 27,
+      "id": "part5/vertical_pick_place/4908",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|yellow object|MOVE|-|ON|container|-|-|1|3"
+    },
+    {
+      "draw": 28,
+      "id": "part2/insert_remove_furniture_bench_round_table/764",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|white cross piece|MOVE|-|ON|circular base|-|-|1|3"
+    },
+    {
+      "draw": 29,
+      "id": "part4/scoop_dump_ice/3091",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: SCOOP",
+      "plan": "right|purple scoop|GRASP|-|HELD|-|tray|HELD|1|1\nleft|tray|TOUCH|-|HELD|-|-|HELD|1|1\nright|purple scoop|SCOOP|-|HELD|-|tray|HELD|2|2\nleft|tray|HOLD|-|HELD|-|-|HELD|2|2\nright|purple scoop|LIFT|-|ON|table|-|HELD|3|3\nleft|yellow cup|GRASP|-|HELD|-|-|HELD|3|3\nright|purple scoop|POUR|yellow cup|TABLE|-|yellow cup|HELD|4|4\nleft|yellow cup|HOLD|-|HELD|-|-|HELD|4|4\nright|purple scoop|PLACE|-|ON|table|-|HELD|5|5\nleft|yellow cup|PLACE|-|ON|table|-|HELD|5|5"
+    },
+    {
+      "draw": 30,
+      "id": "part5/vertical_pick_place/6610",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|bread|LIFT|-|UP|-|-|HELD|2|2\nright|bread|MOVE|container|ON|-|-|HELD|3|3"
+    },
+    {
+      "draw": 31,
+      "id": "part1/fidget_magnetic_spinner_rings/18",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: HOVER",
+      "plan": "left|rings|HOVER|-|NEAR|-|-|NEAR|1|1  \nright|rings|HOVER|-|NEAR|-|-|NEAR|1|1  \nright|rings|FLICK|-|RELEASED|-|-|RELEASED|2|2  \nleft|rings|RETRACT|-|RELEASED|-|-|RELEASED|3|3"
+    },
+    {
+      "draw": 32,
+      "id": "part5/stack/5982",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|bottle|REACH|-|NEAR|-|-|NEAR|1|-\nright|bottle|GRASP|-|HELD|-|-|HELD|2|-\nright|bottle|LIFT|wooden block|ON|wooden block|-|ON|3|-\nright|bottle|RELEASE|-|TABLE|-|-|TABLE|4|-"
+    },
+    {
+      "draw": 33,
+      "id": "part4/pick_place_food/1260",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|green fruit|MOVE|plate|IN|basket|-|Held|1|1\nright|bread roll|MOVE|plate|IN|basket|-|Held|2|2\nright|banana|MOVE|plate|IN|basket|-|Held|3|3"
+    },
+    {
+      "draw": 34,
+      "id": "part2/assemble_disassemble_furniture_bench_desk/4921",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "The supporting gripper already holds a part",
+      "plan": "left|white structure|REACH|-|NEAR|-|-|NEAR|1|1  \nright|white structure|REACH|-|NEAR|-|-|NEAR|1|1  \nleft|base|GRASP|-|HELD|-|-|HELD|2|2  \nright|vertical piece|GRASP|-|HELD|-|-|HELD|2|2  \nright|vertical piece|PULL|table|ON|table|-|ON|3|3  \nleft|base|HOLD|-|HELD|-|-|HELD|3|3"
+    },
+    {
+      "draw": 35,
+      "id": "part2/assemble_disassemble_furniture_bench_square_table/6246",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|white base|HOLD|-|HELD|-|-|HELD|1|1  \nright|vertical piece|REACH|-|NEAR|-|-|NEAR|1|1  \nright|vertical piece|GRASP|-|HELD|-|-|HELD|2|2  \nright|vertical piece|PULL|white base|UP|white base|-|HELD|3|3"
+    },
+    {
+      "draw": 36,
+      "id": "part5/stack_unstack_plates/7096",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Number cues 1 through 5. This row uses 5 through 6.",
+      "plan": "right|red plate|MOVE|-|ON|table|-|-|1|2  \nright|yellow plate|MOVE|-|ON|table|-|-|3|4  \nright|green plate|MOVE|-|ON|table|-|-|5|6"
+    },
+    {
+      "draw": 37,
+      "id": "part4/scoop_dump_ice/4506",
+      "accepted": false,
+      "phase": "matching",
+      "reason": "2 wrist matches within 0.1 mm",
+      "plan": null
+    },
+    {
+      "draw": 38,
+      "id": "part3/insert_remove_usb/3315",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|white USB connector|REACH|-|NEAR|-|-|NEAR|1|-\nright|white USB connector|INSERT|black device|ON|-|-|ON|2|-"
+    },
+    {
+      "draw": 39,
+      "id": "test/stack_unstack_plates/76",
+      "accepted": false,
+      "phase": "matching",
+      "reason": "0 wrist matches within 0.1 mm",
+      "plan": null
+    },
+    {
+      "draw": 40,
+      "id": "part4/screw_unscrew_bottle_cap/2139",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Give the final relation and a named landing landmark for bottle (UPRIGHT)",
+      "plan": "left|bottle|REACH|-|NEAR|-|-|NEAR|1|1  \nright|cap|REACH|-|NEAR|-|-|NEAR|1|1  \nright|cap|GRASP|-|HELD|-|-|HELD|2|2  \nleft|bottle|GRASP|-|HELD|-|-|HELD|2|2  \nright|cap|TRANSFER|bottle|ON|opening|-|HELD|3|3  \nleft|bottle|LIFT|-|UPRIGHT|table|-|HELD|4|4  \nright|cap|RELEASE|-|RELEASED|-|-|RETRACT|5|5"
+    },
+    {
+      "draw": 41,
+      "id": "part2/basic_pick_place/22435",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|wooden tray|HOLD|-|HELD|-|-|HELD|1|1  \nright|green wrench|REACH|-|NEAR|-|-|NEAR|1|1  \nright|green wrench|GRASP|-|HELD|-|-|HELD|2|2  \nleft|wooden tray|HOLD|-|HELD|-|-|HELD|2|2  \nright|green wrench|TRANSFER|wooden tray|ON|-|wooden tray|ON|3|3"
+    },
+    {
+      "draw": 42,
+      "id": "part3/insert_remove_airpods/129",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|AirPod|MOVE|-|IN|case|-|-|4|7\nleft|case|MOVE|-|ON|table|-|-|4|7"
+    },
+    {
+      "draw": 43,
+      "id": "part2/basic_pick_place/9036",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|yellow dice|REACH|-|NEAR|-|-|HELD|1|-\nright|yellow dice|GRASP|-|HELD|-|-|HELD|2|-\nright|yellow dice|LIFT|-|UP|-|-|HELD|3|-\nright|yellow dice|MOVE|yellow plate|ON|-|-|TABLE|4|-\nright|yellow dice|RELEASE|-|TABLE|-|-|TABLE|5|-"
+    },
+    {
+      "draw": 44,
+      "id": "part2/assemble_disassemble_furniture_bench_lamp/2752",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Number cues 1 through 3. This row uses 1 through 4.",
+      "plan": "right|lamp shade|MOVE|-|ON|table|-|-|1|4"
+    },
+    {
+      "draw": 45,
+      "id": "part5/stack_unstack_plates/6159",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|blue plate|MOVE|-|ON|yellow plate|-|-|1|1\nright|green plate|MOVE|-|ON|stack|-|-|2|2\nright|red plate|MOVE|-|ON|stack|-|-|3|3"
+    },
+    {
+      "draw": 46,
+      "id": "part3/insert_remove_plug_socket/1530",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Give the final relation and a named landing landmark for white plug (OUT)",
+      "plan": "right|white plug|REACH|-|NEAR|-|blue cloth|ON|1|1  \nright|white plug|GRASP|-|HELD|-|power strip|HELD|2|2  \nright|white plug|PULL|socket|OUT|-|-|HELD|3|3"
+    },
+    {
+      "draw": 47,
+      "id": "part2/basic_pick_place/14028",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|croissant|REACH|-|NEAR|-|-|NEAR|1|-\nleft|croissant|GRASP|-|HELD|-|-|HELD|2|-\nleft|croissant|LIFT|-|UP|-|-|UP|3|-\nleft|croissant|TRANSFER|green bowl|ON|-|-|ON|3|-"
+    },
+    {
+      "draw": 48,
+      "id": "part2/insert_remove_furniture_bench_round_table/2426",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: ADJUST",
+      "plan": "right|white cross piece|REACH|-|NEAR|-|-|NEAR|1|1  \nleft|white cross piece|MOVE|-|NEAR|-|-|NEAR|1|1  \nright|white cross piece|GRASP|-|HELD|-|-|HELD|2|2  \nleft|white cross piece|MOVE|-|NEAR|-|-|NEAR|2|2  \nboth|white cross piece|LIFT|-|UP|-|-|UP|3|3  \nboth|white cross piece|TRANSFER|round base|ON|-|-|ON|4|4  \nboth|white cross piece|ADJUST|round base|ON|-|-|ON|5|5"
+    },
+    {
+      "draw": 49,
+      "id": "part1/charge_uncharge_device/2918",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|pink phone|GRASP|-|HELD|-|white cable|HELD|1|1  \nright|pink phone|LIFT|-|NEAR|-|-|HELD|2|2  \nright|pink phone|TRANSFER|bed|ON|bed|-|HELD|3|3"
+    },
+    {
+      "draw": 50,
+      "id": "part5/zip_unzip_bag/903",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: UNZIP",
+      "plan": "right|plastic bag|UNZIP|-|HELD|-|-|HELD|1|1  \nleft|plastic bag|HOLD|-|HELD|-|-|HELD|1|1  \nright|black mouse|EXTRACT|-|ON|table|left|RELEASED|3|3  \nright|pink object|EXTRACT|-|ON|table|left|RELEASED|4|4"
+    },
+    {
+      "draw": 51,
+      "id": "part2/basic_pick_place/15920",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Number cues 1 through 3. This row uses 2 through 4.",
+      "plan": "right|blue container|REACH|-|NEAR|-|-|NEAR|1|-\nright|blue container|GRASP|-|HELD|-|-|HELD|2|-\nright|blue container|LIFT|-|UP|-|-|UP|2|-\nright|blue container|TRANSFER|bowl|ON|-|-|ON|2|4"
+    },
+    {
+      "draw": 52,
+      "id": "part4/pick_place_food/271",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|strawberry|MOVE|-|ON|plate|-|-|1|3  \nright|apple|MOVE|-|ON|plate|-|-|4|5"
+    },
+    {
+      "draw": 53,
+      "id": "part4/pour/2166",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Independent tilting of a second item needs an OMIT row or a supported motion",
+      "plan": "left|gray cup|REACH|-|NEAR|-|-|NEAR|1|1  \nright|water bottle|REACH|-|NEAR|-|-|NEAR|1|1  \nright|water bottle|LIFT|-|HELD|-|-|HELD|3|3  \nright|water bottle|WIPE|-|HELD|-|-|HELD|3|3  \nright|water bottle|TILT|gray cup|ON|-|-|HELD|3|3  \nleft|gray cup|PLACE|-|ON|-|-|ON|3|3  \nright|water bottle|PLACE|-|ON|-|-|ON|3|3"
+    },
+    {
+      "draw": 54,
+      "id": "part5/vertical_pick_place/2585",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Number cues 1 through 3. This row uses 4 through 4.",
+      "plan": "right|small box|REACH|-|NEAR|-|-|NEAR|1|-\nright|small box|GRASP|-|HELD|-|-|HELD|2|-\nright|small box|LIFT|-|UP|-|-|UP|3|-\nright|small box|TRANSFER|container|ON|-|-|ON|4|-"
+    },
+    {
+      "draw": 55,
+      "id": "part4/pick_place_food/2645",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|bread roll|REACH|-|NEAR|plate|-|-|1|-\nright|bread roll|GRASP|-|HELD|-|-|HELD|2|-\nright|bread roll|LIFT|-|UP|-|-|HELD|3|-\nright|bread roll|TRANSFER|basket|IN|-|-|HELD|3|4"
+    },
+    {
+      "draw": 56,
+      "id": "part3/insert_remove_plug_socket/1292",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Give the final relation and a named landing landmark for power strip (RELEASED)",
+      "plan": "left|power strip|REACH|-|NEAR|-|-|HELD|1|-\nright|plug|REACH|-|NEAR|-|-|HELD|1|-\nright|plug|GRASP|-|HELD|-|-|HELD|2|-\nleft|power strip|GRASP|-|HELD|-|-|HELD|2|-\nright|plug|INSERT|socket|ON|socket|power strip|HELD|3|-\nleft|power strip|RELEASE|-|RELEASED|-|-|-|4|-\nright|plug|RELEASE|-|RELEASED|-|-|-|4|-"
+    },
+    {
+      "draw": 57,
+      "id": "part5/stack/6003",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|creamer|REACH|-|NEAR|-|-|NEAR|1|1  \nright|creamer|GRASP|-|HELD|-|-|HELD|2|2  \nright|creamer|LIFT|-|UP|-|-|UP|3|3  \nright|creamer|PLACE|box|ON|-|-|ON|4|4"
+    },
+    {
+      "draw": 58,
+      "id": "part2/basic_pick_place/12951",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|black wheel|REACH|-|NEAR|-|-|NEAR|1|-\nright|black wheel|GRASP|-|HELD|-|-|HELD|2|-\nright|black wheel|LIFT|-|UP|-|-|UP|3|-\nright|black wheel|TRANSFER|white dustpan|ON|-|-|ON|4|-"
+    },
+    {
+      "draw": 59,
+      "id": "part2/assemble_disassemble_furniture_bench_desk/3531",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: REST",
+      "plan": "right|white block|REACH|-|NEAR|-|-|NEAR|1|1  \nleft|base|REST|-|NEAR|-|-|NEAR|1|1  \nright|white block|GRASP|-|HELD|-|-|HELD|2|2  \nleft|base|HOLD|-|HELD|-|-|HELD|2|2  \nright|white block|INSERT|base|ON|-|base|RELEASED|3|3"
+    },
+    {
+      "draw": 60,
+      "id": "part4/play_reset_connect_four/166",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Give the final relation and a named landing landmark for release mechanism (RELEASED)",
+      "plan": "left|release mechanism|REACH|-|NEAR|-|-|NEAR|1|1  \nright|release mechanism|REACH|-|NEAR|-|-|NEAR|1|1  \nleft|release mechanism|PULL|-|RELEASED|-|-|RELEASED|2|2  \nright|release mechanism|PULL|-|RELEASED|-|-|RELEASED|2|2  \nleft|release mechanism|RETRACT|-|TABLE|-|-|TABLE|3|3  \nright|release mechanism|RETRACT|-|TABLE|-|-|TABLE|3|3"
+    },
+    {
+      "draw": 61,
+      "id": "part3/insert_remove_plug_socket/3605",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: TOUCH",
+      "plan": "left|power strip|REACH|-|NEAR|-|-|NEAR|1|1  \nright|white plug|REACH|-|NEAR|-|-|NEAR|1|1  \nright|white plug|GRASP|-|HELD|-|-|HELD|2|2  \nleft|power strip|TOUCH|-|HELD|-|-|HELD|2|2  \nright|white plug|INSERT|power strip|ON|-|-|HELD|3|3  \nleft|power strip|HOLD|-|HELD|-|-|HELD|3|3  \nright|white plug|RELEASE|-|TABLE|-|-|TABLE|4|4  \nleft|power strip|RETRACT|-|TABLE|-|-|TABLE|4|4"
+    },
+    {
+      "draw": 62,
+      "id": "part2/assemble_disassemble_furniture_bench_lamp/1126",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|lamp shade|GRASP|-|HELD|-|-|HELD|1|1\nright|lamp shade|LIFT|-|NEAR|-|-|NEAR|1|1\nright|lamp shade|TRANSFER|lamp base|ON|-|-|ON|1|2"
+    },
+    {
+      "draw": 63,
+      "id": "part3/insert_remove_usb/123",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Changing the held part requires a release",
+      "plan": "right|white USB drive|REACH|-|NEAR|-|-|NEAR|1|-\nright|white USB drive|GRASP|-|HELD|-|-|HELD|2|-\nleft|black device|HOLD|-|HELD|-|-|HELD|2|-\nright|white USB drive|INSERT|black device|ON|-|left|HELD|3|-"
+    },
+    {
+      "draw": 64,
+      "id": "part2/assemble_disassemble_furniture_bench_drawer/856",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: SLIDE",
+      "plan": "left|white cabinet|HOLD|-|HELD|-|-|HELD|1|1\nright|drawer|GRASP|-|HELD|-|-|HELD|1|1\nright|drawer|SLIDE|white cabinet|IN|-|left|HELD|2|2"
+    },
+    {
+      "draw": 65,
+      "id": "part2/basic_pick_place/10811",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Each episode needs ten pipe-separated columns: right|black pot|REACH|-|NEAR|-|-|2|-",
+      "plan": "right|black pot|REACH|-|NEAR|-|-|2|-\nright|brown egg|GRASP|-|HELD|-|-|3|-\nright|brown egg|LIFT|-|UP|-|-|4|-\nright|brown egg|TRANSFER|yellow plate|ON|-|-|5|-\nright|brown egg|RELEASE|-|TABLE|-|-|6|-"
+    },
+    {
+      "draw": 66,
+      "id": "part5/stack_unstack_plates/2334",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|blue plate|MOVE|red plate|ON|-|-|HELD|1|1\nright|green plate|MOVE|stack|ON|-|-|HELD|2|2\nright|stack|MOVE|yellow plate|ON|-|-|HELD|3|3"
+    },
+    {
+      "draw": 67,
+      "id": "part2/basic_pick_place/13663",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|yellow fish|REACH|-|NEAR|-|-|NEAR|1|-\nleft|yellow fish|GRASP|-|HELD|-|-|HELD|2|-\nleft|yellow fish|LIFT|-|UP|-|-|UP|3|-\nleft|yellow fish|TRANSFER|blue bowl|IN|-|-|IN|4|-"
+    },
+    {
+      "draw": 68,
+      "id": "part3/insert_remove_utensils/1088",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|utensils|MOVE|-|ON|container|-|-|1|4"
+    },
+    {
+      "draw": 69,
+      "id": "part2/assemble_disassemble_furniture_bench_stool/2280",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|white base|REACH|-|NEAR|-|-|NEAR|1|1  \nright|white knob|REACH|-|NEAR|-|-|NEAR|1|1  \nright|white knob|GRASP|-|HELD|-|-|HELD|2|2  \nleft|white base|GRASP|-|HELD|-|-|HELD|2|2  \nright|white knob|TRANSFER|white base|ON|-|left|HELD|3|3  \nleft|white base|RELEASE|-|TABLE|-|-|TABLE|4|4  \nright|white knob|RELEASE|-|TABLE|-|-|TABLE|4|4"
+    },
+    {
+      "draw": 70,
+      "id": "part2/basic_pick_place/16625",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|yellow rubber duck|REACH|-|NEAR|-|-|NEAR|1|3\nright|yellow rubber duck|GRASP|-|HELD|-|-|HELD|2|3\nright|yellow rubber duck|TRANSFER|pink bowl|ON|-|-|ON|3|3"
+    },
+    {
+      "draw": 71,
+      "id": "part2/basic_pick_place/21352",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|blue scrub|REACH|-|NEAR|-|-|NEAR|1|3  \nright|blue scrub|GRASP|-|HELD|-|-|HELD|2|3  \nright|blue scrub|LIFT|-|UP|-|-|UP|3|3  \nright|blue scrub|TRANSFER|yellow plate|ON|-|-|ON|4|4"
+    },
+    {
+      "draw": 72,
+      "id": "part1/add_remove_lid/389",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|lid|GRASP|-|ON|left cup|-|-|1|1  \nright|lid|GRASP|-|ON|right cup|-|-|1|1  \nleft|lid|TRANSFER|left cup|ON|left cup|-|HELD|2|2  \nright|lid|TRANSFER|right cup|ON|right cup|-|HELD|3|3"
+    },
+    {
+      "draw": 73,
+      "id": "part2/basic_pick_place/11422",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|green die|MOVE|-|ON|yellow plate|-|-|1|3"
+    },
+    {
+      "draw": 74,
+      "id": "part4/put_in_take_out_glasses/1988",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: OPEN",
+      "plan": "left|black case|REACH|-|NEAR|-|-|HELD|1|1  \nright|black case|REACH|-|NEAR|-|-|HELD|1|1  \nleft|black case|GRASP|-|HELD|-|-|HELD|2|2  \nright|black case|GRASP|-|HELD|-|-|HELD|2|2  \nright|black case|OPEN|-|ON|-|-|HELD|3|3  \nright|sunglasses|EXTRACT|-|HELD|black case|black case|RELEASED|4|4  \nleft|black case|HOLD|-|HELD|-|-|HELD|4|4  \nleft|black case|GRASP|-|HELD|-|-|HELD|5|5  \nright|sunglasses|PLACE|table|ON|-|-|TABLE|6|6"
+    },
+    {
+      "draw": 75,
+      "id": "part3/insert_remove_usb/1014",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|black USB cable|HOLD|-|HELD|-|-|HELD|1|1  \nright|white USB cable|HOLD|-|HELD|-|-|HELD|1|1  \nleft|black USB cable|INSERT|hub|ON|-|-|HELD|2|2  \nright|white USB cable|HOLD|-|HELD|-|-|HELD|2|2  \nleft|black USB cable|RELEASE|-|TABLE|-|-|TABLE|3|3  \nright|white USB cable|RELEASE|-|TABLE|-|-|TABLE|3|3"
+    },
+    {
+      "draw": 76,
+      "id": "part2/assemble_disassemble_furniture_bench_stool/3773",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Give the final relation and a named landing landmark for white piece (-)",
+      "plan": "left|base|GRASP|-|HELD|-|-|HELD|1|1  \nright|white piece|REACH|-|NEAR|-|-|NEAR|1|1  \nright|white piece|GRASP|-|HELD|-|-|HELD|2|2  \nright|white piece|LIFT|-|UP|-|-|UP|3|3  \nright|white piece|MOVE|right|-|RIGHT|-|RIGHT|3|3  \nright|white piece|RELEASE|table|-|TABLE|-|TABLE|4|4  \nleft|base|RETRACT|table|-|TABLE|-|TABLE|4|4"
+    },
+    {
+      "draw": 77,
+      "id": "part2/basic_pick_place/14804",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|blue triangle|MOVE|-|ON|left tray|-|-|1|4"
+    },
+    {
+      "draw": 78,
+      "id": "part5/vertical_pick_place/5950",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Each episode needs ten pipe-separated columns: right|plush object|REACH|-|NEAR|-|-|2|2",
+      "plan": "right|plush object|REACH|-|NEAR|-|-|2|2  \nright|plush object|GRASP|-|HELD|-|-|2|2  \nright|plush object|MOVE|container|IN|-|-|2|4"
+    },
+    {
+      "draw": 79,
+      "id": "part2/assemble_disassemble_furniture_bench_square_table/337",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|white base|HOLD|-|HELD|-|-|HELD|1|1  \nright|white leg piece|GRASP|-|HELD|-|-|HELD|1|1  \nright|white leg piece|INSERT|white base|ON|white base|white base|HELD|2|2  \nleft|white base|HOLD|-|HELD|-|-|HELD|2|2"
+    },
+    {
+      "draw": 80,
+      "id": "part5/stack/2993",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|plushie|REACH|-|NEAR|-|-|NEAR|1|1  \nright|plushie|GRASP|-|HELD|-|-|HELD|2|2  \nright|plushie|LIFT|-|UP|-|-|UP|3|3  \nright|plushie|PLACE|box|ON|-|-|ON|4|4"
+    },
+    {
+      "draw": 81,
+      "id": "part5/stack_remove_jenga/1710",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Changing the held part requires a release",
+      "plan": "left|tower|REACH|-|NEAR|-|-|NEAR|1|1  \nright|tower|REACH|-|NEAR|-|-|NEAR|1|1  \nright|block|PULL|tower|ON|table|tower|HELD|3|3  \nleft|tower|HOLD|-|HELD|-|-|HELD|3|3"
+    },
+    {
+      "draw": 82,
+      "id": "part2/assemble_disassemble_furniture_bench_drawer/2571",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|white drawer|REACH|-|NEAR|-|-|NEAR|1|2  \nright|white drawer|GRASP|-|HELD|-|-|HELD|2|2  \nleft|white frame|REACH|-|NEAR|-|-|NEAR|2|2  \nright|white drawer|INSERT|white frame|ON|white frame|white frame|HELD|3|3"
+    },
+    {
+      "draw": 83,
+      "id": "part3/insert_remove_bagging/669",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: OPEN",
+      "plan": "right|tote bag|REACH|-|NEAR|-|-|HELD|1|-\nright|tote bag|OPEN|-|HELD|-|-|HELD|2|-\nright|bunny|EXTRACT|-|HELD|-|-|HELD|4|-\nright|bunny|TRANSFER|table|ON|table|-|HELD|5|-"
+    },
+    {
+      "draw": 84,
+      "id": "part5/stack/6980",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|yellow duck|MOVE|-|IN|box|-|-|1|3"
+    },
+    {
+      "draw": 85,
+      "id": "part2/insert_remove_furniture_bench_cabinet/3167",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "'ROLL' cannot run as its own operation. Fold reaching/grasping into the main row, fold holding into its support column, and use OMIT for unsupported actions.",
+      "plan": "left|dice|ROLL|-|ON|table|-|-|2|2"
+    },
+    {
+      "draw": 86,
+      "id": "part3/paint_clean_brush/1284",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|paintbrush|MOVE|-|IN|palette|-|-|1|3"
+    },
+    {
+      "draw": 87,
+      "id": "part2/assemble_disassemble_furniture_bench_chair/2166",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|white block structure|HOLD|-|HELD|-|-|HELD|1|1  \nright|protruding block piece|GRASP|-|HELD|-|-|HELD|1|1  \nright|protruding block piece|PULL|red surface|ON|-|-|HELD|2|2  \nleft|white block structure|HOLD|-|HELD|-|-|HELD|2|2"
+    },
+    {
+      "draw": 88,
+      "id": "part5/stack_unstack_plates/4096",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|green plate|MOVE|-|ON|yellow plate|-|-|1|2  \nright|blue plate|MOVE|-|ON|stack|-|-|3|4  \nright|red plate|MOVE|-|ON|stack|-|-|5|6"
+    },
+    {
+      "draw": 89,
+      "id": "part2/assemble_disassemble_furniture_bench_square_table/6415",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|white block|REACH|-|NEAR|-|-|RETRACT|1|3\nleft|white block|GRASP|-|HELD|-|-|HELD|2|3\nleft|white block|TRANSFER|base structure|ON|-|-|TABLE|3|3"
+    },
+    {
+      "draw": 90,
+      "id": "part2/assemble_disassemble_furniture_bench_stool/5431",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|base|REACH|-|NEAR|-|-|NEAR|1|-\nright|cup|REACH|-|NEAR|-|-|NEAR|1|-\nright|cup|GRASP|-|HELD|-|-|HELD|2|-\nleft|base|GRASP|-|HELD|-|-|HELD|2|-\nright|cup|TRANSFER|base|ON|-|left|HELD|3|-\nleft|base|RELEASE|-|TABLE|-|-|TABLE|4|-\nright|cup|RELEASE|-|TABLE|-|-|TABLE|4|-"
+    },
+    {
+      "draw": 91,
+      "id": "part3/insert_remove_drawer/59",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: PUSH",
+      "plan": "right|bottom drawer|TRANSFER|-|OPEN|-|-|RETRACT|1|1  \nleft|plush toy|GRASP|-|HELD|-|-|RETRACT|2|2  \nright|drawer|HOLD|-|HELD|-|-|RETRACT|2|2  \nleft|plush toy|TRANSFER|bottom drawer|IN|-|-|RETRACT|3|3  \nright|drawer|HOLD|-|HELD|-|-|RETRACT|3|3  \nleft|drawer|PUSH|-|CLOSED|-|-|RETRACT|4|4"
+    },
+    {
+      "draw": 92,
+      "id": "part2/insert_remove_furniture_bench_cabinet/6322",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "'ROLL' cannot run as its own operation. Fold reaching/grasping into the main row, fold holding into its support column, and use OMIT for unsupported actions.",
+      "plan": "left|die|ROLL|-|NEAR|-|-|NEAR|1|1"
+    },
+    {
+      "draw": 93,
+      "id": "part1/assemble_disassemble_legos/895",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: MOVE:WHITE BRICK",
+      "plan": "left|red brick|REACH|-|NEAR|-|-|NEAR|1|1  \nright|green brick|REACH|-|NEAR|-|-|NEAR|1|1  \nleft|red brick|GRASP|-|HELD|-|-|HELD|2|2  \nright|green brick|GRASP|-|HELD|-|-|HELD|2|2  \nleft|red brick|MOVE|blue brick|ON|blue brick|-|HELD|3|3  \nright|green brick|MOVE:white brick|white brick|ON|white brick|-|HELD|3|3"
+    },
+    {
+      "draw": 94,
+      "id": "part1/arrange_topple_dominoes/302",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: HOVER",
+      "plan": "-|dominoes|HOVER|-|NEAR|-|-|NEAR|1|1\nright|dominoes|PUSH|-|RELEASED|-|-|RELEASED|2|2\nleft|dominoes|RETRACT|-|RELEASED|-|-|RELEASED|3|3\nright|dominoes|RETRACT|-|RELEASED|-|-|RELEASED|3|3"
+    },
+    {
+      "draw": 95,
+      "id": "part2/basic_pick_place/22964",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Number cues 1 through 3. This row uses 2 through 4.",
+      "plan": "right|white box|REACH|-|NEAR|-|-|HELD|1|-\nright|white box|GRASP|-|HELD|-|-|HELD|2|-\nright|white box|LIFT|-|UP|-|-|HELD|2|-\nright|white box|TRANSFER|bowl|ON|-|-|HELD|2|4"
+    },
+    {
+      "draw": 96,
+      "id": "part5/stack_unstack_plates/7785",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|green plate|LIFT|-|ON|table|-|-|1|1  \nright|red plate|LIFT|-|ON|table|-|-|2|2  \nright|blue plate|LIFT|-|ON|table|-|-|3|3"
+    },
+    {
+      "draw": 97,
+      "id": "part3/lock_unlock_key/354",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: TURN",
+      "plan": "left|key|GRASP|-|HELD|-|-|HELD|1|1  \nright|pink lock|GRASP|-|HELD|-|-|HELD|1|1  \nleft|key|INSERT|pink lock|IN|pink lock|right|HELD|2|2  \nright|pink lock|HOLD|-|HELD|-|-|HELD|2|2  \nleft|key|TURN|pink lock|HELD|-|right|HELD|3|3  \nright|pink lock|HOLD|-|HELD|-|-|HELD|3|3  \nleft|key|RELEASE|-|TABLE|-|right|HELD|4|4  \nright|pink lock|RELEASE|-|TABLE|-|-|HELD|4|4"
+    },
+    {
+      "draw": 98,
+      "id": "part3/open_close_insert_remove_tupperware/2779",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Changing the held part requires a release",
+      "plan": "right|container|HOLD|-|HELD|-|-|HELD|1|1  \nright|lid|LIFT|-|ON|table|container|HELD|2|2  \nright|lid|TRANSFER|-|ON|table|-|HELD|2|3  \nleft|container|HOLD|-|HELD|-|-|HELD|1|1  \nright|bread|REMOVE|-|ON|container|container|HELD|4|4"
+    },
+    {
+      "draw": 99,
+      "id": "part2/assemble_disassemble_furniture_bench_drawer/7004",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: PULL_OUT",
+      "plan": "left|white box|REACH|-|HELD|-|-|HELD|1|1  \nright|white box|REACH|-|HELD|-|-|HELD|1|1  \nright|drawer|PULL_OUT|table|ON|table|-|ON|2|2  \nleft|box|TRANSFER|table|HELD|-|box|HELD|3|3  \nleft|box|RETRACT|-|RELEASED|-|-|RELEASED|4|4  \nright|box|RETRACT|-|RELEASED|-|-|RELEASED|4|4"
+    },
+    {
+      "draw": 100,
+      "id": "part5/stack_unstack_cups/143",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|stack|HOLD|-|HELD|-|-|HELD|1|1  \nright|cup|GRASP|-|HELD|-|-|HELD|1|1  \nright|cup|LIFT|table|ON|table|-|HELD|2|2  \nright|cup|GRASP|-|HELD|-|-|HELD|3|3  \nright|cup|LIFT|table|ON|table|-|HELD|4|4  \nright|cup|GRASP|-|HELD|-|-|HELD|5|5"
+    },
+    {
+      "draw": 101,
+      "id": "part2/assemble_disassemble_furniture_bench_square_table/3641",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|small white piece|REACH|-|NEAR|-|-|HELD|1|1\nleft|small white piece|GRASP|-|HELD|-|-|HELD|1|1\nleft|small white piece|TRANSFER|base|ON|-|-|HELD|1|2"
+    },
+    {
+      "draw": 102,
+      "id": "part2/insert_remove_furniture_bench_round_table/3427",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|round base|HOLD|-|HELD|-|-|HELD|1|1  \nright|cross piece|REACH|-|NEAR|-|-|NEAR|1|1  \nright|cross piece|GRASP|-|HELD|-|-|HELD|2|2  \nleft|round base|HOLD|-|HELD|-|-|HELD|2|2  \nright|cross piece|INSERT|round base|ON|-|-|ON|3|3"
+    },
+    {
+      "draw": 103,
+      "id": "part2/assemble_disassemble_furniture_bench_square_table/144",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|white leg piece|GRASP|-|HELD|-|white base|HELD|1|1\nright|white leg piece|INSERT|white base|ON|white base|white base|HELD|2|2"
+    },
+    {
+      "draw": 104,
+      "id": "part2/assemble_disassemble_furniture_bench_chair/2794",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "The supporting gripper already holds a part",
+      "plan": "left|white structure|GRASP|-|HELD|-|-|HELD|1|1  \nright|side block|REACH|-|NEAR|-|-|NEAR|1|1  \nright|side block|GRASP|-|HELD|-|-|HELD|2|2  \nright|side block|PULL|white structure|ON|white structure|left|HELD|2|2"
+    },
+    {
+      "draw": 105,
+      "id": "part2/assemble_disassemble_furniture_bench_square_table/1838",
+      "accepted": false,
+      "phase": "matching",
+      "reason": "2 wrist matches within 0.1 mm",
+      "plan": null
+    },
+    {
+      "draw": 106,
+      "id": "part2/assemble_disassemble_furniture_bench_square_table/2614",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|white block|GRASP|-|HELD|-|-|HELD|1|1\nleft|white block|MOVE|base structure|ON|-|-|RETRACTED|2|2"
+    },
+    {
+      "draw": 107,
+      "id": "part3/insert_remove_cups_from_rack/840",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|blue cup|MOVE|-|ON|rack|-|-|1|1\nright|green cup|MOVE|-|ON|rack|-|-|2|2\nright|yellow cup|MOVE|-|ON|rack|-|-|3|3\nright|red cup|MOVE|-|ON|rack|-|-|4|4"
+    },
+    {
+      "draw": 108,
+      "id": "part2/insert_remove_furniture_bench_cabinet/2039",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|dice|GRASP|-|HELD|-|-|HELD|1|2"
+    },
+    {
+      "draw": 109,
+      "id": "part5/zip_unzip_case/2239",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: ROTATE",
+      "plan": "right|blue plushie|MOVE|case|IN|case|-|HELD|1|1  \nleft|case|LIFT|-|HELD|-|right|HELD|1|1  \nright|case|CLOSE|-|CLOSED|-|-|RETRACT|2|2  \nleft|case|ROTATE|-|NEAR|-|-|RETRACT|3|3  \nright|case|ZIP|-|CLOSED|-|-|RETRACT|4|4"
+    },
+    {
+      "draw": 110,
+      "id": "part3/insert_remove_cups_from_rack/632",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|red cup|REACH|-|NEAR|-|-|HELD|1|-\nleft|red cup|GRASP|-|HELD|-|-|HELD|2|-\nleft|red cup|LIFT|green cup|ON|green cup|-|HELD|3|-\nleft|stack of cups|REACH|-|NEAR|-|-|HELD|4|-\nleft|stack of cups|GRASP|-|HELD|-|-|HELD|5|-"
+    },
+    {
+      "draw": 111,
+      "id": "part3/insert_remove_utensils/1480",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|utensils|MOVE|-|ON|table|-|-|1|3"
+    },
+    {
+      "draw": 112,
+      "id": "part3/insert_remove_drawer/653",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: PULL OPEN",
+      "plan": "left|drawer unit|GRASP|-|HELD|-|-|HELD|1|1  \nright|bottom drawer|PULL OPEN|-|OPEN|-|-|RETRACT|1|1  \nright|plushie|GRASP|-|HELD|-|-|HELD|2|2  \nright|plushie|LIFT|-|UP|-|-|RETRACT|3|3  \nright|plushie|TRANSFER|table|ON|-|-|TABLE|4|4"
+    },
+    {
+      "draw": 113,
+      "id": "part2/assemble_disassemble_furniture_bench_chair/4619",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|white structure|GRASP|-|HELD|-|-|HELD|1|1  \nright|small white piece|GRASP|-|HELD|-|-|HELD|1|1  \nright|small white piece|INSERT|white structure|IN|white structure|white structure|HELD|2|2  \nleft|white structure|HOLD|-|HELD|-|-|HELD|2|2"
+    },
+    {
+      "draw": 114,
+      "id": "part2/assemble_disassemble_furniture_bench_square_table/8115",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Number cues 1 through 3. This row uses 2 through 4.",
+      "plan": "left|white object|REACH|-|NEAR|-|-|HELD|1|1  \nright|white object|REACH|-|NEAR|-|-|HELD|1|1  \nleft|white object|GRASP|-|HELD|-|-|HELD|2|2  \nright|white object|GRASP|-|HELD|-|-|HELD|2|2  \nleft|white object|PULL|mug|TABLE|-|mug|HELD|2|4  \nright|white object|PULL|mug|TABLE|-|mug|HELD|2|4  \nright|white object|RELEASE|table|TABLE|-|-|TABLE|3|3  \nleft|white object|RETRACT|-|TABLE|-|-|TABLE|3|3"
+    },
+    {
+      "draw": 115,
+      "id": "part1/assemble_disassemble_legos/263",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Give the final relation and a named landing landmark for red brick (NEXT TO)",
+      "plan": "right|blue brick|MOVE|-|ON|white brick|-|-|1|2  \nleft|white brick|HOLD|-|HELD|-|-|HELD|1|2  \nright|red brick|GRASP|-|HELD|-|-|HELD|3|3  \nleft|stack|HOLD|-|HELD|-|-|HELD|3|3  \nright|red brick|MOVE|-|NEXT TO|stack|-|-|3|3  \nleft|stack|HOLD|-|HELD|-|-|HELD|3|3  \nright|yellow brick|GRASP|-|HELD|-|-|HELD|4|4  \nleft|stack|HOLD|-|HELD|-|-|HELD|4|4  \nright|yellow brick|MOVE|-|ON TOP OF|stack|-|-|4|4"
+    },
+    {
+      "draw": 116,
+      "id": "part1/assemble_disassemble_legos/3271",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Number cues 1 through 6. This row uses 7 through 7.",
+      "plan": "right|yellow block|MOVE|-|ON|Lego structure|-|-|2|2\nleft|Lego structure|HOLD|-|HOLD|-|-|HOLD|2|2\nright|red block|MOVE|-|ON|Lego structure|-|-|3|3\nleft|Lego structure|HOLD|-|HOLD|-|-|HOLD|3|3\nright|second red block|MOVE|-|ON|Lego structure|-|-|4|4\nleft|Lego structure|HOLD|-|HOLD|-|-|HOLD|4|4\nright|green block|MOVE|-|ON|Lego structure|-|-|5|5\nleft|Lego structure|HOLD|-|HOLD|-|-|HOLD|5|5\nright|white block|MOVE|-|ON|Lego structure|-|-|6|6\nleft|blue block|MOVE|-|ON|Lego structure|-|-|7|7"
+    },
+    {
+      "draw": 117,
+      "id": "part2/insert_remove_furniture_bench_cabinet/2961",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "'ROLL' cannot run as its own operation. Fold reaching/grasping into the main row, fold holding into its support column, and use OMIT for unsupported actions.",
+      "plan": "left|die|REACH|-|NEAR|-|-|HELD|1|1\nleft|die|GRASP|-|HELD|-|-|HELD|1|1\nleft|die|ROLL|table|ON|table|-|HELD|2|2"
+    },
+    {
+      "draw": 118,
+      "id": "part2/basic_pick_place/11265",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|green block|MOVE|-|ON|yellow plate|-|-|2|3"
+    },
+    {
+      "draw": 119,
+      "id": "part2/insert_remove_furniture_bench_cabinet/6218",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|dice|GRASP|-|HELD|-|-|HELD|1|2"
+    },
+    {
+      "draw": 120,
+      "id": "part4/pick_place_food/3483",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|burger|MOVE|-|ON|plate|-|-|1|3"
+    },
+    {
+      "draw": 121,
+      "id": "part2/insert_remove_furniture_bench_round_table/1366",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|white cross piece|MOVE|-|TABLE|-|base|HELD|1|3"
+    },
+    {
+      "draw": 122,
+      "id": "part2/basic_pick_place/27328",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|green apple|MOVE|-|ON|black plate|-|-|1|4"
+    },
+    {
+      "draw": 123,
+      "id": "part5/use_rubiks_cube/3844",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Each episode needs ten pipe-separated columns: -|Rubik's cube|MOVE|table|ON|TABLE|-|-|TABLE|4|-",
+      "plan": "-|Rubik's cube|REACH|-|NEAR|-|-|NEAR|1|-\n-|Rubik's cube|GRASP|-|HELD|-|-|HELD|2|-\n-|Rubik's cube|TWIST|-|HELD|-|-|HELD|3|-\n-|Rubik's cube|MOVE|table|ON|TABLE|-|-|TABLE|4|-"
+    },
+    {
+      "draw": 124,
+      "id": "part2/assemble_disassemble_furniture_bench_drawer/6956",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: POINT",
+      "plan": "left|white drawer unit|POINT|-|NEAR|-|-|NEAR|1|1  \nright|detached drawer|HOVER|-|RIGHT|-|-|RIGHT|1|1  \nright|detached drawer|MOVE|-|RIGHT|-|-|RIGHT|2|2"
+    },
+    {
+      "draw": 125,
+      "id": "part2/assemble_disassemble_furniture_bench_stool/307",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|white base|REACH|-|NEAR|-|-|NEAR|1|1  \nright|white cup|REACH|-|NEAR|-|-|NEAR|1|1  \nright|white cup|GRASP|-|HELD|-|-|HELD|2|2  \nleft|white base|GRASP|-|HELD|-|-|HELD|2|2  \nright|white cup|TRANSFER|white base|ON|-|left|HELD|3|3  \nleft|white base|RELEASE|-|TABLE|-|-|TABLE|3|3"
+    },
+    {
+      "draw": 126,
+      "id": "part5/stack_unstack_plates/2387",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|blue plate|MOVE|yellow plate|ON|-|-|HELD|1|1\nright|green plate|MOVE|stack|ON|-|-|HELD|2|2\nright|red plate|MOVE|stack|ON|-|-|HELD|3|3"
+    },
+    {
+      "draw": 127,
+      "id": "part2/assemble_disassemble_furniture_bench_drawer/1900",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Give the final relation and a named landing landmark for top drawer handle (RELEASED)",
+      "plan": "left|white drawer unit|GRASP|-|HELD|-|-|HELD|1|1\nright|top drawer handle|GRASP|-|HELD|-|-|HELD|1|1\nright|top drawer handle|PULL|-|RELEASED|white drawer unit|white drawer unit|HELD|2|2"
+    },
+    {
+      "draw": 128,
+      "id": "part3/insert_remove_plug_socket/3662",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|power strip|REACH|-|NEAR|-|-|HELD|1|1  \nright|black plug|REACH|-|NEAR|-|-|HELD|1|1  \nright|black plug|GRASP|-|HELD|-|-|HELD|2|2  \nleft|power strip|GRASP|-|HELD|-|-|HELD|2|2  \nright|black plug|PULL|socket|RELEASED|power strip|power strip|HELD|3|3  \nleft|power strip|HOLD|-|HELD|-|-|HELD|3|3  \nright|black plug|LIFT|-|HELD|-|-|HELD|4|4  \nleft|power strip|HOLD|-|HELD|-|-|HELD|4|4"
+    },
+    {
+      "draw": 129,
+      "id": "part3/insert_remove_utensils/3183",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|green utensil|MOVE|-|IN|container|-|-|2|2  \nleft|red utensil|MOVE|-|IN|container|-|-|3|3  \nleft|red utensil|MOVE|-|IN|container|-|-|4|4"
+    },
+    {
+      "draw": 130,
+      "id": "part4/screw_unscrew_bottle_cap/2354",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Give the final relation and a named landing landmark for bottle (UPRIGHT)",
+      "plan": "left|bottle|REACH|-|NEAR|-|-|NEAR|1|1  \nright|bottle|REACH|-|NEAR|-|-|NEAR|1|1  \nleft|bottle|GRASP|-|HELD|-|-|HELD|2|2  \nright|bottle|GRASP|-|HELD|-|-|HELD|2|2  \nright|bottle cap|UNSCREW|-|RELEASED|-|-|RELEASED|3|3  \nright|bottle cap|TRANSFER|table|ON|table|-|ON|3|3  \nleft|bottle|PLACE|-|UPRIGHT|-|-|UPRIGHT|4|4"
+    },
+    {
+      "draw": 131,
+      "id": "part3/insert_dump_blocks/861",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: FLIP",
+      "plan": "-|wooden clock toy|GRASP|-|HELD|-|-|HELD|1|1\n-|wooden clock toy|FLIP|-|HELD|-|-|HELD|2|2\n-|wooden clock toy|TRANSFER|table|ON|-|-|TABLE|3|3\n-|wooden clock toy|GRASP|-|HELD|-|-|HELD|4|4"
+    },
+    {
+      "draw": 132,
+      "id": "part2/basic_pick_place/6405",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Number cues 1 through 3. This row uses 2 through 4.",
+      "plan": "right|gray screw|REACH|-|NEAR|-|-|HELD|1|-\nright|gray screw|GRASP|-|HELD|-|-|HELD|2|-\nright|gray screw|LIFT|-|UP|-|-|HELD|2|-\nright|gray screw|TRANSFER|yellow bowl|IN|-|-|HELD|2|4"
+    },
+    {
+      "draw": 133,
+      "id": "part5/stack/2540",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|white lid|MOVE|-|ON|box|-|-|1|3"
+    },
+    {
+      "draw": 134,
+      "id": "part3/insert_remove_utensils/2280",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|blue spoon|MOVE|-|IN|container|-|-|1|1\nright|green spoon|MOVE|-|IN|container|-|-|2|2\nright|red spoon|MOVE|-|IN|container|-|-|3|3"
+    },
+    {
+      "draw": 135,
+      "id": "part2/assemble_disassemble_furniture_bench_lamp/2169",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Number cues 1 through 3. This row uses 1 through 4.",
+      "plan": "right|lamp shade|MOVE|-|ON|table|-|-|1|4"
+    },
+    {
+      "draw": 136,
+      "id": "part1/charge_uncharge_device/2969",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Number cues 1 through 4. This row uses 5 through 5.",
+      "plan": "left|white cable|HOLD|-|HELD|-|-|HELD|1|1\nright|pink phone|REACH|-|NEAR|-|-|NEAR|1|1\nright|pink phone|GRASP|-|HELD|-|-|HELD|2|2\nleft|white cable|MOVE|pink phone|ON|-|pink phone|ON|3|3\nleft|white cable|INSERT|pink phone|IN|-|pink phone|IN|4|4\nright|pink phone|HOLD|-|HELD|-|-|HELD|5|5\nright|pink phone|PLACE|bed|ON|-|-|ON|6|6\nleft|white cable|HOLD|-|HELD|-|-|HELD|7|7"
+    },
+    {
+      "draw": 137,
+      "id": "part2/basic_pick_place/23620",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|blue elephant plush|MOVE|-|ON|red plate|-|HELD|1|4  \nleft|blue elephant plush|LIFT|-|UP|-|-|HELD|3|3  \nleft|blue elephant plush|MOVE|red plate|ON|red plate|-|HELD|4|4  \nleft|blue elephant plush|RELEASE|-|TABLE|-|-|TABLE|5|5"
+    },
+    {
+      "draw": 138,
+      "id": "part5/stack_unstack_bowls/3465",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Changing the held part requires a release",
+      "plan": "right|orange bowl|LIFT|-|ON|table|-|HELD|2|2  \nleft|stack of bowls|HOLD|-|HELD|-|-|HELD|2|2  \nright|light green bowl|LIFT|-|ON|table|-|HELD|3|3  \nleft|stack of bowls|HOLD|-|HELD|-|-|HELD|3|3  \nright|purple bowl|LIFT|-|ON|table|-|HELD|4|4  \nleft|stack of bowls|HOLD|-|HELD|-|-|HELD|4|4  \nleft|dark green bowl|PLACE|-|ON|table|-|HELD|5|5"
+    },
+    {
+      "draw": 139,
+      "id": "part5/stack/2066",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Each episode needs ten pipe-separated columns: right|creamer|REACH|-|NEAR|-|-|2|1",
+      "plan": "right|creamer|REACH|-|NEAR|-|-|2|1  \nright|creamer|GRASP|-|HELD|-|-|2|2  \nright|creamer|LIFT|-|HELD|-|-|2|2  \nright|creamer|TRANSFER|box|ON|-|-|2|3"
+    },
+    {
+      "draw": 140,
+      "id": "part5/stack_unstack_bowls/644",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Number cues 1 through 3. This row uses 3 through 4.",
+      "plan": "left|top bowl|GRASP|-|HELD|-|-|HELD|1|1\nleft|top bowl|LIFT|-|NEAR|-|-|NEAR|1|2\nleft|top bowl|MOVE|-|LEFT|-|-|LEFT|2|2\nleft|second bowl|GRASP|-|HELD|-|-|HELD|3|3\nleft|second bowl|LIFT|-|NEAR|-|-|NEAR|3|4\nleft|second bowl|MOVE|-|RIGHT|-|-|RIGHT|4|4"
+    },
+    {
+      "draw": 141,
+      "id": "part3/lock_unlock_key/757",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: TURN",
+      "plan": "left|pink lock|REACH|-|NEAR|-|-|NEAR|1|1\nright|key|REACH|-|NEAR|-|-|NEAR|1|1\nleft|pink lock|GRASP|-|HELD|-|-|HELD|2|2\nright|key|GRASP|-|HELD|-|-|HELD|2|2\nleft|pink lock|HOLD|-|HELD|-|-|HELD|3|3\nright|key|INSERT|lock|INSIDE|-|pink lock|HELD|3|3\nright|key|TURN|lock|INSIDE|-|pink lock|HELD|4|4\nleft|pink lock|PLACE|surface|ON|-|-|ON|5|5\nright|key|PLACE|surface|ON|-|-|ON|5|5"
+    },
+    {
+      "draw": 142,
+      "id": "part2/insert_remove_furniture_bench_cabinet/4865",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "'ROLL' cannot run as its own operation. Fold reaching/grasping into the main row, fold holding into its support column, and use OMIT for unsupported actions.",
+      "plan": "right|dice|REACH|-|NEAR|-|-|HELD|1|3\nright|dice|GRASP|-|HELD|-|-|HELD|2|3\nright|dice|ROLL|table|ON|-|-|HELD|3|3"
+    },
+    {
+      "draw": 143,
+      "id": "part4/scoop_dump_ice/3110",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: SCOOP",
+      "plan": "left|tray|GRASP|-|HELD|-|-|HELD|2|2  \nright|scoop|GRASP|-|HELD|-|-|HELD|2|2  \nright|ice cubes|SCOOP|tray|ON|tray|-|HELD|3|3  \nleft|tray|HOLD|-|HELD|-|-|HELD|3|3  \nright|scoop|LIFT|-|HELD|-|-|HELD|4|4  \nleft|cup|GRASP|-|HELD|-|-|HELD|4|4  \nright|scoop|POUR|table|ON|table|-|HELD|5|5  \nleft|cup|HOLD|-|HELD|-|-|HELD|5|5  \nright|scoop|PLACE|table|ON|table|-|HELD|6|6  \nleft|cup|PLACE|table|ON|table|-|HELD|6|6"
+    },
+    {
+      "draw": 144,
+      "id": "part5/zip_unzip_bag/45",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Number cues 1 through 5. This row uses 1 through 6.",
+      "plan": "left|plastic bag|REACH|-|NEAR|-|-|HELD|1|6  \nright|plastic bag|REACH|-|NEAR|-|-|HELD|1|6  \nleft|plastic bag|GRASP|-|HELD|-|-|HELD|2|6  \nright|plastic bag|GRASP|-|HELD|-|-|HELD|2|6  \nboth|plastic bag|LIFT|-|TABLE|-|-|TABLE|3|6  \nboth|plastic bag|UNZIP|-|HELD|-|-|HELD|4|6  \nboth|plastic bag|HOLD|-|HELD|-|-|HELD|5|6  \nleft|plastic bag|REACH INTO|-|HELD|-|right|HELD|6|6"
+    },
+    {
+      "draw": 145,
+      "id": "part3/make_sandwich/1270",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|sandwich|REACH|-|NEAR|-|-|NEAR|1|1"
+    },
+    {
+      "draw": 146,
+      "id": "part2/assemble_disassemble_furniture_bench_desk/3370",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: HOVER, TOUCH",
+      "plan": "right|white block|REACH|-|NEAR|-|-|NEAR|1|1  \nleft|base|HOVER|-|NEAR|-|-|NEAR|1|1  \nright|white block|GRASP|-|HELD|-|-|HELD|2|2  \nleft|base|TOUCH|base|ON|-|-|ON|2|2  \nright|white block|TRANSFER|base|ON|base|HELD|RELEASED|3|3"
+    },
+    {
+      "draw": 147,
+      "id": "part2/basic_pick_place/3128",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|yellow banana|REACH|-|NEAR|-|-|HELD|1|-\nright|yellow banana|GRASP|-|HELD|-|-|HELD|2|-\nright|yellow banana|LIFT|-|UP|-|-|HELD|3|-\nright|yellow banana|TRANSFER|white bowl|ON|-|-|HELD|4|-"
+    },
+    {
+      "draw": 148,
+      "id": "part2/basic_pick_place/17686",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|pink plushie|MOVE|-|ON|tray|-|HELD|1|4"
+    },
+    {
+      "draw": 149,
+      "id": "part2/assemble_disassemble_furniture_bench_drawer/6962",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Changing the held part requires a release",
+      "plan": "left|white box|GRASP|-|HELD|-|-|HELD|1|1  \nright|drawer handle|GRASP|-|HELD|-|-|HELD|1|1  \nright|drawer|PULL|table|ON|table|white box|HELD|2|2  \nleft|box|TRANSFER|drawer|HELD|-|drawer|HELD|2|2  \nright|drawer|RELEASE|table|TABLE|-|-|TABLE|3|3"
+    },
+    {
+      "draw": 150,
+      "id": "part4/pick_place_food/1101",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|bread roll|MOVE|-|ON|plate|-|-|2|3"
+    },
+    {
+      "draw": 151,
+      "id": "part3/insert_remove_plug_socket/2301",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "The supporting gripper already holds a part",
+      "plan": "left|power strip|GRASP|-|HELD|-|-|HELD|1|1  \nright|white plug|GRASP|-|HELD|-|-|HELD|1|1  \nright|white plug|INSERT|socket|IN|power strip|HELD|HELD|2|2"
+    },
+    {
+      "draw": 152,
+      "id": "part2/basic_pick_place/13807",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Number cues 1 through 3. This row uses 2 through 4.",
+      "plan": "right|green dice|REACH|-|NEAR|-|-|HELD|1|-\nright|green dice|GRASP|-|HELD|-|-|HELD|2|-\nright|green dice|LIFT|-|UP|-|-|HELD|2|-\nright|green dice|PLACE|yellow plate|ON|-|-|HELD|2|4"
+    },
+    {
+      "draw": 153,
+      "id": "part2/insert_remove_furniture_bench_cabinet/8062",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "'ROLL' cannot run as its own operation. Fold reaching/grasping into the main row, fold holding into its support column, and use OMIT for unsupported actions.",
+      "plan": "right|dice|REACH|-|NEAR|-|-|HELD|1|1  \nright|dice|GRASP|-|HELD|-|-|HELD|1|1  \nright|dice|ROLL|table|ON|table|-|HELD|2|2"
+    },
+    {
+      "draw": 154,
+      "id": "part2/basic_pick_place/13767",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|bread slice|REACH|-|NEAR|-|-|NEAR|1|-\nright|bread slice|GRASP|-|HELD|-|-|HELD|2|-\nright|bread slice|LIFT|-|UP|-|-|UP|3|-\nright|bread slice|TRANSFER|blue bowl|IN|-|-|IN|4|-"
+    },
+    {
+      "draw": 155,
+      "id": "part2/basic_pick_place/19530",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|white block|MOVE|-|ON|blue plate|-|-|1|4"
+    },
+    {
+      "draw": 156,
+      "id": "part3/insert_remove_utensils/2529",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|colorful utensils|MOVE|-|ON|metal container|-|-|1|4"
+    },
+    {
+      "draw": 157,
+      "id": "part4/scoop_dump_ice/4193",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "The supporting gripper already holds a part",
+      "plan": "right|purple scoop|GRASP|-|HELD|-|tray|HELD|1|1  \nleft|tray|GRASP|-|HELD|-|-|HELD|1|1  \nright|ice|EXTRACT|purple scoop|HELD|-|purple scoop|HELD|2|2  \nright|scoop with ice|LIFT|-|HELD|-|-|HELD|3|3  \nright|yellow cup|GRASP|-|HELD|-|-|HELD|4|4  \nright|scoop with ice|POUR|yellow cup|ON|-|yellow cup|HELD|4|4  \nright|scoop|TRANSFER|bed|ON|-|-|RETRACT|5|5  \nleft|cup|TRANSFER|bed|ON|-|-|RETRACT|5|5"
+    },
+    {
+      "draw": 158,
+      "id": "part2/insert_remove_furniture_bench_round_table/4641",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|white cross piece|REACH|-|NEAR|-|-|NEAR|1|1  \nright|white cross piece|GRASP|-|HELD|-|-|HELD|2|2  \nright|white cross piece|LIFT|-|UP|-|-|UP|3|3  \nright|white cross piece|MOVE|table|RIGHT|-|-|RIGHT|3|3"
+    },
+    {
+      "draw": 159,
+      "id": "part3/insert_remove_plug_socket/4434",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Give the final relation and a named landing landmark for black plug (RELEASED)",
+      "plan": "left|power strip|REACH|-|NEAR|-|-|NEAR|1|1  \nright|black plug|REACH|-|NEAR|-|-|NEAR|1|1  \nright|black plug|GRASP|-|HELD|-|-|HELD|2|2  \nleft|power strip|GRASP|-|HELD|-|-|HELD|2|2  \nright|black plug|PULL|socket|RELEASED|power strip|HELD|HELD|3|3"
+    },
+    {
+      "draw": 160,
+      "id": "part5/vertical_pick_place/11552",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|yellow bread|REACH|-|NEAR|-|-|NEAR|1|1  \nright|yellow bread|GRASP|-|HELD|-|-|HELD|2|2  \nright|yellow bread|LIFT|-|UP|-|-|UP|2|2  \nright|yellow bread|TRANSFER|container|IN|-|-|IN|3|3"
+    },
+    {
+      "draw": 161,
+      "id": "part1/charge_uncharge_device/1138",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: UNPLUG",
+      "plan": "left|white cable connector|GRASP|-|HELD|-|-|HELD|1|1  \nleft|white cable connector|UNPLUG|phone|ON|phone|-|HELD|2|2"
+    },
+    {
+      "draw": 162,
+      "id": "part2/assemble_disassemble_furniture_bench_square_table/6716",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|white block|MOVE|-|ON|base|-|-|1|2"
+    },
+    {
+      "draw": 163,
+      "id": "part5/thread_unthread_bead_necklace/1387",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: THREAD",
+      "plan": "left|pink beads|HOLD|-|HELD|-|-|HELD|1|1  \nright|string|THREAD|pink beads|ON|-|-|HELD|1|1  \nright|string|PULL|-|NEAR|-|-|HELD|2|2  \nleft|pink beads|HOLD|-|HELD|-|-|HELD|2|2"
+    },
+    {
+      "draw": 164,
+      "id": "part3/insert_remove_utensils/3354",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|utensils|MOVE|-|ON|table|-|-|1|3"
+    },
+    {
+      "draw": 165,
+      "id": "part5/zip_unzip_bag/2200",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: UNZIP",
+      "plan": "right|plastic bag|REACH|-|NEAR|-|-|HELD|1|3  \nright|zipper|GRASP|-|HELD|-|-|HELD|2|3  \nright|plastic bag|UNZIP|-|OPEN|-|-|HELD|3|3  \nright|block|EXTRACT|plastic bag|HELD|-|left|HELD|4|4"
+    },
+    {
+      "draw": 166,
+      "id": "part5/vertical_pick_place/12883",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Each episode needs ten pipe-separated columns: right|creamer|REACH|-|NEAR|-|-|2|4",
+      "plan": "right|creamer|REACH|-|NEAR|-|-|2|4  \nright|creamer|GRASP|-|HELD|-|-|2|4  \nright|creamer|LIFT|-|UP|-|-|3|4  \nright|creamer|TRANSFER|container|ON|-|-|4|4"
+    },
+    {
+      "draw": 167,
+      "id": "part2/basic_pick_place/20765",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|pink duck|MOVE|-|ON|blue plate|-|-|1|3"
+    },
+    {
+      "draw": 168,
+      "id": "part4/scoop_dump_ice/5789",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|scoop|LIFT|-|HELD|-|yellow cup|HELD|1|2  \nright|scoop|POUR|yellow cup|TABLE|-|yellow cup|HELD|2|3  \nright|scoop|MOVE|-|ON|surface|-|-|3|4"
+    },
+    {
+      "draw": 169,
+      "id": "extra/stack_unstack_tupperware/1467",
+      "accepted": false,
+      "phase": "matching",
+      "reason": "0 wrist matches within 0.1 mm",
+      "plan": null
+    },
+    {
+      "draw": 170,
+      "id": "part4/pour/2064",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|black cup|GRASP|-|HELD|-|-|HELD|1|1  \nright|orange bottle|GRASP|-|HELD|-|-|HELD|1|1  \nright|orange bottle|LIFT|-|HELD|-|-|HELD|2|2  \nleft|black cup|LIFT|-|HELD|-|-|HELD|2|2  \nright|orange bottle|POUR|black cup|TABLE|-|black cup|HELD|3|3  \nleft|black cup|TRANSFER|table|ON|-|-|TABLE|4|4  \nright|orange bottle|TRANSFER|table|ON|-|-|TABLE|4|4"
+    },
+    {
+      "draw": 171,
+      "id": "part3/insert_remove_airpods/4175",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: OPEN",
+      "plan": "left|AirPods case|HOLD|-|HELD|-|-|HELD|1|1  \nright|AirPods case|OPEN|-|ON|-|-|HELD|1|1  \nright|AirPod|GRASP|-|HELD|-|-|HELD|2|2  \nleft|AirPods case|HOLD|-|HELD|-|-|HELD|2|2  \nright|AirPod|REMOVE|table|-|table|-|TABLE|3|3"
+    },
+    {
+      "draw": 172,
+      "id": "part3/insert_remove_bookshelf/2924",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|book|GRASP|-|HELD|-|-|HELD|1|1\nright|book|MOVE|stack|ON|-|-|HELD|2|3"
+    },
+    {
+      "draw": 173,
+      "id": "part2/assemble_disassemble_furniture_bench_drawer/742",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "The supporting gripper already holds a part",
+      "plan": "left|white box|GRASP|-|HELD|-|-|HELD|1|1\nright|drawer piece|GRASP|-|HELD|-|-|HELD|1|1\nright|drawer piece|TRANSFER|white box|IN|-|left|HELD|2|2"
+    },
+    {
+      "draw": 174,
+      "id": "part2/basic_pick_place/13173",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Changing the held part requires a release",
+      "plan": "right|red cup|REACH|-|NEAR|-|-|NEAR|1|1\nright|ice cube|GRASP|-|HELD|-|-|HELD|2|2\nright|ice cube|LIFT|-|TABLE|-|-|TABLE|3|3"
+    },
+    {
+      "draw": 175,
+      "id": "part2/basic_pick_place/1954",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|white plushie|REACH|-|NEAR|-|-|NEAR|1|-\nright|white plushie|GRASP|-|HELD|-|-|HELD|2|-\nright|white plushie|LIFT|-|UP|-|-|UP|3|-\nright|white plushie|TRANSFER|orange bowl|IN|-|-|IN|4|-"
+    },
+    {
+      "draw": 176,
+      "id": "part1/charge_uncharge_airpods/3612",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|AirPods case|HOLD|-|HELD|-|-|HELD|1|1\nright|lightning connector|INSERT|AirPods case|IN|-|-|HELD|1|1"
+    },
+    {
+      "draw": 177,
+      "id": "part2/insert_remove_furniture_bench_cabinet/3881",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "'ROLL' cannot run as its own operation. Fold reaching/grasping into the main row, fold holding into its support column, and use OMIT for unsupported actions.",
+      "plan": "right|dice|REACH|-|NEAR|-|-|HELD|1|1  \nright|dice|GRASP|-|HELD|-|-|HELD|1|1  \nright|dice|ROLL|table|ON|table|-|HELD|2|2"
+    },
+    {
+      "draw": 178,
+      "id": "part5/stack/6034",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|plush toy|MOVE|-|ON|box|-|-|1|3"
+    },
+    {
+      "draw": 179,
+      "id": "part5/stack/1739",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|plush toy|MOVE|-|ON|box|-|-|1|3"
+    },
+    {
+      "draw": 180,
+      "id": "part5/tie_untie_rubberband/1113",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Number cues 1 through 4. This row uses 5 through 5.",
+      "plan": "left|cards|REACH|-|NEAR|-|-|HELD|1|1  \nright|rubber band|REACH|-|NEAR|-|-|HELD|1|1  \nleft|cards|GRASP|-|HELD|-|-|HELD|2|2  \nright|rubber band|GRASP|-|HELD|-|-|HELD|2|2  \nleft|cards|HOLD|-|HELD|-|-|HELD|3|3  \nright|rubber band|STRETCH|-|HELD|-|-|HELD|3|3  \nright|rubber band|WRAP|cards|ON|-|-|HELD|4|4  \nleft|cards|HOLD|-|HELD|-|-|HELD|5|5"
+    },
+    {
+      "draw": 181,
+      "id": "part3/open_close_insert_remove_tupperware/1584",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: PRESS",
+      "plan": "right|bread|MOVE|-|IN|container|-|-|1|1  \nleft|container|HOLD|-|HELD|-|-|HELD|1|1  \nright|lid|GRASP|-|HELD|-|-|HELD|2|2  \nright|lid|TRANSFER|container|ON|container|-|HELD|3|3  \nright|lid|PRESS|-|RETRACTED|-|container|HELD|4|4"
+    },
+    {
+      "draw": 182,
+      "id": "part2/assemble_disassemble_furniture_bench_desk/775",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Changing the held part requires a release",
+      "plan": "left|white structure|GRASP|-|HELD|-|-|HELD|1|1\nleft|leg piece|PULL|base|ON|base|-|HELD|2|2"
+    },
+    {
+      "draw": 183,
+      "id": "part2/assemble_disassemble_furniture_bench_lamp/1564",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|lamp shade|GRASP|-|HELD|-|-|HELD|1|1\nright|lamp shade|LIFT|-|NEAR|-|-|NEAR|1|2\nright|lamp shade|TRANSFER|lamp base|ON|-|-|ON|2|2"
+    },
+    {
+      "draw": 184,
+      "id": "part5/zip_unzip_bag/468",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: UNZIP",
+      "plan": "left|plastic bag|HOLD|-|HELD|-|-|HELD|1|1  \nright|plastic bag|UNZIP|-|HELD|-|-|HELD|1|1  \nright|plush toy|REACH INTO|-|HELD|-|-|HELD|2|2  \nleft|plastic bag|HOLD|-|HELD|-|-|HELD|2|2  \nright|plush toy|EXTRACT|bed|ON|bed|-|HELD|3|3  \nleft|plastic bag|PLACE|bed|ON|bed|-|HELD|4|4"
+    },
+    {
+      "draw": 185,
+      "id": "part1/add_remove_lid/2539",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|lid|GRASP|-|ON|left cup|-|-|1|1  \nright|lid|GRASP|-|ON|right cup|-|-|1|1  \nleft|lid|TRANSFER|left cup|ON|left cup|-|HELD|2|2  \nright|lid|TRANSFER|right cup|ON|right cup|-|HELD|3|3"
+    },
+    {
+      "draw": 186,
+      "id": "part2/assemble_disassemble_furniture_bench_desk/425",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Specify the supporting object's final disposition",
+      "plan": "right|white block|GRASP|-|HELD|-|base|HELD|1|1\nright|white block|INSERT|base|ON|-|base|RETRACTED|2|2"
+    },
+    {
+      "draw": 187,
+      "id": "part5/use_rubiks_cube/4000",
+      "accepted": false,
+      "phase": "execution",
+      "reason": "Two grippers claim the same object / Two grippers claim the same object",
+      "plan": "right|Rubik's cube|LIFT|-|HELD|-|-|HELD|2|4\nleft|Rubik's cube|MOVE|table|ON|-|-|ON|1|4"
+    },
+    {
+      "draw": 188,
+      "id": "part2/assemble_disassemble_furniture_bench_lamp/2301",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|lamp shade|LIFT|-|HELD|-|-|HELD|1|1"
+    },
+    {
+      "draw": 189,
+      "id": "part2/basic_pick_place/1996",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|pink donut|REACH|-|NEAR|-|-|HELD|1|3  \nright|pink donut|GRASP|-|HELD|-|-|HELD|2|3  \nright|pink donut|LIFT|-|UP|-|-|HELD|3|3  \nright|pink donut|TRANSFER|turquoise bowl|ON|-|-|HELD|4|4  \nright|pink donut|RELEASE|-|TABLE|-|-|TABLE|5|5"
+    },
+    {
+      "draw": 190,
+      "id": "part5/vertical_pick_place/14455",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|small white box|MOVE|-|IN|plastic container|-|-|1|3"
+    },
+    {
+      "draw": 191,
+      "id": "part1/charge_uncharge_device/4128",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Give the final relation and a named landing landmark for cable connector (OUT)",
+      "plan": "left|pink phone|REACH|-|NEAR|-|-|NEAR|1|1\nright|cable connector|REACH|-|NEAR|-|-|NEAR|1|1\nleft|pink phone|GRASP|-|HELD|-|-|HELD|2|2\nright|cable connector|GRASP|-|HELD|-|-|HELD|2|2\nright|cable connector|PULL|pink phone|OUT|-|left|HELD|3|3"
+    },
+    {
+      "draw": 192,
+      "id": "part4/pick_place_food/1279",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Each episode needs ten pipe-separated columns: right|baguette|GRASP|-|HELD|-|-|2|3",
+      "plan": "right|baguette|REACH|-|NEAR|plate|-|-|1|3\nright|baguette|GRASP|-|HELD|-|-|2|3\nright|baguette|LIFT|-|UP|-|-|2|3\nright|baguette|TRANSFER|basket|IN|-|-|3|3"
+    },
+    {
+      "draw": 193,
+      "id": "part5/throw_collect_objects/414",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "right|white object|MOVE|-|IN|box|-|-|1|2  \nright|small object|MOVE|-|IN|box|-|-|3|4  \nright|yellow object|MOVE|-|IN|box|-|-|5|6"
+    },
+    {
+      "draw": 194,
+      "id": "part1/assemble_disassemble_legos/487",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Use OMIT for unrepresentable operations: ADJUST",
+      "plan": "left|yellow brick|REACH|-|NEAR|-|-|NEAR|1|1  \nright|red brick|REACH|-|NEAR|-|-|NEAR|1|1  \nleft|yellow brick|GRASP|-|HELD|-|-|HELD|2|2  \nright|red brick|GRASP|-|HELD|-|-|HELD|2|2  \nleft|yellow brick|TRANSFER|green brick|ON|-|-|ON|3|3  \nright|red brick|TRANSFER|yellow brick|ON|-|-|ON|3|3  \nleft|red brick|GRASP|-|HELD|-|-|HELD|4|4  \nright|stack|HOLD|-|HELD|-|-|HELD|4|4  \nleft|red brick|TRANSFER|top of stack|ON|-|-|ON|5|5  \nright|stack|HOLD|-|HELD|-|-|HELD|5|5  \nboth|stack|ADJUST|-|HELD|-|-|HELD|6|6"
+    },
+    {
+      "draw": 195,
+      "id": "part4/scoop_dump_ice/984",
+      "accepted": false,
+      "phase": "compilation",
+      "reason": "Give the named worked-on surface, vessel or housing for WIPE",
+      "plan": "left|yellow cup|GRASP|-|HELD|-|-|HELD|1|1\nleft|yellow cup|LIFT|-|NEAR|-|-|NEAR|2|2\nleft|yellow cup|WIPE|-|HELD|-|-|HELD|2|2"
+    },
+    {
+      "draw": 196,
+      "id": "part5/stack_unstack_plates/1439",
+      "accepted": true,
+      "phase": null,
+      "reason": null,
+      "plan": "left|red plate|GRASP|-|HELD|-|-|HELD|1|1\nright|green plate|GRASP|-|HELD|-|-|HELD|1|1\nleft|red plate|MOVE|table|ON|table|-|HELD|2|2\nright|green plate|MOVE|table|ON|table|-|HELD|2|2\nleft|yellow plate|GRASP|-|HELD|-|-|HELD|3|3\nright|blue plate|GRASP|-|HELD|-|-|HELD|3|3\nleft|yellow plate|MOVE|table|ON|table|-|HELD|4|4\nright|blue plate|MOVE|table|ON|table|-|HELD|4|4"
+    }
+  ]
+}
