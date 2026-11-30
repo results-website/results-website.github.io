@@ -222,5 +222,154 @@
     "plan": "The right hand picks up the bottle. It releases the bottle on the green surface. The other hand steadies the cup.",
     "verdict": "MATCH. The right hand picks up the bottle, releases it back on the green surface, and the left hand steadies the cup.",
     "prompt": "Judge whether this description would accomplish what the person does. Check the main object, which way it moves, each destination, and any indispensable intermediate action. A hand resting on the table may be ignored. If the event is an attachment, inspect whether the part actually ends attached, detached or unchanged. Reply MATCH, MISMATCH or UNCERTAIN, with one sentence of visual evidence. Candidate description:\nThe right hand picks up the bottle. It releases the bottle on the green surface. The other hand steadies the cup."
+  },
+  "cycle-caption": {
+    "caption": "1. A person\u2019s left hand holds a dark gray cup on a green surface, while the right hand reaches for a brown bottle with a white cap labeled \u201cGO PEA.\u201d  \n2. The right hand grasps the bottle, lifting it slightly from beside the cup.  \n3. The right hand tilts the bottle, pouring its dark liquid into the cup held steady by the left hand.  \n4. The pouring stops; the bottle is lifted away from the cup.  \n5. The right hand places the bottle back on the green surface, to the right of the cup.  \n6. The left hand releases the cup, letting it rest upright on the surface.  \n7. The right hand moves away from the bottle, leaving both objects stationary.  \n8. The left hand remains idle, while the right hand hovers near the bottle.  \n9. The bottle and cup stay undisturbed, with the bottle\u2019s label visible.  \n10. The scene ends with both objects on the green surface, bottle capped, cup empty.  \n11. No further manipulation occurs.  \n12. The final state: bottle capped and upright, cup upright and empty, both on the green surface.",
+    "frames": [
+      0,
+      12,
+      23,
+      35,
+      46,
+      58,
+      69,
+      81,
+      92,
+      104,
+      115,
+      127
+    ],
+    "video_sha256": "f1297a34f97e16c92aa9a117ac0a30cee9758c32534a47c4ef2926e0b0ed4191",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-edit": {
+    "prompt_sha256": "6113ef4c046d9010e53d3b124d047d01322a107943baa3c0aebc8ee1e2c935d2",
+    "baseline_sha256": "51920c356ce1c63815afc3d494d5ca8552e1b57c10adbd51e928287bcf0dd121",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The current step incorrectly sets relation as ORIGIN and omits critical details: the bottle is not at its origin during pouring, and the cup is held steady by the left hand, not the right. The pouring motion must be explicitly modeled with a WIPE-like surface interaction and a correct relation to the cup. Also, the step lacks the release and placement of the bottle, and the cup\u2019s release is missing.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"op\": \"WIPE\",\n      \"feature\": \"cup\",\n      \"relation\": \"IN\",\n      \"dest\": \"cup\",\n      \"brace\": \"cup\",\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false,\n      \"window\": [2, 3]\n    },\n    {\n      \"base\": 1,\n      \"op\": \"MOVE\",\n      \"feature\": \"bottle\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"cup\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    },\n    {\n      \"base\": 2,\n      \"op\": \"POUR\",\n      \"feature\": \"cup\",\n      \"relation\": \"IN\",\n      \"dest\": \"cup\",\n      \"brace\": \"cup\",\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": true\n    },\n    {\n      \"base\": 3,\n      \"op\": \"EXTRACT\",\n      \"feature\": \"bottle\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"cup\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    },\n    {\n      \"base\": 4,\n      \"op\": \"MOVE\",\n      \"feature\": \"bottle\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"green surface\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    },\n    {\n      \"base\": 5,\n      \"op\": \"FASTEN\",\n      \"feature\": \"cup\",\n      \"relation\": \"ORIGIN\",\n      \"dest\": \"green surface\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"UPRIGHT\",\n      \"restore\": true\n    },\n    {\n      \"base\": 6,\n      \"op\": \"MOVE\",\n      \"feature\": \"right hand\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"bottle\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    },\n    {\n      \"base\": 7,\n      \"op\": \"MOVE\",\n      \"feature\": \"left hand\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"cup\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n",
+    "proposal": null
+  },
+  "cycle-first": {
+    "baseline_sha256": "51920c356ce1c63815afc3d494d5ca8552e1b57c10adbd51e928287bcf0dd121",
+    "caption_sha256": "1f336219316b8335663bebce7d2dd9f6977b206ff2052545a4a84c2d1db4caba",
+    "status": "invalid edit",
+    "reason": "Malformed editor output."
+  },
+  "cycle-retry": {
+    "prompt_sha256": "15a4b1889b34dde22b23ee2510f0a4ff4881a58e1971ceecc00a6faebc168bce",
+    "baseline_sha256": "51920c356ce1c63815afc3d494d5ca8552e1b57c10adbd51e928287bcf0dd121",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The current step incorrectly uses ORIGIN for the cup\u2019s relation during pouring and omits the bottle\u2019s release and placement; it also misrepresents the left hand\u2019s role and the cup\u2019s final upright state.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"op\": \"WIPE\",\n      \"feature\": \"cup\",\n      \"relation\": \"IN\",\n      \"dest\": \"cup\",\n      \"brace\": \"cup\",\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false,\n      \"window\": [2, 3]\n    },\n    {\n      \"base\": 1,\n      \"op\": \"MOVE\",\n      \"feature\": \"bottle\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"cup\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    },\n    {\n      \"base\": 2,\n      \"op\": \"POUR\",\n      \"feature\": \"cup\",\n      \"relation\": \"IN\",\n      \"dest\": \"cup\",\n      \"brace\": \"cup\",\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": true\n    },\n    {\n      \"base\": 3,\n      \"op\": \"EXTRACT\",\n      \"feature\": \"bottle\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"cup\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    },\n    {\n      \"base\": 4,\n      \"op\": \"MOVE\",\n      \"feature\": \"bottle\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"green surface\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    },\n    {\n      \"base\": 5,\n      \"op\": \"FASTEN\",\n      \"feature\": \"cup\",\n      \"relation\": \"ORIGIN\",\n      \"dest\": \"green surface\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"UPRIGHT\",\n      \"restore\": true\n    },\n    {\n      \"base\": 6,\n      \"op\": \"MOVE\",\n      \"feature\": \"right hand\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"bottle\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    },\n    {\n      \"base\": 7,\n      \"op\": \"MOVE\",\n      \"feature\": \"left hand\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"cup\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The current step incorrectly uses ORIGIN for the cup\u2019s relation during pouring and omits the bottle\u2019s release and placement; it also misrepresents the left hand\u2019s role and the cup\u2019s final upright state.",
+      "steps": [
+        {
+          "base": 0,
+          "op": "WIPE",
+          "feature": "cup",
+          "relation": "IN",
+          "dest": "cup",
+          "brace": "cup",
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": false,
+          "window": [
+            2,
+            3
+          ]
+        },
+        {
+          "base": 1,
+          "op": "MOVE",
+          "feature": "bottle",
+          "relation": "NEAR",
+          "dest": "cup",
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": false
+        },
+        {
+          "base": 2,
+          "op": "POUR",
+          "feature": "cup",
+          "relation": "IN",
+          "dest": "cup",
+          "brace": "cup",
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": true
+        },
+        {
+          "base": 3,
+          "op": "EXTRACT",
+          "feature": "bottle",
+          "relation": "NEAR",
+          "dest": "cup",
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": false
+        },
+        {
+          "base": 4,
+          "op": "MOVE",
+          "feature": "bottle",
+          "relation": "NEAR",
+          "dest": "green surface",
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": false
+        },
+        {
+          "base": 5,
+          "op": "FASTEN",
+          "feature": "cup",
+          "relation": "ORIGIN",
+          "dest": "green surface",
+          "brace": null,
+          "starts": "take",
+          "orientation": "UPRIGHT",
+          "restore": true
+        },
+        {
+          "base": 6,
+          "op": "MOVE",
+          "feature": "right hand",
+          "relation": "NEAR",
+          "dest": "bottle",
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": false
+        },
+        {
+          "base": 7,
+          "op": "MOVE",
+          "feature": "left hand",
+          "relation": "NEAR",
+          "dest": "cup",
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": false
+        }
+      ]
+    }
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": "51920c356ce1c63815afc3d494d5ca8552e1b57c10adbd51e928287bcf0dd121",
+    "caption_sha256": "1f336219316b8335663bebce7d2dd9f6977b206ff2052545a4a84c2d1db4caba",
+    "status": "invalid edit",
+    "reason": "No supported stroke longer than the measurement tolerance.",
+    "retried": true
+  },
+  "cycle-candidate": {
+    "baseline_sha256": "51920c356ce1c63815afc3d494d5ca8552e1b57c10adbd51e928287bcf0dd121",
+    "caption_sha256": "1f336219316b8335663bebce7d2dd9f6977b206ff2052545a4a84c2d1db4caba",
+    "status": "invalid edit",
+    "reason": "No supported stroke longer than the measurement tolerance.",
+    "retried": true
   }
 }

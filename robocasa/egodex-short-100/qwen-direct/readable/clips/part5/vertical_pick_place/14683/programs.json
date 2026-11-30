@@ -1317,5 +1317,717 @@
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('bread', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('bread')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('transparent plastic container', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
     "reading": "The robot grasps the bread, lifts it to a transit height, rotates it (if needed) to align with the transparent plastic container\u2019s orientation, lowers it into the container, and releases it. It leaves the bread in the container and opens the gripper above the release point."
+  },
+  "cycle": {
+    "result": {
+      "id": "part5/vertical_pick_place/14683",
+      "events": [
+        {
+          "hand": "right",
+          "part": "bread",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "IN",
+          "dest": "transparent plastic container",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "api_profile": "single",
+      "evidence": {
+        "verified_candidate": "Object and receiver were checked in both video orders."
+      },
+      "status": "compiled",
+      "error": null,
+      "sha256": "073b59e6f92f9992335b19ade1db005fe5d15320fafcef6890b312cd1d98bbc1",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in transparent plastic container",
+              true
+            ],
+            [
+              "final ownership of bread",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "bread"
+            ],
+            [
+              "open",
+              "right",
+              "bread"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in transparent plastic container",
+              true
+            ],
+            [
+              "final ownership of bread",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "bread"
+            ],
+            [
+              "open",
+              "right",
+              "bread"
+            ]
+          ]
+        }
+      ],
+      "cycle": {
+        "disposition": "kept after comparison",
+        "caption": "1. A yellow, cylindrical object rests on a light wooden table, with a transparent plastic container behind it. Both hands are visible, palms down, near the object.  \n2. The right hand moves toward the yellow object, grasping it. The left hand remains stationary.  \n3. The right hand lifts the yellow object, moving it toward the transparent container.  \n4. The yellow object is placed on top of the container\u2019s lid, partially obscuring it.  \n5. The right hand releases the object, letting it rest on the lid.  \n6. Both hands return to a resting position on the table, palms down.  \n7. The yellow object remains on the container\u2019s lid, undisturbed.  \n8. The transparent container and yellow object stay in place, with no further manipulation.  \n9. The scene remains static, with no movement or change in object positions.  \n10. The yellow object is not moved or altered after placement.  \n11. The final state shows the yellow object resting on the container\u2019s lid, with both hands idle on the table.  \n12. No ambiguity in object identity or movement; all actions are clearly observed and described.",
+        "frames": [
+          0,
+          5,
+          10,
+          14,
+          19,
+          24,
+          29,
+          34,
+          39,
+          43,
+          48,
+          53
+        ],
+        "reason": "The caption describes the bread ending on relative to the transparent plastic container: \u201cThe yellow object is placed on top of the container\u2019s lid\u201d.",
+        "baseline_sha256": "073b59e6f92f9992335b19ade1db005fe5d15320fafcef6890b312cd1d98bbc1",
+        "match": {
+          "key": "1942c8dc9c5b5a7bb37671f035f9925466d280b275e334b424afd97c278d9f2c",
+          "baseline_sha256": "073b59e6f92f9992335b19ade1db005fe5d15320fafcef6890b312cd1d98bbc1",
+          "sha256": "041c61ae16209dee05329d2b26edd2597daab80e8cd1e9781c48da7da87af475",
+          "caption_sha256": "72b2ee6d4e7c68248acabec443120863dfd80e1dc6604fa749e1b4c1b17c407c",
+          "baseline_account": "The robot grasps a bread item, computes an offset relative to its pose, then reorients the grasp if the bread\u2019s long axis is not aligned with vertical. It lifts the bread to a transit height, moves horizontally to a release point above a container, and lowers it into the container. The gripper opens after release. The robot does not physically rotate the bread during transit; it only adjusts grasp orientation pre-release. No mechanical effect like friction or dynamic motion is modeled.",
+          "candidate_account": "The robot attempts to grasp a bread item, then transport it to a transparent plastic container. It manipulates the bread\u2019s pose via gripper closure. The work surface is implicit; no surface interaction occurs. The second hand (gripper) moves to approach, close, lift, reorient, and release the bread. Final object relations: bread is placed atop the container. Omitted: no mechanical effect to stabilize or orient the bread post-release. Calculations derive release height from container and bread spans; rotations are ignored as quat is reused.",
+          "executed_placements": [
+            "bread ends inside transparent plastic container.",
+            "bread ends on top of transparent plastic container."
+          ],
+          "caption_votes": [
+            {
+              "choice": "B",
+              "raw": "B\n\nExecution B more faithfully represents the demonstrated manipulation because it explicitly places the object *on top of* the container\u2019s lid, matching the visual evidence (step 4, 5, 11), while Execution A places the object *inside* the container, which contradicts the visual record. The video shows no insertion or submersion \u2014 only placement atop the lid. Execution B also correctly omits post-release stabilization mechanics, aligning with the static final state",
+              "order": [
+                "baseline",
+                "edit"
+              ]
+            },
+            {
+              "choice": "TIE",
+              "raw": "TIE\n\nBoth accounts misrepresent the demonstrated manipulation: the video shows the yellow object placed *on top of the container\u2019s lid*, not inside the container (as in B) or with any reorientation or transit motion (as in A). Neither account correctly describes the final state (object on lid, not inside), nor do they capture the lack of reorientation or transit motion. Both invent operations (A omits stabilization, B invents reorientation during transit) and",
+              "order": [
+                "edit",
+                "baseline"
+              ]
+            }
+          ],
+          "video_vote": {
+            "choice": "B",
+            "raw": "B. The bread is placed inside the container, not on top of it, and the robot\u2019s motion involves lifting and lowering it into the container, consistent with Execution B\u2019s description. Execution A incorrectly states the bread ends \u201con top\u201d and omits the key step of lowering it into the container.",
+            "order": [
+              "edit",
+              "baseline"
+            ]
+          },
+          "video_frames": [
+            0,
+            5,
+            11,
+            16,
+            21,
+            26,
+            32,
+            37,
+            42,
+            48,
+            53
+          ],
+          "caption_preferred": false,
+          "video_preference": "baseline",
+          "joint_agreement": false
+        }
+      }
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "bread": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp bread",
+            "objects": {
+              "bread": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread": [
+                0.3386,
+                -0.0003,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread": [
+                0.3086,
+                -0.1549,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3216,
+                -0.1584,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread": [
+                0.3086,
+                -0.1549,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3216,
+                -0.1584,
+                0.157
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release bread",
+            "objects": {
+              "bread": [
+                0.3086,
+                -0.1549,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3216,
+                -0.1584,
+                0.157
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread": [
+                0.3086,
+                -0.1549,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3216,
+                -0.1584,
+                0.222
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "bread": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "transparent plastic container": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "bread": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp bread",
+            "objects": {
+              "bread": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread": [
+                0.315,
+                0.0028,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread": [
+                0.3796,
+                -0.1631,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3918,
+                -0.1687,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread": [
+                0.3796,
+                -0.1631,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3918,
+                -0.1687,
+                0.157
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release bread",
+            "objects": {
+              "bread": [
+                0.3796,
+                -0.1631,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3918,
+                -0.1687,
+                0.157
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread": [
+                0.3796,
+                -0.1631,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3918,
+                -0.1687,
+                0.222
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "bread": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "transparent plastic container": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      }
+    ],
+    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('bread', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('bread')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('transparent plastic container', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "proposed": {
+      "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('bread', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('bread')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('transparent plastic container', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+      "sha256": "041c61ae16209dee05329d2b26edd2597daab80e8cd1e9781c48da7da87af475"
+    },
+    "reading": "The robot grasps the bread, lifts it to a transit height, rotates it (if needed) to align with the transparent plastic container\u2019s orientation, lowers it into the container, and releases it. It leaves the bread in the container and opens the gripper above the release point."
   }
 }

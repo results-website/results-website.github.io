@@ -227,5 +227,113 @@
     "plan": "The right hand grasps the cross-shaped component and pulls free from the fitting circular base. It releases the cross-shaped component on the circular base.",
     "verdict": "MISMATCH. The cross-shaped component is pulled free from the base but is not released back onto it; instead, it is set aside on the table.",
     "prompt": "Judge whether this description would accomplish what the person does. Check the main object, which way it moves, each destination, and any indispensable intermediate action. A hand resting on the table may be ignored. If the event is an attachment, inspect whether the part actually ends attached, detached or unchanged. Reply MATCH, MISMATCH or UNCERTAIN, with one sentence of visual evidence. Candidate description:\nThe right hand grasps the cross-shaped component and pulls free from the fitting circular base. It releases the cross-shaped component on the circular base."
+  },
+  "cycle-caption": {
+    "caption": "1. A person with red-painted nails, wearing a light-colored sleeve, is seated at a wooden table in a corner with beige walls.  \n2. Both hands rest near a white, circular base with a central cylindrical protrusion and a cross-shaped top piece.  \n3. The right hand grasps the cross-shaped top piece, lifting it from the base.  \n4. The left hand remains stationary, fingers slightly curled.  \n5. The right hand rotates the cross-shaped piece, revealing its underside and central hole.  \n6. The cross-shaped piece is lifted higher, showing its full structure.  \n7. The right hand begins to separate the cross-shaped piece from the base, twisting it slightly.  \n8. The cross-shaped piece is fully detached, held in the right hand.  \n9. The right hand places the cross-shaped piece on the table beside the base.  \n10. The right hand releases the cross-shaped piece, leaving it resting on the table.  \n11. The left hand remains idle, while the right hand hovers near the base.  \n12. The cross-shaped piece remains on the table, and the base stays in place. The demonstration ends with both objects stationary.",
+    "frames": [
+      0,
+      9,
+      17,
+      26,
+      35,
+      43,
+      52,
+      60,
+      69,
+      78,
+      86,
+      95
+    ],
+    "video_sha256": "859d6b5c53f6c8603329ee3906bd82fdbaf8a75edaafe02482f4e69fc648b47e",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-edit": {
+    "prompt_sha256": "777fb66848e5266431ad1318172dacbda8c19579b05b3b7de5b81c5fe316fee4",
+    "baseline_sha256": "f285066dfd74522979f6ce5925be6ca92ea11add57f9a8a062bdba052e27742c",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The action is an UNSCREW but the video shows a physical separation with twisting, not a threaded disengagement; the grasp and motion must reflect the actual detachment and placement, not a simulated screwing motion.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"op\": \"EXTRACT\",\n      \"feature\": \"central cylindrical protrusion\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"tabletop\",\n      \"brace\": \"white circular base\",\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"hand\": \"right\",\n      \"part\": \"white cross-shaped object\",\n      \"op\": \"EXTRACT\",\n      \"feature\": \"central cylindrical protrusion\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"tabletop\",\n      \"brace\": \"white circular base\",\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The action is an UNSCREW but the video shows a physical separation with twisting, not a threaded disengagement; the grasp and motion must reflect the actual detachment and placement, not a simulated screwing motion.",
+      "steps": [
+        {
+          "base": 0,
+          "op": "EXTRACT",
+          "feature": "central cylindrical protrusion",
+          "relation": "NEAR",
+          "dest": "tabletop",
+          "brace": "white circular base",
+          "starts": "take",
+          "orientation": "KEEP"
+        },
+        {
+          "hand": "right",
+          "part": "white cross-shaped object",
+          "op": "EXTRACT",
+          "feature": "central cylindrical protrusion",
+          "relation": "NEAR",
+          "dest": "tabletop",
+          "brace": "white circular base",
+          "starts": "take",
+          "orientation": "KEEP"
+        }
+      ]
+    }
+  },
+  "cycle-first": {
+    "baseline_sha256": "f285066dfd74522979f6ce5925be6ca92ea11add57f9a8a062bdba052e27742c",
+    "caption_sha256": "2c3e3e16af97b6386e2c6e673d3b17c3cd1de4e778c42c7dcac241255bf097a0",
+    "status": "invalid edit",
+    "reason": "Missing a visible mating feature."
+  },
+  "cycle-retry": {
+    "prompt_sha256": "dbd6e3caefc5edde02e89ce5e41e7a850dd255c7ae4002e6f105e916726b38d0",
+    "baseline_sha256": "f285066dfd74522979f6ce5925be6ca92ea11add57f9a8a062bdba052e27742c",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The action is a physical separation with twisting, not a threaded UNSCREW; correct op to EXTRACT and specify the central cylindrical protrusion as the feature being detached.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"op\": \"EXTRACT\",\n      \"feature\": \"central cylindrical protrusion\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"tabletop\",\n      \"brace\": \"white circular base\",\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The action is a physical separation with twisting, not a threaded UNSCREW; correct op to EXTRACT and specify the central cylindrical protrusion as the feature being detached.",
+      "steps": [
+        {
+          "base": 0,
+          "op": "EXTRACT",
+          "feature": "central cylindrical protrusion",
+          "relation": "NEAR",
+          "dest": "tabletop",
+          "brace": "white circular base",
+          "starts": "take",
+          "orientation": "KEEP"
+        }
+      ]
+    }
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": "f285066dfd74522979f6ce5925be6ca92ea11add57f9a8a062bdba052e27742c",
+    "caption_sha256": "2c3e3e16af97b6386e2c6e673d3b17c3cd1de4e778c42c7dcac241255bf097a0",
+    "status": "invalid edit",
+    "reason": "Missing a visible mating feature.",
+    "retried": true
+  },
+  "cycle-outcome": {
+    "prompt_sha256": "1ade599bcd342c7f41281f16c5d7e88892d93d5cfd0f96d5735a2978900492bc",
+    "raw": "0 | ON | \"The right hand places the cross-shaped piece on the table beside the base.\"",
+    "proposal": {
+      "decision": "EDIT",
+      "steps": [
+        {
+          "base": 0,
+          "relation": "ON"
+        }
+      ],
+      "reason": "The caption describes the white cross-shaped object ending on relative to the white circular base: \u201cThe right hand places the cross-shaped piece on the table beside the base\u201d."
+    },
+    "baseline_sha256": "f285066dfd74522979f6ce5925be6ca92ea11add57f9a8a062bdba052e27742c"
+  },
+  "cycle-candidate": {
+    "baseline_sha256": "f285066dfd74522979f6ce5925be6ca92ea11add57f9a8a062bdba052e27742c",
+    "caption_sha256": "2c3e3e16af97b6386e2c6e673d3b17c3cd1de4e778c42c7dcac241255bf097a0",
+    "status": "invalid edit",
+    "reason": "Missing a visible mating feature.",
+    "retried": true
   }
 }

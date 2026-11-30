@@ -204,5 +204,234 @@
         "raw": "KEEP"
       }
     ]
+  },
+  "cycle-caption": {
+    "caption": "1. A person in a gray jacket sits at a beige surface, hands resting near scattered game pieces: a peach bowl, dominoes, dice, a purple block, a wooden block, and a yellow puzzle piece.  \n2. Right hand reaches for the purple block, lifting it from beside the dice.  \n3. The right hand moves the purple block toward the peach bowl, then places it inside.  \n4. The right hand withdraws, leaving the bowl containing the purple block.  \n5. Left hand remains stationary, palm up, near the dominoes.  \n6. Right hand then moves toward the bowl, briefly touching its rim before retracting.  \n7. Both hands remain idle, palms up, as the scene stabilizes.  \n8. The purple block is now inside the bowl; the dice and dominoes remain on the surface.  \n9. No further manipulation occurs.  \n10. The final state: bowl holds purple block; other items untouched on the table.  \n11. Ambiguity: exact dice values or domino positions not discernible.  \n12. No tool-payload distinction evident; all items are handled directly.",
+    "frames": [
+      0,
+      12,
+      25,
+      37,
+      49,
+      62,
+      74,
+      87,
+      99,
+      111,
+      124,
+      136
+    ],
+    "video_sha256": "b1dfbc804653e518f504181a6b10080c554ce6b6f7f671ecf7da21254bce57cd",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-edit": {
+    "prompt_sha256": "9bec6365849c1f95965e1049216528321e497b031f4264e734ea287cca3096a7",
+    "baseline_sha256": "263d1ad2c14dc742b9816838e28ea56bfa8fd065cbbdd3577e55170ed0dccdea",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The current step omits the initial grasp and lift of the purple block, and incorrectly assumes the move starts from 'take' without specifying the initial grasp pose or the wrist orientation during lift. The video shows a clear reach, lift, and placement sequence requiring explicit grasp and release steps.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"hand\": \"right\",\n      \"part\": \"purple block\",\n      \"op\": \"MOVE\",\n      \"feature\": null,\n      \"relation\": \"NEAR\",\n      \"dest\": \"bowl\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"hand\": \"right\",\n      \"part\": \"purple block\",\n      \"op\": \"INSERT\",\n      \"feature\": \"bowl\",\n      \"relation\": \"IN\",\n      \"dest\": \"bowl\",\n      \"brace\": null,\n      \"starts\": \"held\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The current step omits the initial grasp and lift of the purple block, and incorrectly assumes the move starts from 'take' without specifying the initial grasp pose or the wrist orientation during lift. The video shows a clear reach, lift, and placement sequence requiring explicit grasp and release steps.",
+      "steps": [
+        {
+          "base": 0,
+          "hand": "right",
+          "part": "purple block",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "NEAR",
+          "dest": "bowl",
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP"
+        },
+        {
+          "hand": "right",
+          "part": "purple block",
+          "op": "INSERT",
+          "feature": "bowl",
+          "relation": "IN",
+          "dest": "bowl",
+          "brace": null,
+          "starts": "held",
+          "orientation": "KEEP",
+          "restore": false
+        }
+      ]
+    }
+  },
+  "cycle-first": {
+    "baseline_sha256": "263d1ad2c14dc742b9816838e28ea56bfa8fd065cbbdd3577e55170ed0dccdea",
+    "caption_sha256": "0cad2f9135a2c744093c47243883b620ef19fd6b1be78e4e519b09eed0acebcf",
+    "status": "invalid edit",
+    "reason": "Unknown hand, grasp setup or orientation."
+  },
+  "cycle-retry": {
+    "prompt_sha256": "782c9230c12f894101e9e2616cba3ecc22b9255828d1d4dd46f089a36c2fe5b2",
+    "baseline_sha256": "263d1ad2c14dc742b9816838e28ea56bfa8fd065cbbdd3577e55170ed0dccdea",
+    "raw": "{\n  \"decision\": \"KEEP\",\n  \"reason\": \"The current step correctly captures the sequence of reaching, grasping, moving, and placing the purple block into the bowl without requiring additional steps or orientation changes.\",\n  \"steps\": []\n}",
+    "proposal": {
+      "decision": "KEEP",
+      "reason": "The current step correctly captures the sequence of reaching, grasping, moving, and placing the purple block into the bowl without requiring additional steps or orientation changes.",
+      "steps": []
+    }
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": "263d1ad2c14dc742b9816838e28ea56bfa8fd065cbbdd3577e55170ed0dccdea",
+    "caption_sha256": "0cad2f9135a2c744093c47243883b620ef19fd6b1be78e4e519b09eed0acebcf",
+    "status": "keep",
+    "reason": "The current step correctly captures the sequence of reaching, grasping, moving, and placing the purple block into the bowl without requiring additional steps or orientation changes.",
+    "retried": true
+  },
+  "cycle-outcome": {
+    "prompt_sha256": "2c55bef203c2281a6d39344e309dcc6cbf16411a9335e0aedf2520b588570f63",
+    "raw": "0 | IN | \"places it inside.\"",
+    "proposal": {
+      "decision": "EDIT",
+      "steps": [
+        {
+          "base": 0,
+          "relation": "IN"
+        }
+      ],
+      "reason": "The caption describes the purple block ending in relative to the bowl: \u201cplaces it inside\u201d."
+    },
+    "baseline_sha256": "263d1ad2c14dc742b9816838e28ea56bfa8fd065cbbdd3577e55170ed0dccdea"
+  },
+  "cycle-candidate": {
+    "baseline_sha256": "263d1ad2c14dc742b9816838e28ea56bfa8fd065cbbdd3577e55170ed0dccdea",
+    "caption_sha256": "0cad2f9135a2c744093c47243883b620ef19fd6b1be78e4e519b09eed0acebcf",
+    "status": "candidate",
+    "reason": "The caption describes the purple block ending in relative to the bowl: \u201cplaces it inside\u201d.",
+    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('purple block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('purple block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('bowl', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "sha256": "6591d6ac917e6b00c346f10c6319651840a8029bad0b2a5b93cf0992414279ad",
+    "events": [
+      {
+        "hand": "right",
+        "part": "purple block",
+        "op": "MOVE",
+        "feature": null,
+        "relation": "IN",
+        "dest": "bowl",
+        "brace": null,
+        "starts": "take",
+        "lo": 0,
+        "hi": 8,
+        "orientation": "KEEP",
+        "adaptive": true
+      }
+    ],
+    "layouts": [
+      {
+        "seed": 11,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "placed in bowl",
+            true
+          ],
+          [
+            "final ownership of purple block",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "right",
+            "purple block"
+          ],
+          [
+            "open",
+            "right",
+            "purple block"
+          ]
+        ]
+      },
+      {
+        "seed": 29,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "placed in bowl",
+            true
+          ],
+          [
+            "final ownership of purple block",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "right",
+            "purple block"
+          ],
+          [
+            "open",
+            "right",
+            "purple block"
+          ]
+        ]
+      }
+    ],
+    "api_profile": "single",
+    "outcome_edit": true
+  },
+  "cycle-match": {
+    "key": "7d3b34334213fbd69ed86549ceea9a5fcf8e8022102d469b69ccf7148bd69350",
+    "baseline_sha256": "263d1ad2c14dc742b9816838e28ea56bfa8fd065cbbdd3577e55170ed0dccdea",
+    "sha256": "6591d6ac917e6b00c346f10c6319651840a8029bad0b2a5b93cf0992414279ad",
+    "caption_sha256": "0cad2f9135a2c744093c47243883b620ef19fd6b1be78e4e519b09eed0acebcf",
+    "baseline_account": "The robot grasps the purple block, computes a release target offset from the bowl\u2019s center using table height and block dimensions, then lifts to a transit height, moves horizontally to the release point, and places the block. It opens the gripper and lifts slightly post-release. The gripper manipulates the block; work surface is the tabletop. Second hand (gripper) closes, opens, and retracts. Final object relation: block placed beside bowl. No mechanical effects like friction or dynamic motion are modeled.",
+    "candidate_account": "The robot grasps a purple block, computes a grasp offset relative to the block\u2019s center. It then checks if the block is longer than the bowl\u2019s diameter; if so, it rotates the block to align its long axis vertically, adjusting grip offset and quaternion. It lowers the block toward the bowl\u2019s center, adjusting Z to clear the rim. It moves the block to release position, opens the gripper, and lifts slightly. No mechanical effect beyond gripper and pose control is implemented.",
+    "executed_placements": [
+      "purple block ends on the near side beside bowl.",
+      "purple block ends inside bowl."
+    ],
+    "caption_votes": [
+      {
+        "choice": "B",
+        "raw": "B\n\nExecution B more faithfully represents the demonstrated manipulation because it correctly models the block being placed *inside* the bowl, matching the visual evidence (step 3: \u201cplaces it inside\u201d), while Execution A incorrectly states the block ends \u201cbeside bowl.\u201d B also accurately reflects the robot\u2019s need to adjust orientation and position relative to the bowl\u2019s interior, which is implied by the block being placed inside. A invents an unnecessary \u201ctransit height\u201d and \u201crelease offset",
+        "order": [
+          "baseline",
+          "edit"
+        ]
+      },
+      {
+        "choice": "A",
+        "raw": "A \u2014 Execution A correctly models the observed action: the block is grasped, lifted, rotated (if needed), and placed *inside* the bowl, matching the human\u2019s motion of placing the block *into* the bowl. Execution B places the block *beside* the bowl, which contradicts the visual evidence. Object identity (purple block), temporal order (grasp \u2192 lift \u2192 place), and final position (inside bowl) align only with A. B invent",
+        "order": [
+          "edit",
+          "baseline"
+        ]
+      }
+    ],
+    "video_vote": {
+      "choice": "A",
+      "raw": "A. The demonstrated action shows the block being placed beside the bowl, not inside it. Execution A correctly describes this final placement, while Execution B incorrectly claims the block ends inside the bowl, inventing a step not seen in the frames.",
+      "order": [
+        "baseline",
+        "edit"
+      ]
+    },
+    "video_frames": [
+      0,
+      14,
+      27,
+      41,
+      54,
+      68,
+      82,
+      95,
+      109,
+      122,
+      136
+    ],
+    "caption_preferred": true,
+    "video_preference": "baseline",
+    "joint_agreement": false
   }
 }

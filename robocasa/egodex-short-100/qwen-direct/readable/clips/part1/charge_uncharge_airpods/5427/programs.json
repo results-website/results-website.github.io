@@ -1917,5 +1917,658 @@
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('airpods', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('airpods')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('white case', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
     "reading": "The robot grasps the airpods, lifts them to a transit height, transports them to the white case, and places them inside while leaving the part in the hand."
+  },
+  "cycle": {
+    "result": {
+      "id": "part1/charge_uncharge_airpods/5427",
+      "events": [
+        {
+          "hand": "left",
+          "part": "airpods",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "ON",
+          "dest": "white case",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "api_profile": "single",
+      "evidence": {},
+      "status": "compiled",
+      "error": null,
+      "sha256": "3e65e9d2df7b0d14c1e873b40c9b7fd8252ba6dfd42e09a80540e229825f5177",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on white case",
+              true
+            ],
+            [
+              "final ownership of airpods",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "airpods"
+            ],
+            [
+              "open",
+              "left",
+              "airpods"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on white case",
+              true
+            ],
+            [
+              "final ownership of airpods",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "airpods"
+            ],
+            [
+              "open",
+              "left",
+              "airpods"
+            ]
+          ]
+        }
+      ],
+      "cycle": {
+        "disposition": "invalid edit",
+        "caption": "1. A person\u2019s hands, clad in a black puffy sleeve, are on a light pink bedsheet, near a white pillow.  \n2. Both hands approach a small white rectangular object (likely an earbud case) on the bed.  \n3. The left hand grasps the case; the right hand hovers nearby, fingers slightly curled.  \n4. The left hand rotates the case slightly, revealing its side profile.  \n5. The right hand gently nudges the case, then withdraws.  \n6. The left hand holds the case steady while the right hand briefly touches its edge.  \n7. The right hand releases, and the left hand lifts the case slightly, then places it back down.  \n8. The left hand releases the case, and both hands rest beside it.  \n9. The case remains stationary on the bedsheet, no further manipulation occurs.  \n10. The final state: the white case lies undisturbed on the pink sheet, both hands idle.  \n11. No tools or payloads are involved; the case is handled directly.  \n12. Ambiguity: the object\u2019s exact identity is not confirmed beyond its shape and color.  \n13. No occlusion or container interaction occurs.  \n14. The sequence ends with the case resting on the bedsheet, hands withdrawn.",
+        "frames": [
+          0,
+          4,
+          7,
+          11,
+          15,
+          19,
+          22,
+          26,
+          30,
+          34,
+          37,
+          41
+        ],
+        "reason": "The motion needs a visible work surface, receiver or fitting.",
+        "baseline_sha256": "3e65e9d2df7b0d14c1e873b40c9b7fd8252ba6dfd42e09a80540e229825f5177",
+        "match": null
+      }
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "airpods": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white case": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "airpods": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white case": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "airpods": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white case": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp airpods",
+            "objects": {
+              "airpods": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white case": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "airpods": [
+                0.3386,
+                -0.0003,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white case": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "airpods": [
+                0.3086,
+                -0.1549,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white case": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "airpods": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white case": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release airpods",
+            "objects": {
+              "airpods": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white case": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "airpods": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white case": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.258
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "airpods": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "white case": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "airpods": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white case": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "airpods": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white case": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "airpods": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white case": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp airpods",
+            "objects": {
+              "airpods": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white case": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "airpods": [
+                0.315,
+                0.0028,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white case": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "airpods": [
+                0.3796,
+                -0.1631,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white case": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "airpods": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white case": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release airpods",
+            "objects": {
+              "airpods": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white case": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "airpods": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white case": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.258
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "airpods": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "white case": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      }
+    ],
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('airpods', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('airpods')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('white case', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "reading": "The robot grasps the airpods, lifts them to a transit height, transports them to the white case, and places them inside while leaving the part in the hand."
   }
 }

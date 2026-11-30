@@ -252,5 +252,344 @@
   "sentence-check": {
     "plan": null,
     "verdict": "Unsupported main motion."
+  },
+  "cycle-caption": {
+    "caption": "1. A person, wearing a dark sleeve, holds a gray-handled lint roller over a folded orange shirt on a yellow surface.  \n2. The right hand presses the roller\u2019s handle, positioning it upright beside the shirt\u2019s shoulder.  \n3. The right hand releases the roller, letting it stand vertically in the corner.  \n4. The left hand remains on the shirt\u2019s left side, stabilizing it.  \n5. The right hand moves away, leaving both hands idle.  \n6. The shirt stays flat, with the roller standing upright beside it.  \n7. The left hand slightly adjusts the shirt\u2019s edge.  \n8. The right hand remains idle.  \n9. The shirt is still flat, and the roller remains upright.  \n10. The left hand continues to hold the shirt\u2019s edge.  \n11. The right hand remains idle.  \n12. The scene ends with the shirt flat and the roller standing upright.  \n\nNo further manipulation occurs. The roller is a tool, not its payload. The shirt is the target. The roller is set down beside the shirt, not on top. The final state is static.",
+    "frames": [
+      0,
+      7,
+      15,
+      22,
+      29,
+      37,
+      44,
+      52,
+      59,
+      66,
+      74,
+      81
+    ],
+    "video_sha256": "f87a1d9de9861df592a607f318a84542d9e68c9ec5331c0ad2ac95cd624dd46d",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-edit": {
+    "prompt_sha256": "b10a5d2fa0fbaf89f69d9da66fb3d85f4c07af45ac31a7b17b2c233d0b18c644",
+    "baseline_sha256": "2561ca2e08fbc8bd87b753c4189d367d7be7440d2de2b3ce6809586d3170c8c9",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The action is not a WIPE but a placement of the lint roller upright beside the shirt, requiring a MOVE operation with a specific destination landmark and orientation.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"op\": \"MOVE\",\n      \"feature\": \"lint roller\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"shirt\",\n      \"brace\": null,\n      \"starts\": \"holding\",\n      \"orientation\": \"UPRIGHT\",\n      \"restore\": false\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The action is not a WIPE but a placement of the lint roller upright beside the shirt, requiring a MOVE operation with a specific destination landmark and orientation.",
+      "steps": [
+        {
+          "base": 0,
+          "op": "MOVE",
+          "feature": "lint roller",
+          "relation": "NEAR",
+          "dest": "shirt",
+          "brace": null,
+          "starts": "holding",
+          "orientation": "UPRIGHT",
+          "restore": false
+        }
+      ]
+    }
+  },
+  "cycle-first": {
+    "baseline_sha256": "2561ca2e08fbc8bd87b753c4189d367d7be7440d2de2b3ce6809586d3170c8c9",
+    "caption_sha256": "02bc15cc9c7144c1d6181636fc4a0d9f496d3424b9c3d73106251e73cd322a58",
+    "status": "candidate",
+    "reason": "The action is not a WIPE but a placement of the lint roller upright beside the shirt, requiring a MOVE operation with a specific destination landmark and orientation.",
+    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\n# Robot setup: pick up the tool from rest before replaying the already-held interval.\n\nitem_pose = get_object_pose('lint roller', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('lint roller')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('shirt', return_bbox_extent=True)\nlanding_span = item_pose.span\nlong_axis = item_pose.axes[:, np.argmax(item_pose.size)]\nvertical = up if long_axis[2] >= 0 else -up\nturn_axis = np.cross(long_axis, vertical)\nsine = np.linalg.norm(turn_axis)\nif sine > 0.001:\n    turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n    grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n    goto_pose(grip_xyz, grip_quat)\n    grip_offset = turn.apply(grip_offset)\n    grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n    goto_pose(grip_xyz, grip_quat)\n    landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([-1, 0])  # near of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + landing_span[:2]) / 2 + 0.025)\nlanding[2] = table_z + landing_span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "sha256": "06505d4ba0cb84f8586a943e4647da24707664c04b93ab9371753e5e26bea795",
+    "events": [
+      {
+        "hand": "right",
+        "part": "lint roller",
+        "op": "MOVE",
+        "feature": null,
+        "relation": "NEAR",
+        "dest": "shirt",
+        "brace": null,
+        "starts": "holding",
+        "lo": 1,
+        "hi": 7,
+        "orientation": "UPRIGHT",
+        "adaptive": true
+      }
+    ],
+    "layouts": [
+      {
+        "seed": 11,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "placed near shirt",
+            true
+          ],
+          [
+            "final ownership of lint roller",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "right",
+            "lint roller"
+          ],
+          [
+            "open",
+            "right",
+            "lint roller"
+          ]
+        ]
+      },
+      {
+        "seed": 29,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "placed near shirt",
+            true
+          ],
+          [
+            "final ownership of lint roller",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "right",
+            "lint roller"
+          ],
+          [
+            "open",
+            "right",
+            "lint roller"
+          ]
+        ]
+      }
+    ],
+    "api_profile": "single"
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": "2561ca2e08fbc8bd87b753c4189d367d7be7440d2de2b3ce6809586d3170c8c9",
+    "caption_sha256": "02bc15cc9c7144c1d6181636fc4a0d9f496d3424b9c3d73106251e73cd322a58",
+    "status": "candidate",
+    "reason": "The action is not a WIPE but a placement of the lint roller upright beside the shirt, requiring a MOVE operation with a specific destination landmark and orientation.",
+    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\n# Robot setup: pick up the tool from rest before replaying the already-held interval.\n\nitem_pose = get_object_pose('lint roller', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('lint roller')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('shirt', return_bbox_extent=True)\nlanding_span = item_pose.span\nlong_axis = item_pose.axes[:, np.argmax(item_pose.size)]\nvertical = up if long_axis[2] >= 0 else -up\nturn_axis = np.cross(long_axis, vertical)\nsine = np.linalg.norm(turn_axis)\nif sine > 0.001:\n    turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n    grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n    goto_pose(grip_xyz, grip_quat)\n    grip_offset = turn.apply(grip_offset)\n    grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n    goto_pose(grip_xyz, grip_quat)\n    landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([-1, 0])  # near of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + landing_span[:2]) / 2 + 0.025)\nlanding[2] = table_z + landing_span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "sha256": "06505d4ba0cb84f8586a943e4647da24707664c04b93ab9371753e5e26bea795",
+    "events": [
+      {
+        "hand": "right",
+        "part": "lint roller",
+        "op": "MOVE",
+        "feature": null,
+        "relation": "NEAR",
+        "dest": "shirt",
+        "brace": null,
+        "starts": "holding",
+        "lo": 1,
+        "hi": 7,
+        "orientation": "UPRIGHT",
+        "adaptive": true
+      }
+    ],
+    "layouts": [
+      {
+        "seed": 11,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "placed near shirt",
+            true
+          ],
+          [
+            "final ownership of lint roller",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "right",
+            "lint roller"
+          ],
+          [
+            "open",
+            "right",
+            "lint roller"
+          ]
+        ]
+      },
+      {
+        "seed": 29,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "placed near shirt",
+            true
+          ],
+          [
+            "final ownership of lint roller",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "right",
+            "lint roller"
+          ],
+          [
+            "open",
+            "right",
+            "lint roller"
+          ]
+        ]
+      }
+    ],
+    "api_profile": "single"
+  },
+  "cycle-candidate": {
+    "baseline_sha256": "2561ca2e08fbc8bd87b753c4189d367d7be7440d2de2b3ce6809586d3170c8c9",
+    "caption_sha256": "02bc15cc9c7144c1d6181636fc4a0d9f496d3424b9c3d73106251e73cd322a58",
+    "status": "candidate",
+    "reason": "The action is not a WIPE but a placement of the lint roller upright beside the shirt, requiring a MOVE operation with a specific destination landmark and orientation.",
+    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\n# Robot setup: pick up the tool from rest before replaying the already-held interval.\n\nitem_pose = get_object_pose('lint roller', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('lint roller')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('shirt', return_bbox_extent=True)\nlanding_span = item_pose.span\nlong_axis = item_pose.axes[:, np.argmax(item_pose.size)]\nvertical = up if long_axis[2] >= 0 else -up\nturn_axis = np.cross(long_axis, vertical)\nsine = np.linalg.norm(turn_axis)\nif sine > 0.001:\n    turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n    grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n    goto_pose(grip_xyz, grip_quat)\n    grip_offset = turn.apply(grip_offset)\n    grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n    goto_pose(grip_xyz, grip_quat)\n    landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([-1, 0])  # near of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + landing_span[:2]) / 2 + 0.025)\nlanding[2] = table_z + landing_span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "sha256": "06505d4ba0cb84f8586a943e4647da24707664c04b93ab9371753e5e26bea795",
+    "events": [
+      {
+        "hand": "right",
+        "part": "lint roller",
+        "op": "MOVE",
+        "feature": null,
+        "relation": "NEAR",
+        "dest": "shirt",
+        "brace": null,
+        "starts": "holding",
+        "lo": 1,
+        "hi": 7,
+        "orientation": "UPRIGHT",
+        "adaptive": true
+      }
+    ],
+    "layouts": [
+      {
+        "seed": 11,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "placed near shirt",
+            true
+          ],
+          [
+            "final ownership of lint roller",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "right",
+            "lint roller"
+          ],
+          [
+            "open",
+            "right",
+            "lint roller"
+          ]
+        ]
+      },
+      {
+        "seed": 29,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "placed near shirt",
+            true
+          ],
+          [
+            "final ownership of lint roller",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "right",
+            "lint roller"
+          ],
+          [
+            "open",
+            "right",
+            "lint roller"
+          ]
+        ]
+      }
+    ],
+    "api_profile": "single"
+  },
+  "cycle-match": {
+    "key": "496e6024b6fce4867ecc1bd6ee20cadcb787c8ce49bfff99f4ca397dac3676b3",
+    "baseline_sha256": "2561ca2e08fbc8bd87b753c4189d367d7be7440d2de2b3ce6809586d3170c8c9",
+    "sha256": "06505d4ba0cb84f8586a943e4647da24707664c04b93ab9371753e5e26bea795",
+    "caption_sha256": "02bc15cc9c7144c1d6181636fc4a0d9f496d3424b9c3d73106251e73cd322a58",
+    "baseline_account": "The robot attempts to pick up a lint roller, then place its underside on a shirt\u2019s surface. It computes a plane-normal-aligned contact offset, moves to a starting position, and executes a single stroke: rightward and away from the shirt\u2019s center, scaled to fit within the shirt\u2019s width/depth. It then lifts and releases the roller above the shirt, opening the gripper. The second hand (gripper) closes, moves, and opens. No mechanical effect beyond gripper motion and translation is implemented.",
+    "candidate_account": "The robot attempts to pick up a lint roller, then rotate it to align its long axis vertically before transporting it to a shirt\u2019s side. It computes a grasp pose, approaches, closes the gripper, and calculates an offset. It then rotates the gripper\u2019s offset and quaternion to orient the object upright. It moves to a release position above the table, opens the gripper, and lifts slightly post-release. No mechanical effect like friction or dynamic motion is modeled. The second hand (gripper) only opens/closes; no additional manipulation is performed.",
+    "executed_placements": [
+      "",
+      "lint roller ends on the near side beside shirt."
+    ],
+    "caption_votes": [
+      {
+        "choice": "B",
+        "raw": "B\n\nExecution B more faithfully represents the demonstrated manipulation because it correctly models the key visual detail: the lint roller is placed upright beside the shirt, not on top or pressed into contact with the shirt\u2019s surface. Execution A describes placing the roller\u2019s underside on the shirt\u2019s surface \u2014 which contradicts the caption\u2019s explicit statement that \u201cthe roller is set down beside the shirt, not on top.\u201d Additionally, B accurately captures the temporal order of placing the roller upright (via rotation",
+        "order": [
+          "baseline",
+          "edit"
+        ]
+      },
+      {
+        "choice": "A",
+        "raw": "A  \nThe demonstrated manipulation shows the roller being set down upright beside the shirt, not placed on top or pressed into contact with the shirt. Execution A correctly models this: the roller is grasped, rotated to vertical orientation, and placed upright beside the shirt. Execution B incorrectly models the task by attempting to place the roller\u2019s underside on the shirt\u2019s surface \u2014 which contradicts the visual evidence (roller stands beside shirt, not on it). Also, the final state in B",
+        "order": [
+          "edit",
+          "baseline"
+        ]
+      }
+    ],
+    "video_vote": {
+      "choice": "B",
+      "raw": "B. The robot places the lint roller on the shirt\u2019s surface (not upright or rotated), matching the visible action of setting it down on the fabric. Execution A invents rotating the roller upright, which is not shown.",
+      "order": [
+        "edit",
+        "baseline"
+      ]
+    },
+    "video_frames": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      49,
+      57,
+      65,
+      73,
+      81
+    ],
+    "caption_preferred": true,
+    "video_preference": "baseline",
+    "joint_agreement": false
   }
 }

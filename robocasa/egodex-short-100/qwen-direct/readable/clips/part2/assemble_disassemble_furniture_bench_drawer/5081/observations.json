@@ -225,5 +225,43 @@
         "raw": "NO"
       }
     ]
+  },
+  "cycle-caption": {
+    "caption": "1. A person in a white long-sleeved shirt manipulates a white, cube-shaped puzzle box on a red bedspread, with a white pillow behind.  \n2. Left hand steadies the box; right hand approaches the right-side knob.  \n3. Right hand turns the knob clockwise, sliding the top drawer forward.  \n4. The drawer detaches slightly, revealing an inner compartment.  \n5. Right hand pulls the drawer fully out, separating it from the main box.  \n6. Right hand places the drawer beside the box on the bedspread.  \n7. Left hand continues to hold the main box steady.  \n8. Right hand moves toward the next knob on the box.  \n9. Right hand turns the second knob, sliding the middle drawer forward.  \n10. The middle drawer detaches slightly, revealing another compartment.  \n11. Right hand pulls the middle drawer fully out and places it beside the first drawer.  \n12. The box remains held by the left hand, with two drawers now set aside on the bedspread.  \n13. No further manipulation occurs; the box and drawers remain in their final positions.",
+    "frames": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55
+    ],
+    "video_sha256": "065c7d8ca12d45de7a853ceeaafe78eb04e9e93ce3ef9a03afbb7051e677862e",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-first": {
+    "baseline_sha256": null,
+    "caption_sha256": "b087d020ca6a2e6387f4414d4a1cc37966d02d0f29eb30b47f166e169819e3d8",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": null,
+    "caption_sha256": "b087d020ca6a2e6387f4414d4a1cc37966d02d0f29eb30b47f166e169819e3d8",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
+  },
+  "cycle-candidate": {
+    "baseline_sha256": null,
+    "caption_sha256": "b087d020ca6a2e6387f4414d4a1cc37966d02d0f29eb30b47f166e169819e3d8",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
   }
 }

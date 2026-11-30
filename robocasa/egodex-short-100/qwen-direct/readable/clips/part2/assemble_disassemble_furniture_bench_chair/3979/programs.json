@@ -3171,5 +3171,774 @@
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('small white cube', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('small white cube')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('chair', return_bbox_extent=True)\nlanding_span = item_pose.span\nlong_axis = item_pose.axes[:, np.argmax(item_pose.size)]\nvertical = up if long_axis[2] >= 0 else -up\nturn_axis = np.cross(long_axis, vertical)\nsine = np.linalg.norm(turn_axis)\nif sine > 0.001:\n    turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n    grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n    goto_pose(grip_xyz, grip_quat)\n    grip_offset = turn.apply(grip_offset)\n    grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n    goto_pose(grip_xyz, grip_quat)\n    landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + landing_span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
     "reading": "The robot grasps the small white cube, lifts it, rotates it to align with the chair\u2019s orientation (if needed), and places it on the chair\u2019s seat at a calculated offset. It leaves the cube in the hand after release, then retracts slightly upward."
+  },
+  "cycle": {
+    "result": {
+      "id": "part2/assemble_disassemble_furniture_bench_chair/3979",
+      "events": [
+        {
+          "hand": "right",
+          "part": "small white cube",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "ON",
+          "dest": "chair",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "UPRIGHT",
+          "adaptive": true
+        }
+      ],
+      "api_profile": "single",
+      "evidence": {},
+      "status": "compiled",
+      "error": null,
+      "sha256": "da6b5b4459432b3ea8e5747d684b0bbd4720fcff1b49afdb4ff5a334eaa7a9d9",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on chair",
+              true
+            ],
+            [
+              "final ownership of small white cube",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "small white cube"
+            ],
+            [
+              "open",
+              "right",
+              "small white cube"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on chair",
+              true
+            ],
+            [
+              "final ownership of small white cube",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "small white cube"
+            ],
+            [
+              "open",
+              "right",
+              "small white cube"
+            ]
+          ]
+        }
+      ],
+      "cycle": {
+        "disposition": "invalid edit",
+        "caption": "1. A person\u2019s hands, with dark nail polish and a ring, manipulate white interlocking blocks on a beige surface.  \n2. The right hand picks up a small cube from beside the structure (photos 1\u20132).  \n3. The right hand positions the cube to attach to the right side of the central vertical block (photos 3\u20136).  \n4. The left hand steadies the main structure while the right hand presses the cube into place (photos 7\u20139).  \n5. The right hand releases the cube, now secured (photo 10).  \n6. Both hands briefly adjust the structure\u2019s base for stability (photos 11\u201312).  \n7. The cube remains attached; the structure is now more complete.  \n8. No tools are used; all actions involve direct hand manipulation.  \n9. The left hand\u2019s role is primarily stabilizing; the right hand performs all placements.  \n10. The cube is placed on the right side of the vertical block, becoming part of the structure.  \n11. The final state shows the cube integrated into the structure, held by both hands briefly before release.  \n12. Ambiguity: exact fit of the cube is not visible, but it appears secured.  \n13. No containers or payloads are involved.  \n14. The structure remains upright and stable throughout.",
+        "frames": [
+          0,
+          14,
+          28,
+          41,
+          55,
+          69,
+          83,
+          97,
+          111,
+          124,
+          138,
+          152
+        ],
+        "reason": "Missing a visible mating feature.",
+        "baseline_sha256": "da6b5b4459432b3ea8e5747d684b0bbd4720fcff1b49afdb4ff5a334eaa7a9d9",
+        "match": null
+      }
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "small white cube": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "chair": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "small white cube": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "chair": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "small white cube": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "chair": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp small white cube",
+            "objects": {
+              "small white cube": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "chair": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "small white cube": [
+                0.3386,
+                -0.0003,
+                0.211,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "chair": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.214
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "small white cube": [
+                0.3533,
+                0.0027,
+                0.202,
+                -0.9795,
+                -0.2016,
+                -0.0
+              ],
+              "chair": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.214
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "small white cube": [
+                0.3533,
+                0.0027,
+                0.267,
+                -0.9795,
+                -0.2016,
+                -0.0
+              ],
+              "chair": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.279
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "small white cube": [
+                0.3086,
+                -0.1549,
+                0.267,
+                -0.9795,
+                -0.2016,
+                -0.0
+              ],
+              "chair": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3069,
+                -0.1614,
+                0.279
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "small white cube": [
+                0.3086,
+                -0.1549,
+                0.191,
+                -0.9795,
+                -0.2016,
+                -0.0
+              ],
+              "chair": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3069,
+                -0.1614,
+                0.203
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release small white cube",
+            "objects": {
+              "small white cube": [
+                0.3086,
+                -0.1549,
+                0.191,
+                -0.9795,
+                -0.2016,
+                -0.0
+              ],
+              "chair": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3069,
+                -0.1614,
+                0.203
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "small white cube": [
+                0.3086,
+                -0.1549,
+                0.191,
+                -0.9795,
+                -0.2016,
+                -0.0
+              ],
+              "chair": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3069,
+                -0.1614,
+                0.268
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "small white cube": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "chair": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "small white cube": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "chair": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "small white cube": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "chair": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "small white cube": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "chair": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp small white cube",
+            "objects": {
+              "small white cube": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "chair": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "small white cube": [
+                0.315,
+                0.0028,
+                0.211,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "chair": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.214
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "small white cube": [
+                0.33,
+                0.0034,
+                0.202,
+                -0.9993,
+                -0.0385,
+                0.0
+              ],
+              "chair": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.214
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "small white cube": [
+                0.33,
+                0.0034,
+                0.267,
+                -0.9993,
+                -0.0385,
+                0.0
+              ],
+              "chair": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.279
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "small white cube": [
+                0.3796,
+                -0.1631,
+                0.267,
+                -0.9993,
+                -0.0385,
+                0.0
+              ],
+              "chair": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3768,
+                -0.1693,
+                0.279
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "small white cube": [
+                0.3796,
+                -0.1631,
+                0.191,
+                -0.9993,
+                -0.0385,
+                0.0
+              ],
+              "chair": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3768,
+                -0.1693,
+                0.203
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release small white cube",
+            "objects": {
+              "small white cube": [
+                0.3796,
+                -0.1631,
+                0.191,
+                -0.9993,
+                -0.0385,
+                0.0
+              ],
+              "chair": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3768,
+                -0.1693,
+                0.203
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "small white cube": [
+                0.3796,
+                -0.1631,
+                0.191,
+                -0.9993,
+                -0.0385,
+                0.0
+              ],
+              "chair": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3768,
+                -0.1693,
+                0.268
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "small white cube": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "chair": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      }
+    ],
+    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('small white cube', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('small white cube')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('chair', return_bbox_extent=True)\nlanding_span = item_pose.span\nlong_axis = item_pose.axes[:, np.argmax(item_pose.size)]\nvertical = up if long_axis[2] >= 0 else -up\nturn_axis = np.cross(long_axis, vertical)\nsine = np.linalg.norm(turn_axis)\nif sine > 0.001:\n    turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n    grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n    goto_pose(grip_xyz, grip_quat)\n    grip_offset = turn.apply(grip_offset)\n    grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n    goto_pose(grip_xyz, grip_quat)\n    landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + landing_span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "reading": "The robot grasps the small white cube, lifts it, rotates it to align with the chair\u2019s orientation (if needed), and places it on the chair\u2019s seat at a calculated offset. It leaves the cube in the hand after release, then retracts slightly upward."
   }
 }

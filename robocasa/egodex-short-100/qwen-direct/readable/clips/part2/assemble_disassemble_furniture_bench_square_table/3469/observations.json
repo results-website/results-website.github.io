@@ -146,5 +146,43 @@
   "sentence-check": {
     "plan": null,
     "verdict": "Unsupported main motion."
+  },
+  "cycle-caption": {
+    "caption": "1. A person\u2019s hands manipulate a white, rectangular plastic tray on a green surface.  \n2. The left hand steadies the tray\u2019s base while the right hand holds a small, white, rectangular block.  \n3. From photo 0\u201311, the right hand repeatedly adjusts the block\u2019s position within the tray\u2019s recessed compartment.  \n4. The block is slid horizontally, then slightly rotated, always kept within the tray\u2019s confines.  \n5. The left hand remains fixed, providing stable support to the tray throughout.  \n6. No tools are used; the block is handled directly.  \n7. The block\u2019s orientation changes subtly with each adjustment, but it never leaves the tray.  \n8. No set-downs or releases occur; the block remains held by the right hand until the end.  \n9. The tray\u2019s other compartments remain empty and untouched.  \n10. The background includes a beige wall and a white panel, but they are static and irrelevant to manipulation.  \n11. The final state: the block is held in a slightly rotated position within the tray, still gripped by the right hand.  \n12. No occlusion or ambiguity in object identity or motion is observed.",
+    "frames": [
+      0,
+      8,
+      16,
+      23,
+      31,
+      39,
+      47,
+      55,
+      63,
+      70,
+      78,
+      86
+    ],
+    "video_sha256": "7ffa55bd9f990bb958ae947ab03496ae5e00d7a3cfe966aec501de944621b268",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-first": {
+    "baseline_sha256": null,
+    "caption_sha256": "cf3b8d1907e8185822bbbb1a255ee09fe5e9d36848d892822a0edfcfd01bbe5a",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": null,
+    "caption_sha256": "cf3b8d1907e8185822bbbb1a255ee09fe5e9d36848d892822a0edfcfd01bbe5a",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
+  },
+  "cycle-candidate": {
+    "baseline_sha256": null,
+    "caption_sha256": "cf3b8d1907e8185822bbbb1a255ee09fe5e9d36848d892822a0edfcfd01bbe5a",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
   }
 }

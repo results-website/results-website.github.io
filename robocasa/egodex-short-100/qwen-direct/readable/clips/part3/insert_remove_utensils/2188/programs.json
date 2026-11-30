@@ -1921,5 +1921,717 @@
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('utensils', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('utensils')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('container', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
     "reading": "The robot grasps an item from the 'utensils' object, lifts it to a transit height, rotates it if needed to align with the 'container' orientation, and places it inside the container while leaving the item in the hand after release."
+  },
+  "cycle": {
+    "result": {
+      "id": "part3/insert_remove_utensils/2188",
+      "events": [
+        {
+          "hand": "left",
+          "part": "utensils",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "IN",
+          "dest": "container",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "api_profile": "single",
+      "evidence": {
+        "verified_candidate": "Object and receiver were checked in both video orders."
+      },
+      "status": "compiled",
+      "error": null,
+      "sha256": "5b7a33ce5e5e330bac03853ab521d4c61edadd33d513b1f669ea2836233e4feb",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in container",
+              true
+            ],
+            [
+              "final ownership of utensils",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "utensils"
+            ],
+            [
+              "open",
+              "left",
+              "utensils"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in container",
+              true
+            ],
+            [
+              "final ownership of utensils",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "utensils"
+            ],
+            [
+              "open",
+              "left",
+              "utensils"
+            ]
+          ]
+        }
+      ],
+      "cycle": {
+        "disposition": "kept after comparison",
+        "caption": "1. A hand reaches toward a cluster of colorful plastic utensils (yellow, blue, red) lying on a green cloth-covered surface.  \n2. The hand grasps the utensils, lifting them from the cloth.  \n3. The hand moves the utensils toward a small, rectangular metal container.  \n4. The utensils are placed into the container, which already holds some items.  \n5. The hand adjusts the utensils inside the container, ensuring they fit.  \n6. The hand releases the utensils, leaving them settled in the container.  \n7. The hand withdraws, leaving the container with the utensils on the green cloth.  \n8. The container remains stationary, with the utensils now contained within it.  \n9. No further manipulation occurs; the scene ends with the utensils safely stored.  \n10. The hand\u2019s motion is smooth and deliberate, with no ambiguity in object identity.  \n11. The utensils are clearly identifiable as a set, and their movement is tracked from the cloth to the container.  \n12. The final state shows the utensils contained, with no further action or change.",
+        "frames": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          110
+        ],
+        "reason": "The caption describes a single continuous action of moving the utensils from the cloth to the container with adjustment and release, which is better captured as a single MOVE with a brace for the container to indicate stabilization during insertion and adjustment.",
+        "baseline_sha256": "5b7a33ce5e5e330bac03853ab521d4c61edadd33d513b1f669ea2836233e4feb",
+        "match": {
+          "key": "3b0d017273794c052015e18355d6207864f958c47accd99ffa630ef3cd9ae0de",
+          "baseline_sha256": "5b7a33ce5e5e330bac03853ab521d4c61edadd33d513b1f669ea2836233e4feb",
+          "sha256": "6d56843d8f5446a1b6737788496ce268f8115e8e0d3cdffea4d71cb698271bc2",
+          "caption_sha256": "fee38d555b1b2718071fa38a1586aaa2cbd7b9e007774902eacb5105e398e532",
+          "baseline_account": "The robot grasps a utensil, computes its offset from the container\u2019s center, and if the utensil is longer than the container, rotates it to align its long axis vertically. It then lowers the utensil through the container\u2019s rim, adjusting Z for clearance. It moves to the release point, opens the gripper, and lifts slightly to clear the container. No mechanical effect beyond gripper actuation and translation is implemented. The rotation aligns the utensil\u2019s long axis with gravity, and the gripper offset is transformed accordingly.",
+          "candidate_account": "Arm1 grasps the container\u2019s rim. Arm0 grasps the utensils. Arm0 lifts the utensils, then rotates them if their long axis is not aligned with vertical (using a turn axis derived from cross product of long axis and up/down vector). Arm0 lowers the utensils into the container, adjusting Z to clear the rim. Gripper opens at release point, then lifts slightly. Arm1\u2019s gripper opens after container grasp. No mechanical effect omitted; all rotations and translations are computed via quaternions and spatial transforms.",
+          "executed_placements": [
+            "utensils ends inside container.",
+            "utensils ends inside container."
+          ],
+          "caption_votes": [
+            {
+              "choice": "TIE",
+              "raw": "TIE\n\nBoth Execution A and B accurately represent the visible task: grasping utensils, moving them to a container, placing them inside, and releasing. Neither invents operations beyond what\u2019s implied by the video (e.g., no need to rotate utensils unless their orientation affects placement; the video doesn\u2019t show or imply any rotation). Both correctly track object identity (utensils as a set), temporal order (grasp \u2192 move \u2192 place \u2192 release), and",
+              "order": [
+                "baseline",
+                "edit"
+              ]
+            },
+            {
+              "choice": "TIE",
+              "raw": "TIE\n\nBoth Execution A and B accurately reflect the demonstrated manipulation: grasping utensils, moving them to a container, placing them inside, and releasing. Neither invents operations beyond what is implied by the video (e.g., rotation for alignment, Z adjustment for clearance, gripper opening). Both correctly track object identity (utensils as a set), temporal order (grasp \u2192 lift \u2192 place \u2192 release), and final state (utensils contained). Neither",
+              "order": [
+                "edit",
+                "baseline"
+              ]
+            }
+          ],
+          "video_vote": {
+            "choice": "TIE",
+            "raw": "TIE\n\nBoth accounts describe the same observable sequence: a hand (robotic or human) picks up multiple colorful utensils, aligns them vertically (implied by \u201crotates to align its long axis vertically\u201d or \u201crotates them if their long axis is not aligned with vertical\u201d), places them into a metal container, and releases them. The final state (utensils inside container) is identical. Neither account invents operations not visible in the frames (e",
+            "order": [
+              "baseline",
+              "edit"
+            ]
+          },
+          "video_frames": [
+            0,
+            11,
+            22,
+            33,
+            44,
+            55,
+            66,
+            77,
+            88,
+            99,
+            110
+          ],
+          "caption_preferred": false,
+          "video_preference": "tie",
+          "joint_agreement": false
+        }
+      }
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "utensils": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp utensils",
+            "objects": {
+              "utensils": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3386,
+                -0.0003,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3086,
+                -0.1549,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3086,
+                -0.1549,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.157
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release utensils",
+            "objects": {
+              "utensils": [
+                0.3086,
+                -0.1549,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.157
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3086,
+                -0.1549,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.222
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "utensils": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "container": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "utensils": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp utensils",
+            "objects": {
+              "utensils": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.315,
+                0.0028,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3796,
+                -0.1631,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3796,
+                -0.1631,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.157
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release utensils",
+            "objects": {
+              "utensils": [
+                0.3796,
+                -0.1631,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.157
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "utensils": [
+                0.3796,
+                -0.1631,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.222
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "utensils": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "container": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      }
+    ],
+    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('utensils', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('utensils')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('container', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "proposed": {
+      "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('container').center\nbrace_xyz, brace_quat = sample_grasp_pose('container', arm_name='arm1')\ngoto_pose_arm1(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm1()\n\nitem_pose = get_object_pose('utensils', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('utensils', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('container', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose_arm0(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose_arm0(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm0(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(release_xyz, grip_quat)\nopen_gripper_arm0()\ngoto_pose_arm0(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm1()\n",
+      "sha256": "6d56843d8f5446a1b6737788496ce268f8115e8e0d3cdffea4d71cb698271bc2"
+    },
+    "reading": "The robot grasps an item from the 'utensils' object, lifts it to a transit height, rotates it if needed to align with the 'container' orientation, and places it inside the container while leaving the item in the hand after release."
   }
 }

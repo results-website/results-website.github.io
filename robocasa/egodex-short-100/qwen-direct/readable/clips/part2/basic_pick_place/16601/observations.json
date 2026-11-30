@@ -181,5 +181,337 @@
         "raw": "KEEP"
       }
     ]
+  },
+  "cycle-caption": {
+    "caption": "1. A person\u2019s right hand reaches for a small, yellow, oval-shaped toy fruit on a wooden table. The left hand rests idle near a tiny white cup and a larger yellow bowl.  \n2. The right hand grasps the toy fruit, lifting it from the table surface.  \n3. The right hand moves the fruit toward the yellow bowl, positioning it above the bowl\u2019s opening.  \n4. The fruit is lowered into the bowl, entering its interior.  \n5. The right hand releases the fruit into the bowl, letting it settle inside.  \n6. The right hand withdraws, leaving the fruit contained within the bowl.  \n7. The left hand remains stationary, not interacting with any object.  \n8. The yellow bowl now holds the fruit, while the white cup and other toys remain untouched on the table.  \n9. The scene ends with the fruit fully inside the bowl, no further manipulation occurring.  \n10. No ambiguity in object identity or motion; all actions are direct and observable.  \n11. The final state: fruit contained in bowl, cup and other toys undisturbed.  \n12. No tools or payloads are involved beyond the fruit and bowl.",
+    "frames": [
+      0,
+      6,
+      13,
+      19,
+      25,
+      31,
+      38,
+      44,
+      50,
+      56,
+      63,
+      69
+    ],
+    "video_sha256": "28de671cb63a535d7ab7d3e03656daad31c0e72a8665ad581239c12c6a61214a",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-edit": {
+    "prompt_sha256": "8956a02a56203411a22e2283c93fcb7818b56d9168c4aaea3b4df61528970e7c",
+    "baseline_sha256": "d33f2dc6c4d5058fe5ae3898778904af27ac51b0c279f5b833c100d08fc18470",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The current step incorrectly identifies the object as 'brown egg' while the video shows a 'small, yellow, oval-shaped toy fruit'; update the part name to match the video without cosmetic renaming.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"part\": \"yellow toy fruit\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The current step incorrectly identifies the object as 'brown egg' while the video shows a 'small, yellow, oval-shaped toy fruit'; update the part name to match the video without cosmetic renaming.",
+      "steps": [
+        {
+          "base": 0,
+          "part": "yellow toy fruit"
+        }
+      ]
+    }
+  },
+  "cycle-first": {
+    "baseline_sha256": "d33f2dc6c4d5058fe5ae3898778904af27ac51b0c279f5b833c100d08fc18470",
+    "caption_sha256": "09ccc213d99533664a98b636f2429edf8e0a75a5057006d54efe6f697aea853d",
+    "status": "candidate",
+    "reason": "The current step incorrectly identifies the object as 'brown egg' while the video shows a 'small, yellow, oval-shaped toy fruit'; update the part name to match the video without cosmetic renaming.",
+    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('yellow toy fruit', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow toy fruit')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('yellow bowl', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "sha256": "c9fd2eb6994cdc7d5e7b73c208110af71140366fc090daadcbcde7cfe8cb96af",
+    "events": [
+      {
+        "hand": "right",
+        "part": "yellow toy fruit",
+        "op": "MOVE",
+        "feature": null,
+        "relation": "IN",
+        "dest": "yellow bowl",
+        "brace": null,
+        "starts": "take",
+        "lo": 0,
+        "hi": 8,
+        "orientation": "KEEP",
+        "adaptive": true
+      }
+    ],
+    "layouts": [
+      {
+        "seed": 11,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "placed in yellow bowl",
+            true
+          ],
+          [
+            "final ownership of yellow toy fruit",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "right",
+            "yellow toy fruit"
+          ],
+          [
+            "open",
+            "right",
+            "yellow toy fruit"
+          ]
+        ]
+      },
+      {
+        "seed": 29,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "placed in yellow bowl",
+            true
+          ],
+          [
+            "final ownership of yellow toy fruit",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "right",
+            "yellow toy fruit"
+          ],
+          [
+            "open",
+            "right",
+            "yellow toy fruit"
+          ]
+        ]
+      }
+    ],
+    "api_profile": "single"
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": "d33f2dc6c4d5058fe5ae3898778904af27ac51b0c279f5b833c100d08fc18470",
+    "caption_sha256": "09ccc213d99533664a98b636f2429edf8e0a75a5057006d54efe6f697aea853d",
+    "status": "candidate",
+    "reason": "The current step incorrectly identifies the object as 'brown egg' while the video shows a 'small, yellow, oval-shaped toy fruit'; update the part name to match the video without cosmetic renaming.",
+    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('yellow toy fruit', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow toy fruit')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('yellow bowl', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "sha256": "c9fd2eb6994cdc7d5e7b73c208110af71140366fc090daadcbcde7cfe8cb96af",
+    "events": [
+      {
+        "hand": "right",
+        "part": "yellow toy fruit",
+        "op": "MOVE",
+        "feature": null,
+        "relation": "IN",
+        "dest": "yellow bowl",
+        "brace": null,
+        "starts": "take",
+        "lo": 0,
+        "hi": 8,
+        "orientation": "KEEP",
+        "adaptive": true
+      }
+    ],
+    "layouts": [
+      {
+        "seed": 11,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "placed in yellow bowl",
+            true
+          ],
+          [
+            "final ownership of yellow toy fruit",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "right",
+            "yellow toy fruit"
+          ],
+          [
+            "open",
+            "right",
+            "yellow toy fruit"
+          ]
+        ]
+      },
+      {
+        "seed": 29,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "placed in yellow bowl",
+            true
+          ],
+          [
+            "final ownership of yellow toy fruit",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "right",
+            "yellow toy fruit"
+          ],
+          [
+            "open",
+            "right",
+            "yellow toy fruit"
+          ]
+        ]
+      }
+    ],
+    "api_profile": "single"
+  },
+  "cycle-candidate": {
+    "baseline_sha256": "d33f2dc6c4d5058fe5ae3898778904af27ac51b0c279f5b833c100d08fc18470",
+    "caption_sha256": "09ccc213d99533664a98b636f2429edf8e0a75a5057006d54efe6f697aea853d",
+    "status": "candidate",
+    "reason": "The current step incorrectly identifies the object as 'brown egg' while the video shows a 'small, yellow, oval-shaped toy fruit'; update the part name to match the video without cosmetic renaming.",
+    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('yellow toy fruit', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow toy fruit')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('yellow bowl', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "sha256": "c9fd2eb6994cdc7d5e7b73c208110af71140366fc090daadcbcde7cfe8cb96af",
+    "events": [
+      {
+        "hand": "right",
+        "part": "yellow toy fruit",
+        "op": "MOVE",
+        "feature": null,
+        "relation": "IN",
+        "dest": "yellow bowl",
+        "brace": null,
+        "starts": "take",
+        "lo": 0,
+        "hi": 8,
+        "orientation": "KEEP",
+        "adaptive": true
+      }
+    ],
+    "layouts": [
+      {
+        "seed": 11,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "placed in yellow bowl",
+            true
+          ],
+          [
+            "final ownership of yellow toy fruit",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "right",
+            "yellow toy fruit"
+          ],
+          [
+            "open",
+            "right",
+            "yellow toy fruit"
+          ]
+        ]
+      },
+      {
+        "seed": 29,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "placed in yellow bowl",
+            true
+          ],
+          [
+            "final ownership of yellow toy fruit",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "right",
+            "yellow toy fruit"
+          ],
+          [
+            "open",
+            "right",
+            "yellow toy fruit"
+          ]
+        ]
+      }
+    ],
+    "api_profile": "single"
+  },
+  "cycle-match": {
+    "key": "05a822969028cec2c8c820d884a56e7371921b1303e92869feb8f9b4ac0eb279",
+    "baseline_sha256": "d33f2dc6c4d5058fe5ae3898778904af27ac51b0c279f5b833c100d08fc18470",
+    "sha256": "c9fd2eb6994cdc7d5e7b73c208110af71140366fc090daadcbcde7cfe8cb96af",
+    "caption_sha256": "09ccc213d99533664a98b636f2429edf8e0a75a5057006d54efe6f697aea853d",
+    "baseline_account": "The robot grasps a brown egg, computes its offset relative to the egg\u2019s center. It then rotates the egg (if its long axis is not vertical) to align it vertically before moving to a yellow bowl\u2019s center. It lowers the egg through the bowl\u2019s rim, adjusting for bowl depth. The egg is released at the computed landing position. The gripper opens, and the robot lifts slightly post-release. No mechanical effect beyond gripper actuation and pose control is implemented.",
+    "candidate_account": "The robot grasps a yellow toy fruit, computes a grasp offset relative to the object\u2019s center, then reorients the gripper if the fruit\u2019s long axis is not aligned with vertical. It lifts the object to a transit height, moves it horizontally to a calculated release point above a yellow bowl, and releases it. The gripper opens after release, then lifts slightly. The robot does not physically rotate the object during transit; it only adjusts orientation pre-release. No mechanical effect like friction or dynamic motion is modeled.",
+    "executed_placements": [
+      "brown egg ends inside yellow bowl.",
+      "yellow toy fruit ends inside yellow bowl."
+    ],
+    "caption_votes": [
+      {
+        "choice": "B",
+        "raw": "B\n\nExecution B more faithfully represents the demonstrated manipulation because it correctly identifies the object as a \u201cyellow toy fruit\u201d (matching caption\u2019s object), accurately sequences the motion (grasp \u2192 lift \u2192 move \u2192 release), and correctly notes that no rotation occurs during transit \u2014 only pre-release orientation adjustment \u2014 which aligns with the visual evidence that the fruit is not rotated mid-air. Execution A invents the operation of rotating the object (a brown egg, which is not the object",
+        "order": [
+          "baseline",
+          "edit"
+        ]
+      },
+      {
+        "choice": "A",
+        "raw": "A\n\nExecution A correctly identifies the object as a \u201cyellow toy fruit\u201d (matching caption\u2019s \u201csmall, yellow, oval-shaped toy fruit\u201d), while Execution B misidentifies it as a \u201cbrown egg,\u201d which contradicts the visual evidence. The caption explicitly describes a toy fruit, not an egg. This is a critical factual mismatch. All other aspects (temporal order, support, contact motion, final placement) are consistent with the caption in A, while B invent",
+        "order": [
+          "edit",
+          "baseline"
+        ]
+      }
+    ],
+    "video_vote": {
+      "choice": "B",
+      "raw": "B\nThe object is a brown egg, not a yellow toy fruit. The egg is rotated to align vertically before being placed, and it is lowered into the bowl, matching Execution B\u2019s description. Execution A incorrectly identifies the object and omits the rotation step.",
+      "order": [
+        "edit",
+        "baseline"
+      ]
+    },
+    "video_frames": [
+      0,
+      7,
+      14,
+      21,
+      28,
+      34,
+      41,
+      48,
+      55,
+      62,
+      69
+    ],
+    "caption_preferred": true,
+    "video_preference": "baseline",
+    "joint_agreement": false
   }
 }

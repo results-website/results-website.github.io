@@ -1317,5 +1317,660 @@
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('creamer', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('creamer')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('box', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
     "reading": "The robot grasps the creamer, lifts it to a transit height, moves it horizontally to a calculated release position above the box, and places it down while opening the gripper. It leaves the creamer in the hand after release, not dropping it."
+  },
+  "cycle": {
+    "result": {
+      "id": "part5/stack/6837",
+      "events": [
+        {
+          "hand": "right",
+          "part": "creamer",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "ON",
+          "dest": "box",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "api_profile": "single",
+      "evidence": {
+        "verified_candidate": "Object and receiver were checked in both video orders."
+      },
+      "status": "compiled",
+      "error": null,
+      "sha256": "315789110129f3c396b1e6855a61eae5833811a0fe98d8e540c1df3b066b613c",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on box",
+              true
+            ],
+            [
+              "final ownership of creamer",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "creamer"
+            ],
+            [
+              "open",
+              "right",
+              "creamer"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on box",
+              true
+            ],
+            [
+              "final ownership of creamer",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "creamer"
+            ],
+            [
+              "open",
+              "right",
+              "creamer"
+            ]
+          ]
+        }
+      ],
+      "cycle": {
+        "disposition": "invalid edit",
+        "caption": "1. The scene shows a red bedspread with a small, colorful object and a brown cardboard box centered. Both hands are visible, resting near the objects.\n2. The right hand moves toward the small object, grasping it between frames 5\u20137.\n3. The left hand remains stationary, not interacting with any object.\n4. The right hand lifts the small object, moving it toward the box.\n5. The object is placed on top of the box between frames 8\u201310, resting securely.\n6. The right hand releases the object, leaving it atop the box.\n7. The right hand then returns to a resting position beside the box.\n8. The small object remains on top of the box, no longer being held.\n9. The box stays in place, now with the object on its surface.\n10. The left hand remains idle throughout.\n11. The scene ends with both hands resting, the object on top of the box, and no further movement.\n12. No ambiguity in object identity or manipulation; all actions are clearly visible and sequential.",
+        "frames": [
+          0,
+          7,
+          14,
+          20,
+          27,
+          34,
+          41,
+          48,
+          55,
+          61,
+          68,
+          75
+        ],
+        "reason": "Missing a graspable named object.",
+        "baseline_sha256": "315789110129f3c396b1e6855a61eae5833811a0fe98d8e540c1df3b066b613c",
+        "match": null
+      }
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "creamer": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "box": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "creamer": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "box": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "creamer": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "box": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp creamer",
+            "objects": {
+              "creamer": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "box": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "creamer": [
+                0.3386,
+                -0.0003,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "box": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "creamer": [
+                0.3086,
+                -0.1549,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "box": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3216,
+                -0.1584,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "creamer": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "box": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3216,
+                -0.1584,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release creamer",
+            "objects": {
+              "creamer": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "box": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3216,
+                -0.1584,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "creamer": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "box": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3216,
+                -0.1584,
+                0.258
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "creamer": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "box": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "creamer": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "box": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "creamer": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "box": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "creamer": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "box": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp creamer",
+            "objects": {
+              "creamer": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "box": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "creamer": [
+                0.315,
+                0.0028,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "box": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "creamer": [
+                0.3796,
+                -0.1631,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "box": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3918,
+                -0.1687,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "creamer": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "box": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3918,
+                -0.1687,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release creamer",
+            "objects": {
+              "creamer": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "box": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3918,
+                -0.1687,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "creamer": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "box": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3918,
+                -0.1687,
+                0.258
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "creamer": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "box": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      }
+    ],
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('creamer', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('creamer')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('box', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "reading": "The robot grasps the creamer, lifts it to a transit height, moves it horizontally to a calculated release position above the box, and places it down while opening the gripper. It leaves the creamer in the hand after release, not dropping it."
   }
 }

@@ -1453,5 +1453,38 @@
       "sha256": null
     },
     "source": null
+  },
+  "cycle": {
+    "result": {
+      "id": "part4/pick_place_food/1212",
+      "events": [],
+      "api_profile": "single",
+      "evidence": {},
+      "status": "unresolved",
+      "error": "Missing a graspable named object. The before-and-after reading did not confirm the proposed sequence.",
+      "sha256": null,
+      "cycle": {
+        "disposition": "no baseline",
+        "caption": "1. A hand reaches into a wicker basket on a red cloth, grasping a pastry.  \n2. The hand lifts the pastry, revealing other fruits and bread inside the basket.  \n3. The pastry is moved toward a plate beside the basket.  \n4. The pastry is placed on the plate, next to a baguette.  \n5. The hand releases the pastry, leaving it resting on the plate.  \n6. The hand withdraws, leaving the basket and plate undisturbed.  \n7. The basket remains full, with fruits and bread visible.  \n8. The plate now holds the pastry and baguette.  \n9. No further manipulation occurs.  \n10. The scene remains static, with the hand no longer in view.  \n11. The basket and plate stay in place, unchanged.  \n12. The final state shows the pastry on the plate, basket full, hand withdrawn.  \n\nAmbiguity: The hand\u2019s exact position and motion during lifting are inferred from context. Object identity is tracked via visual continuity. No tools are used. No repeated operations occur. All movements are single, direct actions.",
+        "frames": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          61,
+          71,
+          81,
+          91,
+          101,
+          111
+        ],
+        "reason": "There is no emitted program to edit.",
+        "baseline_sha256": null,
+        "match": null
+      }
+    },
+    "source": null
   }
 }

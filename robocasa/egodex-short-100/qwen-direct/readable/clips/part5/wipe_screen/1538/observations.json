@@ -252,5 +252,83 @@
   "sentence-check": {
     "plan": null,
     "verdict": "Unsupported main motion."
+  },
+  "cycle-caption": {
+    "caption": "1. A person in a dark leather jacket sits at a yellow table, hands visible. A black smartphone lies on the table, and a crumpled white cloth rests beside it. A red curtain hangs behind.\n2. The left hand grasps the smartphone, lifting it slightly. The right hand remains near the cloth.\n3. The right hand picks up the cloth, moving toward the phone held by the left hand.\n4. The right hand uses the cloth to wipe the phone\u2019s surface, moving in small circular motions. The left hand holds the phone steady.\n5. After wiping, the right hand places the cloth back on the table. The left hand continues to hold the phone.\n6. The left hand places the phone back on the table, slightly to the left of its original position.\n7. Both hands rest on the table. The phone lies flat, and the cloth remains crumpled beside it.\n8. No further manipulation occurs. The scene remains static, with the red curtain unchanged in the background.",
+    "frames": [
+      0,
+      11,
+      21,
+      32,
+      42,
+      53,
+      63,
+      74,
+      84,
+      95,
+      105,
+      116
+    ],
+    "video_sha256": "77eb77d81cb319bf3e972af15a900b179dfede7e418df2d4e16cbc63cb1daadf",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-edit": {
+    "prompt_sha256": "aaf66874dd8cd10abeb3b0dbcf6710bb8a977d02fa39861e675161779f1c7553",
+    "baseline_sha256": "ec88f4f58575a7f1c500f681f9bc3ae32f6485e04a75e17e709b4824edfcf3d3",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The current step incorrectly assumes the right hand is wiping while holding the cloth, but the video shows the right hand wiping the phone while the left hand holds the phone steady; the wipe must be explicitly tied to the phone surface and the left hand must be braced.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"brace\": \"phone\",\n      \"relation\": \"HELD\",\n      \"dest\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The current step incorrectly assumes the right hand is wiping while holding the cloth, but the video shows the right hand wiping the phone while the left hand holds the phone steady; the wipe must be explicitly tied to the phone surface and the left hand must be braced.",
+      "steps": [
+        {
+          "base": 0,
+          "brace": "phone",
+          "relation": "HELD",
+          "dest": null,
+          "starts": "take",
+          "orientation": "KEEP"
+        }
+      ]
+    }
+  },
+  "cycle-first": {
+    "baseline_sha256": "ec88f4f58575a7f1c500f681f9bc3ae32f6485e04a75e17e709b4824edfcf3d3",
+    "caption_sha256": "e2ba81d3db2210f0a3126e7570bfe1b6b79b071194d62e2ed8276499069afcd9",
+    "status": "invalid edit",
+    "reason": "The revised measured motion needs its own video interval."
+  },
+  "cycle-retry": {
+    "prompt_sha256": "71cb9f185d9d760fec10affda276834a0b418c064d75b4b3ab96f14c7768e0a0",
+    "baseline_sha256": "ec88f4f58575a7f1c500f681f9bc3ae32f6485e04a75e17e709b4824edfcf3d3",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The wipe must be explicitly tied to the phone surface and the left hand must be braced, as the video shows the left hand holding the phone steady while the right hand wipes.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"brace\": \"phone\",\n      \"relation\": \"HELD\",\n      \"dest\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The wipe must be explicitly tied to the phone surface and the left hand must be braced, as the video shows the left hand holding the phone steady while the right hand wipes.",
+      "steps": [
+        {
+          "base": 0,
+          "brace": "phone",
+          "relation": "HELD",
+          "dest": null,
+          "starts": "take",
+          "orientation": "KEEP"
+        }
+      ]
+    }
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": "ec88f4f58575a7f1c500f681f9bc3ae32f6485e04a75e17e709b4824edfcf3d3",
+    "caption_sha256": "e2ba81d3db2210f0a3126e7570bfe1b6b79b071194d62e2ed8276499069afcd9",
+    "status": "invalid edit",
+    "reason": "The revised measured motion needs its own video interval.",
+    "retried": true
+  },
+  "cycle-candidate": {
+    "baseline_sha256": "ec88f4f58575a7f1c500f681f9bc3ae32f6485e04a75e17e709b4824edfcf3d3",
+    "caption_sha256": "e2ba81d3db2210f0a3126e7570bfe1b6b79b071194d62e2ed8276499069afcd9",
+    "status": "invalid edit",
+    "reason": "The revised measured motion needs its own video interval.",
+    "retried": true
   }
 }

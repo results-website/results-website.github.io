@@ -3886,5 +3886,1310 @@
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('black power strip').center\nbrace_xyz, brace_quat = sample_grasp_pose('black power strip', arm_name='arm1')\ngoto_pose_arm1(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm1()\n\nitem_pose = get_object_pose('rigid connector of white usb cable', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('rigid connector of white usb cable', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('usb port on black power strip', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = fitting_pose.center - brace_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_pose.size[thin])\ngoto_pose_arm0(grip_xyz, grip_quat)\n\ngoal_pose = get_object_pose('black power strip', return_bbox_extent=True)\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([0, -1])  # right of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm0(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(release_xyz, grip_quat)\nopen_gripper_arm0()\ngoto_pose_arm0(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm1()\n",
     "reading": "Arm1 grasps the black power strip, then Arm0 grasps the white USB cable connector. Arm0 moves the connector to align with the USB port on the power strip, then lifts it to a transit height, moves it to a landing position on the table, releases it, and retracts slightly upward. Arm1 is opened after grasping the power strip, leaving it in the hand."
+  },
+  "cycle": {
+    "result": {
+      "id": "part3/insert_remove_usb/2227",
+      "events": [
+        {
+          "hand": "left",
+          "part": "rigid connector of white usb cable",
+          "op": "EXTRACT",
+          "feature": "usb port on black power strip",
+          "relation": "RIGHT",
+          "dest": "black power strip",
+          "brace": "black power strip",
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "api_profile": "two_arm",
+      "evidence": {},
+      "status": "compiled",
+      "error": null,
+      "sha256": "5737bbe08b290f574ee82cbdada953a48f4e4571edd9cdf3e5a30121a955551f",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": false,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              false
+            ],
+            [
+              "placed right black power strip",
+              true
+            ],
+            [
+              "final ownership of rigid connector of white usb cable",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "black power strip"
+            ],
+            [
+              "close",
+              "left",
+              "rigid connector of white usb cable"
+            ],
+            [
+              "open",
+              "left",
+              "rigid connector of white usb cable"
+            ],
+            [
+              "open",
+              "right",
+              "black power strip"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": false,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              false
+            ],
+            [
+              "placed right black power strip",
+              true
+            ],
+            [
+              "final ownership of rigid connector of white usb cable",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "black power strip"
+            ],
+            [
+              "close",
+              "left",
+              "rigid connector of white usb cable"
+            ],
+            [
+              "open",
+              "left",
+              "rigid connector of white usb cable"
+            ],
+            [
+              "open",
+              "right",
+              "black power strip"
+            ]
+          ]
+        }
+      ],
+      "cycle": {
+        "disposition": "unchanged",
+        "caption": "1. Hands rest on a green bedsheet beneath a bunk bed, near a black power strip and white USB adapter.  \n2. Left hand reaches for the power strip; right hand steadies it.  \n3. Left hand unplugs the white USB cable from the power strip.  \n4. Both hands hold the power strip, rotating it slightly to inspect.  \n5. Left hand releases the cable, letting it dangle.  \n6. Right hand lifts the power strip, moving it away from the USB adapter.  \n7. Power strip is placed back on the bedsheet, slightly repositioned.  \n8. Hands release the power strip, leaving it stationary.  \n9. Left hand moves toward the USB adapter, preparing to interact.  \n10. Right hand remains idle, observing.  \n11. The USB adapter stays connected to the cable, lying beside the power strip.  \n12. Final state: Power strip and USB adapter rest on the bedsheet, hands withdrawn. No further manipulation occurs.",
+        "frames": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          55,
+          64,
+          73,
+          82,
+          91,
+          100
+        ],
+        "reason": "The current step omits the right hand's role in steadying the power strip during the extraction and subsequent inspection, which is essential to match the video's sequence.",
+        "baseline_sha256": "5737bbe08b290f574ee82cbdada953a48f4e4571edd9cdf3e5a30121a955551f",
+        "match": null
+      }
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                -0.7621,
+                0.6463,
+                -0.0398
+              ],
+              "black power strip": [
+                0.3581,
+                -0.1969,
+                0.1576,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                -0.7621,
+                0.6463,
+                -0.0398
+              ],
+              "black power strip": [
+                0.3581,
+                -0.1969,
+                0.1576,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3703,
+                -0.1913,
+                0.2256
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                -0.7621,
+                0.6463,
+                -0.0398
+              ],
+              "black power strip": [
+                0.3581,
+                -0.1969,
+                0.1576,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3703,
+                -0.1913,
+                0.1606
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp black power strip",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                -0.7621,
+                0.6463,
+                -0.0398
+              ],
+              "black power strip": [
+                0.3581,
+                -0.1969,
+                0.1576,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3703,
+                -0.1913,
+                0.1606
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                -0.7621,
+                0.6463,
+                -0.0398
+              ],
+              "black power strip": [
+                0.3581,
+                -0.1969,
+                0.1576,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.223
+              ],
+              "right": [
+                0.3703,
+                -0.1913,
+                0.1606
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                -0.7621,
+                0.6463,
+                -0.0398
+              ],
+              "black power strip": [
+                0.3581,
+                -0.1969,
+                0.1576,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.158
+              ],
+              "right": [
+                0.3703,
+                -0.1913,
+                0.1606
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp rigid connector of white usb cable",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                -0.7621,
+                0.6463,
+                -0.0398
+              ],
+              "black power strip": [
+                0.3581,
+                -0.1969,
+                0.1576,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.158
+              ],
+              "right": [
+                0.3703,
+                -0.1913,
+                0.1606
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.2823,
+                -0.1326,
+                0.1536,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                -0.7621,
+                0.6463,
+                -0.0398
+              ],
+              "black power strip": [
+                0.3581,
+                -0.1969,
+                0.1576,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.2947,
+                -0.1275,
+                0.1566
+              ],
+              "right": [
+                0.3703,
+                -0.1913,
+                0.1606
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.2823,
+                -0.1326,
+                0.2186,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                -0.7621,
+                0.6463,
+                -0.0398
+              ],
+              "black power strip": [
+                0.3581,
+                -0.1969,
+                0.1576,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.2947,
+                -0.1275,
+                0.2216
+              ],
+              "right": [
+                0.3703,
+                -0.1913,
+                0.1606
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3581,
+                -0.2619,
+                0.2186,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                -0.7621,
+                0.6463,
+                -0.0398
+              ],
+              "black power strip": [
+                0.3581,
+                -0.1969,
+                0.1576,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3705,
+                -0.2567,
+                0.2216
+              ],
+              "right": [
+                0.3703,
+                -0.1913,
+                0.1606
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3581,
+                -0.2619,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                -0.7621,
+                0.6463,
+                -0.0398
+              ],
+              "black power strip": [
+                0.3581,
+                -0.1969,
+                0.1576,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3705,
+                -0.2567,
+                0.153
+              ],
+              "right": [
+                0.3703,
+                -0.1913,
+                0.1606
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release rigid connector of white usb cable",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3581,
+                -0.2619,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                -0.7621,
+                0.6463,
+                -0.0398
+              ],
+              "black power strip": [
+                0.3581,
+                -0.1969,
+                0.1576,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3705,
+                -0.2567,
+                0.153
+              ],
+              "right": [
+                0.3703,
+                -0.1913,
+                0.1606
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3581,
+                -0.2619,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                -0.7621,
+                0.6463,
+                -0.0398
+              ],
+              "black power strip": [
+                0.3581,
+                -0.1969,
+                0.1576,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3705,
+                -0.2567,
+                0.218
+              ],
+              "right": [
+                0.3703,
+                -0.1913,
+                0.1606
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release black power strip",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3581,
+                -0.2619,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3086,
+                -0.1549,
+                0.155,
+                -0.7621,
+                0.6463,
+                -0.0398
+              ],
+              "black power strip": [
+                0.3581,
+                -0.1969,
+                0.1576,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3705,
+                -0.2567,
+                0.218
+              ],
+              "right": [
+                0.3703,
+                -0.1913,
+                0.1606
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "rigid connector of white usb cable": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "usb port on black power strip": [
+            0.022,
+            0.017,
+            0.009
+          ],
+          "black power strip": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5774,
+                -0.317,
+                -0.7524
+              ],
+              "black power strip": [
+                0.4171,
+                -0.1425,
+                0.2039,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5774,
+                -0.317,
+                -0.7524
+              ],
+              "black power strip": [
+                0.4171,
+                -0.1425,
+                0.2039,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.4192,
+                -0.1558,
+                0.2719
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5774,
+                -0.317,
+                -0.7524
+              ],
+              "black power strip": [
+                0.4171,
+                -0.1425,
+                0.2039,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.4192,
+                -0.1558,
+                0.2069
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp black power strip",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5774,
+                -0.317,
+                -0.7524
+              ],
+              "black power strip": [
+                0.4171,
+                -0.1425,
+                0.2039,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.4192,
+                -0.1558,
+                0.2069
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5774,
+                -0.317,
+                -0.7524
+              ],
+              "black power strip": [
+                0.4171,
+                -0.1425,
+                0.2039,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.223
+              ],
+              "right": [
+                0.4192,
+                -0.1558,
+                0.2069
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5774,
+                -0.317,
+                -0.7524
+              ],
+              "black power strip": [
+                0.4171,
+                -0.1425,
+                0.2039,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.158
+              ],
+              "right": [
+                0.4192,
+                -0.1558,
+                0.2069
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp rigid connector of white usb cable",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5774,
+                -0.317,
+                -0.7524
+              ],
+              "black power strip": [
+                0.4171,
+                -0.1425,
+                0.2039,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.158
+              ],
+              "right": [
+                0.4192,
+                -0.1558,
+                0.2069
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3509,
+                -0.1789,
+                0.1177,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5774,
+                -0.317,
+                -0.7524
+              ],
+              "black power strip": [
+                0.4171,
+                -0.1425,
+                0.2039,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3529,
+                -0.1921,
+                0.1207
+              ],
+              "right": [
+                0.4192,
+                -0.1558,
+                0.2069
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.3509,
+                -0.1789,
+                0.215,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5774,
+                -0.317,
+                -0.7524
+              ],
+              "black power strip": [
+                0.4171,
+                -0.1425,
+                0.2039,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3529,
+                -0.1921,
+                0.218
+              ],
+              "right": [
+                0.4192,
+                -0.1558,
+                0.2069
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.4171,
+                -0.2075,
+                0.215,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5774,
+                -0.317,
+                -0.7524
+              ],
+              "black power strip": [
+                0.4171,
+                -0.1425,
+                0.2039,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4191,
+                -0.2208,
+                0.218
+              ],
+              "right": [
+                0.4192,
+                -0.1558,
+                0.2069
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.4171,
+                -0.2075,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5774,
+                -0.317,
+                -0.7524
+              ],
+              "black power strip": [
+                0.4171,
+                -0.1425,
+                0.2039,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4191,
+                -0.2208,
+                0.153
+              ],
+              "right": [
+                0.4192,
+                -0.1558,
+                0.2069
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release rigid connector of white usb cable",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.4171,
+                -0.2075,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5774,
+                -0.317,
+                -0.7524
+              ],
+              "black power strip": [
+                0.4171,
+                -0.1425,
+                0.2039,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4191,
+                -0.2208,
+                0.153
+              ],
+              "right": [
+                0.4192,
+                -0.1558,
+                0.2069
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.4171,
+                -0.2075,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5774,
+                -0.317,
+                -0.7524
+              ],
+              "black power strip": [
+                0.4171,
+                -0.1425,
+                0.2039,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4191,
+                -0.2208,
+                0.218
+              ],
+              "right": [
+                0.4192,
+                -0.1558,
+                0.2069
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release black power strip",
+            "objects": {
+              "rigid connector of white usb cable": [
+                0.4171,
+                -0.2075,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "usb port on black power strip": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5774,
+                -0.317,
+                -0.7524
+              ],
+              "black power strip": [
+                0.4171,
+                -0.1425,
+                0.2039,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4191,
+                -0.2208,
+                0.218
+              ],
+              "right": [
+                0.4192,
+                -0.1558,
+                0.2069
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "rigid connector of white usb cable": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "usb port on black power strip": [
+            0.022,
+            0.017,
+            0.009
+          ],
+          "black power strip": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      }
+    ],
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('black power strip').center\nbrace_xyz, brace_quat = sample_grasp_pose('black power strip', arm_name='arm1')\ngoto_pose_arm1(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm1()\n\nitem_pose = get_object_pose('rigid connector of white usb cable', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('rigid connector of white usb cable', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('usb port on black power strip', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = fitting_pose.center - brace_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_pose.size[thin])\ngoto_pose_arm0(grip_xyz, grip_quat)\n\ngoal_pose = get_object_pose('black power strip', return_bbox_extent=True)\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([0, -1])  # right of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm0(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(release_xyz, grip_quat)\nopen_gripper_arm0()\ngoto_pose_arm0(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm1()\n",
+    "reading": "Arm1 grasps the black power strip, then Arm0 grasps the white USB cable connector. Arm0 moves the connector to align with the USB port on the power strip, then lifts it to a transit height, moves it to a landing position on the table, releases it, and retracts slightly upward. Arm1 is opened after grasping the power strip, leaving it in the hand."
   }
 }

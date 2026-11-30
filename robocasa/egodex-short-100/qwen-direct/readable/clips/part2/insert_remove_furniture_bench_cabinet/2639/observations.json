@@ -172,5 +172,43 @@
     "plan": "The left hand picks up the die. It releases the die on the purple surface.",
     "verdict": "MISMATCH. The hand picks up one die but then releases it, yet the other dice remain scattered and are not interacted with, contradicting the implication that the action is complete or intentional.",
     "prompt": "Judge whether this description would accomplish what the person does. Check the main object, which way it moves, each destination, and any indispensable intermediate action. A hand resting on the table may be ignored. If the event is an attachment, inspect whether the part actually ends attached, detached or unchanged. Reply MATCH, MISMATCH or UNCERTAIN, with one sentence of visual evidence. Candidate description:\nThe left hand picks up the die. It releases the die on the purple surface."
+  },
+  "cycle-caption": {
+    "caption": "1. A hand in a gray sleeve reaches toward four dice scattered on a purple surface near a corner.  \n2. The hand grasps one die, lifting it slightly while the other dice remain undisturbed.  \n3. The hand releases the die, letting it roll briefly before catching it again.  \n4. The hand holds the die firmly, then releases it onto the surface.  \n5. The hand moves to gather the remaining dice, one by one, into its palm.  \n6. The hand lifts the collected dice, holding them briefly before releasing them back onto the surface.  \n7. The hand moves away, leaving the dice scattered again.  \n8. The hand returns, reaching for one die, lifting it, and placing it back down.  \n9. The hand repeats this motion with another die, lifting and setting it down.  \n10. The hand gathers the dice again, holding them briefly before releasing them.  \n11. The hand moves away, leaving the dice scattered on the surface.  \n12. The hand remains still, with the dice resting on the purple surface near the corner.  \n\nAmbiguity: The exact number of dice and their positions are not precisely tracked across frames. The hand\u2019s movements are consistent but not fully detailed in terms of force or angle.",
+    "frames": [
+      0,
+      6,
+      12,
+      18,
+      24,
+      30,
+      37,
+      43,
+      49,
+      55,
+      61,
+      67
+    ],
+    "video_sha256": "172a8c95888948046bb7dfd20108263c2a65e8e416f56e069d80e4995848aea4",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-first": {
+    "baseline_sha256": null,
+    "caption_sha256": "b2f305d460823fd1f2f5fa2521570ec07bd7fad48dc648bee050a51854884f58",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": null,
+    "caption_sha256": "b2f305d460823fd1f2f5fa2521570ec07bd7fad48dc648bee050a51854884f58",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
+  },
+  "cycle-candidate": {
+    "baseline_sha256": null,
+    "caption_sha256": "b2f305d460823fd1f2f5fa2521570ec07bd7fad48dc648bee050a51854884f58",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
   }
 }

@@ -153,5 +153,91 @@
     "plan": "The right hand grasps the small white cube and pulls free from the fitting central vertical pillar. It sets the small white cube down on the near side of the central vertical pillar. The other hand steadies the central vertical pillar.",
     "verdict": "MATCH. The right hand picks up the small white cube, pulls it away from the central pillar, and places it on the table near the pillar, while the left hand steadies the central pillar.",
     "prompt": "Judge whether this description would accomplish what the person does. Check the main object, which way it moves, each destination, and any indispensable intermediate action. A hand resting on the table may be ignored. If the event is an attachment, inspect whether the part actually ends attached, detached or unchanged. Reply MATCH, MISMATCH or UNCERTAIN, with one sentence of visual evidence. Candidate description:\nThe right hand grasps the small white cube and pulls free from the fitting central vertical pillar. It sets the small white cube down on the near side of the central vertical pillar. The other hand steadies the central vertical pillar."
+  },
+  "cycle-caption": {
+    "caption": "1. A person\u2019s hands, with dark nail polish and a ring, manipulate white interlocking blocks on a beige surface.  \n2. The right hand picks up a small cube from beside the structure (photos 1\u20132).  \n3. The right hand positions the cube to attach to the right side of the central vertical block (photos 3\u20136).  \n4. The left hand steadies the main structure while the right hand presses the cube into place (photos 7\u20139).  \n5. The right hand releases the cube, now secured (photo 10).  \n6. Both hands briefly adjust the structure\u2019s base for stability (photos 11\u201312).  \n7. The cube remains attached; the structure is now more complete.  \n8. No tools are used; all actions involve direct hand manipulation.  \n9. The left hand\u2019s role is primarily stabilizing; the right hand performs all placements.  \n10. The cube is placed on the right side of the vertical block, becoming part of the structure.  \n11. The final state shows the cube integrated into the structure, held by both hands briefly before release.  \n12. Ambiguity: exact fit of the cube is not visible, but it appears secured.  \n13. No containers or payloads are involved.  \n14. The structure remains upright and stable throughout.",
+    "frames": [
+      0,
+      14,
+      28,
+      41,
+      55,
+      69,
+      83,
+      97,
+      111,
+      124,
+      138,
+      152
+    ],
+    "video_sha256": "a285c703f62ad550ce71ac002fe4e62f506eb48b311af35382c5e9bdb1738635",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-edit": {
+    "prompt_sha256": "dbd713e625ba2feb55ece3c8c50ff5cd3c20498be308c976b0e96de199ab058c",
+    "baseline_sha256": "da6b5b4459432b3ea8e5747d684b0bbd4720fcff1b49afdb4ff5a334eaa7a9d9",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The action is not a simple move to a chair but a precise insertion into a structure; the destination must be the central vertical block, not 'chair', and the operation must be INSERT with a receiving feature.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"op\": \"INSERT\",\n      \"feature\": \"right side of central vertical block\",\n      \"relation\": \"ON\",\n      \"dest\": \"central vertical block\",\n      \"brace\": \"left hand\",\n      \"starts\": \"take\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The action is not a simple move to a chair but a precise insertion into a structure; the destination must be the central vertical block, not 'chair', and the operation must be INSERT with a receiving feature.",
+      "steps": [
+        {
+          "base": 0,
+          "op": "INSERT",
+          "feature": "right side of central vertical block",
+          "relation": "ON",
+          "dest": "central vertical block",
+          "brace": "left hand",
+          "starts": "take"
+        }
+      ]
+    }
+  },
+  "cycle-first": {
+    "baseline_sha256": "da6b5b4459432b3ea8e5747d684b0bbd4720fcff1b49afdb4ff5a334eaa7a9d9",
+    "caption_sha256": "886ccef8693d93f93a4764b6eb1aefe05a528200324717dd044a207c5575418c",
+    "status": "invalid edit",
+    "reason": "Missing a visible mating feature."
+  },
+  "cycle-retry": {
+    "prompt_sha256": "f50c99f60258a8efe1acc5056762175badb4256c8abbe4479b5783ccb4e08a90",
+    "baseline_sha256": "da6b5b4459432b3ea8e5747d684b0bbd4720fcff1b49afdb4ff5a334eaa7a9d9",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The action is an INSERT into a structure, not a MOVE to a chair; the destination must be the central vertical block with a receiving feature on its right side.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"op\": \"INSERT\",\n      \"feature\": \"right side of central vertical block\",\n      \"relation\": \"ON\",\n      \"dest\": \"central vertical block\",\n      \"brace\": \"left hand\",\n      \"starts\": \"take\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The action is an INSERT into a structure, not a MOVE to a chair; the destination must be the central vertical block with a receiving feature on its right side.",
+      "steps": [
+        {
+          "base": 0,
+          "op": "INSERT",
+          "feature": "right side of central vertical block",
+          "relation": "ON",
+          "dest": "central vertical block",
+          "brace": "left hand",
+          "starts": "take"
+        }
+      ]
+    }
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": "da6b5b4459432b3ea8e5747d684b0bbd4720fcff1b49afdb4ff5a334eaa7a9d9",
+    "caption_sha256": "886ccef8693d93f93a4764b6eb1aefe05a528200324717dd044a207c5575418c",
+    "status": "invalid edit",
+    "reason": "Missing a visible mating feature.",
+    "retried": true
+  },
+  "cycle-outcome": {
+    "prompt_sha256": "b61dddbd3de2322402d1b062c3647801e34ff8c0743c4caf128723e395f4155f",
+    "raw": "0 | UNKNOWN | The caption mentions no chair, and no release or placement relative to a chair is described.",
+    "proposal": null,
+    "baseline_sha256": "da6b5b4459432b3ea8e5747d684b0bbd4720fcff1b49afdb4ff5a334eaa7a9d9"
+  },
+  "cycle-candidate": {
+    "baseline_sha256": "da6b5b4459432b3ea8e5747d684b0bbd4720fcff1b49afdb4ff5a334eaa7a9d9",
+    "caption_sha256": "886ccef8693d93f93a4764b6eb1aefe05a528200324717dd044a207c5575418c",
+    "status": "invalid edit",
+    "reason": "Missing a visible mating feature.",
+    "retried": true
   }
 }

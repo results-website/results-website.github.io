@@ -3225,5 +3225,774 @@
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('white box', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white box')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('brown cardboard box', return_bbox_extent=True)\nlanding_span = item_pose.span\nlong_axis = item_pose.axes[:, np.argmax(item_pose.size)]\nvertical = up if long_axis[2] >= 0 else -up\nturn_axis = np.cross(long_axis, vertical)\nsine = np.linalg.norm(turn_axis)\nif sine > 0.001:\n    turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n    grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n    goto_pose(grip_xyz, grip_quat)\n    grip_offset = turn.apply(grip_offset)\n    grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n    goto_pose(grip_xyz, grip_quat)\n    landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + landing_span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
     "reading": "The robot grasps the white box, lifts it, rotates it to align its long axis vertically (if needed), and transports it to the brown cardboard box, placing it on top with a 0.065m clearance above the landing surface. It leaves the white box in the hand after release."
+  },
+  "cycle": {
+    "result": {
+      "id": "part5/stack/7347",
+      "events": [
+        {
+          "hand": "right",
+          "part": "white box",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "ON",
+          "dest": "brown cardboard box",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "UPRIGHT",
+          "adaptive": true
+        }
+      ],
+      "api_profile": "single",
+      "evidence": {},
+      "status": "compiled",
+      "error": null,
+      "sha256": "50c3c4a1eaa36f196fe1206ffde369bb5ba77ab2ecf450168041d940c93029b7",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on brown cardboard box",
+              true
+            ],
+            [
+              "final ownership of white box",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "white box"
+            ],
+            [
+              "open",
+              "right",
+              "white box"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on brown cardboard box",
+              true
+            ],
+            [
+              "final ownership of white box",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "white box"
+            ],
+            [
+              "open",
+              "right",
+              "white box"
+            ]
+          ]
+        }
+      ],
+      "cycle": {
+        "disposition": "keep",
+        "caption": "1. A person\u2019s hands rest on a red bedspread, facing two objects: a small brown cardboard box and a white rectangular box with red text.  \n2. The right hand reaches for the white box, grasps it, and lifts it.  \n3. The white box is moved upward and placed directly on top of the brown box, centering it.  \n4. The right hand releases the white box, leaving it resting atop the brown box.  \n5. The left hand remains stationary, not interacting with either object.  \n6. The right hand hovers briefly above the stacked boxes before withdrawing.  \n7. The white box remains on top of the brown box, both centered on the red bedspread.  \n8. No further manipulation occurs.  \n9. The scene ends with both objects stacked, the white box as payload atop the brown box as container.  \n10. The person\u2019s hands are no longer touching either object.  \n11. The setup is static, with no movement or change in object positions after photo 11.  \n12. Ambiguity: The white box\u2019s contents are not visible, and its label is not legible.  \n13. The brown box\u2019s purpose is unclear; it is not a container for the white box but serves as a base.  \n14. The red bedspread remains undisturbed throughout.  \n15. The white box is not a tool; it is a payload.  \n16. The brown box is not a tool; it is a support.  \n17. The final state is stable: white box on top of brown box, hands withdrawn.  \n18. No occlusion occurs during the manipulation.  \n19. The white box is not moved again after placement.  \n20. The brown box is not moved again after the white box is placed on it.  \n21. The person\u2019s posture and hand positions are consistent.  \n22. The lighting and background remain unchanged.  \n23. The video ends with the stacked boxes in place.  \n24. No additional actions are performed",
+        "frames": [
+          0,
+          8,
+          16,
+          25,
+          33,
+          41,
+          49,
+          57,
+          65,
+          74,
+          82,
+          90
+        ],
+        "reason": "The current step correctly captures the single MOVE action from grasp to placement as described in the caption, including orientation adjustment and release, with no material correction needed.",
+        "baseline_sha256": "50c3c4a1eaa36f196fe1206ffde369bb5ba77ab2ecf450168041d940c93029b7",
+        "match": null
+      }
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "white box": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "brown cardboard box": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white box": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "brown cardboard box": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white box": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "brown cardboard box": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp white box",
+            "objects": {
+              "white box": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "brown cardboard box": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white box": [
+                0.3386,
+                -0.0003,
+                0.211,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "brown cardboard box": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.214
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white box": [
+                0.3533,
+                0.0027,
+                0.202,
+                -0.9795,
+                -0.2016,
+                -0.0
+              ],
+              "brown cardboard box": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.214
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white box": [
+                0.3533,
+                0.0027,
+                0.267,
+                -0.9795,
+                -0.2016,
+                -0.0
+              ],
+              "brown cardboard box": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.279
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white box": [
+                0.3086,
+                -0.1549,
+                0.267,
+                -0.9795,
+                -0.2016,
+                -0.0
+              ],
+              "brown cardboard box": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3069,
+                -0.1614,
+                0.279
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white box": [
+                0.3086,
+                -0.1549,
+                0.191,
+                -0.9795,
+                -0.2016,
+                -0.0
+              ],
+              "brown cardboard box": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3069,
+                -0.1614,
+                0.203
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release white box",
+            "objects": {
+              "white box": [
+                0.3086,
+                -0.1549,
+                0.191,
+                -0.9795,
+                -0.2016,
+                -0.0
+              ],
+              "brown cardboard box": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3069,
+                -0.1614,
+                0.203
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white box": [
+                0.3086,
+                -0.1549,
+                0.191,
+                -0.9795,
+                -0.2016,
+                -0.0
+              ],
+              "brown cardboard box": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3069,
+                -0.1614,
+                0.268
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "white box": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "brown cardboard box": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "white box": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "brown cardboard box": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white box": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "brown cardboard box": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white box": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "brown cardboard box": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp white box",
+            "objects": {
+              "white box": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "brown cardboard box": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white box": [
+                0.315,
+                0.0028,
+                0.211,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "brown cardboard box": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.214
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white box": [
+                0.33,
+                0.0034,
+                0.202,
+                -0.9993,
+                -0.0385,
+                0.0
+              ],
+              "brown cardboard box": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.214
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white box": [
+                0.33,
+                0.0034,
+                0.267,
+                -0.9993,
+                -0.0385,
+                0.0
+              ],
+              "brown cardboard box": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.279
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white box": [
+                0.3796,
+                -0.1631,
+                0.267,
+                -0.9993,
+                -0.0385,
+                0.0
+              ],
+              "brown cardboard box": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3768,
+                -0.1693,
+                0.279
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white box": [
+                0.3796,
+                -0.1631,
+                0.191,
+                -0.9993,
+                -0.0385,
+                0.0
+              ],
+              "brown cardboard box": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3768,
+                -0.1693,
+                0.203
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release white box",
+            "objects": {
+              "white box": [
+                0.3796,
+                -0.1631,
+                0.191,
+                -0.9993,
+                -0.0385,
+                0.0
+              ],
+              "brown cardboard box": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3768,
+                -0.1693,
+                0.203
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white box": [
+                0.3796,
+                -0.1631,
+                0.191,
+                -0.9993,
+                -0.0385,
+                0.0
+              ],
+              "brown cardboard box": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3768,
+                -0.1693,
+                0.268
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "white box": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "brown cardboard box": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      }
+    ],
+    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('white box', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white box')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('brown cardboard box', return_bbox_extent=True)\nlanding_span = item_pose.span\nlong_axis = item_pose.axes[:, np.argmax(item_pose.size)]\nvertical = up if long_axis[2] >= 0 else -up\nturn_axis = np.cross(long_axis, vertical)\nsine = np.linalg.norm(turn_axis)\nif sine > 0.001:\n    turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n    grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n    goto_pose(grip_xyz, grip_quat)\n    grip_offset = turn.apply(grip_offset)\n    grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n    goto_pose(grip_xyz, grip_quat)\n    landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + landing_span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "reading": "The robot grasps the white box, lifts it, rotates it to align its long axis vertically (if needed), and transports it to the brown cardboard box, placing it on top with a 0.065m clearance above the landing surface. It leaves the white box in the hand after release."
   }
 }

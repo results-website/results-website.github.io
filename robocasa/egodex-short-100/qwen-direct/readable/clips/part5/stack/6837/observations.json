@@ -151,5 +151,85 @@
     "plan": "The right hand picks up the top rim. It releases the top rim on the cardboard box.",
     "verdict": "MISMATCH. The right hand does not pick up the top rim; it picks up and places the small colorful object on the cardboard box.",
     "prompt": "Judge whether this description would accomplish what the person does. Check the main object, which way it moves, each destination, and any indispensable intermediate action. A hand resting on the table may be ignored. If the event is an attachment, inspect whether the part actually ends attached, detached or unchanged. Reply MATCH, MISMATCH or UNCERTAIN, with one sentence of visual evidence. Candidate description:\nThe right hand picks up the top rim. It releases the top rim on the cardboard box."
+  },
+  "cycle-caption": {
+    "caption": "1. The scene shows a red bedspread with a small, colorful object and a brown cardboard box centered. Both hands are visible, resting near the objects.\n2. The right hand moves toward the small object, grasping it between frames 5\u20137.\n3. The left hand remains stationary, not interacting with any object.\n4. The right hand lifts the small object, moving it toward the box.\n5. The object is placed on top of the box between frames 8\u201310, resting securely.\n6. The right hand releases the object, leaving it atop the box.\n7. The right hand then returns to a resting position beside the box.\n8. The small object remains on top of the box, no longer being held.\n9. The box stays in place, now with the object on its surface.\n10. The left hand remains idle throughout.\n11. The scene ends with both hands resting, the object on top of the box, and no further movement.\n12. No ambiguity in object identity or manipulation; all actions are clearly visible and sequential.",
+    "frames": [
+      0,
+      7,
+      14,
+      20,
+      27,
+      34,
+      41,
+      48,
+      55,
+      61,
+      68,
+      75
+    ],
+    "video_sha256": "fba60388cdf359a4115192fc4160c44be2d43552c0f89f6d5eeb1f1152fb3b8a",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-edit": {
+    "prompt_sha256": "eb20cfaee572f344a3319e6f5d4ca1566caa622ad124abdc8f941be3a6cd5fcc",
+    "baseline_sha256": "315789110129f3c396b1e6855a61eae5833811a0fe98d8e540c1df3b066b613c",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The current step incorrectly uses 'creamer' as the part name and omits the left hand's idle state and the initial grasp setup, which must be preserved as a neutral setup grasp.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"part\": \"small_object\",\n      \"feature\": null,\n      \"dest\": \"box\",\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The current step incorrectly uses 'creamer' as the part name and omits the left hand's idle state and the initial grasp setup, which must be preserved as a neutral setup grasp.",
+      "steps": [
+        {
+          "base": 0,
+          "part": "small_object",
+          "feature": null,
+          "dest": "box",
+          "starts": "take",
+          "orientation": "KEEP"
+        }
+      ]
+    }
+  },
+  "cycle-first": {
+    "baseline_sha256": "315789110129f3c396b1e6855a61eae5833811a0fe98d8e540c1df3b066b613c",
+    "caption_sha256": "cfd705a8c02cc7a4553c1b0d49eeb1bad9298404180e5f987c8075491623a85b",
+    "status": "invalid edit",
+    "reason": "Missing a graspable named object."
+  },
+  "cycle-retry": {
+    "prompt_sha256": "90dbdbd5c54db2583afdcfac5028373087770fe4007d752c4f508587426025fa",
+    "baseline_sha256": "315789110129f3c396b1e6855a61eae5833811a0fe98d8e540c1df3b066b613c",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The part name 'creamer' must be corrected to 'small_object' to match the video's visible object identity.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"part\": \"small_object\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The part name 'creamer' must be corrected to 'small_object' to match the video's visible object identity.",
+      "steps": [
+        {
+          "base": 0,
+          "part": "small_object"
+        }
+      ]
+    }
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": "315789110129f3c396b1e6855a61eae5833811a0fe98d8e540c1df3b066b613c",
+    "caption_sha256": "cfd705a8c02cc7a4553c1b0d49eeb1bad9298404180e5f987c8075491623a85b",
+    "status": "invalid edit",
+    "reason": "Missing a graspable named object.",
+    "retried": true
+  },
+  "cycle-outcome": {
+    "prompt_sha256": "da0e320942f5f30e87b4a6bda2ca7a7ebbf4cefdca88163cf2eeeafe6fab63f9",
+    "raw": "0 | ON | \"The object is placed on top of the box between frames 8\u201310, resting securely.\"",
+    "proposal": null,
+    "baseline_sha256": "315789110129f3c396b1e6855a61eae5833811a0fe98d8e540c1df3b066b613c"
+  },
+  "cycle-candidate": {
+    "baseline_sha256": "315789110129f3c396b1e6855a61eae5833811a0fe98d8e540c1df3b066b613c",
+    "caption_sha256": "cfd705a8c02cc7a4553c1b0d49eeb1bad9298404180e5f987c8075491623a85b",
+    "status": "invalid edit",
+    "reason": "Missing a graspable named object.",
+    "retried": true
   }
 }

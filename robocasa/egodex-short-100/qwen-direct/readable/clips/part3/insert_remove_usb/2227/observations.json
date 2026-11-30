@@ -227,5 +227,128 @@
     "plan": "The left hand grasps the usb-c end and pulls free from the fitting port on black power strip. It releases the usb-c end on the green bedsheet. The other hand steadies the black power strip.",
     "verdict": "MATCH. The left hand grasps the USB-C end, pulls it free from the black power strip, and releases it on the green bedsheet, while the right hand steadies the power strip.",
     "prompt": "Judge whether this description would accomplish what the person does. Check the main object, which way it moves, each destination, and any indispensable intermediate action. A hand resting on the table may be ignored. If the event is an attachment, inspect whether the part actually ends attached, detached or unchanged. Reply MATCH, MISMATCH or UNCERTAIN, with one sentence of visual evidence. Candidate description:\nThe left hand grasps the usb-c end and pulls free from the fitting port on black power strip. It releases the usb-c end on the green bedsheet. The other hand steadies the black power strip."
+  },
+  "cycle-caption": {
+    "caption": "1. Hands rest on a green bedsheet beneath a bunk bed, near a black power strip and white USB adapter.  \n2. Left hand reaches for the power strip; right hand steadies it.  \n3. Left hand unplugs the white USB cable from the power strip.  \n4. Both hands hold the power strip, rotating it slightly to inspect.  \n5. Left hand releases the cable, letting it dangle.  \n6. Right hand lifts the power strip, moving it away from the USB adapter.  \n7. Power strip is placed back on the bedsheet, slightly repositioned.  \n8. Hands release the power strip, leaving it stationary.  \n9. Left hand moves toward the USB adapter, preparing to interact.  \n10. Right hand remains idle, observing.  \n11. The USB adapter stays connected to the cable, lying beside the power strip.  \n12. Final state: Power strip and USB adapter rest on the bedsheet, hands withdrawn. No further manipulation occurs.",
+    "frames": [
+      0,
+      9,
+      18,
+      27,
+      36,
+      45,
+      55,
+      64,
+      73,
+      82,
+      91,
+      100
+    ],
+    "video_sha256": "1a8dd01c356e3eeb0ee10c83e7b5356af018d6af9be1c409e0c14190b7de79e7",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-edit": {
+    "prompt_sha256": "ffcf2b12be4ce7a4daa94e0a1ffbce8925b24388fe6453d83293038747b8937c",
+    "baseline_sha256": "5737bbe08b290f574ee82cbdada953a48f4e4571edd9cdf3e5a30121a955551f",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The current step incorrectly labels the operation as EXTRACT without specifying the hand performing the action, and omits the necessary brace and orientation details required to match the video's sequence of unplugging and inspecting.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"hand\": \"left\",\n      \"part\": \"rigid connector of white usb cable\",\n      \"op\": \"EXTRACT\",\n      \"feature\": \"usb port on black power strip\",\n      \"relation\": \"RIGHT\",\n      \"dest\": \"black power strip\",\n      \"brace\": \"black power strip\",\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"hand\": \"left\",\n      \"part\": \"rigid connector of white usb cable\",\n      \"op\": \"MOVE\",\n      \"feature\": \"black power strip\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"black power strip\",\n      \"brace\": \"black power strip\",\n      \"starts\": \"held\",\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"hand\": \"left\",\n      \"part\": \"rigid connector of white usb cable\",\n      \"op\": \"MOVE\",\n      \"feature\": \"black power strip\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"black power strip\",\n      \"brace\": \"black power strip\",\n      \"starts\": \"held\",\n      \"orientation\": \"KEEP\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The current step incorrectly labels the operation as EXTRACT without specifying the hand performing the action, and omits the necessary brace and orientation details required to match the video's sequence of unplugging and inspecting.",
+      "steps": [
+        {
+          "base": 0,
+          "hand": "left",
+          "part": "rigid connector of white usb cable",
+          "op": "EXTRACT",
+          "feature": "usb port on black power strip",
+          "relation": "RIGHT",
+          "dest": "black power strip",
+          "brace": "black power strip",
+          "starts": "take",
+          "orientation": "KEEP"
+        },
+        {
+          "hand": "left",
+          "part": "rigid connector of white usb cable",
+          "op": "MOVE",
+          "feature": "black power strip",
+          "relation": "NEAR",
+          "dest": "black power strip",
+          "brace": "black power strip",
+          "starts": "held",
+          "orientation": "KEEP"
+        },
+        {
+          "hand": "left",
+          "part": "rigid connector of white usb cable",
+          "op": "MOVE",
+          "feature": "black power strip",
+          "relation": "NEAR",
+          "dest": "black power strip",
+          "brace": "black power strip",
+          "starts": "held",
+          "orientation": "KEEP"
+        }
+      ]
+    }
+  },
+  "cycle-first": {
+    "baseline_sha256": "5737bbe08b290f574ee82cbdada953a48f4e4571edd9cdf3e5a30121a955551f",
+    "caption_sha256": "eb6b9a2ffb35441398c73c02ae9f554316d316856c7971ef50872d1c6a3ef458",
+    "status": "invalid edit",
+    "reason": "Unknown hand, grasp setup or orientation."
+  },
+  "cycle-retry": {
+    "prompt_sha256": "243912357d751292ba2650173011591731aed8445850f727af9acbe038e399d5",
+    "baseline_sha256": "5737bbe08b290f574ee82cbdada953a48f4e4571edd9cdf3e5a30121a955551f",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The current step omits the right hand's role in steadying the power strip during the extraction and subsequent inspection, which is essential to match the video's sequence.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"hand\": \"left\",\n      \"part\": \"rigid connector of white usb cable\",\n      \"op\": \"EXTRACT\",\n      \"feature\": \"usb port on black power strip\",\n      \"relation\": \"RIGHT\",\n      \"dest\": \"black power strip\",\n      \"brace\": \"black power strip\",\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The current step omits the right hand's role in steadying the power strip during the extraction and subsequent inspection, which is essential to match the video's sequence.",
+      "steps": [
+        {
+          "base": 0,
+          "hand": "left",
+          "part": "rigid connector of white usb cable",
+          "op": "EXTRACT",
+          "feature": "usb port on black power strip",
+          "relation": "RIGHT",
+          "dest": "black power strip",
+          "brace": "black power strip",
+          "starts": "take",
+          "orientation": "KEEP"
+        }
+      ]
+    }
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": "5737bbe08b290f574ee82cbdada953a48f4e4571edd9cdf3e5a30121a955551f",
+    "caption_sha256": "eb6b9a2ffb35441398c73c02ae9f554316d316856c7971ef50872d1c6a3ef458",
+    "status": "unchanged",
+    "reason": "The current step omits the right hand's role in steadying the power strip during the extraction and subsequent inspection, which is essential to match the video's sequence.",
+    "retried": true
+  },
+  "cycle-outcome": {
+    "prompt_sha256": "11d5897ce7f175f84c9e984a6182605a35d755e2f2b312ea7b0463252e3d58ff",
+    "raw": "0 | LEFT | \"Left hand unplugs the white USB cable from the power strip.\"",
+    "proposal": {
+      "decision": "EDIT",
+      "steps": [
+        {
+          "base": 0,
+          "relation": "LEFT"
+        }
+      ],
+      "reason": "The caption describes the rigid connector of white usb cable ending left relative to the black power strip: \u201cLeft hand unplugs the white USB cable from the power strip\u201d."
+    },
+    "baseline_sha256": "5737bbe08b290f574ee82cbdada953a48f4e4571edd9cdf3e5a30121a955551f"
+  },
+  "cycle-candidate": {
+    "baseline_sha256": "5737bbe08b290f574ee82cbdada953a48f4e4571edd9cdf3e5a30121a955551f",
+    "caption_sha256": "eb6b9a2ffb35441398c73c02ae9f554316d316856c7971ef50872d1c6a3ef458",
+    "status": "unchanged",
+    "reason": "The current step omits the right hand's role in steadying the power strip during the extraction and subsequent inspection, which is essential to match the video's sequence.",
+    "retried": true
   }
 }

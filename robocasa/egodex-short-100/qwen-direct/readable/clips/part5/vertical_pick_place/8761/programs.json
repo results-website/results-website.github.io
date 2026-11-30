@@ -713,5 +713,660 @@
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('plush object', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('plush object')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('transparent plastic container', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
     "reading": "The robot grasps the plush object, lifts it to a transit height, rotates it (if needed) to align with the transparent plastic container\u2019s orientation, lowers it into the container, and releases it. It leaves the plush object in the container and opens the gripper above the release point."
+  },
+  "cycle": {
+    "result": {
+      "id": "part5/vertical_pick_place/8761",
+      "events": [
+        {
+          "hand": "right",
+          "part": "plush object",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "IN",
+          "dest": "transparent plastic container",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "api_profile": "single",
+      "evidence": {
+        "endpoint_check": "Beginning, intermediate and ending frames support this alternative."
+      },
+      "status": "compiled",
+      "error": null,
+      "sha256": "00b4eedb3d16f12324ca3eb32b454a992f52bb93ce7a22cbbb2dfdd4fbd86345",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in transparent plastic container",
+              true
+            ],
+            [
+              "final ownership of plush object",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "plush object"
+            ],
+            [
+              "open",
+              "right",
+              "plush object"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in transparent plastic container",
+              true
+            ],
+            [
+              "final ownership of plush object",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "plush object"
+            ],
+            [
+              "open",
+              "right",
+              "plush object"
+            ]
+          ]
+        }
+      ],
+      "cycle": {
+        "disposition": "invalid edit",
+        "caption": "1. A small, white, soft object resembling a rabbit figurine rests on a light wooden table corner, beside a translucent plastic container.  \n2. The right hand hovers near the figurine, then gently grasps it. The left hand remains stationary on the table.  \n3. The right hand lifts the figurine, moving it toward the container.  \n4. The figurine is placed into the container, partially visible through the translucent sides.  \n5. The right hand releases the figurine inside the container, then withdraws.  \n6. The left hand remains still, providing stability.  \n7. The right hand hovers briefly above the container, then withdraws completely.  \n8. The figurine remains inside the container, undisturbed.  \n9. The scene ends with both hands resting on the table, the container holding the figurine.  \n10. No further manipulation occurs.  \n11. The container\u2019s lid is not visible or interacted with.  \n12. The figurine\u2019s identity is tracked through occlusion by the container.  \n13. No tools are used; the figurine is the payload.  \n14. The right hand performs all manipulations; the left hand provides passive support.  \n15. The figurine moves from table surface to inside the container.  \n16. Final state: figurine contained, hands at rest.  \n17. Ambiguity: container\u2019s depth and figurine\u2019s exact position inside are not fully visible.",
+        "frames": [
+          0,
+          5,
+          10,
+          16,
+          21,
+          26,
+          31,
+          36,
+          41,
+          47,
+          52,
+          57
+        ],
+        "reason": "The motion needs a visible work surface, receiver or fitting.",
+        "baseline_sha256": "00b4eedb3d16f12324ca3eb32b454a992f52bb93ce7a22cbbb2dfdd4fbd86345",
+        "match": null
+      }
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "plush object": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plush object": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plush object": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp plush object",
+            "objects": {
+              "plush object": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plush object": [
+                0.3386,
+                -0.0003,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plush object": [
+                0.3086,
+                -0.1549,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3216,
+                -0.1584,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plush object": [
+                0.3086,
+                -0.1549,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3216,
+                -0.1584,
+                0.157
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release plush object",
+            "objects": {
+              "plush object": [
+                0.3086,
+                -0.1549,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3216,
+                -0.1584,
+                0.157
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plush object": [
+                0.3086,
+                -0.1549,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3216,
+                -0.1584,
+                0.222
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "plush object": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "transparent plastic container": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "plush object": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plush object": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plush object": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp plush object",
+            "objects": {
+              "plush object": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plush object": [
+                0.315,
+                0.0028,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plush object": [
+                0.3796,
+                -0.1631,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3918,
+                -0.1687,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plush object": [
+                0.3796,
+                -0.1631,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3918,
+                -0.1687,
+                0.157
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release plush object",
+            "objects": {
+              "plush object": [
+                0.3796,
+                -0.1631,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3918,
+                -0.1687,
+                0.157
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "plush object": [
+                0.3796,
+                -0.1631,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "transparent plastic container": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3918,
+                -0.1687,
+                0.222
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "plush object": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "transparent plastic container": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      }
+    ],
+    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('plush object', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('plush object')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('transparent plastic container', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "reading": "The robot grasps the plush object, lifts it to a transit height, rotates it (if needed) to align with the transparent plastic container\u2019s orientation, lowers it into the container, and releases it. It leaves the plush object in the container and opens the gripper above the release point."
   }
 }

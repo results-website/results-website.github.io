@@ -185,5 +185,220 @@
     "plan": "The right hand picks up the yellow segmented object. It releases the yellow segmented object in the transparent plastic container. The other hand steadies the table.",
     "verdict": "MATCH. The right hand picks up the yellow segmented object and places it into the transparent plastic container, while the left hand remains resting on the table to steady it.",
     "prompt": "Judge whether this description would accomplish what the person does. Check the main object, which way it moves, each destination, and any indispensable intermediate action. A hand resting on the table may be ignored. If the event is an attachment, inspect whether the part actually ends attached, detached or unchanged. Reply MATCH, MISMATCH or UNCERTAIN, with one sentence of visual evidence. Candidate description:\nThe right hand picks up the yellow segmented object. It releases the yellow segmented object in the transparent plastic container. The other hand steadies the table."
+  },
+  "cycle-caption": {
+    "caption": "1. A yellow, cylindrical object rests on a light wooden table, with a transparent plastic container behind it. Both hands are visible, palms down, near the object.  \n2. The right hand moves toward the yellow object, grasping it. The left hand remains stationary.  \n3. The right hand lifts the yellow object, moving it toward the transparent container.  \n4. The yellow object is placed on top of the container\u2019s lid, partially obscuring it.  \n5. The right hand releases the object, letting it rest on the lid.  \n6. Both hands return to a resting position on the table, palms down.  \n7. The yellow object remains on the container\u2019s lid, undisturbed.  \n8. The transparent container and yellow object stay in place, with no further manipulation.  \n9. The scene remains static, with no movement or change in object positions.  \n10. The yellow object is not moved or altered after placement.  \n11. The final state shows the yellow object resting on the container\u2019s lid, with both hands idle on the table.  \n12. No ambiguity in object identity or movement; all actions are clearly observed and described.",
+    "frames": [
+      0,
+      5,
+      10,
+      14,
+      19,
+      24,
+      29,
+      34,
+      39,
+      43,
+      48,
+      53
+    ],
+    "video_sha256": "12c8ce55ed237c7ae9ac47648417feb17a9ea37dccdeb646f04283fdd1931b87",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-edit": {
+    "prompt_sha256": "5d53ee0676f8b0582e346108147474455b1ffe4b261a61d930e76d98558c210f",
+    "baseline_sha256": "073b59e6f92f9992335b19ade1db005fe5d15320fafcef6890b312cd1d98bbc1",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The current step incorrectly uses 'bread' as the part and omits the explicit placement on the container's lid, which is the final destination and critical to the task.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"part\": \"yellow cylindrical object\",\n      \"dest\": \"lid of transparent plastic container\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The current step incorrectly uses 'bread' as the part and omits the explicit placement on the container's lid, which is the final destination and critical to the task.",
+      "steps": [
+        {
+          "base": 0,
+          "part": "yellow cylindrical object",
+          "dest": "lid of transparent plastic container"
+        }
+      ]
+    }
+  },
+  "cycle-first": {
+    "baseline_sha256": "073b59e6f92f9992335b19ade1db005fe5d15320fafcef6890b312cd1d98bbc1",
+    "caption_sha256": "72b2ee6d4e7c68248acabec443120863dfd80e1dc6604fa749e1b4c1b17c407c",
+    "status": "invalid edit",
+    "reason": "Missing a graspable named object."
+  },
+  "cycle-retry": {
+    "prompt_sha256": "e6ec6e9f823a9529a85a7240a63904ece72fff45f1a029e3565f48ba7e2834fb",
+    "baseline_sha256": "073b59e6f92f9992335b19ade1db005fe5d15320fafcef6890b312cd1d98bbc1",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The part name 'bread' must be corrected to 'yellow cylindrical object' to match the video's visible object identity.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"part\": \"yellow cylindrical object\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The part name 'bread' must be corrected to 'yellow cylindrical object' to match the video's visible object identity.",
+      "steps": [
+        {
+          "base": 0,
+          "part": "yellow cylindrical object"
+        }
+      ]
+    }
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": "073b59e6f92f9992335b19ade1db005fe5d15320fafcef6890b312cd1d98bbc1",
+    "caption_sha256": "72b2ee6d4e7c68248acabec443120863dfd80e1dc6604fa749e1b4c1b17c407c",
+    "status": "invalid edit",
+    "reason": "Missing a graspable named object.",
+    "retried": true
+  },
+  "cycle-outcome": {
+    "prompt_sha256": "5305d590311657c741f5e5c2cf02d945ba9cb4ef690c59928c9fc7f39cec4bb4",
+    "raw": "0 | ON | \"The yellow object is placed on top of the container\u2019s lid\"",
+    "proposal": {
+      "decision": "EDIT",
+      "steps": [
+        {
+          "base": 0,
+          "relation": "ON"
+        }
+      ],
+      "reason": "The caption describes the bread ending on relative to the transparent plastic container: \u201cThe yellow object is placed on top of the container\u2019s lid\u201d."
+    },
+    "baseline_sha256": "073b59e6f92f9992335b19ade1db005fe5d15320fafcef6890b312cd1d98bbc1"
+  },
+  "cycle-candidate": {
+    "baseline_sha256": "073b59e6f92f9992335b19ade1db005fe5d15320fafcef6890b312cd1d98bbc1",
+    "caption_sha256": "72b2ee6d4e7c68248acabec443120863dfd80e1dc6604fa749e1b4c1b17c407c",
+    "status": "candidate",
+    "reason": "The caption describes the bread ending on relative to the transparent plastic container: \u201cThe yellow object is placed on top of the container\u2019s lid\u201d.",
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('bread', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('bread')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('transparent plastic container', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "sha256": "041c61ae16209dee05329d2b26edd2597daab80e8cd1e9781c48da7da87af475",
+    "events": [
+      {
+        "hand": "right",
+        "part": "bread",
+        "op": "MOVE",
+        "feature": null,
+        "relation": "ON",
+        "dest": "transparent plastic container",
+        "brace": null,
+        "starts": "take",
+        "lo": 0,
+        "hi": 8,
+        "orientation": "KEEP",
+        "adaptive": true
+      }
+    ],
+    "layouts": [
+      {
+        "seed": 11,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "placed on transparent plastic container",
+            true
+          ],
+          [
+            "final ownership of bread",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "right",
+            "bread"
+          ],
+          [
+            "open",
+            "right",
+            "bread"
+          ]
+        ]
+      },
+      {
+        "seed": 29,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "placed on transparent plastic container",
+            true
+          ],
+          [
+            "final ownership of bread",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "right",
+            "bread"
+          ],
+          [
+            "open",
+            "right",
+            "bread"
+          ]
+        ]
+      }
+    ],
+    "api_profile": "single",
+    "outcome_edit": true
+  },
+  "cycle-match": {
+    "key": "1942c8dc9c5b5a7bb37671f035f9925466d280b275e334b424afd97c278d9f2c",
+    "baseline_sha256": "073b59e6f92f9992335b19ade1db005fe5d15320fafcef6890b312cd1d98bbc1",
+    "sha256": "041c61ae16209dee05329d2b26edd2597daab80e8cd1e9781c48da7da87af475",
+    "caption_sha256": "72b2ee6d4e7c68248acabec443120863dfd80e1dc6604fa749e1b4c1b17c407c",
+    "baseline_account": "The robot grasps a bread item, computes an offset relative to its pose, then reorients the grasp if the bread\u2019s long axis is not aligned with vertical. It lifts the bread to a transit height, moves horizontally to a release point above a container, and lowers it into the container. The gripper opens after release. The robot does not physically rotate the bread during transit; it only adjusts grasp orientation pre-release. No mechanical effect like friction or dynamic motion is modeled.",
+    "candidate_account": "The robot attempts to grasp a bread item, then transport it to a transparent plastic container. It manipulates the bread\u2019s pose via gripper closure. The work surface is implicit; no surface interaction occurs. The second hand (gripper) moves to approach, close, lift, reorient, and release the bread. Final object relations: bread is placed atop the container. Omitted: no mechanical effect to stabilize or orient the bread post-release. Calculations derive release height from container and bread spans; rotations are ignored as quat is reused.",
+    "executed_placements": [
+      "bread ends inside transparent plastic container.",
+      "bread ends on top of transparent plastic container."
+    ],
+    "caption_votes": [
+      {
+        "choice": "B",
+        "raw": "B\n\nExecution B more faithfully represents the demonstrated manipulation because it explicitly places the object *on top of* the container\u2019s lid, matching the visual evidence (step 4, 5, 11), while Execution A places the object *inside* the container, which contradicts the visual record. The video shows no insertion or submersion \u2014 only placement atop the lid. Execution B also correctly omits post-release stabilization mechanics, aligning with the static final state",
+        "order": [
+          "baseline",
+          "edit"
+        ]
+      },
+      {
+        "choice": "TIE",
+        "raw": "TIE\n\nBoth accounts misrepresent the demonstrated manipulation: the video shows the yellow object placed *on top of the container\u2019s lid*, not inside the container (as in B) or with any reorientation or transit motion (as in A). Neither account correctly describes the final state (object on lid, not inside), nor do they capture the lack of reorientation or transit motion. Both invent operations (A omits stabilization, B invents reorientation during transit) and",
+        "order": [
+          "edit",
+          "baseline"
+        ]
+      }
+    ],
+    "video_vote": {
+      "choice": "B",
+      "raw": "B. The bread is placed inside the container, not on top of it, and the robot\u2019s motion involves lifting and lowering it into the container, consistent with Execution B\u2019s description. Execution A incorrectly states the bread ends \u201con top\u201d and omits the key step of lowering it into the container.",
+      "order": [
+        "edit",
+        "baseline"
+      ]
+    },
+    "video_frames": [
+      0,
+      5,
+      11,
+      16,
+      21,
+      26,
+      32,
+      37,
+      42,
+      48,
+      53
+    ],
+    "caption_preferred": false,
+    "video_preference": "baseline",
+    "joint_agreement": false
   }
 }

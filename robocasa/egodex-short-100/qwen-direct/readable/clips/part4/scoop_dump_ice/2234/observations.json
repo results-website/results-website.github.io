@@ -217,5 +217,43 @@
         "raw": "KEEP"
       }
     ]
+  },
+  "cycle-caption": {
+    "caption": "1. A person\u2019s hands are visible, holding a clear plastic container with three white cubes inside, placed on a blue surface. A yellow cup sits beside it.  \n2. The right hand reaches for the yellow cup, lifting it.  \n3. The right hand moves the cup over the container, tilting it to pour or cover the cubes.  \n4. The cup is lowered, covering the cubes inside the container.  \n5. The right hand lifts the cup slightly, revealing the cubes partially obscured.  \n6. The cup is fully lifted, revealing all cubes again.  \n7. The right hand places the cup back beside the container.  \n8. The left hand holds the container steady while the right hand releases the cup.  \n9. The right hand moves away, leaving the cup beside the container.  \n10. The left hand releases the container, letting it rest on the surface.  \n11. The right hand remains idle, while the left hand moves away.  \n12. The final state: the container with cubes remains on the blue surface, and the yellow cup sits beside it, both untouched since the last manipulation. No further action occurs.",
+    "frames": [
+      0,
+      8,
+      15,
+      23,
+      31,
+      39,
+      46,
+      54,
+      62,
+      70,
+      77,
+      85
+    ],
+    "video_sha256": "0c9379f3405c1f12d7d8d7956afcc7d943de212da9e0c13196f72ad4f261df1e",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-first": {
+    "baseline_sha256": null,
+    "caption_sha256": "0294d36f4a1609d4578ed9cae1c759785ea9cebc40c85d150e40bdeaf37a6533",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": null,
+    "caption_sha256": "0294d36f4a1609d4578ed9cae1c759785ea9cebc40c85d150e40bdeaf37a6533",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
+  },
+  "cycle-candidate": {
+    "baseline_sha256": null,
+    "caption_sha256": "0294d36f4a1609d4578ed9cae1c759785ea9cebc40c85d150e40bdeaf37a6533",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
   }
 }

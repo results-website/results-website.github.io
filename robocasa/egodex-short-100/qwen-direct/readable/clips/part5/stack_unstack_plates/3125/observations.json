@@ -257,5 +257,43 @@
     "plan": "The right hand picks up the rim. It releases the rim on the green tablecloth.\nThe right hand picks up the rim. It releases the rim on the green tablecloth.\nThe right hand picks up the rim. It releases the rim on the green tablecloth.\nThe right hand picks up the rim. It releases the rim on the green tablecloth.",
     "verdict": "MISMATCH. The hand is not picking up a \"rim\" but rather plates, and the action of picking up and releasing is not repeated four times as described.",
     "prompt": "Judge whether this description would accomplish what the person does. Check the main object, which way it moves, each destination, and any indispensable intermediate action. A hand resting on the table may be ignored. If the event is an attachment, inspect whether the part actually ends attached, detached or unchanged. Reply MATCH, MISMATCH or UNCERTAIN, with one sentence of visual evidence. Candidate description:\nThe right hand picks up the rim. It releases the rim on the green tablecloth.\nThe right hand picks up the rim. It releases the rim on the green tablecloth.\nThe right hand picks up the rim. It releases the rim on the green tablecloth.\nThe right hand picks up the rim. It releases the rim on the green tablecloth."
+  },
+  "cycle-caption": {
+    "caption": "1. A hand enters frame, placing a yellow plate on a green cloth surface.  \n2. The hand slides the yellow plate leftward, settling it near the corner.  \n3. The hand then moves to a red plate, sliding it rightward and positioning it beside the yellow plate.  \n4. Next, a blue plate is slid into place to the right of the red plate.  \n5. The hand then picks up a green plate, sliding it into position to the right of the blue plate.  \n6. All four plates are now arranged in a row, left to right: yellow, red, blue, green.  \n7. The hand remains near the green plate, making minor adjustments.  \n8. The hand releases the green plate, leaving it stationary.  \n9. The hand withdraws from the frame, leaving the four plates undisturbed.  \n10. No other objects are manipulated.  \n11. The final state shows four distinct plates arranged in a line on the green cloth.  \n12. The hand\u2019s actions are deliberate, sequential, and conclude with no further movement.",
+    "frames": [
+      0,
+      9,
+      18,
+      28,
+      37,
+      46,
+      55,
+      64,
+      73,
+      83,
+      92,
+      101
+    ],
+    "video_sha256": "baf844c0826124aaa1688d762a0d2180c32404636aad6baf56dd31095e9eeebf",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-first": {
+    "baseline_sha256": null,
+    "caption_sha256": "d99317e0bfc9ce622cd1dc569476ddd899934e9e93a2bef0cb1bc8e0b960a9f8",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": null,
+    "caption_sha256": "d99317e0bfc9ce622cd1dc569476ddd899934e9e93a2bef0cb1bc8e0b960a9f8",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
+  },
+  "cycle-candidate": {
+    "baseline_sha256": null,
+    "caption_sha256": "d99317e0bfc9ce622cd1dc569476ddd899934e9e93a2bef0cb1bc8e0b960a9f8",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
   }
 }

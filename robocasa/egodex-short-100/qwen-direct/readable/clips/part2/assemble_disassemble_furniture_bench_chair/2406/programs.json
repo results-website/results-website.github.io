@@ -2675,5 +2675,658 @@
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('white block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('threaded neck on white block', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = item_pose.center - fitting_pose.center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\n# Put the leading end of the part at the opening, then advance by its visible thickness.\nentry = fitting_pose.center + axis * (part_length / 2 + fitting_pose.size[thin] / 2) + grip_offset\ngoto_pose(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose(entry + 0.04 * axis, grip_quat)\ngoto_pose(entry, grip_quat)\ngrip_xyz = entry - axis * fitting_pose.size[thin]\ngoto_pose(grip_xyz, grip_quat)\n\nopen_gripper()\n",
     "reading": "The robot grasps the white block, then moves to insert the threaded neck into the block\u2019s opening by advancing the part\u2019s leading end to the entry point and retracting slightly to align. It leaves the threaded neck in the hand after insertion."
+  },
+  "cycle": {
+    "result": {
+      "id": "part2/assemble_disassemble_furniture_bench_chair/2406",
+      "events": [
+        {
+          "hand": "right",
+          "part": "white block",
+          "op": "INSERT",
+          "feature": "threaded neck on white block",
+          "relation": "SEATED",
+          "dest": "threaded neck on white block",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "api_profile": "single",
+      "evidence": {},
+      "status": "compiled",
+      "error": null,
+      "sha256": "4a0b6b4ff1d58507b8dfee26a2695bf3b31d85ad825a446e95ead1f270ae9894",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": false,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              false
+            ],
+            [
+              "final ownership of white block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "white block"
+            ],
+            [
+              "open",
+              "right",
+              "white block"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": false,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              false
+            ],
+            [
+              "final ownership of white block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "white block"
+            ],
+            [
+              "open",
+              "right",
+              "white block"
+            ]
+          ]
+        }
+      ],
+      "cycle": {
+        "disposition": "failed replay",
+        "caption": "1. A person in a dark sleeve manipulates a white 3D-printed mechanical model on a blue bedsheet, under a bunk bed with a pink sheet backdrop.  \n2. Left hand stabilizes the base of the model; right hand picks up a small white block from beside the model.  \n3. Right hand moves the block toward the top of the model\u2019s central structure.  \n4. Right hand inserts the block into a slot on the model\u2019s upper section, aligning it.  \n5. Right hand presses the block into place, securing it.  \n6. Right hand releases the block; left hand continues to hold the model steady.  \n7. Right hand moves to another loose block nearby, preparing to interact.  \n8. Right hand picks up the second block, while left hand maintains model stability.  \n9. Right hand positions the second block near the model\u2019s side.  \n10. Right hand places the second block beside the model, not attaching it.  \n11. Right hand releases the second block; both hands remain idle.  \n12. Final state: Model partially assembled with one block secured, one block beside it. No further manipulation occurs.",
+        "frames": [
+          0,
+          8,
+          15,
+          23,
+          30,
+          38,
+          45,
+          53,
+          60,
+          68,
+          75,
+          83
+        ],
+        "reason": "The caption describes a sequence of MOVE, INSERT, and FASTEN with left hand bracing the model, but the current step incorrectly uses INSERT with SEATED relation and no brace; correct to FASTEN with SEATED relation and include brace.",
+        "baseline_sha256": "4a0b6b4ff1d58507b8dfee26a2695bf3b31d85ad825a446e95ead1f270ae9894",
+        "match": null
+      }
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "white block": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.6054,
+                -0.0596,
+                0.7937
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.6054,
+                -0.0596,
+                0.7937
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.6054,
+                -0.0596,
+                0.7937
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp white block",
+            "objects": {
+              "white block": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.6054,
+                -0.0596,
+                0.7937
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3386,
+                -0.0003,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.6054,
+                -0.0596,
+                0.7937
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3497,
+                -0.159,
+                0.2089,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.6054,
+                -0.0596,
+                0.7937
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3627,
+                -0.1624,
+                0.2119
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3255,
+                -0.1566,
+                0.1771,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.6054,
+                -0.0596,
+                0.7937
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3384,
+                -0.16,
+                0.1801
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.32,
+                -0.156,
+                0.17,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.6054,
+                -0.0596,
+                0.7937
+              ]
+            },
+            "hands": {
+              "right": [
+                0.333,
+                -0.1595,
+                0.173
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release white block",
+            "objects": {
+              "white block": [
+                0.32,
+                -0.156,
+                0.17,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.6054,
+                -0.0596,
+                0.7937
+              ]
+            },
+            "hands": {
+              "right": [
+                0.333,
+                -0.1595,
+                0.173
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "white block": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "threaded neck on white block": [
+            0.022,
+            0.017,
+            0.009
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "white block": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.4619,
+                -0.0761,
+                0.8837
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.4619,
+                -0.0761,
+                0.8837
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.4619,
+                -0.0761,
+                0.8837
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp white block",
+            "objects": {
+              "white block": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.4619,
+                -0.0761,
+                0.8837
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.315,
+                0.0028,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.4619,
+                -0.0761,
+                0.8837
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.349,
+                -0.1581,
+                0.0965,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.4619,
+                -0.0761,
+                0.8837
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3612,
+                -0.1636,
+                0.0995
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3675,
+                -0.1611,
+                0.1318,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.4619,
+                -0.0761,
+                0.8837
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3797,
+                -0.1667,
+                0.1348
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "white block": [
+                0.3716,
+                -0.1618,
+                0.1398,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.4619,
+                -0.0761,
+                0.8837
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3838,
+                -0.1674,
+                0.1428
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release white block",
+            "objects": {
+              "white block": [
+                0.3716,
+                -0.1618,
+                0.1398,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck on white block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.4619,
+                -0.0761,
+                0.8837
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3838,
+                -0.1674,
+                0.1428
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "white block": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "threaded neck on white block": [
+            0.022,
+            0.017,
+            0.009
+          ]
+        }
+      }
+    ],
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('white block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('threaded neck on white block', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = item_pose.center - fitting_pose.center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\n# Put the leading end of the part at the opening, then advance by its visible thickness.\nentry = fitting_pose.center + axis * (part_length / 2 + fitting_pose.size[thin] / 2) + grip_offset\ngoto_pose(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose(entry + 0.04 * axis, grip_quat)\ngoto_pose(entry, grip_quat)\ngrip_xyz = entry - axis * fitting_pose.size[thin]\ngoto_pose(grip_xyz, grip_quat)\n\nopen_gripper()\n",
+    "reading": "The robot grasps the white block, then moves to insert the threaded neck into the block\u2019s opening by advancing the part\u2019s leading end to the entry point and retracting slightly to align. It leaves the threaded neck in the hand after insertion."
   }
 }

@@ -7600,5 +7600,2539 @@
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Save the landmark before moving the first item.\noriginal_stack_pose = get_object_pose('green plate', return_bbox_extent=True)\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\n\nplacements = [('green plate', 'right'), ('blue plate', 'left'), ('yellow plate', 'near')]\nside_offsets = {'right': [0, -1], 'left': [0, 1], 'near': [-1, 0]}\nfor item, side in placements:\n    item_pose = get_object_pose(item, return_bbox_extent=True)\n    grip_xyz, grip_quat = sample_grasp_pose(item)\n    goto_pose(grip_xyz, grip_quat, z_approach=0.065)\n    close_gripper()\n    grip_offset = grip_xyz - item_pose.center\n    landing = original_stack_pose.center.copy()\n    landing[:2] += np.array(side_offsets[side]) * ((original_stack_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\n    landing[2] = table_z + item_pose.span[2] / 2\n    release_xyz = landing + grip_offset\n    transit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\n    goto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\n    goto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\n    goto_pose(release_xyz, grip_quat)\n    open_gripper()\n    goto_pose(release_xyz + 0.065 * up, grip_quat)\n",
     "reading": "The robot grasps each plate in sequence \u2014 green, then blue, then yellow \u2014 and places them one by one onto the tabletop at designated side positions (right, left, near), offsetting each placement by a fixed fraction of the combined plate dimensions plus 2.5cm. It leaves each plate on the table after release, with the gripper open, and lifts slightly after release to avoid collision. No initial grasp is assumed; the robot grasps each item as it approaches."
+  },
+  "cycle": {
+    "result": {
+      "id": "part5/stack_unstack_plates/4785",
+      "events": [
+        {
+          "hand": "right",
+          "part": "green plate",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "RIGHT",
+          "dest": "red plate",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "stack_top_at_start": "green plate"
+        },
+        {
+          "hand": "right",
+          "part": "blue plate",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "LEFT",
+          "dest": "red plate",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "stack_top_at_start": "green plate"
+        },
+        {
+          "hand": "right",
+          "part": "yellow plate",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "NEAR",
+          "dest": "red plate",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "stack_top_at_start": "green plate"
+        }
+      ],
+      "api_profile": "single",
+      "evidence": {
+        "color_layout": {
+          "stationary": "red plate",
+          "trace": [
+            {
+              "part": "green",
+              "first_visible_frame": 0,
+              "final_right_forward_cm": [
+                18.3,
+                -7.3
+              ],
+              "closest_fingertip_cm": 10.0
+            },
+            {
+              "part": "blue",
+              "first_visible_frame": 50,
+              "final_right_forward_cm": [
+                -16.0,
+                -10.3
+              ],
+              "closest_fingertip_cm": 7.0
+            },
+            {
+              "part": "yellow",
+              "first_visible_frame": 84,
+              "final_right_forward_cm": [
+                -1.3,
+                -12.0
+              ],
+              "closest_fingertip_cm": 2.0
+            }
+          ]
+        }
+      },
+      "status": "compiled",
+      "error": null,
+      "sha256": "d8fd50314d71ae5294b4d8709ae769fa74560f4429b056a3470b7328afab899e",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed right red plate",
+              true
+            ],
+            [
+              "final ownership of green plate",
+              true
+            ],
+            [
+              "placed left red plate",
+              true
+            ],
+            [
+              "final ownership of blue plate",
+              true
+            ],
+            [
+              "placed near red plate",
+              true
+            ],
+            [
+              "final ownership of yellow plate",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "green plate"
+            ],
+            [
+              "open",
+              "right",
+              "green plate"
+            ],
+            [
+              "close",
+              "right",
+              "blue plate"
+            ],
+            [
+              "open",
+              "right",
+              "blue plate"
+            ],
+            [
+              "close",
+              "right",
+              "yellow plate"
+            ],
+            [
+              "open",
+              "right",
+              "yellow plate"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed right red plate",
+              true
+            ],
+            [
+              "final ownership of green plate",
+              true
+            ],
+            [
+              "placed left red plate",
+              true
+            ],
+            [
+              "final ownership of blue plate",
+              true
+            ],
+            [
+              "placed near red plate",
+              true
+            ],
+            [
+              "final ownership of yellow plate",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "green plate"
+            ],
+            [
+              "open",
+              "right",
+              "green plate"
+            ],
+            [
+              "close",
+              "right",
+              "blue plate"
+            ],
+            [
+              "open",
+              "right",
+              "blue plate"
+            ],
+            [
+              "close",
+              "right",
+              "yellow plate"
+            ],
+            [
+              "open",
+              "right",
+              "yellow plate"
+            ]
+          ]
+        }
+      ],
+      "cycle": {
+        "disposition": "invalid edit",
+        "caption": "1. A hand with a red bracelet manipulates a stack of colorful plastic plates on a green bedsheet.  \n2. At photo 0, the hand holds a lime-green plate atop a stack; it slides it rightward, separating it from the stack.  \n3. From 1\u20133, the hand holds the green plate, sliding it slightly leftward, then rightward again, adjusting its position.  \n4. At photo 4, the hand lifts the green plate, revealing a blue plate beneath.  \n5. From 5\u20136, the hand places the green plate down, then lifts the blue plate, sliding it leftward.  \n6. At photo 7, the hand places the blue plate down, then lifts a yellow plate, sliding it rightward.  \n7. From 8\u20139, the hand places the yellow plate down, then lifts a red plate, sliding it leftward.  \n8. At photo 10, the hand places the red plate down, then lifts a larger yellow plate, sliding it rightward.  \n9. At photo 11, the hand places the yellow plate down, completing the arrangement.  \n10. All plates are now separate, arranged in a loose arc on the bedsheet.  \n11. The hand releases the plates, leaving them stationary.  \n12. No tools are used; all actions involve direct manipulation.  \n13. The red bracelet remains visible throughout.  \n14. The bedsheet and brown headboard remain static.  \n15. Object identities are tracked via color and position.  \n16. No occlusions or ambiguities in object identity.  \n17. All plates are on top of the bedsheet, not in containers.  \n18. No repeated operations beyond initial separation and placement.  \n19. Final state: four plates arranged in a loose arc.  \n20. The hand is no longer holding any object.  \n21. The demonstration ends with all plates stationary.  \n22. No unseen outcomes or extra steps.",
+        "frames": [
+          0,
+          12,
+          23,
+          35,
+          47,
+          59,
+          70,
+          82,
+          94,
+          106,
+          117,
+          129
+        ],
+        "reason": "The operator would have to choose the release location.",
+        "baseline_sha256": "d8fd50314d71ae5294b4d8709ae769fa74560f4429b056a3470b7328afab899e",
+        "match": null
+      }
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.1549,
+                0.185,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.175,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.1549,
+                0.185,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.175,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.1498,
+                0.253
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.1549,
+                0.185,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.175,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.1498,
+                0.188
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp green plate",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.1549,
+                0.185,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.175,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.1498,
+                0.188
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.1549,
+                0.25,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.175,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.1498,
+                0.253
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.2198,
+                0.25,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.175,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.2147,
+                0.253
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.2198,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.175,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.2147,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release green plate",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.2198,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.175,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.2147,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.2198,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.175,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.2147,
+                0.218
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.2198,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.175,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.1498,
+                0.243
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.2198,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.175,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.1498,
+                0.178
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp blue plate",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.2198,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.175,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.1498,
+                0.178
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.2198,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.24,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.1498,
+                0.243
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.2198,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.09,
+                0.24,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.0849,
+                0.243
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.2198,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.09,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.0849,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release blue plate",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.2198,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.09,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.0849,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.2198,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.09,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.0849,
+                0.218
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.2198,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.09,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.1498,
+                0.233
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.2198,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.09,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.1498,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp yellow plate",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.2198,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.09,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.1498,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.2198,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.09,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3086,
+                -0.1549,
+                0.23,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.321,
+                -0.1498,
+                0.233
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.2198,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.09,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.2445,
+                -0.1549,
+                0.23,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.2569,
+                -0.1498,
+                0.233
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.2198,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.09,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.2445,
+                -0.1549,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.2569,
+                -0.1498,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release yellow plate",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.2198,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.09,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.2445,
+                -0.1549,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.2569,
+                -0.1498,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3086,
+                -0.2198,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.09,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.2445,
+                -0.1549,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.2569,
+                -0.1498,
+                0.218
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "green plate": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "red plate": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "blue plate": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "yellow plate": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.1631,
+                0.185,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.175,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.165,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.1631,
+                0.185,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.175,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.165,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1764,
+                0.253
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.1631,
+                0.185,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.175,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.165,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1764,
+                0.188
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp green plate",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.1631,
+                0.185,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.175,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.165,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1764,
+                0.188
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.1631,
+                0.25,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.175,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.165,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1764,
+                0.253
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.2281,
+                0.25,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.175,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.165,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.2414,
+                0.253
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.175,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.165,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.2414,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release green plate",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.175,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.165,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.2414,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.175,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.165,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.2414,
+                0.218
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.175,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.165,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1764,
+                0.243
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.175,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.165,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1764,
+                0.178
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp blue plate",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.175,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.165,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1764,
+                0.178
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.24,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.165,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1764,
+                0.243
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.0982,
+                0.24,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.165,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1114,
+                0.243
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.0982,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.165,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1114,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release blue plate",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.0982,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.165,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1114,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.0982,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.165,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1114,
+                0.218
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.0982,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.165,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1764,
+                0.233
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.0982,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.165,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1764,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp yellow plate",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.0982,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.165,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1764,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.0982,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3796,
+                -0.1631,
+                0.23,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3815,
+                -0.1764,
+                0.233
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.0982,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3165,
+                -0.1631,
+                0.23,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3185,
+                -0.1764,
+                0.233
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.0982,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3165,
+                -0.1631,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3185,
+                -0.1764,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release yellow plate",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.0982,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3165,
+                -0.1631,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3185,
+                -0.1764,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green plate": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "red plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.0982,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "yellow plate": [
+                0.3165,
+                -0.1631,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3185,
+                -0.1764,
+                0.218
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "green plate": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "red plate": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "blue plate": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "yellow plate": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      }
+    ],
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Save the landmark before moving the first item.\noriginal_stack_pose = get_object_pose('green plate', return_bbox_extent=True)\n\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\n\nplacements = [('green plate', 'right'), ('blue plate', 'left'), ('yellow plate', 'near')]\nside_offsets = {'right': [0, -1], 'left': [0, 1], 'near': [-1, 0]}\nfor item, side in placements:\n    item_pose = get_object_pose(item, return_bbox_extent=True)\n    grip_xyz, grip_quat = sample_grasp_pose(item)\n    goto_pose(grip_xyz, grip_quat, z_approach=0.065)\n    close_gripper()\n    grip_offset = grip_xyz - item_pose.center\n    landing = original_stack_pose.center.copy()\n    landing[:2] += np.array(side_offsets[side]) * ((original_stack_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\n    landing[2] = table_z + item_pose.span[2] / 2\n    release_xyz = landing + grip_offset\n    transit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\n    goto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\n    goto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\n    goto_pose(release_xyz, grip_quat)\n    open_gripper()\n    goto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "reading": "The robot grasps each plate in sequence \u2014 green, then blue, then yellow \u2014 and places them one by one onto the tabletop at designated side positions (right, left, near), offsetting each placement by a fixed fraction of the combined plate dimensions plus 2.5cm. It leaves each plate on the table after release, with the gripper open, and lifts slightly after release to avoid collision. No initial grasp is assumed; the robot grasps each item as it approaches."
   }
 }

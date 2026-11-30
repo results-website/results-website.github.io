@@ -2799,5 +2799,690 @@
       }
     ],
     "cameraPrefix": "changes"
+  },
+  "cycle": {
+    "result": {
+      "id": "part2/basic_pick_place/3886",
+      "events": [
+        {
+          "hand": "right",
+          "part": "green dice",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "ON",
+          "dest": "blue plate",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "api_profile": "single",
+      "evidence": {
+        "verified_candidate": "Object and receiver were checked in both video orders."
+      },
+      "status": "compiled",
+      "error": null,
+      "sha256": "4566330cca8279688ac62e62ec36896f61ac13698b1fc7faeabaefa88b50a9d9",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on blue plate",
+              true
+            ],
+            [
+              "final ownership of green dice",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "green dice"
+            ],
+            [
+              "open",
+              "right",
+              "green dice"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on blue plate",
+              true
+            ],
+            [
+              "final ownership of green dice",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "green dice"
+            ],
+            [
+              "open",
+              "right",
+              "green dice"
+            ]
+          ]
+        }
+      ],
+      "cycle": {
+        "disposition": "invalid edit",
+        "caption": "1. A hand reaches toward a blue plate on a red surface, surrounded by toys including a green die, white block, yellow duck, and yellow square frame.  \n2. The hand moves toward the green die, which is initially beside the plate.  \n3. The hand grasps the green die, lifting it from the red surface.  \n4. The die is moved toward the blue plate and placed on top of it.  \n5. The hand releases the die, leaving it resting on the plate.  \n6. The hand remains near the plate, fingers slightly curled, indicating a pause or readiness for next action.  \n7. No other hand is visible; the right hand performs all manipulations.  \n8. The die is now stationary on the plate, no longer in motion.  \n9. The die\u2019s position is unchanged from the previous frame.  \n10. The hand does not interact with any other object during this sequence.  \n11. The final state shows the die on the plate, surrounded by other toys.  \n12. All objects remain visible and unoccluded throughout.",
+        "frames": [
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88
+        ],
+        "reason": "The motion needs a visible work surface, receiver or fitting.",
+        "baseline_sha256": "4566330cca8279688ac62e62ec36896f61ac13698b1fc7faeabaefa88b50a9d9",
+        "match": null
+      }
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "green dice": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green dice": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green dice": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp green dice",
+            "objects": {
+              "green dice": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green dice": [
+                0.3386,
+                -0.0003,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green dice": [
+                0.3086,
+                -0.1549,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3216,
+                -0.1584,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green dice": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3216,
+                -0.1584,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release green dice",
+            "objects": {
+              "green dice": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3216,
+                -0.1584,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green dice": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3216,
+                -0.1584,
+                0.258
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "green dice": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "blue plate": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "green dice": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green dice": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green dice": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp green dice",
+            "objects": {
+              "green dice": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green dice": [
+                0.315,
+                0.0028,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green dice": [
+                0.3796,
+                -0.1631,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3918,
+                -0.1687,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green dice": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3918,
+                -0.1687,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release green dice",
+            "objects": {
+              "green dice": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3918,
+                -0.1687,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "green dice": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue plate": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3918,
+                -0.1687,
+                0.258
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "green dice": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "blue plate": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      }
+    ],
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('green dice', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('green dice')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('blue plate', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "reading": "The robot grasps the green dice, lifts it to a transit height, transports it over the blue plate, and places it on the plate\u2019s surface. It leaves the dice in the hand after release, then lifts the hand slightly above the plate.",
+    "physics": [
+      {
+        "seed": 11,
+        "disable_close": false,
+        "error": null,
+        "success": true,
+        "lift_m": 0.0924,
+        "contact": true,
+        "resting_in_receiver": true
+      },
+      {
+        "seed": 29,
+        "disable_close": false,
+        "error": null,
+        "success": true,
+        "lift_m": 0.0923,
+        "contact": true,
+        "resting_in_receiver": true
+      },
+      {
+        "seed": 11,
+        "disable_close": true,
+        "error": null,
+        "success": false,
+        "lift_m": 0.0,
+        "contact": false,
+        "resting_in_receiver": false
+      }
+    ],
+    "cameraPrefix": "changes"
   }
 }

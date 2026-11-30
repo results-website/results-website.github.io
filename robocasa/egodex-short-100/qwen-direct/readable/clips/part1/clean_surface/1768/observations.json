@@ -210,5 +210,43 @@
   "sentence-check": {
     "plan": null,
     "verdict": "Unsupported main motion."
+  },
+  "cycle-caption": {
+    "caption": "1. A person in a dark sweater manipulates a white earbud cable with both hands, adjusting its position near their head.  \n2. The left hand holds the cable while the right hand guides the earbud into place, with fingers carefully positioning it.  \n3. The right hand, adorned with a ring, continues to adjust the earbud, ensuring a snug fit.  \n4. The left hand pulls the cable taut, securing the earbud\u2019s placement.  \n5. The person\u2019s head moves slightly, adjusting the earbud\u2019s position.  \n6. The left hand releases the cable, allowing the right hand to finalize the earbud\u2019s placement.  \n7. The camera shifts focus to a blue t-shirt on a table, with a lint roller beside it.  \n8. The person\u2019s left hand reaches for the t-shirt, while the right hand remains idle.  \n9. The left hand smooths the t-shirt, adjusting its position on the table.  \n10. The right hand picks up the lint roller, preparing to use it.  \n11. The right hand begins rolling the lint roller over the t-shirt, removing lint.  \n12. The lint roller is set down on the t-shirt, completing the cleaning task. The t-shirt remains on the table, now cleaner.",
+    "frames": [
+      0,
+      19,
+      38,
+      57,
+      76,
+      95,
+      113,
+      132,
+      151,
+      170,
+      189,
+      208
+    ],
+    "video_sha256": "7ae0d353a611fc7827a33467d91013a03cecbb22c6c11f18812ed28eac7f4374",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-first": {
+    "baseline_sha256": null,
+    "caption_sha256": "e895b70b32525be01e7e55ba5bf3a31a2c6a21366ca92abba943460536f15d48",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": null,
+    "caption_sha256": "e895b70b32525be01e7e55ba5bf3a31a2c6a21366ca92abba943460536f15d48",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
+  },
+  "cycle-candidate": {
+    "baseline_sha256": null,
+    "caption_sha256": "e895b70b32525be01e7e55ba5bf3a31a2c6a21366ca92abba943460536f15d48",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
   }
 }

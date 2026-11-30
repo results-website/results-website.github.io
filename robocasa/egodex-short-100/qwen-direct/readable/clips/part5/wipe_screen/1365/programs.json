@@ -3526,5 +3526,1190 @@
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('cloth', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('cloth')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nsurface_pose = get_object_pose('phone', return_bbox_extent=True)\n# Bind right and far to the observed face in the robot workspace.\nnormal_index = np.argmin(surface_pose.size)\nplane_a = (normal_index + 1) % 3\nplane_b = (normal_index + 2) % 3\nif abs(surface_pose.axes[1, plane_a]) < abs(surface_pose.axes[1, plane_b]):\n    plane_a, plane_b = plane_b, plane_a\nwidth = surface_pose.axes[:, plane_a] * surface_pose.size[plane_a]\ndepth = surface_pose.axes[:, plane_b] * surface_pose.size[plane_b]\nwidth = -width if width[1] > 0 else width\ndepth = -depth if depth[0] < 0 else depth\nnormal = surface_pose.axes[:, normal_index]\nnormal = -normal if normal[2] < 0 else normal\nnear_left = surface_pose.center + normal * surface_pose.size[normal_index] / 2 - (width + depth) / 2\n# Put the underside of the tool on the face.\ncontact_offset = grip_offset + normal * (np.dot(np.abs(item_pose.axes.T @ normal), item_pose.size) / 2)\nstart = near_left + 0.75 * width + 0.5 * depth\ngoto_pose(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose(start + contact_offset, grip_quat, z_approach=0.065)\n# Measured stroke turns in metres, along the width and depth from the starting region.\nstroke_turns = [(0.06, 0.01), (0.04, -0.08), (0.07, 0.01), (-0.01, -0.09)]\nscale = 1.0\nfor right_m, away_m in stroke_turns:\n    for offset, length, fraction in [(right_m, np.linalg.norm(width), 0.75), (away_m, np.linalg.norm(depth), 0.5)]:\n        if offset > 0:\n            scale = min(scale, (1 - fraction) * length / offset)\n        if offset < 0:\n            scale = min(scale, fraction * length / -offset)\nfor right_m, away_m in stroke_turns:\n    stroke_offset = right_m * width / np.linalg.norm(width) + away_m * depth / np.linalg.norm(depth)\n    grip_xyz = start + scale * stroke_offset + contact_offset\n    goto_pose(grip_xyz, grip_quat)\n\nrelease_xyz = item_pose.center + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
     "reading": "The robot grasps the cloth, lifts it, and then performs a series of four precise strokes (right/away motions) across the phone\u2019s surface, using the cloth\u2019s grip offset and the phone\u2019s normal to align the strokes. It then transports the cloth to a release point above the phone, releases it, and lifts the hand away. The program requires an initial grasp and leaves the cloth in the hand during the strokes, releasing it at the end."
+  },
+  "cycle": {
+    "result": {
+      "id": "part5/wipe_screen/1365",
+      "events": [
+        {
+          "hand": "left",
+          "part": "cloth",
+          "op": "WIPE",
+          "feature": "phone",
+          "relation": "ORIGIN",
+          "dest": null,
+          "brace": null,
+          "starts": "take",
+          "lo": 1,
+          "hi": 7,
+          "orientation": "KEEP",
+          "region": "middle right",
+          "adaptive": true,
+          "stroke": {
+            "handheld_translation_compensated": true,
+            "edge_passes": [
+              {
+                "toward": "right edge",
+                "cm": 6
+              },
+              {
+                "toward": "near edge",
+                "cm": 9
+              },
+              {
+                "toward": "far edge",
+                "cm": 9
+              },
+              {
+                "toward": "near left corner",
+                "cm": 13
+              }
+            ],
+            "units": "cm",
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                6.0,
+                1.0
+              ],
+              [
+                4.0,
+                -8.0
+              ],
+              [
+                7.0,
+                1.0
+              ],
+              [
+                -1.0,
+                -9.0
+              ]
+            ],
+            "endpoints": [
+              [
+                0.0,
+                -8.0
+              ],
+              [
+                6.5,
+                1.0
+              ]
+            ],
+            "alternating": false,
+            "frames": [
+              77,
+              83,
+              108,
+              121,
+              138
+            ],
+            "span_cm": 16.5
+          }
+        }
+      ],
+      "api_profile": "single",
+      "evidence": {},
+      "status": "compiled",
+      "error": null,
+      "sha256": "1d43f85e773b89f4383c2852fec1f9a7daede88b936e646548a904c666bdc64f",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "in-contact passes",
+              true
+            ],
+            [
+              "stayed inside surface bounds",
+              true
+            ],
+            [
+              "returned to original resting spot",
+              true
+            ],
+            [
+              "final ownership of cloth",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "cloth"
+            ],
+            [
+              "open",
+              "left",
+              "cloth"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "in-contact passes",
+              true
+            ],
+            [
+              "stayed inside surface bounds",
+              true
+            ],
+            [
+              "returned to original resting spot",
+              true
+            ],
+            [
+              "final ownership of cloth",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "cloth"
+            ],
+            [
+              "open",
+              "left",
+              "cloth"
+            ]
+          ]
+        }
+      ],
+      "cycle": {
+        "disposition": "invalid edit",
+        "caption": "1. A person\u2019s hands are on a yellow surface, one near a crumpled light blue cloth, the other near a black smartphone.  \n2. The right hand grasps the smartphone, lifting it from the surface.  \n3. The left hand picks up the cloth, wrapping it around the phone held in the right hand.  \n4. The cloth is rubbed over the phone\u2019s surface, cleaning it.  \n5. The cloth is released, and the phone is placed back down on the yellow surface.  \n6. The left hand returns to the cloth, leaving it beside the phone.  \n7. The right hand remains near the phone, possibly preparing for another action.  \n8. The phone stays on the surface, and the cloth remains beside it, both stationary.  \n9. No further manipulation occurs; the scene ends with both objects resting on the surface.  \n10. The cloth and phone remain in their final positions, with no movement or interaction.  \n11. The person\u2019s hands are no longer actively manipulating objects.  \n12. The final state shows the phone and cloth undisturbed on the yellow surface.",
+        "frames": [
+          0,
+          16,
+          31,
+          47,
+          62,
+          78,
+          93,
+          109,
+          124,
+          140,
+          155,
+          171
+        ],
+        "reason": "Invalid or repeated baseline step.",
+        "baseline_sha256": "1d43f85e773b89f4383c2852fec1f9a7daede88b936e646548a904c666bdc64f",
+        "match": null
+      }
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.218
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp cloth",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.215,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.218
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.42,
+                -0.0713,
+                0.23,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.433,
+                -0.0747,
+                0.233
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.42,
+                -0.0713,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.433,
+                -0.0747,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.423,
+                -0.0895,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.436,
+                -0.0929,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3957,
+                -0.0834,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4087,
+                -0.0869,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.423,
+                -0.0925,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.436,
+                -0.096,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3927,
+                -0.0682,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4056,
+                -0.0717,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3927,
+                -0.0682,
+                0.23,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4056,
+                -0.0717,
+                0.233
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.23,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.233
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release cloth",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.3386,
+                -0.0003,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.218
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {
+          "phone": [
+            [
+              0.3375,
+              -0.0075,
+              0.15
+            ],
+            [
+              0.3375,
+              -0.0925,
+              0.15
+            ],
+            [
+              0.5025,
+              -0.0925,
+              0.15
+            ],
+            [
+              0.5025,
+              -0.0075,
+              0.15
+            ]
+          ]
+        },
+        "extents": {
+          "cloth": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "phone": [
+            0.165,
+            0.085,
+            0.012
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "cloth": [
+                0.315,
+                0.0028,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.315,
+                0.0028,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.218
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.315,
+                0.0028,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp cloth",
+            "objects": {
+              "cloth": [
+                0.315,
+                0.0028,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.315,
+                0.0028,
+                0.215,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.218
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.519,
+                0.0288,
+                0.25,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.5312,
+                0.0232,
+                0.253
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.519,
+                0.0288,
+                0.185,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.5312,
+                0.0232,
+                0.188
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.5311,
+                0.0033,
+                0.185,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.5434,
+                -0.0023,
+                0.188
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.4884,
+                0.0007,
+                0.185,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.5006,
+                -0.0049,
+                0.188
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.5324,
+                -0.0012,
+                0.185,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.5446,
+                -0.0067,
+                0.188
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.4775,
+                0.0217,
+                0.185,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4898,
+                0.0161,
+                0.188
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.4775,
+                0.0217,
+                0.25,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4898,
+                0.0161,
+                0.253
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.315,
+                0.0028,
+                0.25,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.253
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.315,
+                0.0028,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release cloth",
+            "objects": {
+              "cloth": [
+                0.315,
+                0.0028,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "cloth": [
+                0.315,
+                0.0028,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.218
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {
+          "phone": [
+            [
+              0.3815,
+              0.0907,
+              0.17
+            ],
+            [
+              0.4174,
+              -0.0342,
+              0.17
+            ],
+            [
+              0.6385,
+              0.0293,
+              0.17
+            ],
+            [
+              0.6026,
+              0.1542,
+              0.17
+            ]
+          ]
+        },
+        "extents": {
+          "cloth": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "phone": [
+            0.23,
+            0.13,
+            0.012
+          ]
+        }
+      }
+    ],
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('cloth', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('cloth')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nsurface_pose = get_object_pose('phone', return_bbox_extent=True)\n# Bind right and far to the observed face in the robot workspace.\nnormal_index = np.argmin(surface_pose.size)\nplane_a = (normal_index + 1) % 3\nplane_b = (normal_index + 2) % 3\nif abs(surface_pose.axes[1, plane_a]) < abs(surface_pose.axes[1, plane_b]):\n    plane_a, plane_b = plane_b, plane_a\nwidth = surface_pose.axes[:, plane_a] * surface_pose.size[plane_a]\ndepth = surface_pose.axes[:, plane_b] * surface_pose.size[plane_b]\nwidth = -width if width[1] > 0 else width\ndepth = -depth if depth[0] < 0 else depth\nnormal = surface_pose.axes[:, normal_index]\nnormal = -normal if normal[2] < 0 else normal\nnear_left = surface_pose.center + normal * surface_pose.size[normal_index] / 2 - (width + depth) / 2\n# Put the underside of the tool on the face.\ncontact_offset = grip_offset + normal * (np.dot(np.abs(item_pose.axes.T @ normal), item_pose.size) / 2)\nstart = near_left + 0.75 * width + 0.5 * depth\ngoto_pose(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose(start + contact_offset, grip_quat, z_approach=0.065)\n# Measured stroke turns in metres, along the width and depth from the starting region.\nstroke_turns = [(0.06, 0.01), (0.04, -0.08), (0.07, 0.01), (-0.01, -0.09)]\nscale = 1.0\nfor right_m, away_m in stroke_turns:\n    for offset, length, fraction in [(right_m, np.linalg.norm(width), 0.75), (away_m, np.linalg.norm(depth), 0.5)]:\n        if offset > 0:\n            scale = min(scale, (1 - fraction) * length / offset)\n        if offset < 0:\n            scale = min(scale, fraction * length / -offset)\nfor right_m, away_m in stroke_turns:\n    stroke_offset = right_m * width / np.linalg.norm(width) + away_m * depth / np.linalg.norm(depth)\n    grip_xyz = start + scale * stroke_offset + contact_offset\n    goto_pose(grip_xyz, grip_quat)\n\nrelease_xyz = item_pose.center + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "reading": "The robot grasps the cloth, lifts it, and then performs a series of four precise strokes (right/away motions) across the phone\u2019s surface, using the cloth\u2019s grip offset and the phone\u2019s normal to align the strokes. It then transports the cloth to a release point above the phone, releases it, and lifts the hand away. The program requires an initial grasp and leaves the cloth in the hand during the strokes, releasing it at the end."
   }
 }

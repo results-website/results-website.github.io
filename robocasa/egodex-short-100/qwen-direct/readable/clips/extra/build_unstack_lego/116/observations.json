@@ -195,5 +195,111 @@
     "plan": "The left hand picks up the pink block. It releases the pink block on the green block.\nThe left hand picks up the light green block. It releases the light green block on the pink-green tower.\nThe right hand picks up the white block. It releases the white block on the light green block.",
     "verdict": "MATCH. The left hand picks up the pink block and places it on the green block, then picks up the light green block and places it on top of the pink-green tower, and finally the right hand picks up the white block and places it on top of the tower.",
     "prompt": "Judge whether this description would accomplish what the person does. Check the main object, which way it moves, each destination, and any indispensable intermediate action. A hand resting on the table may be ignored. If the event is an attachment, inspect whether the part actually ends attached, detached or unchanged. Reply MATCH, MISMATCH or UNCERTAIN, with one sentence of visual evidence. Candidate description:\nThe left hand picks up the pink block. It releases the pink block on the green block.\nThe left hand picks up the light green block. It releases the light green block on the pink-green tower.\nThe right hand picks up the white block. It releases the white block on the light green block."
+  },
+  "cycle-caption": {
+    "caption": "1. Hands reach for three loose LEGO bricks on a yellow table: pink, green, and lime green.  \n2. Left hand picks up the pink brick, placing it atop the green brick.  \n3. Right hand picks up the lime green brick, stacking it on the pink-green tower.  \n4. Left hand steadies the tower while right hand places the lime green brick.  \n5. Right hand then picks up a white brick from the table\u2019s edge.  \n6. Right hand places the white brick on top of the tower, completing a four-brick stack.  \n7. Both hands briefly adjust the stack\u2019s position.  \n8. Left hand releases the stack; right hand moves away.  \n9. The stack remains upright, supported by the table.  \n10. All bricks are now stacked vertically, with the white brick at the top.  \n11. No further manipulation occurs.  \n12. The final stack is stable, with no bricks displaced.  \n13. The white brick is the last added, atop the lime green.  \n14. The pink and green bricks form the base.  \n15. No tools are used; all actions are direct hand manipulations.  \n16. No occlusions obscure object identity.  \n17. The stack\u2019s final state is upright and complete.  \n18. No ambiguous actions occur.  \n19. The demonstration ends with the stack intact.  \n20. The table remains clear except for the stack.  \n21. The hands are idle at the end.  \n22. The stack\u2019s height is four bricks.  \n23. The white brick is the topmost.  \n24. The pink brick is the bottommost.  \n25. The green brick is second from bottom.  \n26. The lime green brick is third.  \n27. The stack is centered on the table.  \n28. The hands are not touching the stack at the end.  \n29. The stack is the only object manipulated.  \n30. The demonstration is complete.  \n31. The stack",
+    "frames": [
+      0,
+      18,
+      36,
+      53,
+      71,
+      89,
+      107,
+      125,
+      143,
+      160,
+      178,
+      196
+    ],
+    "video_sha256": "172a4f5e5b692a0d9a02d372a428c6b6b929d46f23721b8f2ac5c0c27d5a2e1c",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-edit": {
+    "prompt_sha256": "ad562731dfdd4b9e8f7322b76af27f526e6ce651c06eb473d056453968cf3fdf",
+    "baseline_sha256": "ac730e50cb20408952bae0766006f4bed7f3c56b6341b3572f59716e7b0ef9dd",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The current steps omit the stabilization of the tower by the left hand during the placement of the lime green brick and the final adjustment of the stack by both hands, which are essential to the described task sequence.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"brace\": \"pink-green tower\",\n      \"relation\": \"HELD\",\n      \"starts\": \"take\"\n    },\n    {\n      \"base\": 1,\n      \"brace\": \"pink-green tower\",\n      \"relation\": \"HELD\",\n      \"starts\": \"take\"\n    },\n    {\n      \"base\": 2,\n      \"op\": \"SLIDE_OPEN\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"pink-green tower\",\n      \"starts\": \"take\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The current steps omit the stabilization of the tower by the left hand during the placement of the lime green brick and the final adjustment of the stack by both hands, which are essential to the described task sequence.",
+      "steps": [
+        {
+          "base": 0,
+          "brace": "pink-green tower",
+          "relation": "HELD",
+          "starts": "take"
+        },
+        {
+          "base": 1,
+          "brace": "pink-green tower",
+          "relation": "HELD",
+          "starts": "take"
+        },
+        {
+          "base": 2,
+          "op": "SLIDE_OPEN",
+          "relation": "NEAR",
+          "dest": "pink-green tower",
+          "starts": "take"
+        }
+      ]
+    }
+  },
+  "cycle-first": {
+    "baseline_sha256": "ac730e50cb20408952bae0766006f4bed7f3c56b6341b3572f59716e7b0ef9dd",
+    "caption_sha256": "c896c6890950cb267dde61989f6f274689734ca3ffeb10fa6e39eaff333166c5",
+    "status": "invalid edit",
+    "reason": "The motion needs a visible work surface, receiver or fitting."
+  },
+  "cycle-retry": {
+    "prompt_sha256": "6dbaabae43d78f1269be6c7a102e6d534e22afbf55294bb7681c582caf292b8d",
+    "baseline_sha256": "ac730e50cb20408952bae0766006f4bed7f3c56b6341b3572f59716e7b0ef9dd",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The left hand must steady the tower during the lime green brick placement, and both hands must adjust the stack\u2019s position after the white brick is placed, as described in the video caption.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"brace\": \"pink-green tower\",\n      \"relation\": \"HELD\",\n      \"starts\": \"take\"\n    },\n    {\n      \"base\": 1,\n      \"brace\": \"pink-green tower\",\n      \"relation\": \"HELD\",\n      \"starts\": \"take\"\n    },\n    {\n      \"base\": 2,\n      \"op\": \"SLIDE_OPEN\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"pink-green tower\",\n      \"starts\": \"take\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The left hand must steady the tower during the lime green brick placement, and both hands must adjust the stack\u2019s position after the white brick is placed, as described in the video caption.",
+      "steps": [
+        {
+          "base": 0,
+          "brace": "pink-green tower",
+          "relation": "HELD",
+          "starts": "take"
+        },
+        {
+          "base": 1,
+          "brace": "pink-green tower",
+          "relation": "HELD",
+          "starts": "take"
+        },
+        {
+          "base": 2,
+          "op": "SLIDE_OPEN",
+          "relation": "NEAR",
+          "dest": "pink-green tower",
+          "starts": "take"
+        }
+      ]
+    }
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": "ac730e50cb20408952bae0766006f4bed7f3c56b6341b3572f59716e7b0ef9dd",
+    "caption_sha256": "c896c6890950cb267dde61989f6f274689734ca3ffeb10fa6e39eaff333166c5",
+    "status": "invalid edit",
+    "reason": "The motion needs a visible work surface, receiver or fitting.",
+    "retried": true
+  },
+  "cycle-outcome": {
+    "prompt_sha256": "6c247bbe1aaaa5bc950495b3f1ca8c53adc7d582cb2510759051015e8a3a31ca",
+    "raw": "0 | ON | \"Left hand picks up the pink brick, placing it atop the green brick.\"\n1 | ON | \"Right hand picks up the lime green brick, stacking it on the pink-green tower.\"\n2 | ON | \"Right hand places the white brick on top of the tower, completing a four-brick stack.\"",
+    "proposal": null,
+    "baseline_sha256": "ac730e50cb20408952bae0766006f4bed7f3c56b6341b3572f59716e7b0ef9dd"
+  },
+  "cycle-candidate": {
+    "baseline_sha256": "ac730e50cb20408952bae0766006f4bed7f3c56b6341b3572f59716e7b0ef9dd",
+    "caption_sha256": "c896c6890950cb267dde61989f6f274689734ca3ffeb10fa6e39eaff333166c5",
+    "status": "invalid edit",
+    "reason": "The motion needs a visible work surface, receiver or fitting.",
+    "retried": true
   }
 }

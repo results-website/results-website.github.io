@@ -211,5 +211,567 @@
     "plan": "The right hand picks up the cloth. It sets the cloth down on the near side of the phone.",
     "verdict": "MISMATCH. The right hand picks up the cloth and moves it toward the phone, but instead of setting it down on the near side of the phone, it uses the cloth to wipe the phone before placing it back down.",
     "prompt": "Judge whether this description would accomplish what the person does. Check the main object, which way it moves, each destination, and any indispensable intermediate action. A hand resting on the table may be ignored. If the event is an attachment, inspect whether the part actually ends attached, detached or unchanged. Reply MATCH, MISMATCH or UNCERTAIN, with one sentence of visual evidence. Candidate description:\nThe right hand picks up the cloth. It sets the cloth down on the near side of the phone."
+  },
+  "cycle-caption": {
+    "caption": "1. A person\u2019s hands appear over a yellow bedspread, near a silver smartphone and a crumpled gray cloth.  \n2. The left hand grasps the phone; the right hand picks up the cloth.  \n3. From photo 5\u20138, the right hand uses the cloth to wipe the phone\u2019s back, held steady by the left hand.  \n4. The cloth is then set down beside the phone (photo 9).  \n5. Both hands release the objects, leaving the phone upright and the cloth crumpled on the bed (photo 11).  \n6. No containers are visible; all items rest directly on the bedspread.  \n7. The cloth acts as a tool; the phone is the payload.  \n8. The phone remains stationary during wiping; the cloth moves in circular strokes.  \n9. No occlusions occur; object identities are clear throughout.  \n10. Final state: phone untouched except for cleaning, cloth discarded beside it.  \n11. No precision or unseen outcomes are inferred.  \n12. All actions are visible and sequential.",
+    "frames": [
+      0,
+      17,
+      34,
+      51,
+      68,
+      85,
+      102,
+      119,
+      136,
+      153,
+      170,
+      187
+    ],
+    "video_sha256": "46f0bc4a2f59502c34100639a141cb4b90500d72bb09e8ff336cc5fb3059c23e",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-edit": {
+    "prompt_sha256": "da47835c557b21e7a9cfc20090bcdb2e2cac573821b512643e7a8e25034ccfc9",
+    "baseline_sha256": "d949e7576c4f6a1f63b1aa75edb5987420c7e7757fab313eb4c5d360346ae023",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The current step incorrectly uses 'RIGHT' relation and omits the necessary 'brace' field; the cloth must be wiped on the phone's back while the phone is held steady by the left hand, and the wipe motion must be grounded in the observed surface geometry.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"hand\": \"right\",\n      \"part\": \"cloth\",\n      \"op\": \"WIPE\",\n      \"feature\": \"phone\",\n      \"relation\": \"ON\",\n      \"dest\": \"phone\",\n      \"brace\": \"phone\",\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The current step incorrectly uses 'RIGHT' relation and omits the necessary 'brace' field; the cloth must be wiped on the phone's back while the phone is held steady by the left hand, and the wipe motion must be grounded in the observed surface geometry.",
+      "steps": [
+        {
+          "base": 0,
+          "hand": "right",
+          "part": "cloth",
+          "op": "WIPE",
+          "feature": "phone",
+          "relation": "ON",
+          "dest": "phone",
+          "brace": "phone",
+          "starts": "take",
+          "orientation": "KEEP"
+        }
+      ]
+    }
+  },
+  "cycle-first": {
+    "baseline_sha256": "d949e7576c4f6a1f63b1aa75edb5987420c7e7757fab313eb4c5d360346ae023",
+    "caption_sha256": "bae861be11eb32bdb5d26a98a8ff4be90a8673c289d461b0be272c515100f6db",
+    "status": "candidate",
+    "reason": "The current step incorrectly uses 'RIGHT' relation and omits the necessary 'brace' field; the cloth must be wiped on the phone's back while the phone is held steady by the left hand, and the wipe motion must be grounded in the observed surface geometry.",
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('phone').center\nbrace_xyz, brace_quat = sample_grasp_pose('phone', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('cloth', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('cloth', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\nsurface_pose = get_object_pose('phone', return_bbox_extent=True)\n# Bind right and far to the observed face in the robot workspace.\nnormal_index = np.argmin(surface_pose.size)\nplane_a = (normal_index + 1) % 3\nplane_b = (normal_index + 2) % 3\nif abs(surface_pose.axes[1, plane_a]) < abs(surface_pose.axes[1, plane_b]):\n    plane_a, plane_b = plane_b, plane_a\nwidth = surface_pose.axes[:, plane_a] * surface_pose.size[plane_a]\ndepth = surface_pose.axes[:, plane_b] * surface_pose.size[plane_b]\nwidth = -width if width[1] > 0 else width\ndepth = -depth if depth[0] < 0 else depth\nnormal = surface_pose.axes[:, normal_index]\nnormal = -normal if normal[2] < 0 else normal\nnear_left = surface_pose.center + normal * surface_pose.size[normal_index] / 2 - (width + depth) / 2\n# Put the underside of the tool on the face.\ncontact_offset = grip_offset + normal * (np.dot(np.abs(item_pose.axes.T @ normal), item_pose.size) / 2)\nstart = near_left + 0.4 * width + 0.6 * depth\ngoto_pose_arm1(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose_arm1(start + contact_offset, grip_quat, z_approach=0.065)\nturning_points = [(0.4, 0.8), (1.0, 0.0)]\nfor from_left, from_near in turning_points:\n    grip_xyz = near_left + from_left * width + from_near * depth + contact_offset\n    goto_pose_arm1(grip_xyz, grip_quat)\n\ngoal_pose = get_object_pose('phone', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n",
+    "sha256": "0e4a38c8c13e77b2f8109e10de499fb485055f7f6834e3429d1abbb134565c74",
+    "events": [
+      {
+        "hand": "right",
+        "part": "cloth",
+        "op": "WIPE",
+        "feature": "phone",
+        "relation": "ON",
+        "dest": "phone",
+        "brace": "phone",
+        "starts": "take",
+        "lo": 4,
+        "hi": 7,
+        "orientation": "KEEP",
+        "region": "near center",
+        "adaptive": true,
+        "brace_lift_cm": 0,
+        "stroke": {
+          "units": "surface",
+          "points": [
+            [
+              0.4,
+              0.6
+            ],
+            [
+              0.4,
+              0.8
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ],
+          "endpoints": [
+            [
+              0.7,
+              0.3
+            ],
+            [
+              0.4,
+              0.8
+            ]
+          ],
+          "alternating": false,
+          "frames": [
+            94,
+            110,
+            132
+          ],
+          "edge_passes": [],
+          "contact_coverage": 0.55,
+          "method": "Fingertip projection in interpolated visual face bounds; fractions rounded to tenths."
+        }
+      }
+    ],
+    "layouts": [
+      {
+        "seed": 11,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "in-contact passes",
+            true
+          ],
+          [
+            "stayed inside surface bounds",
+            true
+          ],
+          [
+            "placed on phone",
+            true
+          ],
+          [
+            "final ownership of cloth",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "left",
+            "phone"
+          ],
+          [
+            "close",
+            "right",
+            "cloth"
+          ],
+          [
+            "open",
+            "right",
+            "cloth"
+          ],
+          [
+            "open",
+            "left",
+            "phone"
+          ]
+        ]
+      },
+      {
+        "seed": 29,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "in-contact passes",
+            true
+          ],
+          [
+            "stayed inside surface bounds",
+            true
+          ],
+          [
+            "placed on phone",
+            true
+          ],
+          [
+            "final ownership of cloth",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "left",
+            "phone"
+          ],
+          [
+            "close",
+            "right",
+            "cloth"
+          ],
+          [
+            "open",
+            "right",
+            "cloth"
+          ],
+          [
+            "open",
+            "left",
+            "phone"
+          ]
+        ]
+      }
+    ],
+    "api_profile": "two_arm"
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": "d949e7576c4f6a1f63b1aa75edb5987420c7e7757fab313eb4c5d360346ae023",
+    "caption_sha256": "bae861be11eb32bdb5d26a98a8ff4be90a8673c289d461b0be272c515100f6db",
+    "status": "candidate",
+    "reason": "The current step incorrectly uses 'RIGHT' relation and omits the necessary 'brace' field; the cloth must be wiped on the phone's back while the phone is held steady by the left hand, and the wipe motion must be grounded in the observed surface geometry.",
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('phone').center\nbrace_xyz, brace_quat = sample_grasp_pose('phone', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('cloth', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('cloth', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\nsurface_pose = get_object_pose('phone', return_bbox_extent=True)\n# Bind right and far to the observed face in the robot workspace.\nnormal_index = np.argmin(surface_pose.size)\nplane_a = (normal_index + 1) % 3\nplane_b = (normal_index + 2) % 3\nif abs(surface_pose.axes[1, plane_a]) < abs(surface_pose.axes[1, plane_b]):\n    plane_a, plane_b = plane_b, plane_a\nwidth = surface_pose.axes[:, plane_a] * surface_pose.size[plane_a]\ndepth = surface_pose.axes[:, plane_b] * surface_pose.size[plane_b]\nwidth = -width if width[1] > 0 else width\ndepth = -depth if depth[0] < 0 else depth\nnormal = surface_pose.axes[:, normal_index]\nnormal = -normal if normal[2] < 0 else normal\nnear_left = surface_pose.center + normal * surface_pose.size[normal_index] / 2 - (width + depth) / 2\n# Put the underside of the tool on the face.\ncontact_offset = grip_offset + normal * (np.dot(np.abs(item_pose.axes.T @ normal), item_pose.size) / 2)\nstart = near_left + 0.4 * width + 0.6 * depth\ngoto_pose_arm1(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose_arm1(start + contact_offset, grip_quat, z_approach=0.065)\nturning_points = [(0.4, 0.8), (1.0, 0.0)]\nfor from_left, from_near in turning_points:\n    grip_xyz = near_left + from_left * width + from_near * depth + contact_offset\n    goto_pose_arm1(grip_xyz, grip_quat)\n\ngoal_pose = get_object_pose('phone', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n",
+    "sha256": "0e4a38c8c13e77b2f8109e10de499fb485055f7f6834e3429d1abbb134565c74",
+    "events": [
+      {
+        "hand": "right",
+        "part": "cloth",
+        "op": "WIPE",
+        "feature": "phone",
+        "relation": "ON",
+        "dest": "phone",
+        "brace": "phone",
+        "starts": "take",
+        "lo": 4,
+        "hi": 7,
+        "orientation": "KEEP",
+        "region": "near center",
+        "adaptive": true,
+        "brace_lift_cm": 0,
+        "stroke": {
+          "units": "surface",
+          "points": [
+            [
+              0.4,
+              0.6
+            ],
+            [
+              0.4,
+              0.8
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ],
+          "endpoints": [
+            [
+              0.7,
+              0.3
+            ],
+            [
+              0.4,
+              0.8
+            ]
+          ],
+          "alternating": false,
+          "frames": [
+            94,
+            110,
+            132
+          ],
+          "edge_passes": [],
+          "contact_coverage": 0.55,
+          "method": "Fingertip projection in interpolated visual face bounds; fractions rounded to tenths."
+        }
+      }
+    ],
+    "layouts": [
+      {
+        "seed": 11,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "in-contact passes",
+            true
+          ],
+          [
+            "stayed inside surface bounds",
+            true
+          ],
+          [
+            "placed on phone",
+            true
+          ],
+          [
+            "final ownership of cloth",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "left",
+            "phone"
+          ],
+          [
+            "close",
+            "right",
+            "cloth"
+          ],
+          [
+            "open",
+            "right",
+            "cloth"
+          ],
+          [
+            "open",
+            "left",
+            "phone"
+          ]
+        ]
+      },
+      {
+        "seed": 29,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "in-contact passes",
+            true
+          ],
+          [
+            "stayed inside surface bounds",
+            true
+          ],
+          [
+            "placed on phone",
+            true
+          ],
+          [
+            "final ownership of cloth",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "left",
+            "phone"
+          ],
+          [
+            "close",
+            "right",
+            "cloth"
+          ],
+          [
+            "open",
+            "right",
+            "cloth"
+          ],
+          [
+            "open",
+            "left",
+            "phone"
+          ]
+        ]
+      }
+    ],
+    "api_profile": "two_arm"
+  },
+  "cycle-candidate": {
+    "baseline_sha256": "d949e7576c4f6a1f63b1aa75edb5987420c7e7757fab313eb4c5d360346ae023",
+    "caption_sha256": "bae861be11eb32bdb5d26a98a8ff4be90a8673c289d461b0be272c515100f6db",
+    "status": "candidate",
+    "reason": "The current step incorrectly uses 'RIGHT' relation and omits the necessary 'brace' field; the cloth must be wiped on the phone's back while the phone is held steady by the left hand, and the wipe motion must be grounded in the observed surface geometry.",
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('phone').center\nbrace_xyz, brace_quat = sample_grasp_pose('phone', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('cloth', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('cloth', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\nsurface_pose = get_object_pose('phone', return_bbox_extent=True)\n# Bind right and far to the observed face in the robot workspace.\nnormal_index = np.argmin(surface_pose.size)\nplane_a = (normal_index + 1) % 3\nplane_b = (normal_index + 2) % 3\nif abs(surface_pose.axes[1, plane_a]) < abs(surface_pose.axes[1, plane_b]):\n    plane_a, plane_b = plane_b, plane_a\nwidth = surface_pose.axes[:, plane_a] * surface_pose.size[plane_a]\ndepth = surface_pose.axes[:, plane_b] * surface_pose.size[plane_b]\nwidth = -width if width[1] > 0 else width\ndepth = -depth if depth[0] < 0 else depth\nnormal = surface_pose.axes[:, normal_index]\nnormal = -normal if normal[2] < 0 else normal\nnear_left = surface_pose.center + normal * surface_pose.size[normal_index] / 2 - (width + depth) / 2\n# Put the underside of the tool on the face.\ncontact_offset = grip_offset + normal * (np.dot(np.abs(item_pose.axes.T @ normal), item_pose.size) / 2)\nstart = near_left + 0.4 * width + 0.6 * depth\ngoto_pose_arm1(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose_arm1(start + contact_offset, grip_quat, z_approach=0.065)\nturning_points = [(0.4, 0.8), (1.0, 0.0)]\nfor from_left, from_near in turning_points:\n    grip_xyz = near_left + from_left * width + from_near * depth + contact_offset\n    goto_pose_arm1(grip_xyz, grip_quat)\n\ngoal_pose = get_object_pose('phone', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n",
+    "sha256": "0e4a38c8c13e77b2f8109e10de499fb485055f7f6834e3429d1abbb134565c74",
+    "events": [
+      {
+        "hand": "right",
+        "part": "cloth",
+        "op": "WIPE",
+        "feature": "phone",
+        "relation": "ON",
+        "dest": "phone",
+        "brace": "phone",
+        "starts": "take",
+        "lo": 4,
+        "hi": 7,
+        "orientation": "KEEP",
+        "region": "near center",
+        "adaptive": true,
+        "brace_lift_cm": 0,
+        "stroke": {
+          "units": "surface",
+          "points": [
+            [
+              0.4,
+              0.6
+            ],
+            [
+              0.4,
+              0.8
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ],
+          "endpoints": [
+            [
+              0.7,
+              0.3
+            ],
+            [
+              0.4,
+              0.8
+            ]
+          ],
+          "alternating": false,
+          "frames": [
+            94,
+            110,
+            132
+          ],
+          "edge_passes": [],
+          "contact_coverage": 0.55,
+          "method": "Fingertip projection in interpolated visual face bounds; fractions rounded to tenths."
+        }
+      }
+    ],
+    "layouts": [
+      {
+        "seed": 11,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "in-contact passes",
+            true
+          ],
+          [
+            "stayed inside surface bounds",
+            true
+          ],
+          [
+            "placed on phone",
+            true
+          ],
+          [
+            "final ownership of cloth",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "left",
+            "phone"
+          ],
+          [
+            "close",
+            "right",
+            "cloth"
+          ],
+          [
+            "open",
+            "right",
+            "cloth"
+          ],
+          [
+            "open",
+            "left",
+            "phone"
+          ]
+        ]
+      },
+      {
+        "seed": 29,
+        "ok": true,
+        "error": null,
+        "checks": [
+          [
+            "in-contact passes",
+            true
+          ],
+          [
+            "stayed inside surface bounds",
+            true
+          ],
+          [
+            "placed on phone",
+            true
+          ],
+          [
+            "final ownership of cloth",
+            true
+          ]
+        ],
+        "grippers": [
+          [
+            "close",
+            "left",
+            "phone"
+          ],
+          [
+            "close",
+            "right",
+            "cloth"
+          ],
+          [
+            "open",
+            "right",
+            "cloth"
+          ],
+          [
+            "open",
+            "left",
+            "phone"
+          ]
+        ]
+      }
+    ],
+    "api_profile": "two_arm"
+  },
+  "cycle-match": {
+    "key": "3b03c0ef183c0024f4cb1f1ec45d7454afc62e056bb6836ba11d1d4916438e06",
+    "baseline_sha256": "d949e7576c4f6a1f63b1aa75edb5987420c7e7757fab313eb4c5d360346ae023",
+    "sha256": "0e4a38c8c13e77b2f8109e10de499fb485055f7f6834e3429d1abbb134565c74",
+    "caption_sha256": "bae861be11eb32bdb5d26a98a8ff4be90a8673c289d461b0be272c515100f6db",
+    "baseline_account": "The robot attempts to grasp a phone with arm0, then grasp cloth with arm1. It computes a cloth offset relative to the phone\u2019s center. It calculates a surface plane from the phone\u2019s bounding box, reorients the cloth grasp to align with the phone\u2019s face, and moves the cloth to contact the phone\u2019s underside. It traces a path along the phone\u2019s surface using turning points. Finally, it lifts the cloth, transports it to a table-side landing position, releases it, and opens both grippers. No mechanical effects like friction or deformation are modeled.",
+    "candidate_account": "Robot arm0 grasps the phone. Arm1 grasps the cloth. Arm1 moves the cloth to a calculated position on the phone\u2019s surface, aligning its grip offset with the phone\u2019s normal. It traces a path across the phone\u2019s face using predefined turning points. It lifts the cloth above the phone, then releases it onto the phone\u2019s surface. Grippers open. No mechanical effect like friction or deformation is modeled. Calculations derive surface normals, contact offsets, and 3D coordinates using quaternions and vector math.",
+    "executed_placements": [
+      "cloth ends to the right of phone.",
+      "cloth ends on top of phone."
+    ],
+    "caption_votes": [
+      {
+        "choice": "B",
+        "raw": "B\n\nExecution B more faithfully represents the demonstrated manipulation because it correctly models the cloth being placed *on top of* the phone (matching photo 5\u20138 where the cloth is used to wipe the phone\u2019s back), whereas Execution A places the cloth *underneath* the phone \u2014 which contradicts the visual evidence. Also, B aligns the cloth\u2019s grip with the phone\u2019s normal (matching the wiping motion), while A misaligns it to the phone\u2019s underside",
+        "order": [
+          "baseline",
+          "edit"
+        ]
+      },
+      {
+        "choice": "B",
+        "raw": "B\n\nExecution B more faithfully represents the demonstrated manipulation because it correctly models the cloth being placed *on the phone\u2019s surface* (not \u201con top of\u201d as in A), traces a path *along the phone\u2019s surface* (matching the wiping motion), and ends with the cloth *discarded beside the phone* (specifically \u201cto the right of phone\u201d in B, which aligns with the final state in the caption). Execution A incorrectly places the cloth \u201c",
+        "order": [
+          "edit",
+          "baseline"
+        ]
+      }
+    ],
+    "video_vote": {
+      "choice": "B",
+      "raw": "B. Execution B correctly describes the cloth being placed to the right of the phone, matching the visual evidence, while Execution A incorrectly claims the cloth ends on top of the phone.",
+      "order": [
+        "edit",
+        "baseline"
+      ]
+    },
+    "video_frames": [
+      0,
+      19,
+      37,
+      56,
+      75,
+      94,
+      112,
+      131,
+      150,
+      168,
+      187
+    ],
+    "caption_preferred": false,
+    "video_preference": "baseline",
+    "joint_agreement": false
   }
 }

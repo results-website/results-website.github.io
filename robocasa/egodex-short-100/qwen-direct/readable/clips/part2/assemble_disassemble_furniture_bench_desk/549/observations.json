@@ -123,5 +123,89 @@
     "plan": "The left hand grasps the leftmost vertical stack and pulls free from the fitting base. It sets the leftmost vertical stack down on the left side of the green surface.",
     "verdict": "MATCH. The left hand grasps the leftmost vertical stack and pulls it free from the base, then places it down on the green surface to the left.",
     "prompt": "Judge whether this description would accomplish what the person does. Check the main object, which way it moves, each destination, and any indispensable intermediate action. A hand resting on the table may be ignored. If the event is an attachment, inspect whether the part actually ends attached, detached or unchanged. Reply MATCH, MISMATCH or UNCERTAIN, with one sentence of visual evidence. Candidate description:\nThe left hand grasps the leftmost vertical stack and pulls free from the fitting base. It sets the leftmost vertical stack down on the left side of the green surface."
+  },
+  "cycle-caption": {
+    "caption": "1. A person\u2019s left hand reaches toward a white plastic structure on a green surface, while the right hand steadies the base.  \n2. The left hand grasps a vertical white block attached to the structure\u2019s left side.  \n3. The left hand lifts the block slightly, rotating it to disengage it from the base.  \n4. The block is fully detached and moved away from the structure, placed beside it on the green surface.  \n5. The right hand remains on the base, holding it steady throughout.  \n6. The left hand releases the block, leaving it resting on the green surface.  \n7. The right hand continues to hold the base, ensuring stability.  \n8. The left hand moves away from the block, no longer interacting with it.  \n9. The structure remains intact, with two other vertical blocks still attached.  \n10. The block is now separate from the structure, lying on the green surface.  \n11. The right hand maintains contact with the base, preventing movement.  \n12. The scene ends with the block detached and the structure partially assembled, both resting on the green surface.",
+    "frames": [
+      0,
+      13,
+      25,
+      38,
+      51,
+      63,
+      76,
+      88,
+      101,
+      114,
+      126,
+      139
+    ],
+    "video_sha256": "49f851cfa8b5900931f83faedd50b0f4ae2c36044c3e21c9f03d05ed90b5dc45",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-edit": {
+    "prompt_sha256": "14721e6eec2da8dd7da727c2ebd2da2496189c219c68366e3ea6c69e873ffb34",
+    "baseline_sha256": "28b9f67003e726f75918d44524fdbaa3788f677154d7e5b37173253c6d866d49",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The action is a disengagement and placement, not a transfer onto the base; the block is moved away and placed beside the structure, not on it.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"op\": \"EXTRACT\",\n      \"dest\": \"green surface\",\n      \"relation\": \"NEAR\",\n      \"brace\": \"white plastic base\",\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The action is a disengagement and placement, not a transfer onto the base; the block is moved away and placed beside the structure, not on it.",
+      "steps": [
+        {
+          "base": 0,
+          "op": "EXTRACT",
+          "dest": "green surface",
+          "relation": "NEAR",
+          "brace": "white plastic base",
+          "starts": "take",
+          "orientation": "KEEP"
+        }
+      ]
+    }
+  },
+  "cycle-first": {
+    "baseline_sha256": "28b9f67003e726f75918d44524fdbaa3788f677154d7e5b37173253c6d866d49",
+    "caption_sha256": "d5e2f1fbbae6e8bfaf54e7cb39076f147edcd9778565049fd102b1e3efe8df92",
+    "status": "invalid edit",
+    "reason": "The motion needs a visible work surface, receiver or fitting."
+  },
+  "cycle-retry": {
+    "prompt_sha256": "9d363ceb45039fea59ace044277e7db59a8ee0338e88347e46d8d3557bddc7ba",
+    "baseline_sha256": "28b9f67003e726f75918d44524fdbaa3788f677154d7e5b37173253c6d866d49",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The block is extracted from the structure and placed beside it on the green surface, not transferred onto the base; the receiver must be the green surface, not the base.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"dest\": \"green surface\",\n      \"relation\": \"NEAR\",\n      \"brace\": \"white plastic base\",\n      \"op\": \"EXTRACT\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The block is extracted from the structure and placed beside it on the green surface, not transferred onto the base; the receiver must be the green surface, not the base.",
+      "steps": [
+        {
+          "base": 0,
+          "dest": "green surface",
+          "relation": "NEAR",
+          "brace": "white plastic base",
+          "op": "EXTRACT"
+        }
+      ]
+    }
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": "28b9f67003e726f75918d44524fdbaa3788f677154d7e5b37173253c6d866d49",
+    "caption_sha256": "d5e2f1fbbae6e8bfaf54e7cb39076f147edcd9778565049fd102b1e3efe8df92",
+    "status": "invalid edit",
+    "reason": "The motion needs a visible work surface, receiver or fitting.",
+    "retried": true
+  },
+  "cycle-outcome": {
+    "prompt_sha256": "05b05f2e7591ae6069bce8f7c435e93b3485d5c0116fdb8c7aa014efaf17d527",
+    "raw": "0 | ON | \"The block is fully detached and moved away from the structure, placed beside it on the green surface.\"",
+    "proposal": null,
+    "baseline_sha256": "28b9f67003e726f75918d44524fdbaa3788f677154d7e5b37173253c6d866d49"
+  },
+  "cycle-candidate": {
+    "baseline_sha256": "28b9f67003e726f75918d44524fdbaa3788f677154d7e5b37173253c6d866d49",
+    "caption_sha256": "d5e2f1fbbae6e8bfaf54e7cb39076f147edcd9778565049fd102b1e3efe8df92",
+    "status": "invalid edit",
+    "reason": "The motion needs a visible work surface, receiver or fitting.",
+    "retried": true
   }
 }

@@ -168,5 +168,223 @@
     "plan": "The right hand picks up the bottle. It releases the bottle on the bedsheet.\nThe left hand picks up the cup. It releases the cup on the bedsheet.",
     "verdict": "MATCH. The right hand picks up the bottle and releases it back on the bedsheet, and the left hand picks up the cup and releases it back on the bedsheet, with no intermediate actions required.",
     "prompt": "Judge whether this description would accomplish what the person does. Check the main object, which way it moves, each destination, and any indispensable intermediate action. A hand resting on the table may be ignored. If the event is an attachment, inspect whether the part actually ends attached, detached or unchanged. Reply MATCH, MISMATCH or UNCERTAIN, with one sentence of visual evidence. Candidate description:\nThe right hand picks up the bottle. It releases the bottle on the bedsheet.\nThe left hand picks up the cup. It releases the cup on the bedsheet."
+  },
+  "cycle-caption": {
+    "caption": "1. The scene shows a bed with a green sheet, a pink pillow, and a shelf above holding bowls and a phone. Two hands are visible, one holding a dark cup, the other a water bottle.\n2. At 0-1, both hands hover near the cup and bottle, preparing to interact.\n3. At 2-4, the left hand grasps the cup, while the right hand holds the bottle steady.\n4. At 5-7, the right hand tilts the bottle to pour water into the cup held by the left hand.\n5. At 8-10, the right hand lowers the bottle, releasing it back onto the bed, while the left hand keeps the cup steady.\n6. At 11, both hands release their objects, leaving the cup and bottle on the bed.\n7. The cup remains upright, and the bottle is upright with its cap on.\n8. No tools or payloads are distinguished beyond the bottle as the source and cup as the container.\n9. The water pouring is the only manipulation, occurring between frames 5-7.\n10. The final state shows both objects resting on the bed, with no further movement or interaction.",
+    "frames": [
+      0,
+      6,
+      11,
+      17,
+      22,
+      28,
+      33,
+      39,
+      44,
+      50,
+      55,
+      61
+    ],
+    "video_sha256": "2a6ac091454a2408a05edaee74fb9d5a1440bdb035e33fb88f44ac5f3077974e",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-edit": {
+    "prompt_sha256": "3bfc18ea5887bd2de1ab37e98999d0cc801ca80f99c14c1bb132745f726da51a",
+    "baseline_sha256": "b4d37be4a2e124366a9c2c0369a4030c199f2bdaa287eedab9d08e803fdd4148",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The current step incorrectly assigns the POUR operation to the right hand while holding the bottle, but the video shows the right hand tilting the bottle to pour into the cup held by the left hand; the step must specify the left hand as the holder and the right hand as the pourer with correct brace and orientation.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"hand\": \"left\",\n      \"part\": \"cup\",\n      \"op\": \"MOVE\",\n      \"feature\": \"bed\",\n      \"relation\": \"ON\",\n      \"dest\": \"bed\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    },\n    {\n      \"base\": 1,\n      \"hand\": \"right\",\n      \"part\": \"bottle\",\n      \"op\": \"MOVE\",\n      \"feature\": \"bed\",\n      \"relation\": \"ON\",\n      \"dest\": \"bed\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    },\n    {\n      \"base\": 2,\n      \"hand\": \"left\",\n      \"part\": \"cup\",\n      \"op\": \"GRASP\",\n      \"feature\": \"cup\",\n      \"relation\": \"HELD\",\n      \"dest\": null,\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    },\n    {\n      \"base\": 3,\n      \"hand\": \"right\",\n      \"part\": \"bottle\",\n      \"op\": \"GRASP\",\n      \"feature\": \"bottle\",\n      \"relation\": \"HELD\",\n      \"dest\": null,\n      \"brace\": \"cup\",\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    },\n    {\n      \"base\": 4,\n      \"hand\": \"right\",\n      \"part\": \"bottle\",\n      \"op\": \"POUR\",\n      \"feature\": \"cup\",\n      \"relation\": \"IN\",\n      \"dest\": \"cup\",\n      \"brace\": \"cup\",\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": true\n    },\n    {\n      \"base\": 5,\n      \"hand\": \"right\",\n      \"part\": \"bottle\",\n      \"op\": \"RELEASE\",\n      \"feature\": \"bed\",\n      \"relation\": \"ON\",\n      \"dest\": \"bed\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    },\n    {\n      \"base\": 6,\n      \"hand\": \"left\",\n      \"part\": \"cup\",\n      \"op\": \"RELEASE\",\n      \"feature\": \"bed\",\n      \"relation\": \"ON\",\n      \"dest\": \"bed\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The current step incorrectly assigns the POUR operation to the right hand while holding the bottle, but the video shows the right hand tilting the bottle to pour into the cup held by the left hand; the step must specify the left hand as the holder and the right hand as the pourer with correct brace and orientation.",
+      "steps": [
+        {
+          "base": 0,
+          "hand": "left",
+          "part": "cup",
+          "op": "MOVE",
+          "feature": "bed",
+          "relation": "ON",
+          "dest": "bed",
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": false
+        },
+        {
+          "base": 1,
+          "hand": "right",
+          "part": "bottle",
+          "op": "MOVE",
+          "feature": "bed",
+          "relation": "ON",
+          "dest": "bed",
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": false
+        },
+        {
+          "base": 2,
+          "hand": "left",
+          "part": "cup",
+          "op": "GRASP",
+          "feature": "cup",
+          "relation": "HELD",
+          "dest": null,
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": false
+        },
+        {
+          "base": 3,
+          "hand": "right",
+          "part": "bottle",
+          "op": "GRASP",
+          "feature": "bottle",
+          "relation": "HELD",
+          "dest": null,
+          "brace": "cup",
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": false
+        },
+        {
+          "base": 4,
+          "hand": "right",
+          "part": "bottle",
+          "op": "POUR",
+          "feature": "cup",
+          "relation": "IN",
+          "dest": "cup",
+          "brace": "cup",
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": true
+        },
+        {
+          "base": 5,
+          "hand": "right",
+          "part": "bottle",
+          "op": "RELEASE",
+          "feature": "bed",
+          "relation": "ON",
+          "dest": "bed",
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": false
+        },
+        {
+          "base": 6,
+          "hand": "left",
+          "part": "cup",
+          "op": "RELEASE",
+          "feature": "bed",
+          "relation": "ON",
+          "dest": "bed",
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": false
+        }
+      ]
+    }
+  },
+  "cycle-first": {
+    "baseline_sha256": "b4d37be4a2e124366a9c2c0369a4030c199f2bdaa287eedab9d08e803fdd4148",
+    "caption_sha256": "a62951a686ecb2959e10e966adb250c151c82dc6f087a8e351422c0f30326031",
+    "status": "invalid edit",
+    "reason": "The operator would have to choose the release location."
+  },
+  "cycle-retry": {
+    "prompt_sha256": "4e0da14c1b7d908f6237bc58198e6e3c31c7493a4ccdac33405cf39e3abeb079",
+    "baseline_sha256": "b4d37be4a2e124366a9c2c0369a4030c199f2bdaa287eedab9d08e803fdd4148",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The current step incorrectly assigns the POUR operation to the right hand while holding the bottle, but the video shows the right hand tilting the bottle to pour into the cup held by the left hand; the step must specify the left hand as the holder and the right hand as the pourer with correct brace and orientation.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"hand\": \"left\",\n      \"part\": \"cup\",\n      \"op\": \"GRASP\",\n      \"feature\": \"cup\",\n      \"relation\": \"HELD\",\n      \"dest\": null,\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    },\n    {\n      \"base\": 1,\n      \"hand\": \"right\",\n      \"part\": \"bottle\",\n      \"op\": \"GRASP\",\n      \"feature\": \"bottle\",\n      \"relation\": \"HELD\",\n      \"dest\": null,\n      \"brace\": \"cup\",\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    },\n    {\n      \"base\": 2,\n      \"hand\": \"right\",\n      \"part\": \"bottle\",\n      \"op\": \"POUR\",\n      \"feature\": \"cup\",\n      \"relation\": \"IN\",\n      \"dest\": \"cup\",\n      \"brace\": \"cup\",\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": true\n    },\n    {\n      \"base\": 3,\n      \"hand\": \"right\",\n      \"part\": \"bottle\",\n      \"op\": \"RELEASE\",\n      \"feature\": \"bed\",\n      \"relation\": \"ON\",\n      \"dest\": \"bed\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    },\n    {\n      \"base\": 4,\n      \"hand\": \"left\",\n      \"part\": \"cup\",\n      \"op\": \"RELEASE\",\n      \"feature\": \"bed\",\n      \"relation\": \"ON\",\n      \"dest\": \"bed\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The current step incorrectly assigns the POUR operation to the right hand while holding the bottle, but the video shows the right hand tilting the bottle to pour into the cup held by the left hand; the step must specify the left hand as the holder and the right hand as the pourer with correct brace and orientation.",
+      "steps": [
+        {
+          "base": 0,
+          "hand": "left",
+          "part": "cup",
+          "op": "GRASP",
+          "feature": "cup",
+          "relation": "HELD",
+          "dest": null,
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": false
+        },
+        {
+          "base": 1,
+          "hand": "right",
+          "part": "bottle",
+          "op": "GRASP",
+          "feature": "bottle",
+          "relation": "HELD",
+          "dest": null,
+          "brace": "cup",
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": false
+        },
+        {
+          "base": 2,
+          "hand": "right",
+          "part": "bottle",
+          "op": "POUR",
+          "feature": "cup",
+          "relation": "IN",
+          "dest": "cup",
+          "brace": "cup",
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": true
+        },
+        {
+          "base": 3,
+          "hand": "right",
+          "part": "bottle",
+          "op": "RELEASE",
+          "feature": "bed",
+          "relation": "ON",
+          "dest": "bed",
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": false
+        },
+        {
+          "base": 4,
+          "hand": "left",
+          "part": "cup",
+          "op": "RELEASE",
+          "feature": "bed",
+          "relation": "ON",
+          "dest": "bed",
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": false
+        }
+      ]
+    }
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": "b4d37be4a2e124366a9c2c0369a4030c199f2bdaa287eedab9d08e803fdd4148",
+    "caption_sha256": "a62951a686ecb2959e10e966adb250c151c82dc6f087a8e351422c0f30326031",
+    "status": "invalid edit",
+    "reason": "Unsupported manipulation.",
+    "retried": true
+  },
+  "cycle-candidate": {
+    "baseline_sha256": "b4d37be4a2e124366a9c2c0369a4030c199f2bdaa287eedab9d08e803fdd4148",
+    "caption_sha256": "a62951a686ecb2959e10e966adb250c151c82dc6f087a8e351422c0f30326031",
+    "status": "invalid edit",
+    "reason": "Unsupported manipulation.",
+    "retried": true
   }
 }

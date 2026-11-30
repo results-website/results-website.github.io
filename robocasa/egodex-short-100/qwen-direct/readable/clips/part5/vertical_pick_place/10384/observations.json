@@ -197,5 +197,84 @@
         "raw": "KEEP"
       }
     ]
+  },
+  "cycle-caption": {
+    "caption": "1. A person in a white ribbed sweater sits at a yellow surface, hands resting near a small, clear plastic bottle with a blue label and a transparent container behind it.  \n2. The right hand reaches for the bottle, grasps it, and lifts it from the surface.  \n3. The bottle is moved toward the transparent container, which is positioned behind the bottle.  \n4. The bottle is placed inside the container, partially submerged.  \n5. The right hand releases the bottle, letting it rest inside the container.  \n6. The right hand then moves away, while the left hand remains stationary.  \n7. The bottle remains inside the container, visible through its transparent walls.  \n8. The person\u2019s hands are now both resting on the surface, with no further interaction.  \n9. The bottle stays inside the container, and no further manipulation occurs.  \n10. The scene remains static, with the bottle inside the container and hands resting.  \n11. The final state shows the bottle contained within the transparent container, with no visible movement or change.  \n12. The bottle\u2019s label is visible, and the container remains empty except for the bottle.",
+    "frames": [
+      0,
+      8,
+      15,
+      23,
+      31,
+      38,
+      46,
+      53,
+      61,
+      69,
+      76,
+      84
+    ],
+    "video_sha256": "f147b6f787077087a285c669f6f2365a14c6ed5bd7e3820e81ea9b6e1467a9dc",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-edit": {
+    "prompt_sha256": "cbae0e27aca94a9ed739708e98312fb19cfdb9b7288314caf7b50699905af433",
+    "baseline_sha256": "be28b5f41bd55ef04b6d702b50900be4e8374101b191d580235beaf50672591d",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The current step omits the initial grasp and lift of the bottle, and incorrectly assumes the bottle is moved directly into the container without specifying the hand's initial action or the intermediate lift phase.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"hand\": \"right\",\n      \"part\": \"hand sanitizer bottle\",\n      \"op\": \"MOVE\",\n      \"feature\": null,\n      \"relation\": \"IN\",\n      \"dest\": \"clear plastic container\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The current step omits the initial grasp and lift of the bottle, and incorrectly assumes the bottle is moved directly into the container without specifying the hand's initial action or the intermediate lift phase.",
+      "steps": [
+        {
+          "base": 0,
+          "hand": "right",
+          "part": "hand sanitizer bottle",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "IN",
+          "dest": "clear plastic container",
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP"
+        }
+      ]
+    }
+  },
+  "cycle-first": {
+    "baseline_sha256": "be28b5f41bd55ef04b6d702b50900be4e8374101b191d580235beaf50672591d",
+    "caption_sha256": "96c09b7490e40544502e21d536d9ed7050bf1deed71b1bc19f6205991dd3d012",
+    "status": "unchanged",
+    "reason": "The current step omits the initial grasp and lift of the bottle, and incorrectly assumes the bottle is moved directly into the container without specifying the hand's initial action or the intermediate lift phase."
+  },
+  "cycle-retry": {
+    "prompt_sha256": "87f69e7f25c3bcf33bbf05abe920f76c13e0546e196c0b14c5b29194d5a66eab",
+    "baseline_sha256": "be28b5f41bd55ef04b6d702b50900be4e8374101b191d580235beaf50672591d",
+    "raw": "{\n  \"decision\": \"KEEP\",\n  \"reason\": \"The current step correctly encodes the entire sequence as a single MOVE operation encompassing grasp, lift, transport, and placement, matching the video's single continuous action without requiring additional steps.\",\n  \"steps\": []\n}",
+    "proposal": {
+      "decision": "KEEP",
+      "reason": "The current step correctly encodes the entire sequence as a single MOVE operation encompassing grasp, lift, transport, and placement, matching the video's single continuous action without requiring additional steps.",
+      "steps": []
+    }
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": "be28b5f41bd55ef04b6d702b50900be4e8374101b191d580235beaf50672591d",
+    "caption_sha256": "96c09b7490e40544502e21d536d9ed7050bf1deed71b1bc19f6205991dd3d012",
+    "status": "keep",
+    "reason": "The current step correctly encodes the entire sequence as a single MOVE operation encompassing grasp, lift, transport, and placement, matching the video's single continuous action without requiring additional steps.",
+    "retried": true
+  },
+  "cycle-outcome": {
+    "prompt_sha256": "5d07c4372d5aa466dab5c77d5562858abb01b11cca7d2308b08da1b26083bb9d",
+    "raw": "5 | IN | \"The right hand releases the bottle, letting it rest inside the container.\"",
+    "proposal": null,
+    "baseline_sha256": "be28b5f41bd55ef04b6d702b50900be4e8374101b191d580235beaf50672591d"
+  },
+  "cycle-candidate": {
+    "baseline_sha256": "be28b5f41bd55ef04b6d702b50900be4e8374101b191d580235beaf50672591d",
+    "caption_sha256": "96c09b7490e40544502e21d536d9ed7050bf1deed71b1bc19f6205991dd3d012",
+    "status": "keep",
+    "reason": "The current step correctly encodes the entire sequence as a single MOVE operation encompassing grasp, lift, transport, and placement, matching the video's single continuous action without requiring additional steps.",
+    "retried": true
   }
 }

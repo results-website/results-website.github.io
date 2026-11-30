@@ -4666,5 +4666,1570 @@
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('coca-cola bottle').center\nbrace_xyz, brace_quat = sample_grasp_pose('coca-cola bottle', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('coca-cola bottle cap', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('coca-cola bottle cap', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\npivot = item_pose.center.copy()\naxis = pivot - brace_center\nif np.linalg.norm(axis) < 0.005:\n    raise ValueError(\"Cannot locate the fastener axis relative to its housing\")\naxis = axis / np.linalg.norm(axis)\naxis = -axis if axis[2] < 0 else axis\nif axis[2] < 0.7:\n    raise ValueError(\"This wrist-turn estimate assumes an upright fastener\")\n# Replay one measured wrist turn around the fastener center.\nstart_rotation = Rotation.from_quat(np.roll(grip_quat, -1))\nradius = grip_xyz - pivot\nfor degrees in np.linspace(0, 14, 3):\n    twist = Rotation.from_rotvec(axis * np.deg2rad(degrees))\n    grip_xyz = pivot + twist.apply(radius)\n    grip_quat = np.roll((twist * start_rotation).as_quat(), 1)\n    goto_pose_arm1(grip_xyz, grip_quat)\ngrip_offset = twist.apply(grip_offset)\n# Withdraw along the estimated axis after the observed turn.\ngrip_xyz = grip_xyz + axis * max(item_pose.span[2], 0.025)\ngoto_pose_arm1(grip_xyz, grip_quat)\n\ngoal_pose = get_object_pose('coca-cola bottle', return_bbox_extent=True)\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([0, -1])  # right of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n",
     "reading": "Arm0 grasps the coca-cola bottle at the brace pose, then Arm1 grasps the bottle cap. Arm1 rotates the cap 14 degrees around the bottle\u2019s axis (in 3 steps), then withdraws along the axis before lifting and transporting the cap to a landing spot beside the bottle on the tabletop, releasing it and opening its gripper. Arm0 releases the bottle and opens its gripper."
+  },
+  "cycle": {
+    "result": {
+      "id": "part4/screw_unscrew_bottle_cap/1577",
+      "events": [
+        {
+          "hand": "right",
+          "part": "coca-cola bottle cap",
+          "op": "UNSCREW",
+          "feature": "threaded neck of coca-cola bottle",
+          "relation": "RIGHT",
+          "dest": "coca-cola bottle",
+          "brace": "coca-cola bottle",
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true,
+          "twist": {
+            "degrees": 14,
+            "frames": [
+              52,
+              70
+            ],
+            "method": "Largest signed upright-axis wrist excursion over at most 0.8 s, relative to the supporting wrist when present. One visible turn; thread pitch and full release angle are unknown."
+          }
+        }
+      ],
+      "api_profile": "two_arm",
+      "evidence": {},
+      "status": "compiled",
+      "error": null,
+      "sha256": "50cd2777cdd756cf043dce508e98a36bc6e28023ce0bd4310ca98d81fa072af5",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": false,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              false
+            ],
+            [
+              "placed right coca-cola bottle",
+              true
+            ],
+            [
+              "final ownership of coca-cola bottle cap",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "coca-cola bottle"
+            ],
+            [
+              "close",
+              "right",
+              "coca-cola bottle cap"
+            ],
+            [
+              "open",
+              "right",
+              "coca-cola bottle cap"
+            ],
+            [
+              "open",
+              "left",
+              "coca-cola bottle"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": false,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              false
+            ],
+            [
+              "placed right coca-cola bottle",
+              true
+            ],
+            [
+              "final ownership of coca-cola bottle cap",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "coca-cola bottle"
+            ],
+            [
+              "close",
+              "right",
+              "coca-cola bottle cap"
+            ],
+            [
+              "open",
+              "right",
+              "coca-cola bottle cap"
+            ],
+            [
+              "open",
+              "left",
+              "coca-cola bottle"
+            ]
+          ]
+        }
+      ],
+      "cycle": {
+        "disposition": "invalid edit",
+        "caption": "1. A person\u2019s hands rest on a wooden table, a clear plastic Coca-Cola bottle with a red cap centered between them.  \n2. The left hand grasps the bottle, lifting it slightly.  \n3. Both hands rotate the bottle horizontally, revealing its label.  \n4. The right hand grips the red cap, twisting it off.  \n5. The cap is removed and placed on the table beside the bottle.  \n6. The left hand holds the bottle steady while the right hand releases the cap.  \n7. The bottle remains upright, now uncapped, with the cap lying on the table.  \n8. The left hand releases the bottle, letting it rest on the table.  \n9. The right hand remains idle, hovering near the cap.  \n10. The bottle stays uncapped, cap beside it, hands resting on the table.  \n11. No further action occurs; the scene ends with the bottle uncapped and stationary.  \n12. All objects remain visible and unchanged in position.",
+        "frames": [
+          0,
+          9,
+          18,
+          26,
+          35,
+          44,
+          53,
+          62,
+          71,
+          79,
+          88,
+          97
+        ],
+        "reason": "Invalid or repeated baseline step.",
+        "baseline_sha256": "50cd2777cdd756cf043dce508e98a36bc6e28023ce0bd4310ca98d81fa072af5",
+        "match": null
+      }
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.09,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.09,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3208,
+                -0.1493,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.09,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3208,
+                -0.1493,
+                0.093
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp coca-cola bottle",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.09,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3208,
+                -0.1493,
+                0.093
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.09,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3208,
+                -0.1493,
+                0.093
+              ],
+              "right": [
+                0.321,
+                -0.1498,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.09,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3208,
+                -0.1493,
+                0.093
+              ],
+              "right": [
+                0.321,
+                -0.1498,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp coca-cola bottle cap",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.09,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3208,
+                -0.1493,
+                0.093
+              ],
+              "right": [
+                0.321,
+                -0.1498,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.09,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3208,
+                -0.1493,
+                0.093
+              ],
+              "right": [
+                0.321,
+                -0.1498,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.09,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3208,
+                -0.1493,
+                0.093
+              ],
+              "right": [
+                0.3203,
+                -0.1483,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.09,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3208,
+                -0.1493,
+                0.093
+              ],
+              "right": [
+                0.3194,
+                -0.1469,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3086,
+                -0.1549,
+                0.185,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.09,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3208,
+                -0.1493,
+                0.093
+              ],
+              "right": [
+                0.3194,
+                -0.1469,
+                0.188
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3086,
+                -0.1549,
+                0.25,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.09,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3208,
+                -0.1493,
+                0.093
+              ],
+              "right": [
+                0.3194,
+                -0.1469,
+                0.253
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3086,
+                -0.2199,
+                0.25,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.09,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3208,
+                -0.1493,
+                0.093
+              ],
+              "right": [
+                0.3194,
+                -0.2119,
+                0.253
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3086,
+                -0.2199,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.09,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3208,
+                -0.1493,
+                0.093
+              ],
+              "right": [
+                0.3194,
+                -0.2119,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release coca-cola bottle cap",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3086,
+                -0.2199,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.09,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3208,
+                -0.1493,
+                0.093
+              ],
+              "right": [
+                0.3194,
+                -0.2119,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3086,
+                -0.2199,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.09,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3208,
+                -0.1493,
+                0.093
+              ],
+              "right": [
+                0.3194,
+                -0.2119,
+                0.218
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release coca-cola bottle",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3086,
+                -0.2199,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3086,
+                -0.1549,
+                0.09,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3208,
+                -0.1493,
+                0.093
+              ],
+              "right": [
+                0.3194,
+                -0.2119,
+                0.218
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "coca-cola bottle cap": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "threaded neck of coca-cola bottle": [
+            0.022,
+            0.017,
+            0.009
+          ],
+          "coca-cola bottle": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.09,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.09,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3816,
+                -0.1764,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.09,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3816,
+                -0.1764,
+                0.093
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp coca-cola bottle",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.09,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3816,
+                -0.1764,
+                0.093
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.09,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3816,
+                -0.1764,
+                0.093
+              ],
+              "right": [
+                0.3815,
+                -0.1764,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.09,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3816,
+                -0.1764,
+                0.093
+              ],
+              "right": [
+                0.3815,
+                -0.1764,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp coca-cola bottle cap",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.09,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3816,
+                -0.1764,
+                0.093
+              ],
+              "right": [
+                0.3815,
+                -0.1764,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.09,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3816,
+                -0.1764,
+                0.093
+              ],
+              "right": [
+                0.3815,
+                -0.1764,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.09,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3816,
+                -0.1764,
+                0.093
+              ],
+              "right": [
+                0.3831,
+                -0.1761,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.09,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3816,
+                -0.1764,
+                0.093
+              ],
+              "right": [
+                0.3847,
+                -0.1755,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3796,
+                -0.1631,
+                0.185,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.09,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3816,
+                -0.1764,
+                0.093
+              ],
+              "right": [
+                0.3847,
+                -0.1755,
+                0.188
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3796,
+                -0.1631,
+                0.25,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.09,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3816,
+                -0.1764,
+                0.093
+              ],
+              "right": [
+                0.3847,
+                -0.1755,
+                0.253
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3796,
+                -0.2281,
+                0.25,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.09,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3816,
+                -0.1764,
+                0.093
+              ],
+              "right": [
+                0.3847,
+                -0.2405,
+                0.253
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.09,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3816,
+                -0.1764,
+                0.093
+              ],
+              "right": [
+                0.3847,
+                -0.2405,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release coca-cola bottle cap",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.09,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3816,
+                -0.1764,
+                0.093
+              ],
+              "right": [
+                0.3847,
+                -0.2405,
+                0.153
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.09,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3816,
+                -0.1764,
+                0.093
+              ],
+              "right": [
+                0.3847,
+                -0.2405,
+                0.218
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release coca-cola bottle",
+            "objects": {
+              "coca-cola bottle cap": [
+                0.3796,
+                -0.2281,
+                0.15,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "threaded neck of coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "coca-cola bottle": [
+                0.3796,
+                -0.1631,
+                0.09,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3816,
+                -0.1764,
+                0.093
+              ],
+              "right": [
+                0.3847,
+                -0.2405,
+                0.218
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "coca-cola bottle cap": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "threaded neck of coca-cola bottle": [
+            0.022,
+            0.017,
+            0.009
+          ],
+          "coca-cola bottle": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      }
+    ],
+    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('coca-cola bottle').center\nbrace_xyz, brace_quat = sample_grasp_pose('coca-cola bottle', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('coca-cola bottle cap', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('coca-cola bottle cap', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\npivot = item_pose.center.copy()\naxis = pivot - brace_center\nif np.linalg.norm(axis) < 0.005:\n    raise ValueError(\"Cannot locate the fastener axis relative to its housing\")\naxis = axis / np.linalg.norm(axis)\naxis = -axis if axis[2] < 0 else axis\nif axis[2] < 0.7:\n    raise ValueError(\"This wrist-turn estimate assumes an upright fastener\")\n# Replay one measured wrist turn around the fastener center.\nstart_rotation = Rotation.from_quat(np.roll(grip_quat, -1))\nradius = grip_xyz - pivot\nfor degrees in np.linspace(0, 14, 3):\n    twist = Rotation.from_rotvec(axis * np.deg2rad(degrees))\n    grip_xyz = pivot + twist.apply(radius)\n    grip_quat = np.roll((twist * start_rotation).as_quat(), 1)\n    goto_pose_arm1(grip_xyz, grip_quat)\ngrip_offset = twist.apply(grip_offset)\n# Withdraw along the estimated axis after the observed turn.\ngrip_xyz = grip_xyz + axis * max(item_pose.span[2], 0.025)\ngoto_pose_arm1(grip_xyz, grip_quat)\n\ngoal_pose = get_object_pose('coca-cola bottle', return_bbox_extent=True)\ntable_pose = get_object_pose('tabletop', return_bbox_extent=True)\ntable_z = table_pose.center[2] + table_pose.span[2] / 2\nside_xy = np.array([0, -1])  # right of the landmark\nlanding = goal_pose.center.copy()\nlanding[:2] += side_xy * ((goal_pose.span[:2] + item_pose.span[:2]) / 2 + 0.025)\nlanding[2] = table_z + item_pose.span[2] / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n",
+    "reading": "Arm0 grasps the coca-cola bottle at the brace pose, then Arm1 grasps the bottle cap. Arm1 rotates the cap 14 degrees around the bottle\u2019s axis (in 3 steps), then withdraws along the axis before lifting and transporting the cap to a landing spot beside the bottle on the tabletop, releasing it and opening its gripper. Arm0 releases the bottle and opens its gripper."
   }
 }

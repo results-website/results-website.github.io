@@ -195,5 +195,139 @@
     "plan": "The right hand grasps the small white cube and presses into the fitting main white structure. It sets the small white cube down on the near side of the main white structure.",
     "verdict": "MISMATCH. The right hand picks up the small white cube and places it on the main structure, but the cube is not pressed into a fitting; it is simply set down on top of the structure, not integrated into it.",
     "prompt": "Judge whether this description would accomplish what the person does. Check the main object, which way it moves, each destination, and any indispensable intermediate action. A hand resting on the table may be ignored. If the event is an attachment, inspect whether the part actually ends attached, detached or unchanged. Reply MATCH, MISMATCH or UNCERTAIN, with one sentence of visual evidence. Candidate description:\nThe right hand grasps the small white cube and presses into the fitting main white structure. It sets the small white cube down on the near side of the main white structure."
+  },
+  "cycle-caption": {
+    "caption": "1. A person assembles a white plastic model on a blue bedsheet, with a pink pillow behind.  \n2. Left hand steadies the main body; right hand picks up a small cube from beside the model.  \n3. Right hand moves the cube toward the model\u2019s top surface.  \n4. Right hand places the cube onto the model\u2019s upper section.  \n5. Right hand releases the cube; left hand continues to stabilize the model.  \n6. Right hand reaches for another cube nearby.  \n7. Right hand lifts the second cube, preparing to attach it.  \n8. Right hand aligns the cube with the model\u2019s side.  \n9. Right hand presses the cube into place.  \n10. Right hand releases the cube; left hand remains fixed.  \n11. Right hand moves away; left hand holds the model steady.  \n12. Both hands are free; the model is partially assembled with two cubes attached.  \nAmbiguity: Exact fit of cubes is not visible. No tools or payloads are distinguished. All cubes are identical. Final state: Model partially assembled, two cubes attached.",
+    "frames": [
+      0,
+      7,
+      15,
+      22,
+      30,
+      37,
+      45,
+      52,
+      60,
+      67,
+      75,
+      82
+    ],
+    "video_sha256": "d53df3002271a74058f1b02d21b787f28e37146edccbd02fef00c6ad549bd57b",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-edit": {
+    "prompt_sha256": "78f66bd0eca0d71b093c6bc46f4ef184074f72cd41a04a5b96a031a93eb4981c",
+    "baseline_sha256": "4e53af87d462e3a42bff96d0c0d08c12a7edc98ff5e1821e3ff7754048c5e626",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The video shows two sequential cube attachments, but the current code only models the first insertion. The second cube requires a new step with updated brace and feature references, and the first step must be adjusted to reflect the initial steady grasp by the left hand.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"hand\": \"left\",\n      \"part\": \"white structure\",\n      \"op\": \"FASTEN\",\n      \"feature\": \"white structure\",\n      \"relation\": \"HELD\",\n      \"dest\": \"white structure\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"base\": 1,\n      \"hand\": \"right\",\n      \"part\": \"white cube\",\n      \"op\": \"INSERT\",\n      \"feature\": \"top rail of white structure\",\n      \"relation\": \"SEATED\",\n      \"dest\": \"top rail of white structure\",\n      \"brace\": \"white structure\",\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"base\": 2,\n      \"hand\": \"right\",\n      \"part\": \"white cube\",\n      \"op\": \"INSERT\",\n      \"feature\": \"side rail of white structure\",\n      \"relation\": \"SEATED\",\n      \"dest\": \"side rail of white structure\",\n      \"brace\": \"white structure\",\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The video shows two sequential cube attachments, but the current code only models the first insertion. The second cube requires a new step with updated brace and feature references, and the first step must be adjusted to reflect the initial steady grasp by the left hand.",
+      "steps": [
+        {
+          "base": 0,
+          "hand": "left",
+          "part": "white structure",
+          "op": "FASTEN",
+          "feature": "white structure",
+          "relation": "HELD",
+          "dest": "white structure",
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP"
+        },
+        {
+          "base": 1,
+          "hand": "right",
+          "part": "white cube",
+          "op": "INSERT",
+          "feature": "top rail of white structure",
+          "relation": "SEATED",
+          "dest": "top rail of white structure",
+          "brace": "white structure",
+          "starts": "take",
+          "orientation": "KEEP"
+        },
+        {
+          "base": 2,
+          "hand": "right",
+          "part": "white cube",
+          "op": "INSERT",
+          "feature": "side rail of white structure",
+          "relation": "SEATED",
+          "dest": "side rail of white structure",
+          "brace": "white structure",
+          "starts": "take",
+          "orientation": "KEEP"
+        }
+      ]
+    }
+  },
+  "cycle-first": {
+    "baseline_sha256": "4e53af87d462e3a42bff96d0c0d08c12a7edc98ff5e1821e3ff7754048c5e626",
+    "caption_sha256": "45e716c2ed18316acb700d66fbf63cc087a8d8f436107203b081f5a0f68d75fd",
+    "status": "invalid edit",
+    "reason": "Missing a visible mating feature."
+  },
+  "cycle-retry": {
+    "prompt_sha256": "659b3874d777c37f33e3dc11b2b834701cf8c70669bedcbac93fd9843a78db5f",
+    "baseline_sha256": "4e53af87d462e3a42bff96d0c0d08c12a7edc98ff5e1821e3ff7754048c5e626",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The second cube is attached to the side rail, not the top rail, and the brace must remain 'white structure' as the left hand stabilizes it throughout both insertions.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"hand\": \"left\",\n      \"part\": \"white structure\",\n      \"op\": \"FASTEN\",\n      \"feature\": \"white structure\",\n      \"relation\": \"HELD\",\n      \"dest\": \"white structure\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"base\": 1,\n      \"hand\": \"right\",\n      \"part\": \"white cube\",\n      \"op\": \"INSERT\",\n      \"feature\": \"top rail of white structure\",\n      \"relation\": \"SEATED\",\n      \"dest\": \"top rail of white structure\",\n      \"brace\": \"white structure\",\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"base\": 2,\n      \"hand\": \"right\",\n      \"part\": \"white cube\",\n      \"op\": \"INSERT\",\n      \"feature\": \"side rail of white structure\",\n      \"relation\": \"SEATED\",\n      \"dest\": \"side rail of white structure\",\n      \"brace\": \"white structure\",\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The second cube is attached to the side rail, not the top rail, and the brace must remain 'white structure' as the left hand stabilizes it throughout both insertions.",
+      "steps": [
+        {
+          "base": 0,
+          "hand": "left",
+          "part": "white structure",
+          "op": "FASTEN",
+          "feature": "white structure",
+          "relation": "HELD",
+          "dest": "white structure",
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP"
+        },
+        {
+          "base": 1,
+          "hand": "right",
+          "part": "white cube",
+          "op": "INSERT",
+          "feature": "top rail of white structure",
+          "relation": "SEATED",
+          "dest": "top rail of white structure",
+          "brace": "white structure",
+          "starts": "take",
+          "orientation": "KEEP"
+        },
+        {
+          "base": 2,
+          "hand": "right",
+          "part": "white cube",
+          "op": "INSERT",
+          "feature": "side rail of white structure",
+          "relation": "SEATED",
+          "dest": "side rail of white structure",
+          "brace": "white structure",
+          "starts": "take",
+          "orientation": "KEEP"
+        }
+      ]
+    }
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": "4e53af87d462e3a42bff96d0c0d08c12a7edc98ff5e1821e3ff7754048c5e626",
+    "caption_sha256": "45e716c2ed18316acb700d66fbf63cc087a8d8f436107203b081f5a0f68d75fd",
+    "status": "invalid edit",
+    "reason": "Missing a visible mating feature.",
+    "retried": true
+  },
+  "cycle-candidate": {
+    "baseline_sha256": "4e53af87d462e3a42bff96d0c0d08c12a7edc98ff5e1821e3ff7754048c5e626",
+    "caption_sha256": "45e716c2ed18316acb700d66fbf63cc087a8d8f436107203b081f5a0f68d75fd",
+    "status": "invalid edit",
+    "reason": "Missing a visible mating feature.",
+    "retried": true
   }
 }

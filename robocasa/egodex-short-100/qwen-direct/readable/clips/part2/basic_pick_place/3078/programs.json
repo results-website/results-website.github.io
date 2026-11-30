@@ -2643,5 +2643,747 @@
       }
     ],
     "cameraPrefix": "changes"
+  },
+  "cycle": {
+    "result": {
+      "id": "part2/basic_pick_place/3078",
+      "events": [
+        {
+          "hand": "right",
+          "part": "bread slice",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "IN",
+          "dest": "blue bowl",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "api_profile": "single",
+      "evidence": {
+        "verified_candidate": "Object and receiver were checked in both video orders."
+      },
+      "status": "compiled",
+      "error": null,
+      "sha256": "ec0f66c8c652910a7f3adb63877e2a04659927b755a8f63e9722539b0c199df4",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in blue bowl",
+              true
+            ],
+            [
+              "final ownership of bread slice",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "bread slice"
+            ],
+            [
+              "open",
+              "right",
+              "bread slice"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed in blue bowl",
+              true
+            ],
+            [
+              "final ownership of bread slice",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "bread slice"
+            ],
+            [
+              "open",
+              "right",
+              "bread slice"
+            ]
+          ]
+        }
+      ],
+      "cycle": {
+        "disposition": "kept after comparison",
+        "caption": "1. A person\u2019s hands rest on a pink surface before a white backdrop, surrounded by scattered objects: a blue bowl, a yellow sponge, an orange ball, white LEGO bricks, a small jar, and a yellow clothespin.  \n2. The right hand reaches for the yellow sponge, lifting it from beside the bowl.  \n3. The sponge is moved toward the blue bowl and placed inside it, resting on the bottom.  \n4. The right hand releases the sponge into the bowl, then returns to rest beside the left hand.  \n5. The sponge remains inside the bowl, no longer visible on the surface.  \n6. The scene remains static, with the bowl now containing the sponge, and other objects untouched.  \n7. No further manipulation occurs; all objects stay in place.  \n8. The final state: sponge inside bowl, other items undisturbed.  \n9. Ambiguity: no tool is used; no occlusion or movement beyond placement.  \n10. The left hand remains stationary throughout, providing no support or interaction.  \n11. The right hand performs the sole manipulation: picking up and placing the sponge.  \n12. The bowl is the target container; the sponge is the payload.  \n13. No turns, strokes, or repeated operations occur.  \n14. The sponge is fully contained within the bowl.  \n15. The demonstration ends with all objects in their final positions.",
+        "frames": [
+          0,
+          10,
+          19,
+          29,
+          38,
+          48,
+          57,
+          67,
+          76,
+          86,
+          95,
+          105
+        ],
+        "reason": "The object being moved is a yellow sponge, not a bread slice, and the target container is a blue bowl, which must be corrected to match the visual description.",
+        "baseline_sha256": "ec0f66c8c652910a7f3adb63877e2a04659927b755a8f63e9722539b0c199df4",
+        "match": {
+          "key": "9d4282cae96d1ce73b536ff27fe00feafa418d9a3cad19b930b99064452baa0f",
+          "baseline_sha256": "ec0f66c8c652910a7f3adb63877e2a04659927b755a8f63e9722539b0c199df4",
+          "sha256": "6d30bdd3f78d2289e930b5a8827d7296b32a0702271bf969cd2318686f1b4c96",
+          "caption_sha256": "357101d2fe408a391c828b24e58fc61ee0657b3f3b7775af4f7ce094bc759b57",
+          "baseline_account": "The robot grasps a bread slice, computes a grasp offset relative to the item\u2019s center. It then checks if the bread is longer than the bowl\u2019s diameter; if so, it rotates the bread to align its long axis vertically, adjusting grip offset and quaternion. It lowers the bread into the bowl\u2019s approximate interior, releasing it at a computed position. The gripper opens, and the robot lifts slightly post-release. No mechanical effect like friction or dynamic motion is modeled.",
+          "candidate_account": "The robot grasps a yellow sponge, computes its offset from the sponge\u2019s center, then rotates the sponge to align its long axis vertically if needed. It lifts the sponge to a transit height, moves it horizontally to a calculated release point above a blue bowl, and releases it. The sponge is then lifted slightly after release. The robot does not physically adjust the bowl or ensure the sponge enters it. No mechanical effect like friction or dynamic motion is modeled.",
+          "executed_placements": [
+            "bread slice ends inside blue bowl.",
+            "yellow sponge ends inside blue bowl."
+          ],
+          "caption_votes": [
+            {
+              "choice": "B",
+              "raw": "B\n\nExecution B matches the demonstrated manipulation more faithfully: it correctly identifies the yellow sponge as the manipulated object, describes the right hand (robot gripper) picking it up and placing it into the blue bowl, and notes the sponge ends inside the bowl without inventing operations like rotating the bread or adjusting the bowl. Execution A misidentifies the object (bread slice) and invents unnecessary steps (rotating bread, checking length, adjusting grip for bread), which are not",
+              "order": [
+                "baseline",
+                "edit"
+              ]
+            },
+            {
+              "choice": "TIE",
+              "raw": "TIE\n\nBoth executions describe placing an object (sponge in A, bread in B) into a bowl, with the robot computing offsets, rotating if needed, lifting, moving, and releasing \u2014 all matching the demonstrated sequence of picking up an object and placing it inside a bowl. The sponge in A and the bread in B are both placed inside the same blue bowl, and neither account invents operations beyond what\u2019s visible (e.g., no friction, no occlusion",
+              "order": [
+                "edit",
+                "baseline"
+              ]
+            }
+          ],
+          "video_vote": {
+            "choice": "B",
+            "raw": "B\nThe demonstrated action involves picking up the yellow sponge (not bread), placing it into the blue bowl, and the sponge ends inside the bowl. Execution A incorrectly identifies the object as a bread slice, while Execution B correctly identifies the yellow sponge and matches the object identity, temporal order, and final placement.",
+            "order": [
+              "baseline",
+              "edit"
+            ]
+          },
+          "video_frames": [
+            0,
+            10,
+            21,
+            32,
+            42,
+            52,
+            63,
+            74,
+            84,
+            94,
+            105
+          ],
+          "caption_preferred": false,
+          "video_preference": "edit",
+          "joint_agreement": false
+        }
+      }
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "bread slice": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue bowl": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread slice": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue bowl": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread slice": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue bowl": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp bread slice",
+            "objects": {
+              "bread slice": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue bowl": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread slice": [
+                0.3386,
+                -0.0003,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue bowl": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread slice": [
+                0.3086,
+                -0.1549,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue bowl": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3216,
+                -0.1584,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread slice": [
+                0.3086,
+                -0.1549,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue bowl": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3216,
+                -0.1584,
+                0.157
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release bread slice",
+            "objects": {
+              "bread slice": [
+                0.3086,
+                -0.1549,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue bowl": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3216,
+                -0.1584,
+                0.157
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread slice": [
+                0.3086,
+                -0.1549,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue bowl": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3216,
+                -0.1584,
+                0.222
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "bread slice": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "blue bowl": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "bread slice": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue bowl": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread slice": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue bowl": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread slice": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue bowl": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp bread slice",
+            "objects": {
+              "bread slice": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue bowl": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread slice": [
+                0.315,
+                0.0028,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue bowl": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread slice": [
+                0.3796,
+                -0.1631,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue bowl": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3918,
+                -0.1687,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread slice": [
+                0.3796,
+                -0.1631,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue bowl": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3918,
+                -0.1687,
+                0.157
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release bread slice",
+            "objects": {
+              "bread slice": [
+                0.3796,
+                -0.1631,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue bowl": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3918,
+                -0.1687,
+                0.157
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bread slice": [
+                0.3796,
+                -0.1631,
+                0.154,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "blue bowl": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3918,
+                -0.1687,
+                0.222
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "bread slice": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "blue bowl": [
+            0.14,
+            0.13,
+            0.04
+          ]
+        }
+      }
+    ],
+    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('bread slice', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('bread slice')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('blue bowl', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+    "proposed": {
+      "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('yellow sponge', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('yellow sponge')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('blue bowl', return_bbox_extent=True)\nlanding_span = item_pose.span\nif np.any(item_pose.span[:2] > goal_pose.span[:2]):\n    long_axis = item_pose.axes[:, np.argmax(item_pose.size)]\n    vertical = up if long_axis[2] >= 0 else -up\n    turn_axis = np.cross(long_axis, vertical)\n    sine = np.linalg.norm(turn_axis)\n    if sine > 0.001:\n        turn = Rotation.from_rotvec(turn_axis / sine * np.arctan2(sine, np.dot(long_axis, vertical)))\n        grip_xyz = grip_xyz + (max(item_pose.size) / 2 + 0.04) * up\n        goto_pose(grip_xyz, grip_quat)\n        grip_offset = turn.apply(grip_offset)\n        grip_quat = np.roll((turn * Rotation.from_quat(np.roll(grip_quat, -1))).as_quat(), 1)\n        goto_pose(grip_xyz, grip_quat)\n        landing_span = np.abs(turn.as_matrix() @ item_pose.axes) @ item_pose.size\nlanding = goal_pose.center.copy()\n# Lower the item through the rim. The box gives an approximate interior.\nlanding[2] += (landing_span[2] - goal_pose.span[2]) / 2 + 0.004\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose(release_xyz, grip_quat)\nopen_gripper()\ngoto_pose(release_xyz + 0.065 * up, grip_quat)\n",
+      "sha256": "6d30bdd3f78d2289e930b5a8827d7296b32a0702271bf969cd2318686f1b4c96"
+    },
+    "reading": "The robot grasps a bread slice, lifts it to a transit height, rotates it (if needed) to align with the blue bowl\u2019s orientation, lowers it into the bowl, and releases it. It leaves the bread slice in the bowl, with no part remaining in the hand.",
+    "physics": [
+      {
+        "seed": 11,
+        "disable_close": false,
+        "error": null,
+        "success": true,
+        "lift_m": 0.0664,
+        "contact": true,
+        "resting_in_receiver": true
+      },
+      {
+        "seed": 29,
+        "disable_close": false,
+        "error": null,
+        "success": true,
+        "lift_m": 0.0663,
+        "contact": true,
+        "resting_in_receiver": true
+      },
+      {
+        "seed": 11,
+        "disable_close": true,
+        "error": null,
+        "success": false,
+        "lift_m": 0.0,
+        "contact": false,
+        "resting_in_receiver": false
+      }
+    ],
+    "cameraPrefix": "changes"
   }
 }

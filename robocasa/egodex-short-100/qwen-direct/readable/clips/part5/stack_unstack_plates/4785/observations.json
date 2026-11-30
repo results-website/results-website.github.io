@@ -155,5 +155,133 @@
     "plan": "The right hand picks up the rim. It sets the rim down on the left side of the green tablecloth.\nThe right hand picks up the rim. It sets the rim down on the right side of the green tablecloth.\nThe right hand picks up the rim. It releases the rim below the green tablecloth.\nThe right hand picks up the rim. It releases the rim above the green tablecloth.\nThe right hand picks up the rim. It sets the rim down on the left side of the green tablecloth.\nThe right hand picks up the rim. It releases the rim below the green tablecloth.\nThe right hand picks up the rim. It releases the rim above the green tablecloth.\nThe right hand picks up the rim. It sets the rim down on the left side of the green tablecloth.",
     "verdict": "MISMATCH. The hand does not pick up or move any rim; it only separates stacked plates and places them individually on the tablecloth, without any action involving a \"rim\" or movement above/below the tablecloth.",
     "prompt": "Judge whether this description would accomplish what the person does. Check the main object, which way it moves, each destination, and any indispensable intermediate action. A hand resting on the table may be ignored. If the event is an attachment, inspect whether the part actually ends attached, detached or unchanged. Reply MATCH, MISMATCH or UNCERTAIN, with one sentence of visual evidence. Candidate description:\nThe right hand picks up the rim. It sets the rim down on the left side of the green tablecloth.\nThe right hand picks up the rim. It sets the rim down on the right side of the green tablecloth.\nThe right hand picks up the rim. It releases the rim below the green tablecloth.\nThe right hand picks up the rim. It releases the rim above the green tablecloth.\nThe right hand picks up the rim. It sets the rim down on the left side of the green tablecloth.\nThe right hand picks up the rim. It releases the rim below the green tablecloth.\nThe right hand picks up the rim. It releases the rim above the green tablecloth.\nThe right hand picks up the rim. It sets the rim down on the left side of the green tablecloth."
+  },
+  "cycle-caption": {
+    "caption": "1. A hand with a red bracelet manipulates a stack of colorful plastic plates on a green bedsheet.  \n2. At photo 0, the hand holds a lime-green plate atop a stack; it slides it rightward, separating it from the stack.  \n3. From 1\u20133, the hand holds the green plate, sliding it slightly leftward, then rightward again, adjusting its position.  \n4. At photo 4, the hand lifts the green plate, revealing a blue plate beneath.  \n5. From 5\u20136, the hand places the green plate down, then lifts the blue plate, sliding it leftward.  \n6. At photo 7, the hand places the blue plate down, then lifts a yellow plate, sliding it rightward.  \n7. From 8\u20139, the hand places the yellow plate down, then lifts a red plate, sliding it leftward.  \n8. At photo 10, the hand places the red plate down, then lifts a larger yellow plate, sliding it rightward.  \n9. At photo 11, the hand places the yellow plate down, completing the arrangement.  \n10. All plates are now separate, arranged in a loose arc on the bedsheet.  \n11. The hand releases the plates, leaving them stationary.  \n12. No tools are used; all actions involve direct manipulation.  \n13. The red bracelet remains visible throughout.  \n14. The bedsheet and brown headboard remain static.  \n15. Object identities are tracked via color and position.  \n16. No occlusions or ambiguities in object identity.  \n17. All plates are on top of the bedsheet, not in containers.  \n18. No repeated operations beyond initial separation and placement.  \n19. Final state: four plates arranged in a loose arc.  \n20. The hand is no longer holding any object.  \n21. The demonstration ends with all plates stationary.  \n22. No unseen outcomes or extra steps.",
+    "frames": [
+      0,
+      12,
+      23,
+      35,
+      47,
+      59,
+      70,
+      82,
+      94,
+      106,
+      117,
+      129
+    ],
+    "video_sha256": "f890d17b590d609107b519c5c13127f4e5836c3aa7041e09ba232643679a9a3f",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-edit": {
+    "prompt_sha256": "252d6c0a1d89c430b32357cacfe5185b7f46e357e82f2db539558385d4b0e252",
+    "baseline_sha256": "d8fd50314d71ae5294b4d8709ae769fa74560f4429b056a3470b7328afab899e",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The current steps incorrectly assign destinations and omit the initial separation of the green plate from the stack, which is a critical first action.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"dest\": \"tabletop\",\n      \"relation\": \"RIGHT\",\n      \"op\": \"MOVE\",\n      \"part\": \"green plate\",\n      \"starts\": \"take\",\n      \"brace\": null,\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"base\": 1,\n      \"dest\": \"tabletop\",\n      \"relation\": \"LEFT\",\n      \"op\": \"MOVE\",\n      \"part\": \"blue plate\",\n      \"starts\": \"take\",\n      \"brace\": null,\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"base\": 2,\n      \"dest\": \"tabletop\",\n      \"relation\": \"NEAR\",\n      \"op\": \"MOVE\",\n      \"part\": \"yellow plate\",\n      \"starts\": \"take\",\n      \"brace\": null,\n      \"orientation\": \"KEEP\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The current steps incorrectly assign destinations and omit the initial separation of the green plate from the stack, which is a critical first action.",
+      "steps": [
+        {
+          "base": 0,
+          "dest": "tabletop",
+          "relation": "RIGHT",
+          "op": "MOVE",
+          "part": "green plate",
+          "starts": "take",
+          "brace": null,
+          "orientation": "KEEP"
+        },
+        {
+          "base": 1,
+          "dest": "tabletop",
+          "relation": "LEFT",
+          "op": "MOVE",
+          "part": "blue plate",
+          "starts": "take",
+          "brace": null,
+          "orientation": "KEEP"
+        },
+        {
+          "base": 2,
+          "dest": "tabletop",
+          "relation": "NEAR",
+          "op": "MOVE",
+          "part": "yellow plate",
+          "starts": "take",
+          "brace": null,
+          "orientation": "KEEP"
+        }
+      ]
+    }
+  },
+  "cycle-first": {
+    "baseline_sha256": "d8fd50314d71ae5294b4d8709ae769fa74560f4429b056a3470b7328afab899e",
+    "caption_sha256": "ec5494a2ad5a2a7b673d025bc1c0d2041725a53fb69b8f1bc8f5e2b5cf7a6a96",
+    "status": "invalid edit",
+    "reason": "The operator would have to choose the release location."
+  },
+  "cycle-retry": {
+    "prompt_sha256": "7cdd971300060980db5b857515f64385ff778b2d48235c8652776fc537f146cb",
+    "baseline_sha256": "d8fd50314d71ae5294b4d8709ae769fa74560f4429b056a3470b7328afab899e",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The initial separation of the green plate from the stack must be explicitly modeled as a MOVE to the tabletop, not to another plate, to match the video\u2019s first action.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"dest\": \"tabletop\",\n      \"relation\": \"RIGHT\",\n      \"op\": \"MOVE\",\n      \"part\": \"green plate\",\n      \"starts\": \"take\",\n      \"brace\": null,\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"base\": 1,\n      \"dest\": \"tabletop\",\n      \"relation\": \"LEFT\",\n      \"op\": \"MOVE\",\n      \"part\": \"blue plate\",\n      \"starts\": \"take\",\n      \"brace\": null,\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"base\": 2,\n      \"dest\": \"tabletop\",\n      \"relation\": \"NEAR\",\n      \"op\": \"MOVE\",\n      \"part\": \"yellow plate\",\n      \"starts\": \"take\",\n      \"brace\": null,\n      \"orientation\": \"KEEP\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The initial separation of the green plate from the stack must be explicitly modeled as a MOVE to the tabletop, not to another plate, to match the video\u2019s first action.",
+      "steps": [
+        {
+          "base": 0,
+          "dest": "tabletop",
+          "relation": "RIGHT",
+          "op": "MOVE",
+          "part": "green plate",
+          "starts": "take",
+          "brace": null,
+          "orientation": "KEEP"
+        },
+        {
+          "base": 1,
+          "dest": "tabletop",
+          "relation": "LEFT",
+          "op": "MOVE",
+          "part": "blue plate",
+          "starts": "take",
+          "brace": null,
+          "orientation": "KEEP"
+        },
+        {
+          "base": 2,
+          "dest": "tabletop",
+          "relation": "NEAR",
+          "op": "MOVE",
+          "part": "yellow plate",
+          "starts": "take",
+          "brace": null,
+          "orientation": "KEEP"
+        }
+      ]
+    }
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": "d8fd50314d71ae5294b4d8709ae769fa74560f4429b056a3470b7328afab899e",
+    "caption_sha256": "ec5494a2ad5a2a7b673d025bc1c0d2041725a53fb69b8f1bc8f5e2b5cf7a6a96",
+    "status": "invalid edit",
+    "reason": "The operator would have to choose the release location.",
+    "retried": true
+  },
+  "cycle-outcome": {
+    "prompt_sha256": "9118b13f93b77ba097393973889eeeb1c2ca85a48c96668ce3ec28c78d22e7cc",
+    "raw": "0 | UNKNOWN | \"green plate\", \"red plate\" \u2014 no release described for green plate relative to red plate in caption.\n1 | UNKNOWN | \"blue plate\", \"red plate\" \u2014 no release described for blue plate relative to red plate in caption.\n2 | UNKNOWN | \"yellow plate\", \"red plate\" \u2014 no release described for yellow plate relative to red plate in caption.",
+    "proposal": null,
+    "baseline_sha256": "d8fd50314d71ae5294b4d8709ae769fa74560f4429b056a3470b7328afab899e"
+  },
+  "cycle-candidate": {
+    "baseline_sha256": "d8fd50314d71ae5294b4d8709ae769fa74560f4429b056a3470b7328afab899e",
+    "caption_sha256": "ec5494a2ad5a2a7b673d025bc1c0d2041725a53fb69b8f1bc8f5e2b5cf7a6a96",
+    "status": "invalid edit",
+    "reason": "The operator would have to choose the release location.",
+    "retried": true
   }
 }

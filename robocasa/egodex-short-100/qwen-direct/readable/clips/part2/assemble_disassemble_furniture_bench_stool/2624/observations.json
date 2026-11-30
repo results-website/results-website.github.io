@@ -168,5 +168,43 @@
     "plan": "The right hand picks up the cylindrical body. It sets the cylindrical body down on the right side of the base.",
     "verdict": "MATCH. The right hand lifts the cylindrical body and places it down on the right side of the base, as seen in the video.",
     "prompt": "Judge whether this description would accomplish what the person does. Check the main object, which way it moves, each destination, and any indispensable intermediate action. A hand resting on the table may be ignored. If the event is an attachment, inspect whether the part actually ends attached, detached or unchanged. Reply MATCH, MISMATCH or UNCERTAIN, with one sentence of visual evidence. Candidate description:\nThe right hand picks up the cylindrical body. It sets the cylindrical body down on the right side of the base."
+  },
+  "cycle-caption": {
+    "caption": "1. A white cylindrical container sits upright on a green bedsheet, centered before a dark blue pillow. Two hands rest near it, palms up.  \n2. The right hand reaches for the container\u2019s rim, while the left hand steadies its base.  \n3. The right hand lifts the container vertically, rotating it slightly as the left hand maintains base contact.  \n4. The container is fully lifted, revealing a white spherical object on a square pedestal beneath.  \n5. The right hand places the container down beside the pedestal, tilted slightly.  \n6. Both hands now rest open, palms up, near the two objects.  \n7. The container remains tilted, the pedestal upright. No further manipulation occurs.  \n8. The scene ends with both objects stationary: the pedestal centered, the container to its right, tilted.  \n9. No tools or payloads are involved; all actions are manual.  \n10. Object identity is preserved: the container and pedestal remain distinct and unambiguous.  \n11. No repeated operations or ambiguous movements occur.  \n12. Final state: container tilted, pedestal upright, both on the green bedsheet.",
+    "frames": [
+      0,
+      10,
+      21,
+      31,
+      42,
+      52,
+      63,
+      73,
+      84,
+      94,
+      105,
+      115
+    ],
+    "video_sha256": "dfe68903c4726353331b3b5a389494730f2f055c38d61283fb113fb5b1f14a05",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-first": {
+    "baseline_sha256": null,
+    "caption_sha256": "9fd7ab938f2d50c4e1aae57da29a017f56a97ce92ba2a17141b5e26d6c7aec2e",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": null,
+    "caption_sha256": "9fd7ab938f2d50c4e1aae57da29a017f56a97ce92ba2a17141b5e26d6c7aec2e",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
+  },
+  "cycle-candidate": {
+    "baseline_sha256": null,
+    "caption_sha256": "9fd7ab938f2d50c4e1aae57da29a017f56a97ce92ba2a17141b5e26d6c7aec2e",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
   }
 }

@@ -5546,5 +5546,1875 @@
     ],
     "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('cup').center\nbrace_xyz, brace_quat = sample_grasp_pose('cup', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\ngoto_pose_arm0(brace_xyz + 0.04 * up, brace_quat)\n\nitem_pose = get_object_pose('bottle', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('bottle', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\ncup_pose = get_object_pose('cup', return_bbox_extent=True)\n# Approximate the lip and opening by the tops of the two upright vessels.\nlip_from_grip = up * item_pose.span[2] / 2 - grip_offset\npivot = cup_pose.center + up * (cup_pose.span[2] / 2 + 0.045)\ndirection = cup_pose.center - item_pose.center\naxis = np.cross(up, direction)\nif np.linalg.norm(axis) < 0.001:\n    raise ValueError(\"Cannot determine which way to tilt toward the receiver\")\naxis = axis / np.linalg.norm(axis)\nupright = Rotation.from_quat(np.roll(grip_quat, -1))\ngoto_pose_arm1(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose_arm1(pivot - lip_from_grip, grip_quat, z_approach=0.065)\ntilt_angles = np.linspace(0, 60, 7)\ntilt_angles = [*tilt_angles, *tilt_angles[-2::-1]]\nfor degrees in tilt_angles:\n    tilt = Rotation.from_rotvec(axis * np.deg2rad(degrees))\n    grip_xyz = pivot - tilt.apply(lip_from_grip)\n    grip_quat = np.roll((tilt * upright).as_quat(), 1)\n    goto_pose_arm1(grip_xyz, grip_quat)\ngrip_offset = tilt.apply(grip_offset)\n\n# The clip ends while this hand still holds the part.\n\ngoto_pose_arm0(brace_xyz, brace_quat)\n\nopen_gripper_arm0()\n",
     "reading": "Arm0 grasps the cup at its brace pose, lifts it slightly, then releases it. Arm1 grasps the bottle, lifts it, then tilts it in a 7-step arc (0\u00b0 to 60\u00b0 and back) toward the cup\u2019s center while maintaining grip, leaving the bottle in Arm1\u2019s hand at the end."
+  },
+  "cycle": {
+    "result": {
+      "id": "part4/pour/1483",
+      "events": [
+        {
+          "hand": "right",
+          "part": "bottle",
+          "op": "POUR",
+          "feature": "cup",
+          "relation": "HELD",
+          "dest": null,
+          "brace": "cup",
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "restore": true,
+          "adaptive": true,
+          "brace_lift_cm": 4,
+          "degrees": 60
+        }
+      ],
+      "api_profile": "two_arm",
+      "evidence": {},
+      "status": "compiled",
+      "error": null,
+      "sha256": "b4d37be4a2e124366a9c2c0369a4030c199f2bdaa287eedab9d08e803fdd4148",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "tilted over receiver",
+              true
+            ],
+            [
+              "restored upright",
+              true
+            ],
+            [
+              "final ownership of bottle",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "cup"
+            ],
+            [
+              "close",
+              "right",
+              "bottle"
+            ],
+            [
+              "open",
+              "left",
+              "cup"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "tilted over receiver",
+              true
+            ],
+            [
+              "restored upright",
+              true
+            ],
+            [
+              "final ownership of bottle",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "cup"
+            ],
+            [
+              "close",
+              "right",
+              "bottle"
+            ],
+            [
+              "open",
+              "left",
+              "cup"
+            ]
+          ]
+        }
+      ],
+      "cycle": {
+        "disposition": "invalid edit",
+        "caption": "1. The scene shows a bed with a green sheet, a pink pillow, and a shelf above holding bowls and a phone. Two hands are visible, one holding a dark cup, the other a water bottle.\n2. At 0-1, both hands hover near the cup and bottle, preparing to interact.\n3. At 2-4, the left hand grasps the cup, while the right hand holds the bottle steady.\n4. At 5-7, the right hand tilts the bottle to pour water into the cup held by the left hand.\n5. At 8-10, the right hand lowers the bottle, releasing it back onto the bed, while the left hand keeps the cup steady.\n6. At 11, both hands release their objects, leaving the cup and bottle on the bed.\n7. The cup remains upright, and the bottle is upright with its cap on.\n8. No tools or payloads are distinguished beyond the bottle as the source and cup as the container.\n9. The water pouring is the only manipulation, occurring between frames 5-7.\n10. The final state shows both objects resting on the bed, with no further movement or interaction.",
+        "frames": [
+          0,
+          6,
+          11,
+          17,
+          22,
+          28,
+          33,
+          39,
+          44,
+          50,
+          55,
+          61
+        ],
+        "reason": "Unsupported manipulation.",
+        "baseline_sha256": "b4d37be4a2e124366a9c2c0369a4030c199f2bdaa287eedab9d08e803fdd4148",
+        "match": null
+      }
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "bottle": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp cup",
+            "objects": {
+              "bottle": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.198
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.198
+              ],
+              "right": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.198
+              ],
+              "right": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp bottle",
+            "objects": {
+              "bottle": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.198
+              ],
+              "right": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3386,
+                -0.0003,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.198
+              ],
+              "right": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3086,
+                -0.1549,
+                0.27,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.198
+              ],
+              "right": [
+                0.3216,
+                -0.1584,
+                0.273
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3086,
+                -0.1549,
+                0.205,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.198
+              ],
+              "right": [
+                0.3216,
+                -0.1584,
+                0.208
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3086,
+                -0.1549,
+                0.205,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.198
+              ],
+              "right": [
+                0.3216,
+                -0.1584,
+                0.208
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3103,
+                -0.1464,
+                0.2058,
+                -0.033,
+                -0.1705,
+                0.9848
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.198
+              ],
+              "right": [
+                0.3231,
+                -0.1503,
+                0.2086
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3119,
+                -0.1381,
+                0.208,
+                -0.0651,
+                -0.3358,
+                0.9397
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.198
+              ],
+              "right": [
+                0.3246,
+                -0.1425,
+                0.2105
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3134,
+                -0.1304,
+                0.2117,
+                -0.0951,
+                -0.4909,
+                0.866
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.198
+              ],
+              "right": [
+                0.3261,
+                -0.1352,
+                0.2138
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3147,
+                -0.1234,
+                0.2167,
+                -0.1223,
+                -0.631,
+                0.766
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.198
+              ],
+              "right": [
+                0.3274,
+                -0.1285,
+                0.2184
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3159,
+                -0.1173,
+                0.2229,
+                -0.1458,
+                -0.752,
+                0.6428
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.198
+              ],
+              "right": [
+                0.3285,
+                -0.1227,
+                0.2241
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3168,
+                -0.1124,
+                0.23,
+                -0.1648,
+                -0.8502,
+                0.5
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.198
+              ],
+              "right": [
+                0.3294,
+                -0.118,
+                0.2307
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3159,
+                -0.1173,
+                0.2229,
+                -0.1458,
+                -0.752,
+                0.6428
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.198
+              ],
+              "right": [
+                0.3285,
+                -0.1227,
+                0.2241
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3147,
+                -0.1234,
+                0.2167,
+                -0.1223,
+                -0.631,
+                0.766
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.198
+              ],
+              "right": [
+                0.3274,
+                -0.1285,
+                0.2184
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3134,
+                -0.1304,
+                0.2117,
+                -0.0951,
+                -0.4909,
+                0.866
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.198
+              ],
+              "right": [
+                0.3261,
+                -0.1352,
+                0.2138
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3119,
+                -0.1381,
+                0.208,
+                -0.0651,
+                -0.3358,
+                0.9397
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.198
+              ],
+              "right": [
+                0.3246,
+                -0.1425,
+                0.2105
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3103,
+                -0.1464,
+                0.2058,
+                -0.033,
+                -0.1705,
+                0.9848
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.198
+              ],
+              "right": [
+                0.3231,
+                -0.1503,
+                0.2086
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3086,
+                -0.1549,
+                0.205,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.198
+              ],
+              "right": [
+                0.3216,
+                -0.1584,
+                0.208
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3086,
+                -0.1549,
+                0.205,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.158
+              ],
+              "right": [
+                0.3216,
+                -0.1584,
+                0.208
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release cup",
+            "objects": {
+              "bottle": [
+                0.3086,
+                -0.1549,
+                0.205,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.321,
+                -0.1498,
+                0.158
+              ],
+              "right": [
+                0.3216,
+                -0.1584,
+                0.208
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "bottle": [
+            0.032,
+            0.032,
+            0.1
+          ],
+          "cup": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "bottle": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp cup",
+            "objects": {
+              "bottle": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.198
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.198
+              ],
+              "right": [
+                0.3272,
+                -0.0028,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.198
+              ],
+              "right": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp bottle",
+            "objects": {
+              "bottle": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.198
+              ],
+              "right": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.315,
+                0.0028,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.198
+              ],
+              "right": [
+                0.3272,
+                -0.0028,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3796,
+                -0.1631,
+                0.27,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.198
+              ],
+              "right": [
+                0.3918,
+                -0.1687,
+                0.273
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3796,
+                -0.1631,
+                0.205,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.198
+              ],
+              "right": [
+                0.3918,
+                -0.1687,
+                0.208
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3796,
+                -0.1631,
+                0.205,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.198
+              ],
+              "right": [
+                0.3918,
+                -0.1687,
+                0.208
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3764,
+                -0.1551,
+                0.2058,
+                0.063,
+                -0.1618,
+                0.9848
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.198
+              ],
+              "right": [
+                0.3888,
+                -0.1609,
+                0.207
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3734,
+                -0.1472,
+                0.208,
+                0.124,
+                -0.3188,
+                0.9397
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.198
+              ],
+              "right": [
+                0.3857,
+                -0.1532,
+                0.2076
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3705,
+                -0.1398,
+                0.2117,
+                0.1813,
+                -0.466,
+                0.866
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.198
+              ],
+              "right": [
+                0.3828,
+                -0.1456,
+                0.2095
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3679,
+                -0.1332,
+                0.2167,
+                0.233,
+                -0.5991,
+                0.766
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.198
+              ],
+              "right": [
+                0.38,
+                -0.1384,
+                0.2128
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3657,
+                -0.1274,
+                0.2229,
+                0.2777,
+                -0.7139,
+                0.6428
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.198
+              ],
+              "right": [
+                0.3775,
+                -0.1319,
+                0.2174
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3639,
+                -0.1228,
+                0.23,
+                0.314,
+                -0.8071,
+                0.5
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.198
+              ],
+              "right": [
+                0.3753,
+                -0.1263,
+                0.2232
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3657,
+                -0.1274,
+                0.2229,
+                0.2777,
+                -0.7139,
+                0.6428
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.198
+              ],
+              "right": [
+                0.3775,
+                -0.1319,
+                0.2174
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3679,
+                -0.1332,
+                0.2167,
+                0.233,
+                -0.5991,
+                0.766
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.198
+              ],
+              "right": [
+                0.38,
+                -0.1384,
+                0.2128
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3705,
+                -0.1398,
+                0.2117,
+                0.1813,
+                -0.466,
+                0.866
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.198
+              ],
+              "right": [
+                0.3828,
+                -0.1456,
+                0.2095
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3734,
+                -0.1472,
+                0.208,
+                0.124,
+                -0.3188,
+                0.9397
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.198
+              ],
+              "right": [
+                0.3857,
+                -0.1532,
+                0.2076
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3764,
+                -0.1551,
+                0.2058,
+                0.063,
+                -0.1618,
+                0.9848
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.198
+              ],
+              "right": [
+                0.3888,
+                -0.1609,
+                0.207
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3796,
+                -0.1631,
+                0.205,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.195,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.198
+              ],
+              "right": [
+                0.3918,
+                -0.1687,
+                0.208
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "bottle": [
+                0.3796,
+                -0.1631,
+                0.205,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.158
+              ],
+              "right": [
+                0.3918,
+                -0.1687,
+                0.208
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release cup",
+            "objects": {
+              "bottle": [
+                0.3796,
+                -0.1631,
+                0.205,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "cup": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3815,
+                -0.1764,
+                0.158
+              ],
+              "right": [
+                0.3918,
+                -0.1687,
+                0.208
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "bottle": [
+            0.032,
+            0.032,
+            0.1
+          ],
+          "cup": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      }
+    ],
+    "source": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('cup').center\nbrace_xyz, brace_quat = sample_grasp_pose('cup', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\ngoto_pose_arm0(brace_xyz + 0.04 * up, brace_quat)\n\nitem_pose = get_object_pose('bottle', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('bottle', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\ncup_pose = get_object_pose('cup', return_bbox_extent=True)\n# Approximate the lip and opening by the tops of the two upright vessels.\nlip_from_grip = up * item_pose.span[2] / 2 - grip_offset\npivot = cup_pose.center + up * (cup_pose.span[2] / 2 + 0.045)\ndirection = cup_pose.center - item_pose.center\naxis = np.cross(up, direction)\nif np.linalg.norm(axis) < 0.001:\n    raise ValueError(\"Cannot determine which way to tilt toward the receiver\")\naxis = axis / np.linalg.norm(axis)\nupright = Rotation.from_quat(np.roll(grip_quat, -1))\ngoto_pose_arm1(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose_arm1(pivot - lip_from_grip, grip_quat, z_approach=0.065)\ntilt_angles = np.linspace(0, 60, 7)\ntilt_angles = [*tilt_angles, *tilt_angles[-2::-1]]\nfor degrees in tilt_angles:\n    tilt = Rotation.from_rotvec(axis * np.deg2rad(degrees))\n    grip_xyz = pivot - tilt.apply(lip_from_grip)\n    grip_quat = np.roll((tilt * upright).as_quat(), 1)\n    goto_pose_arm1(grip_xyz, grip_quat)\ngrip_offset = tilt.apply(grip_offset)\n\n# The clip ends while this hand still holds the part.\n\ngoto_pose_arm0(brace_xyz, brace_quat)\n\nopen_gripper_arm0()\n",
+    "reading": "Arm0 grasps the cup at its brace pose, lifts it slightly, then releases it. Arm1 grasps the bottle, lifts it, then tilts it in a 7-step arc (0\u00b0 to 60\u00b0 and back) toward the cup\u2019s center while maintaining grip, leaving the bottle in Arm1\u2019s hand at the end."
   }
 }

@@ -1597,5 +1597,1603 @@
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('table near red book').center\nbrace_xyz, brace_quat = sample_grasp_pose('table near red book', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('spine of book', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('spine of book', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('right compartment of white corner shelf', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = fitting_pose.center - brace_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_pose.size[thin])\ngoto_pose_arm1(grip_xyz, grip_quat)\n\ngoal_pose = get_object_pose('red book', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n",
     "reading": "Arm0 grasps the table near red book, then Arm1 grasps the spine of the book. Arm1 lifts the book, reorients it to fit into the right compartment of the white corner shelf, and places it there, leaving the book in the shelf. Arm0 releases its grasp after the book is placed."
+  },
+  "cycle": {
+    "result": {
+      "id": "part3/insert_remove_bookshelf/1343",
+      "events": [
+        {
+          "hand": "right",
+          "part": "spine of book",
+          "op": "EXTRACT",
+          "feature": "right compartment of white corner shelf",
+          "relation": "ON",
+          "dest": "red book",
+          "brace": "table near red book",
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "api_profile": "two_arm",
+      "evidence": {
+        "endpoint_check": "Beginning, intermediate and ending frames support this alternative."
+      },
+      "status": "compiled",
+      "error": null,
+      "sha256": "9fbd32575db0072d3b47e869ff11260cf9271ab6b6bbbe9ff0d0d6bbaf0344a7",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": false,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              false
+            ],
+            [
+              "placed on red book",
+              true
+            ],
+            [
+              "final ownership of spine of book",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "table near red book"
+            ],
+            [
+              "close",
+              "right",
+              "spine of book"
+            ],
+            [
+              "open",
+              "right",
+              "spine of book"
+            ],
+            [
+              "open",
+              "left",
+              "table near red book"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": false,
+          "error": null,
+          "checks": [
+            [
+              "mating motion",
+              false
+            ],
+            [
+              "placed on red book",
+              true
+            ],
+            [
+              "final ownership of spine of book",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "table near red book"
+            ],
+            [
+              "close",
+              "right",
+              "spine of book"
+            ],
+            [
+              "open",
+              "right",
+              "spine of book"
+            ],
+            [
+              "open",
+              "left",
+              "table near red book"
+            ]
+          ]
+        }
+      ],
+      "cycle": {
+        "disposition": "kept after comparison",
+        "caption": "1. A person\u2019s hands are visible on a yellow surface near a white corner shelf holding books.  \n2. The right hand reaches toward the shelf, grasps a book, and pulls it out.  \n3. The book is placed atop another book already on the table.  \n4. The right hand repeats this, retrieving a second book from the shelf and stacking it.  \n5. The right hand retrieves a third book, placing it on top of the stack.  \n6. The right hand then retrieves a fourth book, stacking it.  \n7. The right hand retrieves a fifth book, stacking it.  \n8. The right hand retrieves a sixth book, stacking it.  \n9. The right hand retrieves a seventh book, stacking it.  \n10. The right hand retrieves an eighth book, stacking it.  \n11. The right hand retrieves a ninth book, stacking it.  \n12. The right hand retrieves a tenth book, stacking it.  \n13. The right hand retrieves an eleventh book, stacking it.  \n14. The right hand retrieves a twelfth book, stacking it.  \n15. The right hand retrieves a thirteenth book, stacking it.  \n16. The right hand retrieves a fourteenth book, stacking it.  \n17. The right hand retrieves a fifteenth book, stacking it.  \n18. The right hand retrieves a sixteenth book, stacking it.  \n19. The right hand retrieves a seventeenth book, stacking it.  \n20. The right hand retrieves an eighteenth book, stacking it.  \n21. The right hand retrieves a nineteenth book, stacking it.  \n22. The right hand retrieves a twentieth book, stacking it.  \n23. The right hand retrieves a twenty-first book, stacking it.  \n24. The right hand retrieves a twenty-second book, stacking it.  \n25. The right hand retrieves a twenty-third book, stacking it.  \n26. The right hand retrieves a twenty-fourth book, stacking it.  \n27. The right hand retrieves a",
+        "frames": [
+          0,
+          15,
+          30,
+          45,
+          60,
+          75,
+          91,
+          106,
+          121,
+          136,
+          151,
+          166
+        ],
+        "reason": "The current step incorrectly uses EXTRACT for a book removal from a shelf, but the action is a simple grasp-and-place stack; the op must be MOVE, and the dest must be the top of the stack, not a specific book. The brace and orientation are also misaligned with the video\u2019s neutral setup and stacking motion.",
+        "baseline_sha256": "9fbd32575db0072d3b47e869ff11260cf9271ab6b6bbbe9ff0d0d6bbaf0344a7",
+        "match": {
+          "key": "680446ebbc29cc133b8aa92bd27e787f20f61aa41bf020d4bd9b3f017026bdec",
+          "baseline_sha256": "9fbd32575db0072d3b47e869ff11260cf9271ab6b6bbbe9ff0d0d6bbaf0344a7",
+          "sha256": "6793420f7a3c51c7fb1f701699fe55b0b1043e9d0709129f39a4f6e92f73b7e9",
+          "caption_sha256": "e8611038a3918a722d157c790a6ce5ef9ff9253836d7208d2b485b442698bd4e",
+          "baseline_account": "Robot arm0 grasps a brace near a red book, then arm1 grasps the book\u2019s spine. Arm1 repositions the book by translating it along the axis of a shelf compartment, aligning its spine with the compartment\u2019s opening. It lifts the book to a transit height, moves horizontally to a release point above the target shelf, and releases it. Grippers open after release. The robot does not rotate the book; it only translates. No mechanical effect like friction or torque is modeled.",
+          "candidate_account": "Arm0 grasps a brace near a red book, then Arm1 grasps the book\u2019s spine. Arm1 lifts the book to a transit height, moves horizontally to a calculated release point above a stack, and releases it. The book lands atop the stack. Arm0 opens after grasping. Arm1\u2019s gripper opens after release. No mechanical effect like friction or dynamic motion is modeled. Calculations adjust Z for clearance and offset the release point by the gripper\u2019s grasp offset.",
+          "executed_placements": [
+            "spine of book ends on top of red book.",
+            "spine of book ends on top of top of stack."
+          ],
+          "caption_votes": [
+            {
+              "choice": "B",
+              "raw": "B\n\nExecution B more faithfully represents the demonstrated manipulation because it correctly models the robot placing each book atop a growing stack (as shown in the caption), adjusting release height and offset for clearance and stack alignment, and explicitly accounts for the book landing on top of the stack. Execution A incorrectly describes the book being placed \u201con top of red book\u201d \u2014 implying a fixed reference point \u2014 which contradicts the visible stacking behavior. B\u2019s description matches the temporal order, contact motion (",
+              "order": [
+                "baseline",
+                "edit"
+              ]
+            },
+            {
+              "choice": "TIE",
+              "raw": "TIE\n\nBoth accounts describe a robot retrieving books from a shelf and stacking them, with no visible evidence of rotation, friction, or torque modeling. Neither specifies object identity (e.g., \u201cred book\u201d) as visible in the caption, which only mentions a \u201cwhite corner shelf holding books\u201d without color cues. Both describe sequential retrieval and stacking, with no indication of alignment to a shelf compartment or spine alignment \u2014 the caption shows books being pulled from a shelf and placed atop",
+              "order": [
+                "edit",
+                "baseline"
+              ]
+            }
+          ],
+          "video_vote": {
+            "choice": "B",
+            "raw": "B. The demonstrated action involves removing a book from a shelf compartment and placing it on top of another book on the table, not repositioning it into the compartment. Execution B correctly describes this as a translation and placement on the table, while Execution A incorrectly describes placing it back into the compartment.",
+            "order": [
+              "edit",
+              "baseline"
+            ]
+          },
+          "video_frames": [
+            0,
+            17,
+            33,
+            50,
+            66,
+            83,
+            100,
+            116,
+            133,
+            149,
+            166
+          ],
+          "caption_preferred": false,
+          "video_preference": "baseline",
+          "joint_agreement": false
+        }
+      }
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "spine of book": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.8604,
+                -0.1727,
+                -0.4794
+              ],
+              "red book": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.2527,
+                -0.1437,
+                0.1862,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "spine of book": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.8604,
+                -0.1727,
+                -0.4794
+              ],
+              "red book": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.2527,
+                -0.1437,
+                0.1862,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.2648,
+                -0.1494,
+                0.2542
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "spine of book": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.8604,
+                -0.1727,
+                -0.4794
+              ],
+              "red book": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.2527,
+                -0.1437,
+                0.1862,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.2648,
+                -0.1494,
+                0.1892
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp table near red book",
+            "objects": {
+              "spine of book": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.8604,
+                -0.1727,
+                -0.4794
+              ],
+              "red book": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.2527,
+                -0.1437,
+                0.1862,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.2648,
+                -0.1494,
+                0.1892
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "spine of book": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.8604,
+                -0.1727,
+                -0.4794
+              ],
+              "red book": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.2527,
+                -0.1437,
+                0.1862,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.2648,
+                -0.1494,
+                0.1892
+              ],
+              "right": [
+                0.321,
+                -0.1498,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "spine of book": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.8604,
+                -0.1727,
+                -0.4794
+              ],
+              "red book": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.2527,
+                -0.1437,
+                0.1862,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.2648,
+                -0.1494,
+                0.1892
+              ],
+              "right": [
+                0.321,
+                -0.1498,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp spine of book",
+            "objects": {
+              "spine of book": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.8604,
+                -0.1727,
+                -0.4794
+              ],
+              "red book": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.2527,
+                -0.1437,
+                0.1862,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.2648,
+                -0.1494,
+                0.1892
+              ],
+              "right": [
+                0.321,
+                -0.1498,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "spine of book": [
+                0.3564,
+                -0.1645,
+                0.1284,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.8604,
+                -0.1727,
+                -0.4794
+              ],
+              "red book": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.2527,
+                -0.1437,
+                0.1862,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.2648,
+                -0.1494,
+                0.1892
+              ],
+              "right": [
+                0.3688,
+                -0.1594,
+                0.1314
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "spine of book": [
+                0.3564,
+                -0.1645,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.8604,
+                -0.1727,
+                -0.4794
+              ],
+              "red book": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.2527,
+                -0.1437,
+                0.1862,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.2648,
+                -0.1494,
+                0.1892
+              ],
+              "right": [
+                0.3688,
+                -0.1594,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "spine of book": [
+                0.3211,
+                -0.1629,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.8604,
+                -0.1727,
+                -0.4794
+              ],
+              "red book": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.2527,
+                -0.1437,
+                0.1862,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.2648,
+                -0.1494,
+                0.1892
+              ],
+              "right": [
+                0.3335,
+                -0.1578,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "spine of book": [
+                0.3211,
+                -0.1629,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.8604,
+                -0.1727,
+                -0.4794
+              ],
+              "red book": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.2527,
+                -0.1437,
+                0.1862,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.2648,
+                -0.1494,
+                0.1892
+              ],
+              "right": [
+                0.3335,
+                -0.1578,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release spine of book",
+            "objects": {
+              "spine of book": [
+                0.3211,
+                -0.1629,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.8604,
+                -0.1727,
+                -0.4794
+              ],
+              "red book": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.2527,
+                -0.1437,
+                0.1862,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.2648,
+                -0.1494,
+                0.1892
+              ],
+              "right": [
+                0.3335,
+                -0.1578,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "spine of book": [
+                0.3211,
+                -0.1629,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.8604,
+                -0.1727,
+                -0.4794
+              ],
+              "red book": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.2527,
+                -0.1437,
+                0.1862,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.2648,
+                -0.1494,
+                0.1892
+              ],
+              "right": [
+                0.3335,
+                -0.1578,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release table near red book",
+            "objects": {
+              "spine of book": [
+                0.3211,
+                -0.1629,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.8604,
+                -0.1727,
+                -0.4794
+              ],
+              "red book": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.2527,
+                -0.1437,
+                0.1862,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.2648,
+                -0.1494,
+                0.1892
+              ],
+              "right": [
+                0.3335,
+                -0.1578,
+                0.258
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "spine of book": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "right compartment of white corner shelf": [
+            0.022,
+            0.017,
+            0.009
+          ],
+          "red book": [
+            0.14,
+            0.13,
+            0.04
+          ],
+          "table near red book": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "spine of book": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5988,
+                -0.8006,
+                0.0216
+              ],
+              "red book": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.4185,
+                -0.1111,
+                0.1536,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "spine of book": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5988,
+                -0.8006,
+                0.0216
+              ],
+              "red book": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.4185,
+                -0.1111,
+                0.1536,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4316,
+                -0.1141,
+                0.2216
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "spine of book": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5988,
+                -0.8006,
+                0.0216
+              ],
+              "red book": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.4185,
+                -0.1111,
+                0.1536,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4316,
+                -0.1141,
+                0.1566
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp table near red book",
+            "objects": {
+              "spine of book": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5988,
+                -0.8006,
+                0.0216
+              ],
+              "red book": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.4185,
+                -0.1111,
+                0.1536,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4316,
+                -0.1141,
+                0.1566
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "spine of book": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5988,
+                -0.8006,
+                0.0216
+              ],
+              "red book": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.4185,
+                -0.1111,
+                0.1536,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4316,
+                -0.1141,
+                0.1566
+              ],
+              "right": [
+                0.3815,
+                -0.1764,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "spine of book": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5988,
+                -0.8006,
+                0.0216
+              ],
+              "red book": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.4185,
+                -0.1111,
+                0.1536,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4316,
+                -0.1141,
+                0.1566
+              ],
+              "right": [
+                0.3815,
+                -0.1764,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp spine of book",
+            "objects": {
+              "spine of book": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5988,
+                -0.8006,
+                0.0216
+              ],
+              "red book": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.4185,
+                -0.1111,
+                0.1536,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4316,
+                -0.1141,
+                0.1566
+              ],
+              "right": [
+                0.3815,
+                -0.1764,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "spine of book": [
+                0.3542,
+                -0.1971,
+                0.1559,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5988,
+                -0.8006,
+                0.0216
+              ],
+              "red book": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.4185,
+                -0.1111,
+                0.1536,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4316,
+                -0.1141,
+                0.1566
+              ],
+              "right": [
+                0.3562,
+                -0.2104,
+                0.1589
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "spine of book": [
+                0.3542,
+                -0.1971,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5988,
+                -0.8006,
+                0.0216
+              ],
+              "red book": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.4185,
+                -0.1111,
+                0.1536,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4316,
+                -0.1141,
+                0.1566
+              ],
+              "right": [
+                0.3562,
+                -0.2104,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "spine of book": [
+                0.4181,
+                -0.0527,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5988,
+                -0.8006,
+                0.0216
+              ],
+              "red book": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.4185,
+                -0.1111,
+                0.1536,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4316,
+                -0.1141,
+                0.1566
+              ],
+              "right": [
+                0.4201,
+                -0.066,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "spine of book": [
+                0.4181,
+                -0.0527,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5988,
+                -0.8006,
+                0.0216
+              ],
+              "red book": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.4185,
+                -0.1111,
+                0.1536,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4316,
+                -0.1141,
+                0.1566
+              ],
+              "right": [
+                0.4201,
+                -0.066,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release spine of book",
+            "objects": {
+              "spine of book": [
+                0.4181,
+                -0.0527,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5988,
+                -0.8006,
+                0.0216
+              ],
+              "red book": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.4185,
+                -0.1111,
+                0.1536,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4316,
+                -0.1141,
+                0.1566
+              ],
+              "right": [
+                0.4201,
+                -0.066,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "spine of book": [
+                0.4181,
+                -0.0527,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5988,
+                -0.8006,
+                0.0216
+              ],
+              "red book": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.4185,
+                -0.1111,
+                0.1536,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4316,
+                -0.1141,
+                0.1566
+              ],
+              "right": [
+                0.4201,
+                -0.066,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release table near red book",
+            "objects": {
+              "spine of book": [
+                0.4181,
+                -0.0527,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "right compartment of white corner shelf": [
+                0.3796,
+                -0.1631,
+                0.155,
+                -0.5988,
+                -0.8006,
+                0.0216
+              ],
+              "red book": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "table near red book": [
+                0.4185,
+                -0.1111,
+                0.1536,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4316,
+                -0.1141,
+                0.1566
+              ],
+              "right": [
+                0.4201,
+                -0.066,
+                0.258
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "spine of book": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "right compartment of white corner shelf": [
+            0.022,
+            0.017,
+            0.009
+          ],
+          "red book": [
+            0.14,
+            0.13,
+            0.04
+          ],
+          "table near red book": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      }
+    ],
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('table near red book').center\nbrace_xyz, brace_quat = sample_grasp_pose('table near red book', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('spine of book', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('spine of book', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\nfitting_pose = get_object_pose('right compartment of white corner shelf', return_bbox_extent=True)\n# Approximate the opening normal by the thin axis of its visible face.\nthin = np.argmin(fitting_pose.size)\nif fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):\n    raise ValueError(\"The visible fitting has no distinguishable approach axis\")\naxis = fitting_pose.axes[:, thin]\noutward = fitting_pose.center - brace_center\nfacing = np.dot(axis, outward)\nif abs(facing) < 0.002:\n    raise ValueError(\"Cannot distinguish the outward side of the fitting\")\naxis = -axis if facing < 0 else axis\npart_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)\ngrip_xyz = grip_xyz + axis * (part_length + fitting_pose.size[thin])\ngoto_pose_arm1(grip_xyz, grip_quat)\n\ngoal_pose = get_object_pose('red book', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n",
+    "proposed": {
+      "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nbrace_center = get_object_pose('table near red book').center\nbrace_xyz, brace_quat = sample_grasp_pose('table near red book', arm_name='arm0')\ngoto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)\nclose_gripper_arm0()\n\nitem_pose = get_object_pose('spine of book', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('spine of book', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('top of stack', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n\nopen_gripper_arm0()\n",
+      "sha256": "6793420f7a3c51c7fb1f701699fe55b0b1043e9d0709129f39a4f6e92f73b7e9"
+    },
+    "reading": "Arm0 grasps the table near red book, then Arm1 grasps the spine of the book. Arm1 lifts the book, reorients it to fit into the right compartment of the white corner shelf, and places it there, leaving the book in the shelf. Arm0 releases its grasp after the book is placed."
   }
 }

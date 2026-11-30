@@ -2352,5 +2352,803 @@
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('wipe', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('wipe')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nsurface_pose = get_object_pose('phone', return_bbox_extent=True)\n# Bind right and far to the observed face in the robot workspace.\nnormal_index = np.argmin(surface_pose.size)\nplane_a = (normal_index + 1) % 3\nplane_b = (normal_index + 2) % 3\nif abs(surface_pose.axes[1, plane_a]) < abs(surface_pose.axes[1, plane_b]):\n    plane_a, plane_b = plane_b, plane_a\nwidth = surface_pose.axes[:, plane_a] * surface_pose.size[plane_a]\ndepth = surface_pose.axes[:, plane_b] * surface_pose.size[plane_b]\nwidth = -width if width[1] > 0 else width\ndepth = -depth if depth[0] < 0 else depth\nnormal = surface_pose.axes[:, normal_index]\nnormal = -normal if normal[2] < 0 else normal\nnear_left = surface_pose.center + normal * surface_pose.size[normal_index] / 2 - (width + depth) / 2\n# Put the underside of the tool on the face.\ncontact_offset = grip_offset + normal * (np.dot(np.abs(item_pose.axes.T @ normal), item_pose.size) / 2)\nstart = near_left + 0 * width + 0 * depth\ngoto_pose(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose(start + contact_offset, grip_quat, z_approach=0.065)\nturning_points = [(0.9, 0.6), (0.4, 0.2), (0.7, 0.3)]\nfor from_left, from_near in turning_points:\n    grip_xyz = near_left + from_left * width + from_near * depth + contact_offset\n    goto_pose(grip_xyz, grip_quat)\n\n# The clip ends while this hand still holds the part.\n",
     "reading": "The robot grasps the 'wipe' object, then moves to a series of 3 precise contact points on the 'phone' surface, sliding the wipe across it while maintaining grip. It leaves the 'wipe' in its hand at the end."
+  },
+  "cycle": {
+    "result": {
+      "id": "part5/wipe_screen/1538",
+      "events": [
+        {
+          "hand": "right",
+          "part": "wipe",
+          "op": "WIPE",
+          "feature": "phone",
+          "relation": "HELD",
+          "dest": null,
+          "brace": null,
+          "starts": "take",
+          "lo": 3,
+          "hi": 6,
+          "orientation": "KEEP",
+          "unresolved_end": "The final set-down or release site is unclear.",
+          "region": "middle right",
+          "adaptive": true,
+          "stroke": {
+            "units": "surface",
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.9,
+                0.6
+              ],
+              [
+                0.4,
+                0.2
+              ],
+              [
+                0.7,
+                0.3
+              ]
+            ],
+            "endpoints": [
+              [
+                0.2,
+                0.1
+              ],
+              [
+                0.8,
+                0.45
+              ]
+            ],
+            "alternating": false,
+            "frames": [
+              47,
+              56,
+              63,
+              67
+            ],
+            "edge_passes": [],
+            "contact_coverage": 0.48,
+            "method": "Fingertip projection in interpolated visual face bounds; fractions rounded to tenths."
+          }
+        }
+      ],
+      "api_profile": "single",
+      "evidence": {},
+      "status": "prefix",
+      "error": null,
+      "sha256": "ec88f4f58575a7f1c500f681f9bc3ae32f6485e04a75e17e709b4824edfcf3d3",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "in-contact passes",
+              true
+            ],
+            [
+              "stayed inside surface bounds",
+              true
+            ],
+            [
+              "final ownership of wipe",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "wipe"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "in-contact passes",
+              true
+            ],
+            [
+              "stayed inside surface bounds",
+              true
+            ],
+            [
+              "final ownership of wipe",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "right",
+              "wipe"
+            ]
+          ]
+        }
+      ],
+      "cycle": {
+        "disposition": "invalid edit",
+        "caption": "1. A person in a dark leather jacket sits at a yellow table, hands visible. A black smartphone lies on the table, and a crumpled white cloth rests beside it. A red curtain hangs behind.\n2. The left hand grasps the smartphone, lifting it slightly. The right hand remains near the cloth.\n3. The right hand picks up the cloth, moving toward the phone held by the left hand.\n4. The right hand uses the cloth to wipe the phone\u2019s surface, moving in small circular motions. The left hand holds the phone steady.\n5. After wiping, the right hand places the cloth back on the table. The left hand continues to hold the phone.\n6. The left hand places the phone back on the table, slightly to the left of its original position.\n7. Both hands rest on the table. The phone lies flat, and the cloth remains crumpled beside it.\n8. No further manipulation occurs. The scene remains static, with the red curtain unchanged in the background.",
+        "frames": [
+          0,
+          11,
+          21,
+          32,
+          42,
+          53,
+          63,
+          74,
+          84,
+          95,
+          105,
+          116
+        ],
+        "reason": "The revised measured motion needs its own video interval.",
+        "baseline_sha256": "ec88f4f58575a7f1c500f681f9bc3ae32f6485e04a75e17e709b4824edfcf3d3",
+        "match": null
+      }
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "wipe": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "wipe": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "wipe": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp wipe",
+            "objects": {
+              "wipe": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "wipe": [
+                0.3386,
+                -0.0003,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "wipe": [
+                0.3375,
+                -0.0075,
+                0.23,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3505,
+                -0.011,
+                0.233
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "wipe": [
+                0.3375,
+                -0.0075,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3505,
+                -0.011,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "wipe": [
+                0.4365,
+                -0.084,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.4495,
+                -0.0875,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "wipe": [
+                0.3705,
+                -0.0415,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3835,
+                -0.045,
+                0.168
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "wipe": [
+                0.387,
+                -0.067,
+                0.165,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.42,
+                -0.05,
+                0.144,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.4,
+                -0.0705,
+                0.168
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {
+          "phone": [
+            [
+              0.3375,
+              -0.0075,
+              0.15
+            ],
+            [
+              0.3375,
+              -0.0925,
+              0.15
+            ],
+            [
+              0.5025,
+              -0.0925,
+              0.15
+            ],
+            [
+              0.5025,
+              -0.0075,
+              0.15
+            ]
+          ]
+        },
+        "extents": {
+          "wipe": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "phone": [
+            0.165,
+            0.085,
+            0.012
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "wipe": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "wipe": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "wipe": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp wipe",
+            "objects": {
+              "wipe": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "wipe": [
+                0.315,
+                0.0028,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3272,
+                -0.0028,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "wipe": [
+                0.3815,
+                0.0907,
+                0.25,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3937,
+                0.0852,
+                0.253
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "wipe": [
+                0.3815,
+                0.0907,
+                0.185,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.3937,
+                0.0852,
+                0.188
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "wipe": [
+                0.5465,
+                0.0164,
+                0.185,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.5587,
+                0.0108,
+                0.188
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "wipe": [
+                0.4401,
+                0.0534,
+                0.185,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.4523,
+                0.0479,
+                0.188
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "wipe": [
+                0.473,
+                0.0223,
+                0.185,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "phone": [
+                0.51,
+                0.06,
+                0.164,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "right": [
+                0.4852,
+                0.0168,
+                0.188
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {
+          "phone": [
+            [
+              0.3815,
+              0.0907,
+              0.17
+            ],
+            [
+              0.4174,
+              -0.0342,
+              0.17
+            ],
+            [
+              0.6385,
+              0.0293,
+              0.17
+            ],
+            [
+              0.6026,
+              0.1542,
+              0.17
+            ]
+          ]
+        },
+        "extents": {
+          "wipe": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "phone": [
+            0.23,
+            0.13,
+            0.012
+          ]
+        }
+      }
+    ],
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\nitem_pose = get_object_pose('wipe', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('wipe')\ngoto_pose(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper()\ngrip_offset = grip_xyz - item_pose.center\n\nsurface_pose = get_object_pose('phone', return_bbox_extent=True)\n# Bind right and far to the observed face in the robot workspace.\nnormal_index = np.argmin(surface_pose.size)\nplane_a = (normal_index + 1) % 3\nplane_b = (normal_index + 2) % 3\nif abs(surface_pose.axes[1, plane_a]) < abs(surface_pose.axes[1, plane_b]):\n    plane_a, plane_b = plane_b, plane_a\nwidth = surface_pose.axes[:, plane_a] * surface_pose.size[plane_a]\ndepth = surface_pose.axes[:, plane_b] * surface_pose.size[plane_b]\nwidth = -width if width[1] > 0 else width\ndepth = -depth if depth[0] < 0 else depth\nnormal = surface_pose.axes[:, normal_index]\nnormal = -normal if normal[2] < 0 else normal\nnear_left = surface_pose.center + normal * surface_pose.size[normal_index] / 2 - (width + depth) / 2\n# Put the underside of the tool on the face.\ncontact_offset = grip_offset + normal * (np.dot(np.abs(item_pose.axes.T @ normal), item_pose.size) / 2)\nstart = near_left + 0 * width + 0 * depth\ngoto_pose(grip_xyz + 0.065 * up, grip_quat)\ngoto_pose(start + contact_offset, grip_quat, z_approach=0.065)\nturning_points = [(0.9, 0.6), (0.4, 0.2), (0.7, 0.3)]\nfor from_left, from_near in turning_points:\n    grip_xyz = near_left + from_left * width + from_near * depth + contact_offset\n    goto_pose(grip_xyz, grip_quat)\n\n# The clip ends while this hand still holds the part.\n",
+    "reading": "The robot grasps the 'wipe' object, then moves to a series of 3 precise contact points on the 'phone' surface, sliding the wipe across it while maintaining grip. It leaves the 'wipe' in its hand at the end."
   }
 }

@@ -181,5 +181,43 @@
         "raw": "KEEP"
       }
     ]
+  },
+  "cycle-caption": {
+    "caption": "1. A hand reaches into a wicker basket on a red cloth, grasping a pastry.  \n2. The hand lifts the pastry, revealing other fruits and bread inside the basket.  \n3. The pastry is moved toward a plate beside the basket.  \n4. The pastry is placed on the plate, next to a baguette.  \n5. The hand releases the pastry, leaving it resting on the plate.  \n6. The hand withdraws, leaving the basket and plate undisturbed.  \n7. The basket remains full, with fruits and bread visible.  \n8. The plate now holds the pastry and baguette.  \n9. No further manipulation occurs.  \n10. The scene remains static, with the hand no longer in view.  \n11. The basket and plate stay in place, unchanged.  \n12. The final state shows the pastry on the plate, basket full, hand withdrawn.  \n\nAmbiguity: The hand\u2019s exact position and motion during lifting are inferred from context. Object identity is tracked via visual continuity. No tools are used. No repeated operations occur. All movements are single, direct actions.",
+    "frames": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      61,
+      71,
+      81,
+      91,
+      101,
+      111
+    ],
+    "video_sha256": "ee72cb157a917418db1199afc1d67e19e6b3f9f27c77ab12725c834be6dc3aee",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-first": {
+    "baseline_sha256": null,
+    "caption_sha256": "a0316ede1b9e134006e3e901950eaf4554d473127d9ffe85beb97d8c2c65747a",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": null,
+    "caption_sha256": "a0316ede1b9e134006e3e901950eaf4554d473127d9ffe85beb97d8c2c65747a",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
+  },
+  "cycle-candidate": {
+    "baseline_sha256": null,
+    "caption_sha256": "a0316ede1b9e134006e3e901950eaf4554d473127d9ffe85beb97d8c2c65747a",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
   }
 }

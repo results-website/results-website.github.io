@@ -185,5 +185,121 @@
         "raw": "KEEP"
       }
     ]
+  },
+  "cycle-caption": {
+    "caption": "1. A person in a white ribbed sweater sits at a yellow surface, hands resting near a small, clear plastic bottle with a blue label and a transparent container behind it.  \n2. The right hand reaches for the bottle, grasps it, and lifts it.  \n3. The bottle is moved toward the transparent container, which is positioned behind and to the right.  \n4. The bottle is placed inside the container, which already holds some indistinct items.  \n5. The right hand releases the bottle into the container, then withdraws.  \n6. The left hand remains idle, resting on the yellow surface.  \n7. The bottle is now inside the container, partially obscured by other contents.  \n8. The right hand moves away, leaving the bottle inside the container.  \n9. The left hand remains still, no further action taken.  \n10. The bottle stays inside the container, no further manipulation.  \n11. The scene ends with the bottle contained, hands resting, and no further movement.  \n12. The bottle\u2019s identity is tracked through occlusion; it is no longer visible on the surface but contained within the transparent box.",
+    "frames": [
+      0,
+      7,
+      14,
+      21,
+      28,
+      35,
+      42,
+      49,
+      56,
+      63,
+      70,
+      77
+    ],
+    "video_sha256": "3be5a5b243e3d763b09df58df0f85f8eec044f0b129b25453e1735da20fa14b2",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-edit": {
+    "prompt_sha256": "b9df7873d52fefa6df82254cc3436a95b8a67d53de73e7e3ab5c10532427b660",
+    "baseline_sha256": "0261a6556ef4e732d7b2b745ed229c0a0e4ecce7fd54cba5c1dda9f65b773161",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The current step omits the initial grasp and lift of the bottle, and incorrectly assumes the bottle is moved directly into the container without specifying the hand's initial action or the intermediate lift phase.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"hand\": \"right\",\n      \"part\": \"purell bottle\",\n      \"op\": \"MOVE\",\n      \"feature\": null,\n      \"relation\": \"HELD\",\n      \"dest\": null,\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"base\": 0,\n      \"hand\": \"right\",\n      \"part\": \"purell bottle\",\n      \"op\": \"MOVE\",\n      \"feature\": null,\n      \"relation\": \"NEAR\",\n      \"dest\": \"transparent plastic container\",\n      \"brace\": null,\n      \"starts\": \"HELD\",\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"base\": 0,\n      \"hand\": \"right\",\n      \"part\": \"purell bottle\",\n      \"op\": \"INSERT\",\n      \"feature\": \"transparent plastic container\",\n      \"relation\": \"IN\",\n      \"dest\": \"transparent plastic container\",\n      \"brace\": null,\n      \"starts\": \"HELD\",\n      \"orientation\": \"KEEP\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The current step omits the initial grasp and lift of the bottle, and incorrectly assumes the bottle is moved directly into the container without specifying the hand's initial action or the intermediate lift phase.",
+      "steps": [
+        {
+          "base": 0,
+          "hand": "right",
+          "part": "purell bottle",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "HELD",
+          "dest": null,
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP"
+        },
+        {
+          "base": 0,
+          "hand": "right",
+          "part": "purell bottle",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "NEAR",
+          "dest": "transparent plastic container",
+          "brace": null,
+          "starts": "HELD",
+          "orientation": "KEEP"
+        },
+        {
+          "base": 0,
+          "hand": "right",
+          "part": "purell bottle",
+          "op": "INSERT",
+          "feature": "transparent plastic container",
+          "relation": "IN",
+          "dest": "transparent plastic container",
+          "brace": null,
+          "starts": "HELD",
+          "orientation": "KEEP"
+        }
+      ]
+    }
+  },
+  "cycle-first": {
+    "baseline_sha256": "0261a6556ef4e732d7b2b745ed229c0a0e4ecce7fd54cba5c1dda9f65b773161",
+    "caption_sha256": "37fe7ec9b096976917af92717f3726451a6c6e29699dc6d484a50f816cb467d9",
+    "status": "invalid edit",
+    "reason": "Invalid or repeated baseline step."
+  },
+  "cycle-retry": {
+    "prompt_sha256": "2482d18ca66871712e0e4d83063ad04a4f5cd7480f8a72aec9bf6e87c6c5fa43",
+    "baseline_sha256": "0261a6556ef4e732d7b2b745ed229c0a0e4ecce7fd54cba5c1dda9f65b773161",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The caption describes a clear sequence of grasp, lift, and insertion, but the current step incorrectly uses 'MOVE' without specifying the insertion as a distinct action with the correct relation and feature.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"hand\": \"right\",\n      \"part\": \"purell bottle\",\n      \"op\": \"INSERT\",\n      \"feature\": \"transparent plastic container\",\n      \"relation\": \"IN\",\n      \"dest\": \"transparent plastic container\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The caption describes a clear sequence of grasp, lift, and insertion, but the current step incorrectly uses 'MOVE' without specifying the insertion as a distinct action with the correct relation and feature.",
+      "steps": [
+        {
+          "base": 0,
+          "hand": "right",
+          "part": "purell bottle",
+          "op": "INSERT",
+          "feature": "transparent plastic container",
+          "relation": "IN",
+          "dest": "transparent plastic container",
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP"
+        }
+      ]
+    }
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": "0261a6556ef4e732d7b2b745ed229c0a0e4ecce7fd54cba5c1dda9f65b773161",
+    "caption_sha256": "37fe7ec9b096976917af92717f3726451a6c6e29699dc6d484a50f816cb467d9",
+    "status": "invalid edit",
+    "reason": "Missing a visible mating feature.",
+    "retried": true
+  },
+  "cycle-outcome": {
+    "prompt_sha256": "ac32e40aa4c74a55ebcc5c427692ded178af424752500267c68308aef7786221",
+    "raw": "0 | IN | \"The bottle is placed inside the container, which already holds some indistinct items.\"",
+    "proposal": null,
+    "baseline_sha256": "0261a6556ef4e732d7b2b745ed229c0a0e4ecce7fd54cba5c1dda9f65b773161"
+  },
+  "cycle-candidate": {
+    "baseline_sha256": "0261a6556ef4e732d7b2b745ed229c0a0e4ecce7fd54cba5c1dda9f65b773161",
+    "caption_sha256": "37fe7ec9b096976917af92717f3726451a6c6e29699dc6d484a50f816cb467d9",
+    "status": "invalid edit",
+    "reason": "Missing a visible mating feature.",
+    "retried": true
   }
 }

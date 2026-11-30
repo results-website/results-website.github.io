@@ -234,5 +234,43 @@
       "These are the earliest consecutive images, before and during approach. Observe the RIGHT hand and the white cup. Does it reach in from an empty hand and take hold (TAKE), or does it begin already holding the part (HOLD)? Reply TAKE, HOLD or UNCLEAR and a short physical observation.",
       "Where is the white cup at the end of this movie? Choose BACK_AT_START_AND_RELEASED, STILL_HELD, RELEASED_ELSEWHERE, or UNCLEAR. Use separation of the fingers as evidence. First view is before the action."
     ]
+  },
+  "cycle-caption": {
+    "caption": "1. Hands rest on a green bedsheet beneath a bunk bed, near two white 3D-printed objects: a base with a sphere atop and a truncated cone.  \n2. Right hand grasps the truncated cone; left hand steadies the base.  \n3. Right hand lifts the cone, rotating it slightly while left hand holds the base fixed.  \n4. The cone is inverted and placed atop the sphere\u2019s base, forming a stacked structure.  \n5. Both hands release the objects, leaving the cone resting on the base.  \n6. The cone remains upright on the base, no further manipulation.  \n7. No tools or payloads are involved; objects are handled directly.  \n8. The cone\u2019s orientation changes from upright to inverted, then stabilized atop the base.  \n9. Final state: cone securely stacked on base, hands withdrawn.  \n10. No ambiguity in object identity or motion; all actions are direct and visible.  \n11. No repeated operations; single stack assembly completed.  \n12. Objects remain undisturbed post-manipulation.",
+    "frames": [
+      0,
+      8,
+      16,
+      25,
+      33,
+      41,
+      49,
+      57,
+      65,
+      74,
+      82,
+      90
+    ],
+    "video_sha256": "98dbaa035c5b89c3e302ca9efec78f7bded4ac1601ee3c481ab6e3a85a2f66a2",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-first": {
+    "baseline_sha256": null,
+    "caption_sha256": "cbe43769fc1d833869d5f898eb7ebdb0314c9899c1d9b9938fb90b55e8c74f01",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": null,
+    "caption_sha256": "cbe43769fc1d833869d5f898eb7ebdb0314c9899c1d9b9938fb90b55e8c74f01",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
+  },
+  "cycle-candidate": {
+    "baseline_sha256": null,
+    "caption_sha256": "cbe43769fc1d833869d5f898eb7ebdb0314c9899c1d9b9938fb90b55e8c74f01",
+    "status": "no baseline",
+    "reason": "There is no emitted program to edit."
   }
 }

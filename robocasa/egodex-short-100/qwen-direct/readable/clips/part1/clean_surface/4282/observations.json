@@ -210,5 +210,72 @@
   "sentence-check": {
     "plan": null,
     "verdict": "Unsupported main motion."
+  },
+  "cycle-caption": {
+    "caption": "1. A person in a dark long-sleeved top holds a light blue cloth in their left hand and a spray bottle in their right, positioned over a beige surface.  \n2. The left hand adjusts the cloth, folding it slightly, while the right hand holds the spray bottle steady.  \n3. The right hand slightly rotates the spray bottle, revealing its label, while the left hand continues to manipulate the cloth.  \n4. The left hand presses down on the cloth, flattening it slightly, while the right hand remains poised over the surface.  \n5. The right hand releases the spray bottle, placing it down beside the cloth.  \n6. The left hand continues to hold the cloth, now slightly more compacted, while the right hand rests near the bottle.  \n7. The right hand moves slightly away from the bottle, while the left hand maintains its grip on the cloth.  \n8. The left hand lifts the cloth slightly, adjusting its position, while the right hand remains idle.  \n9. The right hand moves toward the bottle, preparing to pick it up again.  \n10. The left hand releases the cloth, letting it rest on the surface, while the right hand grasps the bottle.  \n11. The right hand lifts the bottle, while the left hand remains idle.  \n12. The right hand holds the bottle upright, while the left hand rests beside the cloth. The bottle remains on the surface, and the cloth lies flat.",
+    "frames": [
+      0,
+      14,
+      28,
+      43,
+      57,
+      71,
+      85,
+      99,
+      113,
+      128,
+      142,
+      156
+    ],
+    "video_sha256": "d03939341682bfcf70e8c58e8bcca9d7f4f48d4c08509712065e13950a786519",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-edit": {
+    "prompt_sha256": "142cef97c2c43eaea418abfd09b992759de15fc577c6bfde80b089c42d3f0098",
+    "baseline_sha256": "72f7820d60b7feee51485ef743e60660f8154025cf62f07942686b6fe4ab7f22",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The video shows the left hand manipulating the cloth with multiple adjustments and lifts, not a single WIPE from ORIGIN; the cloth is never wiped on the table, and the motion is not a single stroke.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"op\": \"MOVE\",\n      \"feature\": \"cloth\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"tabletop\",\n      \"brace\": null,\n      \"starts\": \"holding\",\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"hand\": \"left\",\n      \"part\": \"cloth\",\n      \"op\": \"MOVE\",\n      \"feature\": \"tabletop\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"tabletop\",\n      \"brace\": null,\n      \"starts\": \"holding\",\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"hand\": \"left\",\n      \"part\": \"cloth\",\n      \"op\": \"MOVE\",\n      \"feature\": \"tabletop\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"tabletop\",\n      \"brace\": null,\n      \"starts\": \"holding\",\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"hand\": \"left\",\n      \"part\": \"cloth\",\n      \"op\": \"MOVE\",\n      \"feature\": \"tabletop\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"tabletop\",\n      \"brace\": null,\n      \"starts\": \"holding\",\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"hand\": \"left\",\n      \"part\": \"cloth\",\n      \"op\": \"MOVE\",\n      \"feature\": \"tabletop\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"tabletop\",\n      \"brace\": null,\n      \"starts\": \"holding\",\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"hand\": \"left\",\n      \"part\": \"cloth\",\n      \"op\": \"MOVE\",\n      \"feature\": \"tabletop\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"tabletop\",\n      \"brace\": null,\n      \"starts\": \"holding\",\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"hand\": \"left\",\n      \"part\": \"cloth\",\n      \"op\": \"MOVE\",\n      \"feature\": \"tabletop\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"tabletop\",\n      \"brace\": null,\n      \"starts\": \"holding\",\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"hand\": \"left\",\n      \"part\": \"cloth\",\n      \"op\": \"MOVE\",\n      \"feature\": \"tabletop\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"tabletop\",\n      \"brace\": null,\n      \"starts\": \"holding\",\n      \"orientation\": \"KEEP\"\n    },\n    {\n      \"hand\": \"left\",\n      \"part\": \"cloth\",\n      \"op\": \"MOVE\",\n      \"feature\": \"tabletop\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"tabletop",
+    "proposal": null
+  },
+  "cycle-first": {
+    "baseline_sha256": "72f7820d60b7feee51485ef743e60660f8154025cf62f07942686b6fe4ab7f22",
+    "caption_sha256": "c04a616950b925bfc96f212ec0a96831a5a5f95447a9adfd3d03eaee1698ad37",
+    "status": "invalid edit",
+    "reason": "Malformed editor output."
+  },
+  "cycle-retry": {
+    "prompt_sha256": "6a0c4d325a8921dab3a6b1d3c560071af01c1977a6aac17a7ce912a3973dbeea",
+    "baseline_sha256": "72f7820d60b7feee51485ef743e60660f8154025cf62f07942686b6fe4ab7f22",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The left hand manipulates the cloth with multiple adjustments and lifts, not a single WIPE; the motion is not a single stroke and the cloth is never wiped on the table.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"op\": \"MOVE\",\n      \"feature\": \"cloth\",\n      \"relation\": \"NEAR\",\n      \"dest\": \"tabletop\",\n      \"brace\": null,\n      \"starts\": \"holding\",\n      \"orientation\": \"KEEP\"\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The left hand manipulates the cloth with multiple adjustments and lifts, not a single WIPE; the motion is not a single stroke and the cloth is never wiped on the table.",
+      "steps": [
+        {
+          "base": 0,
+          "op": "MOVE",
+          "feature": "cloth",
+          "relation": "NEAR",
+          "dest": "tabletop",
+          "brace": null,
+          "starts": "holding",
+          "orientation": "KEEP"
+        }
+      ]
+    }
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": "72f7820d60b7feee51485ef743e60660f8154025cf62f07942686b6fe4ab7f22",
+    "caption_sha256": "c04a616950b925bfc96f212ec0a96831a5a5f95447a9adfd3d03eaee1698ad37",
+    "status": "invalid edit",
+    "reason": "The operator would have to choose the release location.",
+    "retried": true
+  },
+  "cycle-candidate": {
+    "baseline_sha256": "72f7820d60b7feee51485ef743e60660f8154025cf62f07942686b6fe4ab7f22",
+    "caption_sha256": "c04a616950b925bfc96f212ec0a96831a5a5f95447a9adfd3d03eaee1698ad37",
+    "status": "invalid edit",
+    "reason": "The operator would have to choose the release location.",
+    "retried": true
   }
 }

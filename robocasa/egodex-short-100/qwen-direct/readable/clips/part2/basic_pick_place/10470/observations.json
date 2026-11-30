@@ -193,5 +193,99 @@
         "raw": "KEEP"
       }
     ]
+  },
+  "cycle-caption": {
+    "caption": "1. A person\u2019s hands are visible at a beige surface, with a red plate holding a pink plush toy and a small brown object. A purple scoop, black cap, green block, and blue LEGO piece are nearby.  \n2. The right hand reaches for the pink plush toy on the red plate.  \n3. The right hand grasps the plush toy, lifting it off the plate.  \n4. The right hand moves the plush toy toward the purple scoop.  \n5. The plush toy is placed into the purple scoop.  \n6. The right hand releases the plush toy into the scoop, leaving the plate empty.  \n7. The right hand moves away from the scoop.  \n8. The left hand remains idle, resting on the surface.  \n9. The right hand hovers near the scoop, then withdraws.  \n10. The scene ends with the plush toy inside the scoop, the plate empty, and other objects undisturbed.  \n11. No further manipulation occurs.  \n12. All objects remain in their final positions.",
+    "frames": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      61,
+      71,
+      81,
+      91,
+      101,
+      111
+    ],
+    "video_sha256": "c8da5d42a2a0e2ee1114e4bd356b7dd45fe0de13be91e5f14a82fe50e29fb573",
+    "prompt": "These 12 photos are consecutive samples in time from one egocentric demonstration, numbered 0 through 11. Write a detailed chronological caption for someone who cannot see it. Identify foreground objects by appearance and role. For each distinct manipulation give the approximate photo range, which hand acts, what it first reaches or already holds, what the other hand does, how the held object moves relative to a named target, and the visible result. Distinguish in a container from on top or beside it. Distinguish a tool from its payload. Describe visible turns, strokes, repeated operations, changes of support, set-downs and releases, including the final state of each manipulated object. Track object identity across occlusion. Do not manufacture precision, unseen outcomes or extra steps. Mark ambiguity explicitly. Describe observations in concise numbered sentences, in at most 220 words.",
+    "model": "Qwen3-VL-8B-Instruct"
+  },
+  "cycle-edit": {
+    "prompt_sha256": "41b579f8c48212ab1482243a2e3f3d542298d2debff6219507fa53d76f0592ce",
+    "baseline_sha256": "9cefb554349297d25e160964c723be6298327fd5249b46abc7188360979bb8fd",
+    "raw": "{\n  \"decision\": \"EDIT\",\n  \"reason\": \"The action sequence must include a grasp, lift, and release of the plush toy into the scoop, with the right hand as the operator and the scoop as the destination, while preserving the neutral setup and avoiding cosmetic changes.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"hand\": \"right\",\n      \"part\": \"pink plush toy\",\n      \"op\": \"MOVE\",\n      \"feature\": \"purple plastic scoop\",\n      \"relation\": \"IN\",\n      \"dest\": \"purple plastic scoop\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "EDIT",
+      "reason": "The action sequence must include a grasp, lift, and release of the plush toy into the scoop, with the right hand as the operator and the scoop as the destination, while preserving the neutral setup and avoiding cosmetic changes.",
+      "steps": [
+        {
+          "base": 0,
+          "hand": "right",
+          "part": "pink plush toy",
+          "op": "MOVE",
+          "feature": "purple plastic scoop",
+          "relation": "IN",
+          "dest": "purple plastic scoop",
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": false
+        }
+      ]
+    }
+  },
+  "cycle-first": {
+    "baseline_sha256": "9cefb554349297d25e160964c723be6298327fd5249b46abc7188360979bb8fd",
+    "caption_sha256": "4e9737839586c41a7ff69b8f22272b397e66d5d52d78e74a7d33458ef0e7947f",
+    "status": "unchanged",
+    "reason": "The action sequence must include a grasp, lift, and release of the plush toy into the scoop, with the right hand as the operator and the scoop as the destination, while preserving the neutral setup and avoiding cosmetic changes."
+  },
+  "cycle-retry": {
+    "prompt_sha256": "6d7d0139faccc790d00d30a40340be14c2c068de64d1d1d44837a0f814440747",
+    "baseline_sha256": "9cefb554349297d25e160964c723be6298327fd5249b46abc7188360979bb8fd",
+    "raw": "{\n  \"decision\": \"KEEP\",\n  \"reason\": \"The existing step correctly encodes the full sequence of grasp, lift, and release of the plush toy into the scoop by the right hand, matching the video caption without requiring material correction.\",\n  \"steps\": [\n    {\n      \"base\": 0,\n      \"hand\": \"right\",\n      \"part\": \"pink plush toy\",\n      \"op\": \"MOVE\",\n      \"feature\": \"purple plastic scoop\",\n      \"relation\": \"IN\",\n      \"dest\": \"purple plastic scoop\",\n      \"brace\": null,\n      \"starts\": \"take\",\n      \"orientation\": \"KEEP\",\n      \"restore\": false\n    }\n  ]\n}",
+    "proposal": {
+      "decision": "KEEP",
+      "reason": "The existing step correctly encodes the full sequence of grasp, lift, and release of the plush toy into the scoop by the right hand, matching the video caption without requiring material correction.",
+      "steps": [
+        {
+          "base": 0,
+          "hand": "right",
+          "part": "pink plush toy",
+          "op": "MOVE",
+          "feature": "purple plastic scoop",
+          "relation": "IN",
+          "dest": "purple plastic scoop",
+          "brace": null,
+          "starts": "take",
+          "orientation": "KEEP",
+          "restore": false
+        }
+      ]
+    }
+  },
+  "cycle-after-retry": {
+    "baseline_sha256": "9cefb554349297d25e160964c723be6298327fd5249b46abc7188360979bb8fd",
+    "caption_sha256": "4e9737839586c41a7ff69b8f22272b397e66d5d52d78e74a7d33458ef0e7947f",
+    "status": "keep",
+    "reason": "The existing step correctly encodes the full sequence of grasp, lift, and release of the plush toy into the scoop by the right hand, matching the video caption without requiring material correction.",
+    "retried": true
+  },
+  "cycle-outcome": {
+    "prompt_sha256": "8129e7f0742be4c99967316781ce75fbd37ad4fe62ff9094786339f56017f118",
+    "raw": "0 | IN | \"The plush toy is placed into the purple scoop.\"",
+    "proposal": null,
+    "baseline_sha256": "9cefb554349297d25e160964c723be6298327fd5249b46abc7188360979bb8fd"
+  },
+  "cycle-candidate": {
+    "baseline_sha256": "9cefb554349297d25e160964c723be6298327fd5249b46abc7188360979bb8fd",
+    "caption_sha256": "4e9737839586c41a7ff69b8f22272b397e66d5d52d78e74a7d33458ef0e7947f",
+    "status": "keep",
+    "reason": "The existing step correctly encodes the full sequence of grasp, lift, and release of the plush toy into the scoop by the right hand, matching the video caption without requiring material correction.",
+    "retried": true
   }
 }

@@ -4340,5 +4340,2998 @@
     ],
     "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nitem_pose = get_object_pose('pink block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('pink block', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('green block', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm0(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(release_xyz, grip_quat)\nopen_gripper_arm0()\ngoto_pose_arm0(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('light green block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('light green block', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('pink-green tower', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm0(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(release_xyz, grip_quat)\nopen_gripper_arm0()\ngoto_pose_arm0(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('white block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('light green block', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n",
     "reading": "The robot uses arm0 to grasp the pink block, lift it, and place it atop the green block (one action). Then it grasps the light green block and places it atop the pink-green tower (second action). Finally, it uses arm1 to grasp the white block and place it atop the light green block (third action). Each placement involves a lift, a move to the target, and a release with a 0.065m upward offset. All objects are grasped and released; none are left in the hand."
+  },
+  "cycle": {
+    "result": {
+      "id": "extra/build_unstack_lego/116",
+      "events": [
+        {
+          "hand": "left",
+          "part": "pink block",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "ON",
+          "dest": "green block",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        },
+        {
+          "hand": "left",
+          "part": "light green block",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "ON",
+          "dest": "pink-green tower",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        },
+        {
+          "hand": "right",
+          "part": "white block",
+          "op": "MOVE",
+          "feature": null,
+          "relation": "ON",
+          "dest": "light green block",
+          "brace": null,
+          "starts": "take",
+          "lo": 0,
+          "hi": 8,
+          "orientation": "KEEP",
+          "adaptive": true
+        }
+      ],
+      "api_profile": "two_arm",
+      "evidence": {
+        "endpoint_check": "Beginning, intermediate and ending frames support this alternative."
+      },
+      "status": "compiled",
+      "error": null,
+      "sha256": "ac730e50cb20408952bae0766006f4bed7f3c56b6341b3572f59716e7b0ef9dd",
+      "layouts": [
+        {
+          "seed": 11,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on green block",
+              true
+            ],
+            [
+              "final ownership of pink block",
+              true
+            ],
+            [
+              "placed on pink-green tower",
+              true
+            ],
+            [
+              "final ownership of light green block",
+              true
+            ],
+            [
+              "placed on light green block",
+              true
+            ],
+            [
+              "final ownership of white block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "pink block"
+            ],
+            [
+              "open",
+              "left",
+              "pink block"
+            ],
+            [
+              "close",
+              "left",
+              "light green block"
+            ],
+            [
+              "open",
+              "left",
+              "light green block"
+            ],
+            [
+              "close",
+              "right",
+              "white block"
+            ],
+            [
+              "open",
+              "right",
+              "white block"
+            ]
+          ]
+        },
+        {
+          "seed": 29,
+          "ok": true,
+          "error": null,
+          "checks": [
+            [
+              "placed on green block",
+              true
+            ],
+            [
+              "final ownership of pink block",
+              true
+            ],
+            [
+              "placed on pink-green tower",
+              true
+            ],
+            [
+              "final ownership of light green block",
+              true
+            ],
+            [
+              "placed on light green block",
+              true
+            ],
+            [
+              "final ownership of white block",
+              true
+            ]
+          ],
+          "grippers": [
+            [
+              "close",
+              "left",
+              "pink block"
+            ],
+            [
+              "open",
+              "left",
+              "pink block"
+            ],
+            [
+              "close",
+              "left",
+              "light green block"
+            ],
+            [
+              "open",
+              "left",
+              "light green block"
+            ],
+            [
+              "close",
+              "right",
+              "white block"
+            ],
+            [
+              "open",
+              "right",
+              "white block"
+            ]
+          ]
+        }
+      ],
+      "cycle": {
+        "disposition": "invalid edit",
+        "caption": "1. Hands reach for three loose LEGO bricks on a yellow table: pink, green, and lime green.  \n2. Left hand picks up the pink brick, placing it atop the green brick.  \n3. Right hand picks up the lime green brick, stacking it on the pink-green tower.  \n4. Left hand steadies the tower while right hand places the lime green brick.  \n5. Right hand then picks up a white brick from the table\u2019s edge.  \n6. Right hand places the white brick on top of the tower, completing a four-brick stack.  \n7. Both hands briefly adjust the stack\u2019s position.  \n8. Left hand releases the stack; right hand moves away.  \n9. The stack remains upright, supported by the table.  \n10. All bricks are now stacked vertically, with the white brick at the top.  \n11. No further manipulation occurs.  \n12. The final stack is stable, with no bricks displaced.  \n13. The white brick is the last added, atop the lime green.  \n14. The pink and green bricks form the base.  \n15. No tools are used; all actions are direct hand manipulations.  \n16. No occlusions obscure object identity.  \n17. The stack\u2019s final state is upright and complete.  \n18. No ambiguous actions occur.  \n19. The demonstration ends with the stack intact.  \n20. The table remains clear except for the stack.  \n21. The hands are idle at the end.  \n22. The stack\u2019s height is four bricks.  \n23. The white brick is the topmost.  \n24. The pink brick is the bottommost.  \n25. The green brick is second from bottom.  \n26. The lime green brick is third.  \n27. The stack is centered on the table.  \n28. The hands are not touching the stack at the end.  \n29. The stack is the only object manipulated.  \n30. The demonstration is complete.  \n31. The stack",
+        "frames": [
+          0,
+          18,
+          36,
+          53,
+          71,
+          89,
+          107,
+          125,
+          143,
+          160,
+          178,
+          196
+        ],
+        "reason": "The motion needs a visible work surface, receiver or fitting.",
+        "baseline_sha256": "ac730e50cb20408952bae0766006f4bed7f3c56b6341b3572f59716e7b0ef9dd",
+        "match": null
+      }
+    },
+    "replays": [
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "pink block": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp pink block",
+            "objects": {
+              "pink block": [
+                0.3386,
+                -0.0003,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3386,
+                -0.0003,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3515,
+                -0.0038,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3086,
+                -0.1549,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release pink block",
+            "objects": {
+              "pink block": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3216,
+                -0.1584,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp light green block",
+            "objects": {
+              "pink block": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3211,
+                -0.1629,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3211,
+                -0.1629,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3333,
+                -0.1573,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4866,
+                -0.0576,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4987,
+                -0.052,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4866,
+                -0.0576,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4987,
+                -0.052,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release light green block",
+            "objects": {
+              "pink block": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4866,
+                -0.0576,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4987,
+                -0.052,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4866,
+                -0.0576,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4987,
+                -0.052,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4866,
+                -0.0576,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4987,
+                -0.052,
+                0.258
+              ],
+              "right": [
+                0.5039,
+                -0.1113,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4866,
+                -0.0576,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4987,
+                -0.052,
+                0.258
+              ],
+              "right": [
+                0.5039,
+                -0.1113,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp white block",
+            "objects": {
+              "pink block": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4866,
+                -0.0576,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4987,
+                -0.052,
+                0.258
+              ],
+              "right": [
+                0.5039,
+                -0.1113,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4866,
+                -0.0576,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4989,
+                -0.0989,
+                0.285,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4987,
+                -0.052,
+                0.258
+              ],
+              "right": [
+                0.5039,
+                -0.1113,
+                0.288
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4866,
+                -0.0576,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4866,
+                -0.0576,
+                0.285,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4987,
+                -0.052,
+                0.258
+              ],
+              "right": [
+                0.4916,
+                -0.0701,
+                0.288
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4866,
+                -0.0576,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4866,
+                -0.0576,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4987,
+                -0.052,
+                0.258
+              ],
+              "right": [
+                0.4916,
+                -0.0701,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release white block",
+            "objects": {
+              "pink block": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4866,
+                -0.0576,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4866,
+                -0.0576,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4987,
+                -0.052,
+                0.258
+              ],
+              "right": [
+                0.4916,
+                -0.0701,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3086,
+                -0.1549,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3086,
+                -0.1549,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4866,
+                -0.0576,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.4866,
+                -0.0576,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.4866,
+                -0.0576,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4987,
+                -0.052,
+                0.258
+              ],
+              "right": [
+                0.4916,
+                -0.0701,
+                0.288
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "pink block": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "green block": [
+            0.14,
+            0.13,
+            0.04
+          ],
+          "light green block": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "pink-green tower": [
+            0.14,
+            0.13,
+            0.04
+          ],
+          "white block": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      },
+      {
+        "frames": [
+          {
+            "side": "",
+            "op": "initial scene",
+            "objects": {
+              "pink block": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {}
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp pink block",
+            "objects": {
+              "pink block": [
+                0.315,
+                0.0028,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.315,
+                0.0028,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3272,
+                -0.0028,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3796,
+                -0.1631,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release pink block",
+            "objects": {
+              "pink block": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3918,
+                -0.1687,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "grasp light green block",
+            "objects": {
+              "pink block": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4181,
+                -0.0527,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.4181,
+                -0.0527,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.4202,
+                -0.066,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3715,
+                0.1268,
+                0.255,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3735,
+                0.1135,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3715,
+                0.1268,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3735,
+                0.1135,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "release light green block",
+            "objects": {
+              "pink block": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3715,
+                0.1268,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3735,
+                0.1135,
+                0.193
+              ]
+            }
+          },
+          {
+            "side": "left",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3715,
+                0.1268,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3735,
+                0.1135,
+                0.258
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3715,
+                0.1268,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3735,
+                0.1135,
+                0.258
+              ],
+              "right": [
+                0.608,
+                0.1562,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3715,
+                0.1268,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3735,
+                0.1135,
+                0.258
+              ],
+              "right": [
+                0.608,
+                0.1562,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "grasp white block",
+            "objects": {
+              "pink block": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3715,
+                0.1268,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3735,
+                0.1135,
+                0.258
+              ],
+              "right": [
+                0.608,
+                0.1562,
+                0.158
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3715,
+                0.1268,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.5948,
+                0.1589,
+                0.285,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3735,
+                0.1135,
+                0.258
+              ],
+              "right": [
+                0.608,
+                0.1562,
+                0.288
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3715,
+                0.1268,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.3715,
+                0.1268,
+                0.285,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3735,
+                0.1135,
+                0.258
+              ],
+              "right": [
+                0.3846,
+                0.1241,
+                0.288
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3715,
+                0.1268,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.3715,
+                0.1268,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3735,
+                0.1135,
+                0.258
+              ],
+              "right": [
+                0.3846,
+                0.1241,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "release white block",
+            "objects": {
+              "pink block": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3715,
+                0.1268,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.3715,
+                0.1268,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3735,
+                0.1135,
+                0.258
+              ],
+              "right": [
+                0.3846,
+                0.1241,
+                0.223
+              ]
+            }
+          },
+          {
+            "side": "right",
+            "op": "move",
+            "objects": {
+              "pink block": [
+                0.3796,
+                -0.1631,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "green block": [
+                0.3796,
+                -0.1631,
+                0.155,
+                0.0,
+                -0.0,
+                1.0
+              ],
+              "light green block": [
+                0.3715,
+                0.1268,
+                0.19,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "pink-green tower": [
+                0.3715,
+                0.1268,
+                0.155,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "white block": [
+                0.3715,
+                0.1268,
+                0.22,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "hands": {
+              "left": [
+                0.3735,
+                0.1135,
+                0.258
+              ],
+              "right": [
+                0.3846,
+                0.1241,
+                0.288
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "surfaces": {},
+        "extents": {
+          "pink block": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "green block": [
+            0.14,
+            0.13,
+            0.04
+          ],
+          "light green block": [
+            0.032,
+            0.024,
+            0.03
+          ],
+          "pink-green tower": [
+            0.14,
+            0.13,
+            0.04
+          ],
+          "white block": [
+            0.032,
+            0.024,
+            0.03
+          ]
+        }
+      }
+    ],
+    "source": "import numpy as np\n\nup = np.array([0., 0., 1.])\n\n# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.\n\nitem_pose = get_object_pose('pink block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('pink block', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('green block', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm0(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(release_xyz, grip_quat)\nopen_gripper_arm0()\ngoto_pose_arm0(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('light green block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('light green block', arm_name='arm0')\ngoto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm0()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('pink-green tower', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm0(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm0(release_xyz, grip_quat)\nopen_gripper_arm0()\ngoto_pose_arm0(release_xyz + 0.065 * up, grip_quat)\n\nitem_pose = get_object_pose('white block', return_bbox_extent=True)\n\ngrip_xyz, grip_quat = sample_grasp_pose('white block', arm_name='arm1')\ngoto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)\nclose_gripper_arm1()\ngrip_offset = grip_xyz - item_pose.center\n\ngoal_pose = get_object_pose('light green block', return_bbox_extent=True)\nlanding = goal_pose.center.copy()\nlanding[2] += (goal_pose.span[2] + item_pose.span[2]) / 2\nrelease_xyz = landing + grip_offset\ntransit_z = max(grip_xyz[2], release_xyz[2]) + 0.065\ngoto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)\ngoto_pose_arm1(release_xyz, grip_quat)\nopen_gripper_arm1()\ngoto_pose_arm1(release_xyz + 0.065 * up, grip_quat)\n",
+    "reading": "The robot uses arm0 to grasp the pink block, lift it, and place it atop the green block (one action). Then it grasps the light green block and places it atop the pink-green tower (second action). Finally, it uses arm1 to grasp the white block and place it atop the light green block (third action). Each placement involves a lift, a move to the target, and a release with a 0.065m upward offset. All objects are grasped and released; none are left in the hand."
   }
 }
