@@ -49,7 +49,7 @@ item_width = np.abs(row_axis @ item_pose.axes) @ item_pose.size
 usable_length = row_length - item_width - 0.01
 if usable_length <= 0:
     raise ValueError("The item is too wide for this row")
-fraction_from_left = 0.339
+fraction_from_left = 0.3333333333333333
 landing += (fraction_from_left - 0.5) * usable_length * row_axis
 release_xyz = landing + grip_offset
 transit_z = max(grip_xyz[2], release_xyz[2]) + 0.065
@@ -74,7 +74,7 @@ item_width = np.abs(row_axis @ item_pose.axes) @ item_pose.size
 usable_length = row_length - item_width - 0.01
 if usable_length <= 0:
     raise ValueError("The item is too wide for this row")
-fraction_from_left = 0.676
+fraction_from_left = 0.6666666666666666
 landing += (fraction_from_left - 0.5) * usable_length * row_axis
 release_xyz = landing + grip_offset
 transit_z = max(grip_xyz[2], release_xyz[2]) + 0.065

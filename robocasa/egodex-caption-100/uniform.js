@@ -9,7 +9,7 @@ function renderList(){
   box.replaceChildren();
   for(const [isReviewed, label] of [[true,"Presampled review set"],[false,"Remaining programs"]]){
     const filter=el("checkFilter").value;
-    const group=index.clips.filter(c=>c.review===isReviewed && (filter==="" || (filter==="loops" ? c.repeatedEpisodes : filter==="instances" ? c.instanceChanged : filter==="carry" ? c.measuredCarry : filter==="repaired" ? c.repaired : ["Reviewed discrepancy","Possible discrepancy","Uncertain"].includes(c.videoStatus))) && (!query || [c.id,pretty(c.family),c.title,c.label,c.actionLabel,c.review_grade,c.videoStatus].join(" ").toLowerCase().includes(query)));
+    const group=index.clips.filter(c=>c.review===isReviewed && (filter==="" || (filter==="patterns" ? c.compositionApplied : filter==="composition" ? c.compositionChecked : filter==="loops" ? c.repeatedEpisodes : filter==="instances" ? c.instanceChanged : filter==="carry" ? c.measuredCarry : filter==="repaired" ? c.repaired : ["Reviewed discrepancy","Possible discrepancy","Uncertain"].includes(c.videoStatus))) && (!query || [c.id,pretty(c.family),c.title,c.label,c.actionLabel,c.review_grade,c.videoStatus].join(" ").toLowerCase().includes(query)));
     if(!group.length)continue;
     box.append(make("h3",label+" ("+group.length+")"));
     for(const c of group){
@@ -168,11 +168,31 @@ function render(){
   const loop=d.program.loop_compilation;
   el("loopComparison").hidden=!loop;
   if(loop){
-    el("loopSummary").textContent=loop.expanded_lines+" lines expanded · "+d.program.source.trimEnd().split("\n").length+" lines with loops. Both versions issued the same CaP-X calls with the same arguments in both layouts.";
+    el("loopSummary").textContent=loop.expanded_lines+" lines expanded · "+d.program.source.trimEnd().split("\n").length+" lines with loops. The loop and its expanded Python issued the same CaP-X calls with the same arguments in both layouts.";
     el("expandedPython").href=base+"expanded.py";
   }
+  const comp=d.program.composition;
+  el("composition").hidden=!comp;
+  if(comp){
+    const answer=comp.proposal || {};
+    el("compositionIdea").textContent=(comp.openProposal
+      ? comp.model+"’s open-ended answer was “"+(comp.openProposal.pattern||"uncertain")+"”. Given the measured fits and the option to keep the original, it chose “"+(answer.pattern||"uncertain")+"”. "
+      : comp.model ? comp.model+" proposed “"+(answer.pattern||"uncertain")+"”. " : "")+(answer.description||"");
+    let result=(comp.trajectory_fit?"The trajectory fit supplied the published loop. ":comp.applied?"Applied. ":"Earlier program retained. ")+comp.reason;
+    const fit=comp.trajectory_fit;
+    if(fit)result+=" The "+fit.held_out+" was held out. Its predicted center is "+(100*fit.held_out_error_m).toFixed(1)+" cm from its estimated final center. The earlier program’s offset missed by "+(100*fit.previous_error_m).toFixed(1)+" cm.";
+    const spacing=loop?.groups.find(g=>g.spacing)?.spacing;
+    if(spacing)result+=" Measured fractions: "+spacing.measured.join(", ")+". The index sets the target fraction. Maximum adjustment: "+(100*spacing.max_error_fraction).toFixed(2)+" percentage points of the usable width.";
+    const square=d.program.stages[0].corner_walk;
+    if(square)result+=" Each edge is "+square.side_diameters+" item diameters, starting at "+square.heading_deg+"° from forward toward left. The next edge turns "+square.turn_deg+"°. The largest center discrepancy is "+square.max_error_diameters.toFixed(2)+" item diameters.";
+    el("compositionResult").textContent=result;
+    el("overhead").hidden=!Object.keys(comp.geometry?.final||{}).length;
+    if(!el("overhead").hidden)el("overhead").src=base+"overhead.png";
+    el("beforeComposition").hidden=!comp.applied;
+    el("beforeComposition").href=base+"before-composition.py";
+  }
   const audit=d.comparison;
-  el("currentStatus").textContent=(audit.instanceChanges?.length?"Revised object and hand assignments":audit.changed?"Reviewed plan repair":"Original action plan")+(audit.measuredCarry?" · measured carry arc":"")+" · "+audit.videoStatus+(audit.measuredCarry || audit.instanceChanges?.length?" (earlier policy)":"");
+  el("currentStatus").textContent=(audit.instanceChanges?.length?"Revised object and hand assignments":audit.changed?"Reviewed plan repair":"Original action plan")+(audit.measuredCarry?" · measured carry arc":"")+" · "+audit.videoStatus+(audit.measuredCarry || audit.instanceChanges?.length || comp?.applied?" (earlier policy)":"");
   const changes=audit.instanceChanges || [];
   el("instances").hidden=!changes.length;
   if(changes.length){
@@ -247,6 +267,7 @@ window.addEventListener("hashchange",()=>{if(index)select();});
   index=await getJSON("index.json");
   const grades=index.clips.filter(c=>c.review).reduce((out,c)=>{out[c.review_grade]=(out[c.review_grade]||0)+1;return out;},{});
   el("summary").textContent=index.attempted+" draws yielded 100 executable CaP-X programs across "+index.families+" EgoDex task categories. The ten clips selected in advance appear first. Their recorded visual reviews gave "+(grades.Matches||0)+" matches, "+(grades.Partial||0)+" partial matches and "+(grades["Misses goal"]||0)+" missed goals. Across the gallery, "+index.repaired+" programs have visually reviewed repairs. The regenerated policies use measured carry arcs in "+index.measuredCarries+" clips. Object identity or hand ownership changed in "+index.instanceChanges+" clips.";
+  el("summary").textContent+=" Of "+index.clips.filter(c=>c.compositionChecked).length+" multi-action programs examined, "+index.clips.filter(c=>c.compositionApplied).length+" now express a spatial pattern as a loop.";
   const r=index.rejections;
   el("method").textContent="We shuffled "+index.sampling.pool.toLocaleString()+" original clips under seven seconds, excluding the 16-clip pilot (seed "+index.sampling.seed+"). Each draw had equal initial probability. We stopped at the 100th program that passed its API contract and ran in both geometric layouts. "+r.matching+" draws lacked a unique narrated match, "+r.compilation+" failed compilation, and "+r.execution+" failed execution. "+index.effects+" of the 100 passed every geometric effect check. The previous Python passed in "+index.priorEffects+" of the same 100 scenes when evaluated against the updated goals in both layouts. Review positions were sampled in advance with seed "+index.sampling.review_seed+". " + index.measured + " programs contain a measured motion value from the tracks. The planner was Qwen2.5-Coder-7B using the same two text-only calls as the pilot. Qwen3.5-9B independently described sampled frames and checked the original program. Automatic repair proposals came from the frames or the timed narration. Review selected proposals with a visible improvement. Every displayed caption was generated from the selected executable Python.";
   await select();
