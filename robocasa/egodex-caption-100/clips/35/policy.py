@@ -2,8 +2,6 @@ import numpy as np
 
 up = np.array([0., 0., 1.])
 
-# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.
-
 brace_center = get_object_pose('white base').center
 brace_xyz, brace_quat = sample_grasp_pose('white base', arm_name='arm0')
 goto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)

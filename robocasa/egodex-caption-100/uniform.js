@@ -8,11 +8,11 @@ function renderList(){
   const box=el("list"), query=el("search").value.trim().toLowerCase();
   box.replaceChildren();
   for(const [isReviewed, label] of [[true,"Manually inspected"],[false,"Remaining programs"]]){
-    const group=index.clips.filter(c=>c.review===isReviewed && (!query || [c.id,pretty(c.family),c.title,c.label,c.review_grade].join(" ").toLowerCase().includes(query)));
+    const group=index.clips.filter(c=>c.review===isReviewed && (!query || [c.id,pretty(c.family),c.title,c.label,c.actionLabel,c.review_grade].join(" ").toLowerCase().includes(query)));
     if(!group.length)continue;
     box.append(make("h3",label+" ("+group.length+")"));
     for(const c of group){
-      const b=make("button",c.title);
+      const b=make("button",c.actionLabel);
       b.type="button";b.dataset.draw=c.draw;b.setAttribute("aria-current",String(card?.draw===c.draw));
       b.append(make("small",pretty(c.family)+" · draw "+c.draw+(c.review?" · "+c.review_grade:"")));
       b.onclick=()=>{if(c.draw!==card?.draw){location.hash="draw="+c.draw;}};
@@ -46,7 +46,11 @@ function lineDetail(i){
   for(const [idx,key] of refs){
     const m=current.provenance.measurements[idx][key], frames=m.frames;
     const button=make("button",(m.measured?"Hand track":"Compiler default")+" · "+key+" = "+JSON.stringify(m.value)+" · frames "+frames[0]+"–"+frames.at(-1));
-    button.onclick=()=>{el("hands").checked=true;updateFrame();seek(frames[0]/current.fps);};
+    button.onclick=()=>{
+      const evidence=current.trackVideo.measurements.find(s=>s.stage===idx+1 && s.parameter===key);
+      const frame=evidence?.keys[0].frame ?? frames[0];
+      setMovie(true,frame/current.fps,false);
+    };
     details.append(button);
   }
 }
@@ -80,13 +84,67 @@ function renderCode(){
   el("detail").textContent="C = caption plan · T = measured here · ↳ = uses a measured value · R = compiler or runtime · D = compiler default.";
   lineFilter();
 }
-function seek(s){const v=el("video");if(v.readyState)v.currentTime=s;else v.addEventListener("loadedmetadata",()=>{v.currentTime=s;},{once:true});}
+let trackMode=false, pendingSeek=null;
+function seek(s){
+  const v=el("video");
+  if(v.readyState>=1)v.currentTime=s;
+  else pendingSeek={s,play:false};
+}
+function setMovie(tracks,seconds,play){
+  const v=el("video");
+  trackMode=tracks;
+  el("originalView").setAttribute("aria-pressed",String(!tracks));
+  el("trackView").setAttribute("aria-pressed",String(tracks));
+  el("overlaytoggle").hidden=tracks;
+  el("overlay").hidden=tracks;
+  el("trackInfo").hidden=!tracks;
+  el("player").classList.toggle("trackMovie",tracks);
+  v.setAttribute("aria-label",tracks?"Hand tracks and code measurements":"Original EgoDex recording");
+  const rel="clips/"+card.draw+"/"+(tracks?current.trackVideo.file:"video.mp4");
+  if(v.getAttribute("src")!==rel){v.pause();pendingSeek={s:seconds,play};v.src=rel;v.load();}
+  else {seek(seconds);if(play)v.play().catch(()=>{});else v.pause();}
+  updateFrame();
+}
+function renderExtras(d,base){
+  el("trackDownload").href=base+d.trackVideo.file;
+  el("copyLabel").textContent="Copy label";
+  el("codeLabel").textContent=d.codeLabel.text;
+  const list=el("actionLinks");list.replaceChildren();
+  d.codeLabel.actions.forEach((a,i)=>{
+    const row=make("div","");
+    const link=make("button","Lines "+a.lines[0]+"–"+a.lines[1]);
+    link.onclick=()=>{
+      mode="all";lineFilter();
+      lineDetail(a.lines[0]-1);
+      const btn=el("code").children[a.lines[0]-1];btn.focus();btn.scrollIntoView({block:"nearest"});
+    };
+    row.append(link);
+    if(d.codeLabel.actions.length>1)row.append(make("span",a.text));
+    list.append(row);
+  });
+  const box=el("trackSteps");box.replaceChildren();
+  const used=d.trackVideo.measurements;
+  el("trackSummary").textContent=used.length?"Gold dots mark contributing observations. White rings mark selected times. Wrist arrows show orientation. Jump to a measurement below.":"Both hand tracks are shown for context. No hand-track sample supplies a numeric value in this program."+ (d.trackVideo.defaults.length?" The compiler used a minimum or fallback value.":"");
+  for(const measurement of used){
+    const group=make("div","");
+    const parts=measurement.joints.map(n=>n.slice(measurement.hand.length).replace(/([A-Z])/g," $1").trim().toLowerCase().replace("hand","wrist"));
+    group.append(make("strong","L"+measurement.lines.join(", ")+" · "+measurement.hand+" "+measurement.quantity+" · "+measurement.parameter+" = "+JSON.stringify(measurement.value)));
+    group.append(make("small",parts.join(", ")+" · "+measurement.contributors.length+" contributing frames"));
+    for(const a of measurement.keys){
+      const btn=make("button",a.role+" · frame "+a.frame);
+      btn.onclick=()=>setMovie(true,a.frame/d.fps,false);
+      group.append(btn);
+    }
+    box.append(group);
+  }
+}
+
 function updateFrame(){
   if(!current)return;
   const v=el("video"),frame=Math.max(0,Math.min(current.frames-1,Math.floor(v.currentTime*current.fps+0.001)));
   const c=el("overlay"),ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);
-  el("handkey").hidden=!el("hands").checked;
-  if(el("hands").checked){
+  el("handkey").hidden=trackMode || !el("hands").checked;
+  if(!trackMode && el("hands").checked){
     for(const [side,color] of [["left","#5affe3"],["right","#ff9e36"]]){
       const coords=current.joints[side][frame];
       ctx.fillStyle=color;ctx.strokeStyle="#172a29";ctx.lineWidth=1.5;
@@ -102,8 +160,8 @@ function animate(){updateFrame();if(!el("video").paused && !el("video").ended)fr
 function render(){
   const d=current,base="clips/"+card.draw+"/";
   el("identity").textContent=pretty(card.family)+" · "+d.id+" · "+d.duration.toFixed(2)+" s";
-  el("title").textContent=card.title;el("task").textContent="Dataset task label · "+(d.label||"Unavailable");
-  const v=el("video");v.pause();v.src=base+"video.mp4";v.load();el("cues").replaceChildren();
+  el("title").textContent=card.title;el("task").textContent="Original EgoDex task label · "+(d.label||"Unavailable");
+  renderExtras(d,base);el("cues").replaceChildren();setMovie(trackMode,0,false);
   d.cues.forEach((cue,i)=>{const b=make("button",(i+1)+". "+cue.start_s.toFixed(1)+"–"+cue.end_s.toFixed(1)+" s · "+cue.text);b.onclick=()=>seek(cue.start_s);el("cues").append(b);});
   el("review").hidden=!d.review;if(d.review){el("grade").textContent=d.review.grade;el("reviewtext").textContent=d.review.note;}
   el("download").href=base+"policy.py";el("data").href=base+"data.json";el("plan").textContent=d.plan;
@@ -127,9 +185,20 @@ async function select(){
     card=chosen;current=data;render();el("content").hidden=false;
   }catch(err){if(token===request){el("content").hidden=true;fail(err);}}
 }
+el("labelJump").onclick=e=>{e.preventDefault();el("codeLabelHeading").scrollIntoView();};
 el("search").oninput=()=>index && renderList();
 el("hands").onchange=updateFrame;
-const video=el("video");video.addEventListener("play",()=>{cancelAnimationFrame(frameRequest);animate();});
+const video=el("video");
+el("originalView").onclick=()=>setMovie(false,video.currentTime,!video.paused);
+el("trackView").onclick=()=>setMovie(true,video.currentTime,!video.paused);
+video.addEventListener("loadedmetadata",()=>{
+  if(!pendingSeek)return;
+  const {s,play}=pendingSeek;pendingSeek=null;
+  if(s)video.currentTime=s;
+  if(play)video.play().catch(()=>{});
+});
+el("copyLabel").onclick=async()=>{try{await navigator.clipboard.writeText(current.codeLabel.text);el("copyLabel").textContent="Copied";}catch{el("copyLabel").textContent="Select label text to copy";}};
+video.addEventListener("play",()=>{cancelAnimationFrame(frameRequest);animate();});
 for(const evt of ["seeked","loadedmetadata","pause","timeupdate"])video.addEventListener(evt,updateFrame);
 el("copy").onclick=async()=>{try{await navigator.clipboard.writeText(current.program.source);el("copy").textContent="Copied";}catch{el("copy").textContent="Use Download Python";}};
 for(const b of document.querySelectorAll("[data-filter]"))b.onclick=()=>{mode=b.dataset.filter;lineFilter();};

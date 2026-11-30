@@ -3,8 +3,6 @@ from scipy.spatial.transform import Rotation
 
 up = np.array([0., 0., 1.])
 
-# Arm 0 takes the left-hand role and arm 1 the right. Both use robot0 base coordinates.
-
 item_pose = get_object_pose('black cup', return_bbox_extent=True)
 
 grip_xyz, grip_quat = sample_grasp_pose('black cup', arm_name='arm0')
