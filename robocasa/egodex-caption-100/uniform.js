@@ -9,7 +9,7 @@ function renderList(){
   box.replaceChildren();
   for(const [isReviewed, label] of [[true,"Presampled review set"],[false,"Remaining programs"]]){
     const filter=el("checkFilter").value;
-    const group=index.clips.filter(c=>c.review===isReviewed && (filter==="" || (filter==="instances" ? c.instanceChanged : filter==="carry" ? c.measuredCarry : filter==="repaired" ? c.repaired : ["Reviewed discrepancy","Possible discrepancy","Uncertain"].includes(c.videoStatus))) && (!query || [c.id,pretty(c.family),c.title,c.label,c.actionLabel,c.review_grade,c.videoStatus].join(" ").toLowerCase().includes(query)));
+    const group=index.clips.filter(c=>c.review===isReviewed && (filter==="" || (filter==="loops" ? c.repeatedEpisodes : filter==="instances" ? c.instanceChanged : filter==="carry" ? c.measuredCarry : filter==="repaired" ? c.repaired : ["Reviewed discrepancy","Possible discrepancy","Uncertain"].includes(c.videoStatus))) && (!query || [c.id,pretty(c.family),c.title,c.label,c.actionLabel,c.review_grade,c.videoStatus].join(" ").toLowerCase().includes(query)));
     if(!group.length)continue;
     box.append(make("h3",label+" ("+group.length+")"));
     for(const c of group){
@@ -113,11 +113,12 @@ function renderExtras(d,base){
   const list=el("actionLinks");list.replaceChildren();
   d.codeLabel.actions.forEach((a,i)=>{
     const row=make("div","");
-    const link=make("button","Lines "+a.lines[0]+"–"+a.lines[1]);
+    const line=a.iteration_lines?.[0] ?? a.lines[0];
+    const link=make("button",a.iteration_lines?.length?"Iteration inputs · line "+line:"Lines "+a.lines[0]+"–"+a.lines[1]);
     link.onclick=()=>{
       mode="all";lineFilter();
-      lineDetail(a.lines[0]-1);
-      const btn=el("code").children[a.lines[0]-1];btn.focus();btn.scrollIntoView({block:"nearest"});
+      lineDetail(line-1);
+      const btn=el("code").children[line-1];btn.focus();btn.scrollIntoView({block:"nearest"});
     };
     row.append(link);
     if(d.codeLabel.actions.length>1)row.append(make("span",a.text));
@@ -164,6 +165,12 @@ function render(){
   el("title").textContent=card.title;el("task").textContent="Original EgoDex task label · "+(d.label||"Unavailable");
   renderExtras(d,base);el("cues").replaceChildren();setMovie(trackMode,0,false);
   d.cues.forEach((cue,i)=>{const b=make("button",(i+1)+". "+cue.start_s.toFixed(1)+"–"+cue.end_s.toFixed(1)+" s · "+cue.text);b.onclick=()=>seek(cue.start_s);el("cues").append(b);});
+  const loop=d.program.loop_compilation;
+  el("loopComparison").hidden=!loop;
+  if(loop){
+    el("loopSummary").textContent=loop.expanded_lines+" lines expanded · "+d.program.source.trimEnd().split("\n").length+" lines with loops. Both versions issued the same CaP-X calls with the same arguments in both layouts.";
+    el("expandedPython").href=base+"expanded.py";
+  }
   const audit=d.comparison;
   el("currentStatus").textContent=(audit.instanceChanges?.length?"Revised object and hand assignments":audit.changed?"Reviewed plan repair":"Original action plan")+(audit.measuredCarry?" · measured carry arc":"")+" · "+audit.videoStatus+(audit.measuredCarry || audit.instanceChanges?.length?" (earlier policy)":"");
   const changes=audit.instanceChanges || [];
