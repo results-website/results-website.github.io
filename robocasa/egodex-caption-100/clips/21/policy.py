@@ -9,9 +9,10 @@ goto_pose(grip_xyz, grip_quat, z_approach=0.065)
 close_gripper()
 grip_offset = grip_xyz - item_pose.center
 
-goal_pose = get_object_pose('container', return_bbox_extent=True)
+goal_pose = get_object_pose('clear plastic container', return_bbox_extent=True)
 landing = goal_pose.center.copy()
-landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2
+# Lower the item through the rim. The box gives an approximate interior.
+landing[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004
 release_xyz = landing + grip_offset
 transit_z = max(grip_xyz[2], release_xyz[2]) + 0.065
 goto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)

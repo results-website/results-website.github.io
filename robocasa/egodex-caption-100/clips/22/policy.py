@@ -9,13 +9,10 @@ goto_pose(grip_xyz, grip_quat, z_approach=0.065)
 close_gripper()
 grip_offset = grip_xyz - item_pose.center
 
-table_pose = get_object_pose('tabletop', return_bbox_extent=True)
-table_z = table_pose.center[2] + table_pose.span[2] / 2
-landing = item_pose.center.copy()
-landing[:2] += np.array([-0.168, 0.021])
-margin = (table_pose.span[:2] - item_pose.span[:2]) / 2
-landing[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)
-landing[2] = table_z + item_pose.span[2] / 2
+goal_pose = get_object_pose('red cup', return_bbox_extent=True)
+landing = goal_pose.center.copy()
+# Lower the item through the rim. The box gives an approximate interior.
+landing[2] += (item_pose.span[2] - goal_pose.span[2]) / 2 + 0.004
 release_xyz = landing + grip_offset
 transit_z = max(grip_xyz[2], release_xyz[2]) + 0.065
 goto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)

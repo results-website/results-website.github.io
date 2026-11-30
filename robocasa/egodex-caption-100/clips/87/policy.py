@@ -14,7 +14,7 @@ goto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)
 close_gripper_arm1()
 grip_offset = grip_xyz - item_pose.center
 
-fitting_pose = get_object_pose('opening for protruding block piece on red surface', return_bbox_extent=True)
+fitting_pose = get_object_pose('opening for protruding block piece on white block structure', return_bbox_extent=True)
 # Approximate the opening normal by the thin axis of its visible face.
 thin = np.argmin(fitting_pose.size)
 if fitting_pose.size[thin] >= 0.85 * max(fitting_pose.size):

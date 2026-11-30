@@ -27,7 +27,7 @@ goto_pose(grip_xyz, grip_quat, z_approach=0.065)
 close_gripper()
 grip_offset = grip_xyz - item_pose.center
 
-goal_pose = get_object_pose('stack', return_bbox_extent=True)
+goal_pose = get_object_pose('green plate', return_bbox_extent=True)
 landing = goal_pose.center.copy()
 landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2
 release_xyz = landing + grip_offset
@@ -45,7 +45,7 @@ goto_pose(grip_xyz, grip_quat, z_approach=0.065)
 close_gripper()
 grip_offset = grip_xyz - item_pose.center
 
-goal_pose = get_object_pose('stack', return_bbox_extent=True)
+goal_pose = get_object_pose('blue plate', return_bbox_extent=True)
 landing = goal_pose.center.copy()
 landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2
 release_xyz = landing + grip_offset

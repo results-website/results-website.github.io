@@ -34,13 +34,4 @@ goto_pose_arm1(entry, grip_quat)
 grip_xyz = entry - axis * fitting_pose.size[thin]
 goto_pose_arm1(grip_xyz, grip_quat)
 
-goal_pose = get_object_pose('round base', return_bbox_extent=True)
-landing = goal_pose.center.copy()
-landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2
-release_xyz = landing + grip_offset
-transit_z = max(grip_xyz[2], release_xyz[2]) + 0.065
-goto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)
-goto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)
-goto_pose_arm1(release_xyz, grip_quat)
 open_gripper_arm1()
-goto_pose_arm1(release_xyz + 0.065 * up, grip_quat)

@@ -2,19 +2,20 @@
 const el = id => document.getElementById(id);
 const make = (tag, text) => { const n = document.createElement(tag); n.textContent = text; return n; };
 const pretty = value => value.replaceAll("_", " ");
-const labels = {caption:["C","Caption plan","c"],track:["T","Measured hand-track value","t"],usesTrack:["↳","Uses a hand-track value","t"],runtime:["R","Compiler or runtime geometry","r"],default:["D","Compiler fallback or minimum","d"]};
+const labels = {video:["V","Video-derived plan","v"],caption:["C","Caption plan","c"],track:["T","Measured hand-track value","t"],usesTrack:["↳","Uses a hand-track value","t"],runtime:["R","Compiler or runtime geometry","r"],default:["D","Compiler fallback or minimum","d"]};
 let index, current, card, request = 0, mode = "all", picked = -1, frameRequest;
 function renderList(){
   const box=el("list"), query=el("search").value.trim().toLowerCase();
   box.replaceChildren();
-  for(const [isReviewed, label] of [[true,"Manually inspected"],[false,"Remaining programs"]]){
-    const group=index.clips.filter(c=>c.review===isReviewed && (!query || [c.id,pretty(c.family),c.title,c.label,c.actionLabel,c.review_grade].join(" ").toLowerCase().includes(query)));
+  for(const [isReviewed, label] of [[true,"Presampled review set"],[false,"Remaining programs"]]){
+    const filter=el("checkFilter").value;
+    const group=index.clips.filter(c=>c.review===isReviewed && (filter==="" || (filter==="repaired" ? c.repaired : ["Reviewed discrepancy","Possible discrepancy","Uncertain"].includes(c.videoStatus))) && (!query || [c.id,pretty(c.family),c.title,c.label,c.actionLabel,c.review_grade,c.videoStatus].join(" ").toLowerCase().includes(query)));
     if(!group.length)continue;
     box.append(make("h3",label+" ("+group.length+")"));
     for(const c of group){
       const b=make("button",c.actionLabel);
       b.type="button";b.dataset.draw=c.draw;b.setAttribute("aria-current",String(card?.draw===c.draw));
-      b.append(make("small",pretty(c.family)+" · draw "+c.draw+(c.review?" · "+c.review_grade:"")));
+      b.append(make("small",pretty(c.family)+" · draw "+c.draw+(c.repaired?" · repaired":"")+(c.review_grade?" · "+c.review_grade:"")));
       b.onclick=()=>{if(c.draw!==card?.draw){location.hash="draw="+c.draw;}};
       box.append(b);
     }
@@ -67,7 +68,7 @@ function renderCode(){
   const box=el("code");box.replaceChildren();
   const lines=p.source.trimEnd().split("\n");
   const direct=marks.filter(m=>m?.tags.includes("track")).length, via=marks.filter(m=>m?.tags.includes("usesTrack")).length;
-  el("counts").textContent=direct?direct+" line"+(direct===1?"":"s")+" with a measured value · "+via+" using a measured value further down.":"This program uses the caption plan and execution-scene geometry. No measured hand-track value appears in its Python.";
+  el("counts").textContent=direct?direct+" line"+(direct===1?"":"s")+" with a measured value · "+via+" using a measured value further down.":"This program uses the action plan and execution-scene geometry. No measured hand-track value appears in its Python.";
   lines.forEach((text,i)=>{
     const m=marks[i],line=make(m?"button":"div","");line.className="line";line.dataset.line=i;
     line.append(Object.assign(make("span",String(i+1)), {className:"num"}));
@@ -81,7 +82,7 @@ function renderCode(){
     }
     line.append(tags,make("span",text));box.append(line);
   });
-  el("detail").textContent="C = caption plan · T = measured here · ↳ = uses a measured value · R = compiler or runtime · D = compiler default.";
+  el("detail").textContent="C = caption plan · V = video plan · T = measured here · ↳ = uses a measured value · R = compiler or runtime · D = compiler default.";
   lineFilter();
 }
 let trackMode=false, pendingSeek=null;
@@ -163,6 +164,27 @@ function render(){
   el("title").textContent=card.title;el("task").textContent="Original EgoDex task label · "+(d.label||"Unavailable");
   renderExtras(d,base);el("cues").replaceChildren();setMovie(trackMode,0,false);
   d.cues.forEach((cue,i)=>{const b=make("button",(i+1)+". "+cue.start_s.toFixed(1)+"–"+cue.end_s.toFixed(1)+" s · "+cue.text);b.onclick=()=>seek(cue.start_s);el("cues").append(b);});
+  const audit=d.comparison;
+  el("currentStatus").textContent=(audit.changed?"Repaired program":"Original program retained")+" · "+audit.videoStatus;
+  el("oldCaption").textContent=audit.originalLabel;
+  el("oldPython").href=base+(audit.changed?"baseline.py":"policy.py");
+  el("visualReading").textContent="Qwen’s independent reading of 16 frames · "+audit.observation;
+  el("modelVerdict").textContent="Model check against the earlier program · "+audit.modelDecision+" · "+audit.modelReason;
+  el("previous").open=false;
+  const row=d.rowCheck;
+  el("rowEvidence").hidden=!row;
+  if(row){
+    const m=row.measurement;
+    el("rowText").textContent="Fingertip estimates were "+m.spacing_cm.join(", ")+" cm apart between successive placements. Positions below use the first and last sites as the ends of the row.";
+    const body=el("rowNumbers");body.replaceChildren();
+    m.items.forEach((item,i)=>{
+      const tr=make("tr","");const name=make("th",item);name.scope="row";tr.append(name);
+      const values=[m.fractions[i],row.final_frame_fractions?.[i],...(row.layouts||[]).map(l=>l.executed_fractions[i])];
+      for(const v of values)tr.append(make("td",v==null?"—":(100*v).toFixed(1)+"%"));
+      body.append(tr);
+    });
+    el("rowMethod").textContent=row.reference?"Final-frame positions use separately marked object centers and the camera pose. The layout columns use the final object centers after executing the Python, with a larger, rotated receiver in the second layout.":"The two hands and their selected samples can be inspected in Track evidence.";
+  }
   el("review").hidden=!d.review;if(d.review){el("grade").textContent=d.review.grade;el("reviewtext").textContent=d.review.note;}
   el("download").href=base+"policy.py";el("data").href=base+"data.json";el("plan").textContent=d.plan;
   const ms=el("measurements");ms.replaceChildren();
@@ -185,6 +207,7 @@ async function select(){
     card=chosen;current=data;render();el("content").hidden=false;
   }catch(err){if(token===request){el("content").hidden=true;fail(err);}}
 }
+el("checkFilter").onchange=renderList;
 el("labelJump").onclick=e=>{e.preventDefault();el("codeLabelHeading").scrollIntoView();};
 el("search").oninput=()=>index && renderList();
 el("hands").onchange=updateFrame;
@@ -206,8 +229,8 @@ window.addEventListener("hashchange",()=>{if(index)select();});
 (async()=>{
   index=await getJSON("index.json");
   const grades=index.clips.filter(c=>c.review).reduce((out,c)=>{out[c.review_grade]=(out[c.review_grade]||0)+1;return out;},{});
-  el("summary").textContent=index.attempted+" draws yielded 100 executable CaP-X programs across "+index.families+" EgoDex task categories. The ten programs selected in advance for review appear first. Manual video review found "+grades.Matches+" matches, "+grades.Partial+" partial matches and "+grades["Misses goal"]+" missed goals.";
+  el("summary").textContent=index.attempted+" draws yielded 100 executable CaP-X programs across "+index.families+" EgoDex task categories. The ten clips selected in advance appear first. Their current programs have "+(grades.Matches||0)+" matches, "+(grades.Partial||0)+" partial matches and "+(grades["Misses goal"]||0)+" missed goals. Across the gallery, "+index.repaired+" programs have visually reviewed repairs.";
   const r=index.rejections;
-  el("method").textContent="We shuffled "+index.sampling.pool.toLocaleString()+" original clips under seven seconds, excluding the 16-clip pilot (seed "+index.sampling.seed+"). Each draw had equal initial probability. We stopped at the 100th program that passed its API contract and ran in both geometric layouts. "+r.matching+" draws lacked a unique narrated match, "+r.compilation+" failed compilation, and "+r.execution+" failed execution. "+index.effects+" of the 100 passed every geometric effect check. Review positions were sampled in advance with seed "+index.sampling.review_seed+". " + index.measured + " programs contain a measured motion value from the tracks. The planner was Qwen2.5-Coder-7B using the same two text-only calls as the pilot. Review notes were added after generation.";
+  el("method").textContent="We shuffled "+index.sampling.pool.toLocaleString()+" original clips under seven seconds, excluding the 16-clip pilot (seed "+index.sampling.seed+"). Each draw had equal initial probability. We stopped at the 100th program that passed its API contract and ran in both geometric layouts. "+r.matching+" draws lacked a unique narrated match, "+r.compilation+" failed compilation, and "+r.execution+" failed execution. "+index.effects+" of the 100 passed every geometric effect check. Review positions were sampled in advance with seed "+index.sampling.review_seed+". " + index.measured + " programs contain a measured motion value from the tracks. The planner was Qwen2.5-Coder-7B using the same two text-only calls as the pilot. Qwen3.5-9B independently described sampled frames and checked the original program. Automatic repair proposals came from the frames or the timed narration. Review selected proposals with a visible improvement. Every displayed caption was generated from the selected executable Python.";
   await select();
 })().catch(fail);
