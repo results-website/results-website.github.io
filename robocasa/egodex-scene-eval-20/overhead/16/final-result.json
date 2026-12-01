@@ -1,0 +1,94 @@
+{
+  "requirements": [],
+  "passed": false,
+  "milestones": [
+    {
+      "goal": [
+        "vertical",
+        0
+      ],
+      "first_time": null
+    }
+  ],
+  "terminal": false,
+  "object_ids_pinched": [
+    0
+  ],
+  "excursions": [],
+  "draw": 16,
+  "goal": "Pick up the box from the wooden table and place it vertically at a new location.",
+  "reused": true,
+  "policy_sha256": "b722d371580e8fad7e5834cfb9b3636ec551d8f9f6a289b75096f0f7eb21a01f",
+  "scene_sha256": "c334fee5f48c1fb200796a189477b370fb3368f8bee5a209524cb3fc93516ef0",
+  "start_sha256": "22c9bb11d69b51e30296b79a7ec477264d81852397470636d2ff2e11e8e89256",
+  "frozen_scene_sha256": "302e8ef4ca11ddc86387a3544a5d88c3bc8c392e3889b9d28f39ed5fa5e6470d",
+  "sides": [
+    "right"
+  ],
+  "error": null,
+  "calls": [
+    {
+      "object": "small white box",
+      "arm": null,
+      "pixels": 749,
+      "view": {
+        "initial_pixels": 749,
+        "selected_pixels": 749,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.810986974826528,
+        "lookat": [
+          0.48,
+          0.0,
+          0.21275
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.3675608037103747,
+        0.017971578515660867,
+        0.14035201158326177
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0005727445354235958,
+      "candidates": 10,
+      "score": 0.22229944169521332,
+      "point": [
+        0.3585970401763916,
+        0.009869873523712158,
+        0.12035131454467773
+      ],
+      "quaternion_wxyz": [
+        0.026733651469546336,
+        0.24176643932494266,
+        0.9687248747290584,
+        0.049055252281623496
+      ],
+      "offset_in_object_frame_m": [
+        -0.007627066532676401,
+        -0.009376481460413661,
+        -0.019998100260464804
+      ]
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": {
+    "code": "physical_goal_failed",
+    "label": "The small white box ended 90.0\u00b0 from vertical. Its longest axis must be within 25.8\u00b0 of vertical.",
+    "checks": [
+      {
+        "check": "vertical",
+        "final_angle_deg": 89.99856601626288,
+        "min_vertical_alignment_exclusive": 0.9
+      }
+    ]
+  }
+}

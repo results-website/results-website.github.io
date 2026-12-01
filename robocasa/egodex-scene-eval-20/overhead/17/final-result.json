@@ -1,0 +1,193 @@
+{
+  "requirements": [],
+  "passed": false,
+  "milestones": [
+    {
+      "goal": [
+        "mount",
+        1,
+        0
+      ],
+      "first_time": null
+    }
+  ],
+  "terminal": false,
+  "object_ids_pinched": [
+    0
+  ],
+  "excursions": [],
+  "draw": 17,
+  "goal": "Assemble a chair while sitting against a lavender background.",
+  "reused": true,
+  "policy_sha256": "66634deb30eef2ef84348f0f34816891d2d2285e4bcac8a2463b1f8d7d1f368f",
+  "scene_sha256": "2c85fd9e94ff8d188c5dd46be540386d3ee30ea9f26017654ff3d154eb362af1",
+  "start_sha256": "37e98399b80cd14bb64a0611b57bd0b9e8c07b7c6561c9038dd8e7bb663c9030",
+  "frozen_scene_sha256": "2c85fd9e94ff8d188c5dd46be540386d3ee30ea9f26017654ff3d154eb362af1",
+  "sides": [
+    "left",
+    "right"
+  ],
+  "error": null,
+  "calls": [
+    {
+      "object": "white structure",
+      "arm": "arm0",
+      "pixels": 2913,
+      "view": {
+        "initial_pixels": 2913,
+        "selected_pixels": 2913,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.48,
+          0.0,
+          0.2185
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.4638356386661723,
+        0.055715719688958776,
+        0.15643406200066667
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0006352786693654307,
+      "candidates": 3,
+      "score": 0.16769720613956451,
+      "point": [
+        0.5009469985961914,
+        0.07843127846717834,
+        0.17271989583969116
+      ],
+      "quaternion_wxyz": [
+        0.15817964203371024,
+        0.7966787701764794,
+        0.15118828401555343,
+        -0.5634041540249877
+      ],
+      "offset_in_object_frame_m": [
+        0.03712019060021466,
+        0.022705892964397494,
+        0.01627918624463624
+      ]
+    },
+    {
+      "object": "white structure",
+      "arm": "arm0",
+      "pixels": 3194,
+      "view": {
+        "initial_pixels": 3194,
+        "selected_pixels": 3194,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.48,
+          0.0,
+          0.2185
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.4402913639510407,
+        0.043566815342233126,
+        0.15643345781129564
+      ],
+      "time": 8.529999999999518,
+      "projected_points_outside_bbox_p95_m": 0.0006192349538678753,
+      "candidates": 8,
+      "score": 0.2338864803314209,
+      "point": [
+        0.46329833625026307,
+        0.000232577798084721,
+        0.1582087624269976
+      ],
+      "quaternion_wxyz": [
+        -0.07949150779770597,
+        0.7884154863779745,
+        0.5814893717734412,
+        0.1842613131993742
+      ],
+      "offset_in_object_frame_m": [
+        0.0335891052412327,
+        -0.035764349261877354,
+        0.0017354985901023767
+      ]
+    },
+    {
+      "object": "small white piece",
+      "arm": "arm1",
+      "pixels": 683,
+      "view": {
+        "initial_pixels": 683,
+        "selected_pixels": 683,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.48,
+          0.0,
+          0.2185
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.5013039362049291,
+        -0.05927309602081145,
+        0.16049205814502854
+      ],
+      "time": 12.420000000000817,
+      "projected_points_outside_bbox_p95_m": 0.0006004469810376156,
+      "candidates": 13,
+      "score": 0.2825130224227905,
+      "point": [
+        0.4907122552394867,
+        -0.047683775424957275,
+        0.17249923944473267
+      ],
+      "quaternion_wxyz": [
+        0.1285693590850145,
+        0.7903689792395198,
+        0.5962788881651608,
+        -0.056905923143972144
+      ],
+      "offset_in_object_frame_m": [
+        -0.010953785137843269,
+        0.011538865654873134,
+        0.011727643875217303
+      ]
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": {
+    "code": "physical_goal_failed",
+    "label": "The gripper never recorded a two-finger grasp on the small white piece. It did grasp the white structure. At the last attempt the tool was 175.2 mm from its requested grasp point, and the object had moved 4.1 mm since sampling.",
+    "checks": [
+      {
+        "check": "no_target_grasp",
+        "object": "small white piece",
+        "pinched_objects": [
+          "white structure"
+        ]
+      },
+      {
+        "check": "gripper_close",
+        "tool_error_m": 0.17522602791337105,
+        "object_motion_m": 0.004067329270768867
+      }
+    ]
+  }
+}

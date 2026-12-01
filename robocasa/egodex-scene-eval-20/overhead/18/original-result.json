@@ -1,0 +1,81 @@
+{
+  "requirements": [],
+  "passed": false,
+  "milestones": [
+    {
+      "goal": [
+        "missing",
+        "green bowl"
+      ],
+      "first_time": null
+    }
+  ],
+  "terminal": false,
+  "object_ids_pinched": [],
+  "excursions": [],
+  "draw": 18,
+  "goal": "Pick up the yellow dice from the table with the left hand and place it into the green bowl.",
+  "reused": false,
+  "policy_sha256": "25ee09a8881c219dd4195681f5fc73f78a9dda0d5ecb608c4a4b73f59294b58a",
+  "scene_sha256": "0f63792a4962e9ec1b06fa894b69695a435ba0eebdb1631887c307adb503ed21",
+  "start_sha256": "004d2e9e3840255f2680b3325c57726b943cf0d9f9db2c227a1610e8b8f97e6c",
+  "frozen_scene_sha256": "84c3e43365aba504e5ef594546db360a4e3d85f9dc07e40aab5c2d01bb4d61f3",
+  "sides": [
+    "left"
+  ],
+  "error": "Contact-GraspNet returned zero candidates for yellow dice",
+  "calls": [
+    {
+      "object": "yellow dice",
+      "arm": null,
+      "pixels": 248,
+      "view": {
+        "initial_pixels": 248,
+        "selected_pixels": 248,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.909790895510523,
+        "lookat": [
+          0.47736,
+          -0.006975000000000002,
+          0.20425
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.66703,
+        -0.04855,
+        0.14535643700662448
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0007809597669283602,
+      "candidates": 0
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": {
+    "code": "no_grasp_candidates",
+    "label": "Contact-GraspNet returned no grasp candidate for yellow dice. The original goal calls for a green bowl, which is absent from the reconstructed scene.",
+    "object": "yellow dice",
+    "model_called": true,
+    "visible_pixels": 248,
+    "candidate_count": 0,
+    "checks": [
+      {
+        "check": "no_grasp_candidates"
+      },
+      {
+        "check": "missing_object",
+        "object": "green bowl"
+      }
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "requirements": [],
+  "passed": false,
+  "milestones": [
+    {
+      "goal": [
+        "on",
+        0,
+        2
+      ],
+      "first_time": null
+    }
+  ],
+  "terminal": false,
+  "object_ids_pinched": [],
+  "excursions": [],
+  "draw": 4,
+  "goal": "Pick up the brown egg and place it on top of the orange bowl.",
+  "reused": false,
+  "policy_sha256": "272df890269a156b46359ca76eb669c1ba610be74275c275151c8a68202eb9be",
+  "scene_sha256": "bb41cfb449b6b643f5fa69df54022702ae998ed9b3cb69ce840d3fb8214613ad",
+  "start_sha256": "d225442f0f17e8e79278e23dd8062ff59179f8b7ba1acc11c190f5bf2098788a",
+  "frozen_scene_sha256": "290c0b9b3a7f03d6d73596c1425f452640f7957b14d3bc2b7f81ef9279478401",
+  "sides": [
+    "right"
+  ],
+  "error": null,
+  "calls": [
+    {
+      "object": "brown egg",
+      "arm": null,
+      "pixels": 255,
+      "view": {
+        "initial_pixels": 255,
+        "selected_pixels": 255,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8084106524929511,
+        "lookat": [
+          0.5018,
+          0.05296,
+          0.2125
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.5017967243056478,
+        0.05295763175445566,
+        0.15220236624068373
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.00022417338028252415,
+      "candidates": 1,
+      "score": 0.1503371298313141,
+      "point": [
+        0.4910397909002836,
+        0.05080866486073998,
+        0.16141451886783742
+      ],
+      "quaternion_wxyz": [
+        -0.26742520770668243,
+        0.39445639989921194,
+        0.8037150845415009,
+        -0.3562723252542064
+      ],
+      "offset_in_object_frame_m": [
+        -0.010755149873705933,
+        -0.002147678855039345,
+        0.00921453513496157
+      ]
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": {
+    "code": "physical_goal_failed",
+    "label": "The gripper never recorded a two-finger grasp on the brown egg. At the last attempt the tool was 28.8 mm from its requested grasp point, and the object had moved 38.6 mm since sampling.",
+    "checks": [
+      {
+        "check": "no_target_grasp",
+        "object": "brown egg",
+        "pinched_objects": []
+      },
+      {
+        "check": "gripper_close",
+        "tool_error_m": 0.028765744465686204,
+        "object_motion_m": 0.03862266768416281
+      }
+    ]
+  }
+}

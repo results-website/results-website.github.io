@@ -1,0 +1,95 @@
+{
+  "requirements": [],
+  "passed": false,
+  "milestones": [
+    {
+      "goal": [
+        "out",
+        1,
+        0
+      ],
+      "first_time": null
+    }
+  ],
+  "terminal": false,
+  "object_ids_pinched": [
+    1
+  ],
+  "excursions": [],
+  "draw": 5,
+  "goal": "Disassemble the square table while sitting at a green tablecloth-covered table with a white background.",
+  "reused": false,
+  "policy_sha256": "aa6316e649ab9aea68cdf0a6f77c8a33ca344d4b37a644deb23c0cc3d653e078",
+  "scene_sha256": "f2d4f3f7f837184c8f5fa4e97c64a9382489d34b311eeab8ef54d53ccb99cc6c",
+  "start_sha256": "8a30e35f628c849e9a414aefe4efb3b5533d790ad07eaf0828d6b9b47b916685",
+  "frozen_scene_sha256": "49bbd06d7aeeb201ca617405300ade7c5718133e150ea0c7de329f474ae596f0",
+  "sides": [
+    "left"
+  ],
+  "error": null,
+  "calls": [
+    {
+      "object": "white block",
+      "arm": null,
+      "pixels": 801,
+      "view": {
+        "initial_pixels": 801,
+        "selected_pixels": 801,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.42467,
+          -0.01398,
+          0.245
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.41246089145825693,
+        -0.001249759002409538,
+        0.2131511914433503
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0005852891351333413,
+      "candidates": 79,
+      "score": 0.28606393933296204,
+      "point": [
+        0.4062235355377197,
+        0.002431809902191162,
+        0.20919284224510193
+      ],
+      "quaternion_wxyz": [
+        -0.23294241574073407,
+        0.8759535470807838,
+        0.40902572868804304,
+        0.10555172938744106
+      ],
+      "offset_in_object_frame_m": [
+        -0.006247216496887689,
+        0.0036924120242698313,
+        -0.003932615711978305
+      ]
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": {
+    "code": "physical_goal_failed",
+    "label": "The robot grasped the small white piece. Its greatest movement relative to the white structure was 14.8 mm. Removal requires more than 25 mm and clearance from the other part.",
+    "checks": [
+      {
+        "check": "out",
+        "maximum_relative_motion_m": 0.014835541855852123,
+        "minimum_exclusive_m": 0.025
+      }
+    ]
+  }
+}

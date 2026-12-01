@@ -1,0 +1,105 @@
+{
+  "requirements": [
+    {
+      "kind": "pinch",
+      "object": 1,
+      "hand": "right",
+      "passed": true
+    }
+  ],
+  "passed": false,
+  "milestones": [
+    {
+      "goal": [
+        "cover",
+        1,
+        0
+      ],
+      "first_time": null
+    }
+  ],
+  "terminal": false,
+  "object_ids_pinched": [
+    1
+  ],
+  "excursions": [],
+  "draw": 6,
+  "goal": "Assemble the shade onto the lamp while sitting at a wooden table with a red background using the right hand.",
+  "reused": false,
+  "policy_sha256": "1716f0af41de8b076013665dd64db2bf7217e7dd27c362cf83aa01e04c140ccf",
+  "scene_sha256": "35db7ba543bfe78a0fee2c1f8f3cbb0b626de5cca2e060982b574e9c5aade61e",
+  "start_sha256": "5d07fce9233b7adb5019ef06a8b789babe8b3f01037a8eda1b920550370a0123",
+  "frozen_scene_sha256": "eba5626bcebda3c7bb0660616cd2f55448004011785d796e20bf361ca2b6b82a",
+  "sides": [
+    "right"
+  ],
+  "error": null,
+  "calls": [
+    {
+      "object": "lamp shade",
+      "arm": null,
+      "pixels": 2462,
+      "view": {
+        "initial_pixels": 2462,
+        "selected_pixels": 2462,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.48,
+          0.0,
+          0.22675
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.39997000036654495,
+        -0.05568000039000662,
+        0.16498590071718244
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0005515509899836239,
+      "candidates": 29,
+      "score": 0.2386115938425064,
+      "point": [
+        0.39984533190727234,
+        -0.0676775574684143,
+        0.1878504455089569
+      ],
+      "quaternion_wxyz": [
+        -0.11883805467522897,
+        0.8966322602780367,
+        0.12310473708362207,
+        0.40837890530398174
+      ],
+      "offset_in_object_frame_m": [
+        -0.0001246687043348167,
+        -0.011997556822047067,
+        0.022864544924956633
+      ]
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": {
+    "code": "physical_goal_failed",
+    "label": "The scorer did not observe the lamp shade covering the lamp base at the required point in the sequence.",
+    "checks": [
+      {
+        "check": "cover",
+        "goal": [
+          "cover",
+          1,
+          0
+        ]
+      }
+    ]
+  }
+}

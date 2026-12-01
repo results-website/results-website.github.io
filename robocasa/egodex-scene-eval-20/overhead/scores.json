@@ -1,0 +1,582 @@
+{
+  "per_query_seed": 20261201,
+  "minimum_fingertip_clearance_m": 0.12,
+  "two_arm_spacing_m": 0.2,
+  "original_passed": 0,
+  "final_passed": 0,
+  "points": 0,
+  "original_runs_completed": 9,
+  "programs": [
+    {
+      "draw": 4,
+      "title": "Transfer the brown egg",
+      "policy_sha256": "272df890269a156b46359ca76eb669c1ba610be74275c275151c8a68202eb9be",
+      "clearance_m": {
+        "right": 0.12099951357772393
+      },
+      "sides": [
+        "right"
+      ],
+      "original": {
+        "goal": "Pick up the brown egg from the clear tupperware with the right hand and place it into the orange bowl.",
+        "passed": false,
+        "reused": false,
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The gripper never recorded a two-finger grasp on the brown egg. At the last attempt the tool was 28.8 mm from its requested grasp point, and the object had moved 38.6 mm since sampling.",
+          "checks": [
+            {
+              "check": "no_target_grasp",
+              "object": "brown egg",
+              "pinched_objects": []
+            },
+            {
+              "check": "gripper_close",
+              "tool_error_m": 0.02876598144516654,
+              "object_motion_m": 0.03863621898064638
+            }
+          ]
+        },
+        "closed_on_requested_object": false
+      },
+      "final": {
+        "goal": "Pick up the brown egg and place it on top of the orange bowl.",
+        "passed": false,
+        "reused": false,
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The gripper never recorded a two-finger grasp on the brown egg. At the last attempt the tool was 28.8 mm from its requested grasp point, and the object had moved 38.6 mm since sampling.",
+          "checks": [
+            {
+              "check": "no_target_grasp",
+              "object": "brown egg",
+              "pinched_objects": []
+            },
+            {
+              "check": "gripper_close",
+              "tool_error_m": 0.028765744465686204,
+              "object_motion_m": 0.03862266768416281
+            }
+          ]
+        }
+      }
+    },
+    {
+      "draw": 5,
+      "title": "Remove the desk leg",
+      "policy_sha256": "aa6316e649ab9aea68cdf0a6f77c8a33ca344d4b37a644deb23c0cc3d653e078",
+      "clearance_m": {
+        "left": 0.12106025030285922
+      },
+      "sides": [
+        "left"
+      ],
+      "original": {
+        "goal": "Disassemble the square table while sitting at a green tablecloth-covered table with a white background.",
+        "passed": false,
+        "reused": false,
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The robot grasped the small white piece. Its greatest movement relative to the white structure was 14.8 mm. Removal requires more than 25 mm and clearance from the other part.",
+          "checks": [
+            {
+              "check": "out",
+              "maximum_relative_motion_m": 0.014835541855852123,
+              "minimum_exclusive_m": 0.025
+            }
+          ]
+        },
+        "closed_on_requested_object": true
+      },
+      "final": {
+        "goal": "Lift the white block and hold it.",
+        "passed": false,
+        "reused": false,
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The gripper lifted the small white piece 8.3 mm while holding it. The lift check requires at least 20 mm. The gripper was still holding it at the end.",
+          "checks": [
+            {
+              "check": "lift",
+              "maximum_held_rise_m": 0.008310076721745635,
+              "minimum_m": 0.02
+            }
+          ]
+        }
+      }
+    },
+    {
+      "draw": 6,
+      "title": "Fit the lampshade",
+      "policy_sha256": "1716f0af41de8b076013665dd64db2bf7217e7dd27c362cf83aa01e04c140ccf",
+      "clearance_m": {
+        "right": 0.12136921141021487
+      },
+      "sides": [
+        "right"
+      ],
+      "original": {
+        "goal": "Assemble the shade onto the lamp while sitting at a wooden table with a red background using the right hand.",
+        "passed": false,
+        "reused": false,
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The scorer did not observe the lamp shade covering the lamp base at the required point in the sequence.",
+          "checks": [
+            {
+              "check": "cover",
+              "goal": [
+                "cover",
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "closed_on_requested_object": true
+      },
+      "final": {
+        "goal": "Assemble the shade onto the lamp while sitting at a wooden table with a red background using the right hand.",
+        "passed": false,
+        "reused": true,
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The scorer did not observe the lamp shade covering the lamp base at the required point in the sequence.",
+          "checks": [
+            {
+              "check": "cover",
+              "goal": [
+                "cover",
+                1,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "draw": 9,
+      "title": "Disassemble the stool",
+      "policy_sha256": "69896b25ada76468845161a6872585bac8c65394d2afbf4882126cab6bb495dd",
+      "clearance_m": {
+        "right": 0.12099797225400255
+      },
+      "sides": [
+        "right"
+      ],
+      "original": {
+        "goal": "Disassemble a bench stool on a green tablecloth while sitting against a blue background.",
+        "passed": false,
+        "reused": false,
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The gripper never recorded a two-finger grasp on the lamp shade. At the last attempt the tool was 1.9 mm from its requested grasp point, and the object had moved 25.0 mm since sampling.",
+          "checks": [
+            {
+              "check": "no_target_grasp",
+              "object": "lamp shade",
+              "pinched_objects": []
+            },
+            {
+              "check": "gripper_close",
+              "tool_error_m": 0.0018914605998694653,
+              "object_motion_m": 0.024964177654740374
+            }
+          ]
+        },
+        "closed_on_requested_object": false
+      },
+      "final": {
+        "goal": "Pick up the white cup and place it on the table.",
+        "passed": false,
+        "reused": false,
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The gripper never recorded a two-finger grasp on the lamp shade. At the last attempt the tool was 1.9 mm from its requested grasp point, and the object had moved 25.0 mm since sampling.",
+          "checks": [
+            {
+              "check": "no_target_grasp",
+              "object": "lamp shade",
+              "pinched_objects": []
+            },
+            {
+              "check": "gripper_close",
+              "tool_error_m": 0.0018914605998694653,
+              "object_motion_m": 0.024964177654740374
+            }
+          ]
+        }
+      }
+    },
+    {
+      "draw": 12,
+      "title": "Connect the AirPods cable",
+      "policy_sha256": "fd1a257be29259cd5d0bae98e746c6ce03f5fb750e22db383dcdc7908bd25552",
+      "clearance_m": {
+        "left": 0.12110250062382016,
+        "right": 0.12126093426393458
+      },
+      "sides": [
+        "left",
+        "right"
+      ],
+      "original": {
+        "goal": "Charge the AirPods using a lightning connector while sitting at a table with a green tablecloth and white background.",
+        "passed": false,
+        "reused": false,
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The gripper never recorded a two-finger grasp on the cable. It did grasp the white case. At the last attempt the tool was 139.4 mm from its requested grasp point, and the object had moved 0.0 mm since sampling.",
+          "checks": [
+            {
+              "check": "no_target_grasp",
+              "object": "cable",
+              "pinched_objects": [
+                "white case"
+              ]
+            },
+            {
+              "check": "gripper_close",
+              "tool_error_m": 0.13940554255976084,
+              "object_motion_m": 0.0
+            }
+          ]
+        },
+        "closed_on_requested_object": true
+      },
+      "final": {
+        "goal": "Charge the AirPods using a lightning connector while sitting at a table with a green tablecloth and white background.",
+        "passed": false,
+        "reused": true,
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The gripper never recorded a two-finger grasp on the cable. It did grasp the white case. At the last attempt the tool was 139.4 mm from its requested grasp point, and the object had moved 0.0 mm since sampling.",
+          "checks": [
+            {
+              "check": "no_target_grasp",
+              "object": "cable",
+              "pinched_objects": [
+                "white case"
+              ]
+            },
+            {
+              "check": "gripper_close",
+              "tool_error_m": 0.13940554255976084,
+              "object_motion_m": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "draw": 14,
+      "title": "Remove the lamp bulb",
+      "policy_sha256": "6b3d5092343f7319dbc212eabcc72a28384040547c1fcedd341421645b73a894",
+      "clearance_m": {
+        "left": 0.12097015974832925,
+        "right": 0.12102034717208532
+      },
+      "sides": [
+        "left",
+        "right"
+      ],
+      "original": {
+        "goal": "Disassemble the lamp by removing the bulb while sitting at a wooden table with a red background using the right hand.",
+        "passed": false,
+        "reused": false,
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The gripper never recorded a two-finger grasp on the lamp bulb. At the last attempt the tool was 302.9 mm from its requested grasp point, and the object had moved 2069.7 mm since sampling.",
+          "checks": [
+            {
+              "check": "no_target_grasp",
+              "object": "lamp bulb",
+              "pinched_objects": []
+            },
+            {
+              "check": "gripper_close",
+              "tool_error_m": 0.30287382296937176,
+              "object_motion_m": 2.0697080013755396
+            }
+          ]
+        },
+        "closed_on_requested_object": false
+      },
+      "final": {
+        "goal": "Hold the lamp base steady and pull the lamp bulb, then place it on top of the lamp base.",
+        "passed": false,
+        "reused": false,
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The gripper never recorded a two-finger grasp on the lamp bulb. At the last attempt the tool was 302.9 mm from its requested grasp point, and the object had moved 2069.7 mm since sampling. The required brace on the lamp base with the left gripper was not verified while the other hand held an object. The required 10 mm pull while grasping the lamp bulb was never recorded.",
+          "checks": [
+            {
+              "check": "no_target_grasp",
+              "object": "lamp bulb",
+              "pinched_objects": []
+            },
+            {
+              "check": "gripper_close",
+              "tool_error_m": 0.30287382296937176,
+              "object_motion_m": 2.0697080013755396
+            },
+            {
+              "check": "steady",
+              "object": "lamp base",
+              "side": "left"
+            },
+            {
+              "check": "pull",
+              "minimum_m": 0.01
+            }
+          ]
+        }
+      }
+    },
+    {
+      "draw": 16,
+      "title": "Stand the box upright",
+      "policy_sha256": "b722d371580e8fad7e5834cfb9b3636ec551d8f9f6a289b75096f0f7eb21a01f",
+      "clearance_m": {
+        "right": 0.12101674038866575
+      },
+      "sides": [
+        "right"
+      ],
+      "original": {
+        "goal": "Pick up the box from the wooden table and place it vertically at a new location.",
+        "passed": false,
+        "reused": false,
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The small white box ended 90.0\u00b0 from vertical. Its longest axis must be within 25.8\u00b0 of vertical.",
+          "checks": [
+            {
+              "check": "vertical",
+              "final_angle_deg": 89.99856601626288,
+              "min_vertical_alignment_exclusive": 0.9
+            }
+          ]
+        },
+        "closed_on_requested_object": false
+      },
+      "final": {
+        "goal": "Pick up the box from the wooden table and place it vertically at a new location.",
+        "passed": false,
+        "reused": true,
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The small white box ended 90.0\u00b0 from vertical. Its longest axis must be within 25.8\u00b0 of vertical.",
+          "checks": [
+            {
+              "check": "vertical",
+              "final_angle_deg": 89.99856601626288,
+              "min_vertical_alignment_exclusive": 0.9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "draw": 17,
+      "title": "Attach the chair piece",
+      "policy_sha256": "66634deb30eef2ef84348f0f34816891d2d2285e4bcac8a2463b1f8d7d1f368f",
+      "clearance_m": {
+        "left": 0.12102881257659032,
+        "right": 0.1210555252147601
+      },
+      "sides": [
+        "left",
+        "right"
+      ],
+      "original": {
+        "goal": "Assemble a chair while sitting against a lavender background.",
+        "passed": false,
+        "reused": false,
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The gripper never recorded a two-finger grasp on the small white piece. It did grasp the white structure. At the last attempt the tool was 175.2 mm from its requested grasp point, and the object had moved 4.1 mm since sampling.",
+          "checks": [
+            {
+              "check": "no_target_grasp",
+              "object": "small white piece",
+              "pinched_objects": [
+                "white structure"
+              ]
+            },
+            {
+              "check": "gripper_close",
+              "tool_error_m": 0.17522602791337105,
+              "object_motion_m": 0.004067329270768867
+            }
+          ]
+        },
+        "closed_on_requested_object": true
+      },
+      "final": {
+        "goal": "Assemble a chair while sitting against a lavender background.",
+        "passed": false,
+        "reused": true,
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The gripper never recorded a two-finger grasp on the small white piece. It did grasp the white structure. At the last attempt the tool was 175.2 mm from its requested grasp point, and the object had moved 4.1 mm since sampling.",
+          "checks": [
+            {
+              "check": "no_target_grasp",
+              "object": "small white piece",
+              "pinched_objects": [
+                "white structure"
+              ]
+            },
+            {
+              "check": "gripper_close",
+              "tool_error_m": 0.17522602791337105,
+              "object_motion_m": 0.004067329270768867
+            }
+          ]
+        }
+      }
+    },
+    {
+      "draw": 18,
+      "title": "Move the yellow die",
+      "policy_sha256": "25ee09a8881c219dd4195681f5fc73f78a9dda0d5ecb608c4a4b73f59294b58a",
+      "clearance_m": {
+        "left": 0.12100443809957545
+      },
+      "sides": [
+        "left"
+      ],
+      "original": {
+        "goal": "Pick up the yellow dice from the table with the left hand and place it into the green bowl.",
+        "passed": false,
+        "reused": false,
+        "returned": false,
+        "failure_reason": {
+          "code": "no_grasp_candidates",
+          "label": "Contact-GraspNet returned no grasp candidate for yellow dice. The original goal calls for a green bowl, which is absent from the reconstructed scene.",
+          "object": "yellow dice",
+          "model_called": true,
+          "visible_pixels": 248,
+          "candidate_count": 0,
+          "checks": [
+            {
+              "check": "no_grasp_candidates"
+            },
+            {
+              "check": "missing_object",
+              "object": "green bowl"
+            }
+          ]
+        },
+        "closed_on_requested_object": false
+      },
+      "final": {
+        "goal": "Pick up the yellow dice and place them on top of the orange plate.",
+        "passed": false,
+        "reused": false,
+        "returned": false,
+        "failure_reason": {
+          "code": "no_grasp_candidates",
+          "label": "Contact-GraspNet returned no grasp candidate for yellow dice.",
+          "object": "yellow dice",
+          "model_called": true,
+          "visible_pixels": 248,
+          "candidate_count": 0,
+          "checks": [
+            {
+              "check": "no_grasp_candidates"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "draw": 20,
+      "title": "Stack the small white box",
+      "policy_sha256": "83600a20cdc3e0121d6ff10bf3d05180c05c21e7e08bdf7d559b1e0a18f4e9c0",
+      "clearance_m": {
+        "right": 0.12100364937081318
+      },
+      "sides": [
+        "right"
+      ],
+      "original": {
+        "goal": "Stack the tape on top of another object on a green tablecloth while sitting against a blue background.",
+        "passed": false,
+        "reused": false,
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The robot grasped the small white box, but at the end it had no contact with the brown box. The small white box was touching the tabletop. The center of the small white box ended outside the footprint of the brown box. The bottom of the small white box ended 51.0 mm below the receiving surface. The height tolerance is under 9 mm.",
+          "checks": [
+            {
+              "check": "support_contact",
+              "contact": false
+            },
+            {
+              "check": "on_footprint",
+              "center_in_receiver_m": [
+                0.18612959211391236,
+                0.12410448634681344,
+                -0.01650000000000002
+              ]
+            },
+            {
+              "check": "on_height",
+              "signed_vertical_gap_m": -0.05100000000000002,
+              "maximum_absolute_m": 0.009
+            }
+          ]
+        },
+        "closed_on_requested_object": true
+      },
+      "final": {
+        "goal": "Pick up the small white box and place it on top of the brown box.",
+        "passed": false,
+        "reused": false,
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The robot grasped the small white box, but at the end it had no contact with the brown box. The small white box was touching the tabletop. The center of the small white box ended outside the footprint of the brown box. The bottom of the small white box ended 51.0 mm below the receiving surface. The height tolerance is under 9 mm.",
+          "checks": [
+            {
+              "check": "support_contact",
+              "contact": false
+            },
+            {
+              "check": "on_footprint",
+              "center_in_receiver_m": [
+                0.18612959211391236,
+                0.12410448634681344,
+                -0.01650000000000002
+              ]
+            },
+            {
+              "check": "on_height",
+              "signed_vertical_gap_m": -0.05100000000000002,
+              "maximum_absolute_m": 0.009
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

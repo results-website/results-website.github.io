@@ -1,0 +1,97 @@
+{
+  "requirements": [],
+  "passed": false,
+  "milestones": [
+    {
+      "goal": [
+        "table",
+        1
+      ],
+      "first_time": null
+    }
+  ],
+  "terminal": false,
+  "object_ids_pinched": [],
+  "excursions": [],
+  "draw": 9,
+  "goal": "Pick up the white cup and place it on the table.",
+  "reused": false,
+  "policy_sha256": "69896b25ada76468845161a6872585bac8c65394d2afbf4882126cab6bb495dd",
+  "scene_sha256": "5dd9f0563dd53bafc4794b3f8497e404c3616ecf7b5ffadedc28ed126810cbec",
+  "start_sha256": "4738d78446c1d4f7ec360c8f2377563d3d939d134e8c5aa515d170c4b962323c",
+  "frozen_scene_sha256": "84fa9153249487d67be08126ffa4fda15473127690f7866541d8de8c3cd50e42",
+  "sides": [
+    "right"
+  ],
+  "error": null,
+  "calls": [
+    {
+      "object": "white cup",
+      "arm": null,
+      "pixels": 1996,
+      "view": {
+        "initial_pixels": 1996,
+        "selected_pixels": 1996,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.39429,
+          0.02992,
+          0.24425000000000002
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.3940339385451416,
+        0.0243472250132157,
+        0.17872191553641853
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0006092982417845484,
+      "candidates": 42,
+      "score": 0.23271730542182922,
+      "point": [
+        0.3758164644241333,
+        0.04066458344459534,
+        0.1942160427570343
+      ],
+      "quaternion_wxyz": [
+        -0.22243109368258548,
+        0.8523275521623511,
+        0.38399973142636,
+        0.2767785371964143
+      ],
+      "offset_in_object_frame_m": [
+        -0.018248363871079466,
+        0.016294463080963092,
+        0.015481867354688308
+      ]
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": {
+    "code": "physical_goal_failed",
+    "label": "The gripper never recorded a two-finger grasp on the lamp shade. At the last attempt the tool was 1.9 mm from its requested grasp point, and the object had moved 25.0 mm since sampling.",
+    "checks": [
+      {
+        "check": "no_target_grasp",
+        "object": "lamp shade",
+        "pinched_objects": []
+      },
+      {
+        "check": "gripper_close",
+        "tool_error_m": 0.0018914605998694653,
+        "object_motion_m": 0.024964177654740374
+      }
+    ]
+  }
+}
