@@ -1,0 +1,79 @@
+{
+  "requirements": [
+    {
+      "kind": "pinch",
+      "object": 1,
+      "hand": "right",
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "milestones": [
+    {
+      "goal": [
+        "out",
+        1,
+        0
+      ],
+      "first_time": null
+    }
+  ],
+  "terminal": false,
+  "object_ids_pinched": [
+    0
+  ],
+  "draw": 14,
+  "policy_sha256": "6b3d5092343f7319dbc212eabcc72a28384040547c1fcedd341421645b73a894",
+  "scene_sha256": "fb2579446f5a3665ac8aa8eadad9b3d934c4a84fcef6510729c69a242548e9b1",
+  "start_sha256": "b2728be6581203d82b0353a777b8bb5eb5c79ea412f364e00b261ffebf9e34d7",
+  "error": "Target fully occluded in this camera: lamp bulb",
+  "calls": [
+    {
+      "object": "lamp base",
+      "arm": "arm0",
+      "pixels": 1139,
+      "object_center": [
+        0.3742408259582438,
+        0.02184953726053321,
+        0.16826362660967673
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0005988515216416281,
+      "candidates": 7,
+      "score": 0.2063734382390976,
+      "point": [
+        0.3549018087494996,
+        0.0212396760189002,
+        0.1956412813763614
+      ],
+      "quaternion_wxyz": [
+        -0.23120642160287214,
+        0.42666997875904206,
+        0.8676638128977583,
+        -0.10796215829204887
+      ],
+      "offset_in_object_frame_m": [
+        -0.01933909813802705,
+        -0.0006097326308858699,
+        0.02737760046433058
+      ]
+    },
+    {
+      "object": "lamp bulb",
+      "arm": "arm1",
+      "pixels": 0,
+      "object_center": [
+        0.21435934218887517,
+        0.5599673583149759,
+        0.025404024414776603
+      ],
+      "time": 3.329999999999855
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Original rollout viewer camera, 480x360",
+  "original_sampler_pass": false
+}
