@@ -1,6 +1,6 @@
 {
   "requirements": [],
-  "passed": true,
+  "passed": false,
   "milestones": [
     {
       "goal": [
@@ -8,25 +8,89 @@
         0,
         1
       ],
-      "first_time": 6.199999999999539
+      "first_time": null
     }
   ],
-  "terminal": true,
-  "object_ids_pinched": [
-    0
-  ],
+  "terminal": false,
+  "object_ids_pinched": [],
+  "excursions": [],
   "draw": 20,
   "goal": "Pick up the small white box and place it on top of the brown box.",
+  "reused": false,
+  "policy_sha256": "83600a20cdc3e0121d6ff10bf3d05180c05c21e7e08bdf7d559b1e0a18f4e9c0",
+  "scene_sha256": "b78306b0b9e781b824c0a0fd113ec2613209d98dce9723bd2a433cc4f9c4ba87",
+  "start_sha256": "e1777ebccff03cc6f9ab9ed910d62b77699f8d04b100710e9bab7ac613eb3065",
+  "frozen_scene_sha256": "3a3ee8d95af3a192413d42a93f7781ee7428a68a0519cc48ac2fccc8cac5e597",
   "sides": [
     "right"
   ],
-  "actuators": 8,
   "error": null,
-  "reused": false,
-  "excursions": [],
-  "source_sha256": "83600a20cdc3e0121d6ff10bf3d05180c05c21e7e08bdf7d559b1e0a18f4e9c0",
-  "scene_sha256": "b78306b0b9e781b824c0a0fd113ec2613209d98dce9723bd2a433cc4f9c4ba87",
-  "start_sha256": "e1777ebccff03cc6f9ab9ed910d62b77699f8d04b100710e9bab7ac613eb3065",
-  "frozen_start_sha256": "9e989cb6f7ecbfb1b6411bc4401eeb8ee49b6341402e9ba5738576c6c6a2bfde",
-  "failure_reason": null
+  "calls": [
+    {
+      "object": "small white box",
+      "arm": null,
+      "pixels": 2754,
+      "view": {
+        "initial_pixels": 0,
+        "selected_pixels": 2754,
+        "views_checked": 25,
+        "repositioned": true,
+        "azimuth_deg": 0.0,
+        "elevation_deg": -75.0,
+        "distance_m": 0.42,
+        "lookat": [
+          0.52399,
+          0.06044,
+          0.13885460864658586
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.52399,
+        0.06044,
+        0.13885460864658586
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 9.340620018947511e-05,
+      "candidates": 1,
+      "score": 0.16528528928756714,
+      "point": [
+        0.5259228571492843,
+        0.07375868103248118,
+        0.144900310893132
+      ],
+      "quaternion_wxyz": [
+        -0.42738946794236654,
+        0.6377694336760349,
+        0.5802093152329172,
+        -0.27192929720322506
+      ],
+      "offset_in_object_frame_m": [
+        0.001932857149284373,
+        0.013318681032481176,
+        0.00604570224654613
+      ]
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "failure_reason": {
+    "code": "physical_goal_failed",
+    "label": "The gripper never recorded a two-finger grasp on the small white box. At the last attempt the tool was 75.2 mm from its requested grasp point, and the object had moved 139.3 mm since sampling.",
+    "checks": [
+      {
+        "check": "no_target_grasp",
+        "object": "small white box",
+        "pinched_objects": []
+      },
+      {
+        "check": "gripper_close",
+        "tool_error_m": 0.07515973651986903,
+        "object_motion_m": 0.13931102477720003
+      }
+    ]
+  }
 }

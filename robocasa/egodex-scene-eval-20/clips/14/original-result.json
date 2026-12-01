@@ -23,22 +23,115 @@
     0
   ],
   "draw": 14,
-  "goal": "Disassemble the lamp by removing the bulb while sitting at a wooden table with a red background using the right hand.",
+  "policy_sha256": "6b3d5092343f7319dbc212eabcc72a28384040547c1fcedd341421645b73a894",
+  "scene_sha256": "fb2579446f5a3665ac8aa8eadad9b3d934c4a84fcef6510729c69a242548e9b1",
+  "start_sha256": "b2728be6581203d82b0353a777b8bb5eb5c79ea412f364e00b261ffebf9e34d7",
+  "frozen_scene_sha256": "fb2579446f5a3665ac8aa8eadad9b3d934c4a84fcef6510729c69a242548e9b1",
   "sides": [
     "left",
     "right"
   ],
-  "actuators": 16,
   "error": null,
-  "reused": false,
-  "excursions": [],
-  "source_sha256": "6b3d5092343f7319dbc212eabcc72a28384040547c1fcedd341421645b73a894",
-  "scene_sha256": "fb2579446f5a3665ac8aa8eadad9b3d934c4a84fcef6510729c69a242548e9b1",
-  "start_sha256": "b2728be6581203d82b0353a777b8bb5eb5c79ea412f364e00b261ffebf9e34d7",
-  "frozen_start_sha256": "b2728be6581203d82b0353a777b8bb5eb5c79ea412f364e00b261ffebf9e34d7",
+  "calls": [
+    {
+      "object": "lamp base",
+      "arm": "arm0",
+      "pixels": 1139,
+      "view": {
+        "initial_pixels": 1139,
+        "selected_pixels": 1139,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.37424,
+          0.02185,
+          0.262
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.3742408259582438,
+        0.02184953726053321,
+        0.16826362660967673
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0005988515216416281,
+      "candidates": 7,
+      "score": 0.2063734382390976,
+      "point": [
+        0.3549018087494996,
+        0.0212396760189002,
+        0.1956412813763614
+      ],
+      "quaternion_wxyz": [
+        -0.23120642160287214,
+        0.42666997875904206,
+        0.8676638128977583,
+        -0.10796215829204887
+      ],
+      "offset_in_object_frame_m": [
+        -0.01933909813802705,
+        -0.0006097326308858699,
+        0.02737760046433058
+      ]
+    },
+    {
+      "object": "lamp bulb",
+      "arm": "arm1",
+      "pixels": 2142,
+      "view": {
+        "initial_pixels": 0,
+        "selected_pixels": 2142,
+        "views_checked": 25,
+        "repositioned": true,
+        "azimuth_deg": 315.0,
+        "elevation_deg": -45.0,
+        "distance_m": 0.42,
+        "lookat": [
+          0.21435934218887517,
+          0.5599673583149759,
+          0.025404024414776603
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.21435934218887517,
+        0.5599673583149759,
+        0.025404024414776603
+      ],
+      "time": 3.329999999999855,
+      "projected_points_outside_bbox_p95_m": 0.0,
+      "candidates": 6,
+      "score": 0.19148647785186768,
+      "point": [
+        0.21758359670639038,
+        0.5518893003463745,
+        0.019512414932250977
+      ],
+      "quaternion_wxyz": [
+        0.10339260847460531,
+        0.955611372348182,
+        0.2723901373157424,
+        0.043823357296674595
+      ],
+      "offset_in_object_frame_m": [
+        -0.009395852638459098,
+        0.004578200453132508,
+        0.00105826926615399
+      ]
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Fixed rollout view first; if the mask is empty, orbit the live target and select the largest visible mask, 480x360",
   "failure_reason": {
     "code": "physical_goal_failed",
-    "label": "The gripper never recorded a two-finger grasp on the lamp bulb. It did grasp the lamp base.",
+    "label": "The gripper never recorded a two-finger grasp on the lamp bulb. It did grasp the lamp base. At the last attempt the tool was 450.0 mm from its requested grasp point, and the object had moved 2053.7 mm since sampling.",
     "checks": [
       {
         "check": "no_target_grasp",
@@ -46,7 +139,15 @@
         "pinched_objects": [
           "lamp base"
         ]
+      },
+      {
+        "check": "gripper_close",
+        "tool_error_m": 0.450037293190669,
+        "object_motion_m": 2.053747495995412
       }
     ]
-  }
+  },
+  "excursions": [],
+  "reused": false,
+  "goal": "Disassemble the lamp by removing the bulb while sitting at a wooden table with a red background using the right hand."
 }

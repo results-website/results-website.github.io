@@ -16,30 +16,109 @@
     0
   ],
   "draw": 12,
-  "goal": "Charge the AirPods using a lightning connector while sitting at a table with a green tablecloth and white background.",
+  "policy_sha256": "fd1a257be29259cd5d0bae98e746c6ce03f5fb750e22db383dcdc7908bd25552",
+  "scene_sha256": "66d08e06adffbad693835f9ddbfc350414e72bb688dc45cd4f75d57840981cb8",
+  "start_sha256": "8ae7361435ba734a5a38675a39cc4182bd8a1a6bccea6e61304f4a87bc721477",
+  "frozen_scene_sha256": "66d08e06adffbad693835f9ddbfc350414e72bb688dc45cd4f75d57840981cb8",
   "sides": [
     "left",
     "right"
   ],
-  "actuators": 16,
-  "error": null,
-  "reused": false,
-  "excursions": [],
-  "source_sha256": "fd1a257be29259cd5d0bae98e746c6ce03f5fb750e22db383dcdc7908bd25552",
-  "scene_sha256": "66d08e06adffbad693835f9ddbfc350414e72bb688dc45cd4f75d57840981cb8",
-  "start_sha256": "8ae7361435ba734a5a38675a39cc4182bd8a1a6bccea6e61304f4a87bc721477",
-  "frozen_start_sha256": "8ae7361435ba734a5a38675a39cc4182bd8a1a6bccea6e61304f4a87bc721477",
+  "error": "Contact-GraspNet returned zero candidates for cable",
+  "calls": [
+    {
+      "object": "white case",
+      "arm": "arm0",
+      "pixels": 3040,
+      "view": {
+        "initial_pixels": 0,
+        "selected_pixels": 3040,
+        "views_checked": 25,
+        "repositioned": true,
+        "azimuth_deg": 315.0,
+        "elevation_deg": -45.0,
+        "distance_m": 0.42,
+        "lookat": [
+          0.5244255000576292,
+          0.02951,
+          0.14243262734044218
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.5244255000576292,
+        0.02951,
+        0.14243262734044218
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0002596661729883095,
+      "candidates": 9,
+      "score": 0.2079039365053177,
+      "point": [
+        0.5103123280471359,
+        0.031602894065999004,
+        0.1394542804124193
+      ],
+      "quaternion_wxyz": [
+        -0.26432387070003965,
+        -0.67131231286935,
+        0.6910966263665106,
+        -0.04310595078385896
+      ],
+      "offset_in_object_frame_m": [
+        -0.014104641230072398,
+        0.002092894065999003,
+        -0.0030184880971071545
+      ]
+    },
+    {
+      "object": "cable",
+      "arm": "arm1",
+      "pixels": 97,
+      "view": {
+        "initial_pixels": 97,
+        "selected_pixels": 97,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.48,
+          0.0,
+          0.19874999999999998
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.43561,
+        -0.02951,
+        0.13485519565981105
+      ],
+      "time": 3.399999999999847,
+      "projected_points_outside_bbox_p95_m": 0.0005796520340914811,
+      "candidates": 0
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Fixed rollout view first; if the mask is empty, orbit the live target and select the largest visible mask, 480x360",
   "failure_reason": {
-    "code": "physical_goal_failed",
-    "label": "The gripper never recorded a two-finger grasp on the cable. It did grasp the white case.",
+    "code": "no_grasp_candidates",
+    "label": "Contact-GraspNet returned no grasp candidate for cable.",
+    "object": "cable",
+    "model_called": true,
+    "visible_pixels": 97,
+    "candidate_count": 0,
     "checks": [
       {
-        "check": "no_target_grasp",
-        "object": "cable",
-        "pinched_objects": [
-          "white case"
-        ]
+        "check": "no_grasp_candidates"
       }
     ]
-  }
+  },
+  "excursions": [],
+  "reused": false,
+  "goal": "Charge the AirPods using a lightning connector while sitting at a table with a green tablecloth and white background."
 }

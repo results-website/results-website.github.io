@@ -22,15 +22,6 @@
   "object_ids_pinched": [
     0
   ],
-  "draw": 14,
-  "goal": "Hold the lamp base steady and pull the lamp bulb, then place it on top of the lamp base.",
-  "sides": [
-    "left",
-    "right"
-  ],
-  "actuators": 16,
-  "error": null,
-  "reused": false,
   "excursions": [
     {
       "check": [
@@ -42,13 +33,118 @@
       "first_time": null
     }
   ],
-  "source_sha256": "6b3d5092343f7319dbc212eabcc72a28384040547c1fcedd341421645b73a894",
+  "draw": 14,
+  "goal": "Hold the lamp base steady and pull the lamp bulb, then place it on top of the lamp base.",
+  "reused": false,
+  "policy_sha256": "6b3d5092343f7319dbc212eabcc72a28384040547c1fcedd341421645b73a894",
   "scene_sha256": "fb2579446f5a3665ac8aa8eadad9b3d934c4a84fcef6510729c69a242548e9b1",
   "start_sha256": "b2728be6581203d82b0353a777b8bb5eb5c79ea412f364e00b261ffebf9e34d7",
-  "frozen_start_sha256": "b2728be6581203d82b0353a777b8bb5eb5c79ea412f364e00b261ffebf9e34d7",
+  "frozen_scene_sha256": "fb2579446f5a3665ac8aa8eadad9b3d934c4a84fcef6510729c69a242548e9b1",
+  "sides": [
+    "left",
+    "right"
+  ],
+  "error": null,
+  "calls": [
+    {
+      "object": "lamp base",
+      "arm": "arm0",
+      "pixels": 1139,
+      "view": {
+        "initial_pixels": 1139,
+        "selected_pixels": 1139,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.37424,
+          0.02185,
+          0.262
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.3742408259582438,
+        0.02184953726053321,
+        0.16826362660967673
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0005988515216416281,
+      "candidates": 1,
+      "score": 0.15130314230918884,
+      "point": [
+        0.36637231473961973,
+        0.00479172607254108,
+        0.1933001394008847
+      ],
+      "quaternion_wxyz": [
+        -0.21801067583641262,
+        0.29168555207451247,
+        0.9271814362721071,
+        -0.08789464241198137
+      ],
+      "offset_in_object_frame_m": [
+        -0.007868585442315402,
+        -0.017057693702634543,
+        0.025036569508445187
+      ]
+    },
+    {
+      "object": "lamp bulb",
+      "arm": "arm1",
+      "pixels": 2145,
+      "view": {
+        "initial_pixels": 0,
+        "selected_pixels": 2145,
+        "views_checked": 25,
+        "repositioned": true,
+        "azimuth_deg": 0.0,
+        "elevation_deg": -45.0,
+        "distance_m": 0.42,
+        "lookat": [
+          0.33235808441070747,
+          0.7500582861947899,
+          0.025109557445124803
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.33235808441070747,
+        0.7500582861947899,
+        0.025109557445124803
+      ],
+      "time": 4.219999999999757,
+      "projected_points_outside_bbox_p95_m": 0.0,
+      "candidates": 70,
+      "score": 0.23748213052749634,
+      "point": [
+        0.3284838795661926,
+        0.7500994801521301,
+        0.017624735832214355
+      ],
+      "quaternion_wxyz": [
+        0.2117906801361939,
+        0.890647520075166,
+        -0.4017319557324096,
+        0.02243074976051148
+      ],
+      "offset_in_object_frame_m": [
+        0.0013922027549964685,
+        -0.004134909256119107,
+        -0.007210964680895044
+      ]
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
   "failure_reason": {
     "code": "physical_goal_failed",
-    "label": "The gripper never recorded a two-finger grasp on the lamp bulb. It did grasp the lamp base. The required brace on the lamp base with the left gripper was not verified while the other hand held an object. The required 10 mm pull while grasping the lamp bulb was never recorded.",
+    "label": "The gripper never recorded a two-finger grasp on the lamp bulb. It did grasp the lamp base. At the last attempt the tool was 703.1 mm from its requested grasp point, and the object had moved 2205.2 mm since sampling. The required brace on the lamp base with the left gripper was not verified while the other hand held an object. The required 10 mm pull while grasping the lamp bulb was never recorded.",
     "checks": [
       {
         "check": "no_target_grasp",
@@ -56,6 +152,11 @@
         "pinched_objects": [
           "lamp base"
         ]
+      },
+      {
+        "check": "gripper_close",
+        "tool_error_m": 0.7030753504827166,
+        "object_motion_m": 2.2052163246174583
       },
       {
         "check": "steady",

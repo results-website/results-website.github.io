@@ -75,7 +75,6 @@
   "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
   "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
   "camera": "Fixed rollout view first; if the mask is empty, orbit the live target and select the largest visible mask, 480x360",
-  "legacy_geometric_pass": false,
   "failure_reason": {
     "code": "physical_goal_failed",
     "label": "The small white box ended 90.0\u00b0 from vertical. Its longest axis must be within 25.8\u00b0 of vertical. The box moved 4.5 mm from its starting position. This goal requires more than 12 mm.",
@@ -90,5 +89,8 @@
         "displacement_m": 0.004467940058093746
       }
     ]
-  }
+  },
+  "excursions": [],
+  "reused": false,
+  "goal": "Pick up the box from the wooden table and place it vertically at a new location."
 }

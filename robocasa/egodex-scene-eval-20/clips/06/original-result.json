@@ -21,27 +21,83 @@
   "terminal": false,
   "object_ids_pinched": [],
   "draw": 6,
-  "goal": "Assemble the shade onto the lamp while sitting at a wooden table with a red background using the right hand.",
+  "policy_sha256": "1716f0af41de8b076013665dd64db2bf7217e7dd27c362cf83aa01e04c140ccf",
+  "scene_sha256": "35db7ba543bfe78a0fee2c1f8f3cbb0b626de5cca2e060982b574e9c5aade61e",
+  "start_sha256": "83b592bf16e8818a4a207a9adfaa648c37b02e6e66e716c3c3e8217dd6c5aaa0",
+  "frozen_scene_sha256": "eba5626bcebda3c7bb0660616cd2f55448004011785d796e20bf361ca2b6b82a",
   "sides": [
     "right"
   ],
-  "actuators": 8,
   "error": null,
-  "reused": false,
-  "excursions": [],
-  "source_sha256": "1716f0af41de8b076013665dd64db2bf7217e7dd27c362cf83aa01e04c140ccf",
-  "scene_sha256": "35db7ba543bfe78a0fee2c1f8f3cbb0b626de5cca2e060982b574e9c5aade61e",
-  "start_sha256": "83b592bf16e8818a4a207a9adfaa648c37b02e6e66e716c3c3e8217dd6c5aaa0",
-  "frozen_start_sha256": "1b41ce5343914b0e2bde57ab2f0369c576eba102a1e0cf6816e40567c5ba06ce",
+  "calls": [
+    {
+      "object": "lamp shade",
+      "arm": null,
+      "pixels": 2423,
+      "view": {
+        "initial_pixels": 2423,
+        "selected_pixels": 2423,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.48,
+          0.0,
+          0.22675
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.39997000036654495,
+        -0.05568000039000662,
+        0.16498590071718244
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0005497459170709908,
+      "candidates": 67,
+      "score": 0.2213292270898819,
+      "point": [
+        0.38348886370658875,
+        -0.05035725235939026,
+        0.18504106998443604
+      ],
+      "quaternion_wxyz": [
+        -0.23454948555112087,
+        0.8135370188170623,
+        0.3837206139069628,
+        0.36864962810887913
+      ],
+      "offset_in_object_frame_m": [
+        -0.016481136874906085,
+        0.005322748255479332,
+        0.020055169030930114
+      ]
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Fixed rollout view first; if the mask is empty, orbit the live target and select the largest visible mask, 480x360",
   "failure_reason": {
     "code": "physical_goal_failed",
-    "label": "The gripper never recorded a two-finger grasp on the lamp shade.",
+    "label": "The gripper never recorded a two-finger grasp on the lamp shade. At the last attempt the tool was 1.9 mm from its requested grasp point, and the object had moved 14.2 mm since sampling.",
     "checks": [
       {
         "check": "no_target_grasp",
         "object": "lamp shade",
         "pinched_objects": []
+      },
+      {
+        "check": "gripper_close",
+        "tool_error_m": 0.0019355636718142528,
+        "object_motion_m": 0.014239220248156013
       }
     ]
-  }
+  },
+  "excursions": [],
+  "reused": false,
+  "goal": "Assemble the shade onto the lamp while sitting at a wooden table with a red background using the right hand."
 }

@@ -13,36 +13,157 @@
   ],
   "terminal": false,
   "object_ids_pinched": [
-    0,
-    1
+    0
   ],
   "draw": 17,
-  "goal": "Assemble a chair while sitting against a lavender background.",
+  "policy_sha256": "66634deb30eef2ef84348f0f34816891d2d2285e4bcac8a2463b1f8d7d1f368f",
+  "scene_sha256": "2c85fd9e94ff8d188c5dd46be540386d3ee30ea9f26017654ff3d154eb362af1",
+  "start_sha256": "e9221a81b63c53e47d4947ca25f6d69ad7af873e7fb0a5254451f5c300150316",
+  "frozen_scene_sha256": "2c85fd9e94ff8d188c5dd46be540386d3ee30ea9f26017654ff3d154eb362af1",
   "sides": [
     "left",
     "right"
   ],
-  "actuators": 16,
-  "error": null,
-  "reused": true,
-  "excursions": [],
-  "source_sha256": "66634deb30eef2ef84348f0f34816891d2d2285e4bcac8a2463b1f8d7d1f368f",
-  "scene_sha256": "2c85fd9e94ff8d188c5dd46be540386d3ee30ea9f26017654ff3d154eb362af1",
-  "start_sha256": "e9221a81b63c53e47d4947ca25f6d69ad7af873e7fb0a5254451f5c300150316",
-  "frozen_start_sha256": "e9221a81b63c53e47d4947ca25f6d69ad7af873e7fb0a5254451f5c300150316",
+  "error": "Contact-GraspNet returned zero candidates for small white piece",
+  "calls": [
+    {
+      "object": "white structure",
+      "arm": "arm0",
+      "pixels": 2779,
+      "view": {
+        "initial_pixels": 2779,
+        "selected_pixels": 2779,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.48,
+          0.0,
+          0.2185
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.4638356386661723,
+        0.055715719688958776,
+        0.15643406200066667
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.000633263133392586,
+      "candidates": 1,
+      "score": 0.15624184906482697,
+      "point": [
+        0.5051798820495605,
+        0.06279647350311279,
+        0.18267330527305603
+      ],
+      "quaternion_wxyz": [
+        -0.126431572601872,
+        -0.5819197503895337,
+        -0.1333480768096738,
+        0.7922138296995085
+      ],
+      "offset_in_object_frame_m": [
+        0.041358469143687716,
+        0.007065182722202687,
+        0.026221015354513873
+      ]
+    },
+    {
+      "object": "white structure",
+      "arm": "arm0",
+      "pixels": 3091,
+      "view": {
+        "initial_pixels": 3091,
+        "selected_pixels": 3091,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.48,
+          0.0,
+          0.2185
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.45541708962353944,
+        -0.017439098549216537,
+        0.18918105978066938
+      ],
+      "time": 11.1700000000004,
+      "projected_points_outside_bbox_p95_m": 0.0005550415977478677,
+      "candidates": 36,
+      "score": 0.2938504219055176,
+      "point": [
+        0.4797509014606476,
+        -0.01276308298110962,
+        0.214057058095932
+      ],
+      "quaternion_wxyz": [
+        0.0632086569177679,
+        0.9760864533908994,
+        -0.20300046668163432,
+        0.045284784690513315
+      ],
+      "offset_in_object_frame_m": [
+        -0.02466832949365475,
+        0.011382762762381106,
+        0.022242325512089454
+      ]
+    },
+    {
+      "object": "small white piece",
+      "arm": "arm1",
+      "pixels": 871,
+      "view": {
+        "initial_pixels": 871,
+        "selected_pixels": 871,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.48,
+          0.0,
+          0.2185
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.4507960134224539,
+        -0.09049225431635184,
+        0.16035519565981102
+      ],
+      "time": 17.01000000000145,
+      "projected_points_outside_bbox_p95_m": 0.0005569669599365182,
+      "candidates": 0
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Fixed rollout view first; if the mask is empty, orbit the live target and select the largest visible mask, 480x360",
   "failure_reason": {
-    "code": "physical_goal_failed",
-    "label": "The small white piece ended 138.5 mm sideways from the mounting point on the white structure. The allowed distance is under 18 mm. The small white piece and the white structure had no contact at the end.",
+    "code": "no_grasp_candidates",
+    "label": "Contact-GraspNet returned no grasp candidate for small white piece.",
+    "object": "small white piece",
+    "model_called": true,
+    "visible_pixels": 871,
+    "candidate_count": 0,
     "checks": [
       {
-        "check": "mount_alignment",
-        "final_lateral_error_m": 0.13854483131809933,
-        "maximum_exclusive_m": 0.018
-      },
-      {
-        "check": "mount_contact",
-        "contact": false
+        "check": "no_grasp_candidates"
       }
     ]
-  }
+  },
+  "excursions": [],
+  "reused": true,
+  "goal": "Assemble a chair while sitting against a lavender background."
 }

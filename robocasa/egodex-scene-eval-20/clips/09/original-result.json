@@ -12,31 +12,85 @@
     }
   ],
   "terminal": false,
-  "object_ids_pinched": [
-    1
-  ],
+  "object_ids_pinched": [],
   "draw": 9,
-  "goal": "Disassemble a bench stool on a green tablecloth while sitting against a blue background.",
+  "policy_sha256": "69896b25ada76468845161a6872585bac8c65394d2afbf4882126cab6bb495dd",
+  "scene_sha256": "5dd9f0563dd53bafc4794b3f8497e404c3616ecf7b5ffadedc28ed126810cbec",
+  "start_sha256": "405d00dcd6cb5453bfe21b7b9adf0a6662558176f053a3fbc781c064ca908f6e",
+  "frozen_scene_sha256": "84fa9153249487d67be08126ffa4fda15473127690f7866541d8de8c3cd50e42",
   "sides": [
     "right"
   ],
-  "actuators": 8,
   "error": null,
-  "reused": false,
-  "excursions": [],
-  "source_sha256": "69896b25ada76468845161a6872585bac8c65394d2afbf4882126cab6bb495dd",
-  "scene_sha256": "5dd9f0563dd53bafc4794b3f8497e404c3616ecf7b5ffadedc28ed126810cbec",
-  "start_sha256": "405d00dcd6cb5453bfe21b7b9adf0a6662558176f053a3fbc781c064ca908f6e",
-  "frozen_start_sha256": "c5969a4f29a8d64d23cb94497f838510eab7302dc60bce49123ef23496d7d9d0",
+  "calls": [
+    {
+      "object": "white cup",
+      "arm": null,
+      "pixels": 1358,
+      "view": {
+        "initial_pixels": 1358,
+        "selected_pixels": 1358,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.39429,
+          0.02992,
+          0.24425000000000002
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.3940339385451416,
+        0.0243472250132157,
+        0.17872191553641853
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.000608954897341852,
+      "candidates": 100,
+      "score": 0.29179587960243225,
+      "point": [
+        0.38056641817092896,
+        0.021866649389266968,
+        0.21858039498329163
+      ],
+      "quaternion_wxyz": [
+        -0.2015047885041293,
+        0.7623146799476175,
+        0.28075194132044035,
+        0.54722070172013
+      ],
+      "offset_in_object_frame_m": [
+        -0.013463403687530415,
+        -0.0024765512387586,
+        0.03986012041353065
+      ]
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Fixed rollout view first; if the mask is empty, orbit the live target and select the largest visible mask, 480x360",
   "failure_reason": {
     "code": "physical_goal_failed",
-    "label": "The robot grasped the lamp shade. Its greatest movement relative to the lamp base was 6.0 mm. Removal requires more than 25 mm and clearance from the other part.",
+    "label": "The gripper never recorded a two-finger grasp on the lamp shade. At the last attempt the tool was 115.1 mm from its requested grasp point, and the object had moved 99.0 mm since sampling.",
     "checks": [
       {
-        "check": "out",
-        "maximum_relative_motion_m": 0.006035425738546905,
-        "minimum_exclusive_m": 0.025
+        "check": "no_target_grasp",
+        "object": "lamp shade",
+        "pinched_objects": []
+      },
+      {
+        "check": "gripper_close",
+        "tool_error_m": 0.11511601746719043,
+        "object_motion_m": 0.09900645972431643
       }
     ]
-  }
+  },
+  "excursions": [],
+  "reused": false,
+  "goal": "Disassemble a bench stool on a green tablecloth while sitting against a blue background."
 }

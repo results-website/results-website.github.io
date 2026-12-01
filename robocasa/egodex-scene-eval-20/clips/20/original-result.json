@@ -1,6 +1,6 @@
 {
   "requirements": [],
-  "passed": true,
+  "passed": false,
   "milestones": [
     {
       "goal": [
@@ -8,25 +8,99 @@
         0,
         1
       ],
-      "first_time": 6.199999999999539
+      "first_time": null
     }
   ],
-  "terminal": true,
+  "terminal": false,
   "object_ids_pinched": [
-    0
+    0,
+    1
   ],
   "draw": 20,
-  "goal": "Stack the tape on top of another object on a green tablecloth while sitting against a blue background.",
+  "policy_sha256": "83600a20cdc3e0121d6ff10bf3d05180c05c21e7e08bdf7d559b1e0a18f4e9c0",
+  "scene_sha256": "b78306b0b9e781b824c0a0fd113ec2613209d98dce9723bd2a433cc4f9c4ba87",
+  "start_sha256": "e1777ebccff03cc6f9ab9ed910d62b77699f8d04b100710e9bab7ac613eb3065",
+  "frozen_scene_sha256": "3a3ee8d95af3a192413d42a93f7781ee7428a68a0519cc48ac2fccc8cac5e597",
   "sides": [
     "right"
   ],
-  "actuators": 8,
   "error": null,
-  "reused": false,
+  "calls": [
+    {
+      "object": "small white box",
+      "arm": null,
+      "pixels": 2754,
+      "view": {
+        "initial_pixels": 0,
+        "selected_pixels": 2754,
+        "views_checked": 25,
+        "repositioned": true,
+        "azimuth_deg": 0.0,
+        "elevation_deg": -75.0,
+        "distance_m": 0.42,
+        "lookat": [
+          0.52399,
+          0.06044,
+          0.13885460864658586
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.52399,
+        0.06044,
+        0.13885460864658586
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 9.340620018947511e-05,
+      "candidates": 1,
+      "score": 0.16432690620422363,
+      "point": [
+        0.5171632766723633,
+        0.07075373083353043,
+        0.12500977516174316
+      ],
+      "quaternion_wxyz": [
+        0.13610012858039341,
+        0.9875960608471028,
+        -0.07693327340307914,
+        -0.01456183515814167
+      ],
+      "offset_in_object_frame_m": [
+        -0.0068267233276366746,
+        0.010313730833530425,
+        -0.013844833484842695
+      ]
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Fixed rollout view first; if the mask is empty, orbit the live target and select the largest visible mask, 480x360",
+  "failure_reason": {
+    "code": "physical_goal_failed",
+    "label": "The robot grasped the small white box, but at the end it had no contact with the brown box. The small white box was touching the tabletop. The center of the small white box ended outside the footprint of the brown box. The bottom of the small white box ended 51.0 mm below the receiving surface. The height tolerance is under 9 mm.",
+    "checks": [
+      {
+        "check": "support_contact",
+        "contact": false
+      },
+      {
+        "check": "on_footprint",
+        "center_in_receiver_m": [
+          -0.025321768172418983,
+          0.06907041064058685,
+          -0.016500000000001295
+        ]
+      },
+      {
+        "check": "on_height",
+        "signed_vertical_gap_m": -0.051000000000005305,
+        "maximum_absolute_m": 0.009
+      }
+    ]
+  },
   "excursions": [],
-  "source_sha256": "83600a20cdc3e0121d6ff10bf3d05180c05c21e7e08bdf7d559b1e0a18f4e9c0",
-  "scene_sha256": "b78306b0b9e781b824c0a0fd113ec2613209d98dce9723bd2a433cc4f9c4ba87",
-  "start_sha256": "e1777ebccff03cc6f9ab9ed910d62b77699f8d04b100710e9bab7ac613eb3065",
-  "frozen_start_sha256": "9e989cb6f7ecbfb1b6411bc4401eeb8ee49b6341402e9ba5738576c6c6a2bfde",
-  "failure_reason": null
+  "reused": false,
+  "goal": "Stack the tape on top of another object on a green tablecloth while sitting against a blue background."
 }

@@ -150,7 +150,6 @@
   "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
   "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
   "camera": "Fixed rollout view first; if the mask is empty, orbit the live target and select the largest visible mask, 480x360",
-  "legacy_geometric_pass": false,
   "failure_reason": {
     "code": "no_grasp_candidates",
     "label": "Contact-GraspNet returned no grasp candidate for small white piece.",
@@ -163,5 +162,8 @@
         "check": "no_grasp_candidates"
       }
     ]
-  }
+  },
+  "excursions": [],
+  "reused": false,
+  "goal": "Assemble a chair while sitting against a lavender background."
 }
