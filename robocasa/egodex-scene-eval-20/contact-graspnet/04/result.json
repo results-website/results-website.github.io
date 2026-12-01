@@ -22,8 +22,12 @@
   "object_ids_pinched": [],
   "draw": 4,
   "policy_sha256": "272df890269a156b46359ca76eb669c1ba610be74275c275151c8a68202eb9be",
-  "scene_sha256": "e0a1566c4839ebebb2506e2fb8835a9674f02a99b25f0fc5916b87c825b60317",
-  "start_sha256": "f3548a0746764bb5616869f5614c46ef569cdd85eca7fc5ff8391bb91887af00",
+  "scene_sha256": "79b01ce9fbfed8e83f8c4cde974074e526ead4da2070ce2272b735b994774d9d",
+  "start_sha256": "eab47c3c000d083868bd5d62da5335df45388acbafe2e5859c1de924bf82087b",
+  "frozen_scene_sha256": "e0a1566c4839ebebb2506e2fb8835a9674f02a99b25f0fc5916b87c825b60317",
+  "sides": [
+    "right"
+  ],
   "error": null,
   "calls": [
     {
@@ -37,23 +41,23 @@
       ],
       "time": 0.0,
       "projected_points_outside_bbox_p95_m": 0.0,
-      "candidates": 12,
-      "score": 0.20111873745918274,
+      "candidates": 1,
+      "score": 0.15166200697422028,
       "point": [
-        0.4760019779205322,
-        0.056517064571380615,
-        0.1682334840297699
+        0.4983724355697632,
+        0.04474449157714844,
+        0.1582280695438385
       ],
       "quaternion_wxyz": [
-        -0.27371696179282995,
-        0.27328823686222714,
-        0.6872472784595124,
-        -0.614885145917212
+        -0.20344900589762702,
+        0.42579666056307675,
+        0.8088162337024413,
+        -0.35088745482276396
       ],
       "offset_in_object_frame_m": [
-        -0.025791643699590236,
-        0.0035616732622172484,
-        0.01603561160245486
+        -0.003423121093990247,
+        -0.00821229711668213,
+        0.006027515513017632
       ]
     }
   ],
@@ -62,5 +66,9 @@
   "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
   "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
   "camera": "Original rollout viewer camera, 480x360",
-  "original_sampler_pass": false
+  "legacy_geometric_pass": false,
+  "failure_reason": {
+    "code": "physical_goal_failed",
+    "label": "The program ran to completion and missed the physical goal."
+  }
 }

@@ -26,7 +26,12 @@
   "policy_sha256": "6b3d5092343f7319dbc212eabcc72a28384040547c1fcedd341421645b73a894",
   "scene_sha256": "fb2579446f5a3665ac8aa8eadad9b3d934c4a84fcef6510729c69a242548e9b1",
   "start_sha256": "b2728be6581203d82b0353a777b8bb5eb5c79ea412f364e00b261ffebf9e34d7",
-  "error": "Target fully occluded in this camera: lamp bulb",
+  "frozen_scene_sha256": "fb2579446f5a3665ac8aa8eadad9b3d934c4a84fcef6510729c69a242548e9b1",
+  "sides": [
+    "left",
+    "right"
+  ],
+  "error": "No visible target pixels in this camera: lamp bulb",
   "calls": [
     {
       "object": "lamp base",
@@ -75,5 +80,12 @@
   "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
   "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
   "camera": "Original rollout viewer camera, 480x360",
-  "original_sampler_pass": false
+  "legacy_geometric_pass": false,
+  "failure_reason": {
+    "code": "target_not_visible",
+    "label": "No visible target pixels for lamp bulb. Contact-GraspNet was never queried for this grasp.",
+    "object": "lamp bulb",
+    "model_called": false,
+    "visible_pixels": 0
+  }
 }

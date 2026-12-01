@@ -2,191 +2,247 @@
   {
     "draw": 4,
     "id": "part2/basic_pick_place/1053",
-    "duration": 4.4,
     "title": "Transfer the brown egg",
+    "duration": 4.4,
     "profile": "One arm",
+    "sides": [
+      "right"
+    ],
+    "narrated_task_hands": 1,
     "original": false,
     "final": false,
-    "reuse": false,
     "points": 0,
-    "narrated_task_hands": 1,
+    "reuse": false,
+    "sha256": "272df890269a156b46359ca76eb669c1ba610be74275c275151c8a68202eb9be",
     "moving_object": "brown egg",
     "bilateral_contact": false,
-    "control_contact": false,
-    "control_pass": false,
-    "idle_arm_parked_final": false,
-    "diagnosis": "Both fingers caught the clear container. Only one finger touched the egg. The egg moved 2.9 cm during the approach. The code also computes a landing on top of the bowl for an original caption that asks for placement inside.",
-    "sha256": "272df890269a156b46359ca76eb669c1ba610be74275c275151c8a68202eb9be"
+    "learned_original": false,
+    "learned_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The program ran to completion and missed the physical goal."
+    }
   },
   {
     "draw": 5,
     "id": "part2/assemble_disassemble_furniture_bench_square_table/5047",
-    "duration": 3.2666666666666666,
     "title": "Remove the desk leg",
+    "duration": 3.2666666666666666,
     "profile": "One arm",
+    "sides": [
+      "left"
+    ],
+    "narrated_task_hands": 2,
     "original": false,
     "final": false,
-    "reuse": false,
     "points": 0,
-    "narrated_task_hands": 2,
+    "reuse": false,
+    "sha256": "aa6316e649ab9aea68cdf0a6f77c8a33ca344d4b37a644deb23c0cc3d653e078",
     "moving_object": "small white piece",
-    "bilateral_contact": false,
-    "control_contact": true,
-    "control_pass": false,
-    "idle_arm_parked_final": false,
-    "diagnosis": "The narration assigns the right hand to hold the base. Qwen\u2019s plan drops that hand. The grippers collided before the left hand closed. With arm-to-arm contact disabled, the gripper pinched the leg and raised it about 1.2 cm. The program commands a 1.5 cm lift, shorter than the frozen separation test.",
-    "sha256": "aa6316e649ab9aea68cdf0a6f77c8a33ca344d4b37a644deb23c0cc3d653e078"
+    "bilateral_contact": true,
+    "learned_original": false,
+    "learned_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The program ran to completion and missed the physical goal."
+    }
   },
   {
     "draw": 6,
     "id": "part2/assemble_disassemble_furniture_bench_lamp/1513",
-    "duration": 1.2666666666666666,
     "title": "Fit the lampshade",
+    "duration": 1.2666666666666666,
     "profile": "One arm",
+    "sides": [
+      "right"
+    ],
+    "narrated_task_hands": 1,
     "original": false,
     "final": false,
-    "reuse": true,
     "points": 0,
-    "narrated_task_hands": 1,
+    "reuse": true,
+    "sha256": "1716f0af41de8b076013665dd64db2bf7217e7dd27c362cf83aa01e04c140ccf",
     "moving_object": "lamp shade",
     "bilateral_contact": false,
-    "control_contact": false,
-    "control_pass": false,
-    "idle_arm_parked_final": false,
-    "diagnosis": "One finger touched the shade, and the other missed. The geometric sampler picked a point on the rim. The program targets the top face of the base. The original goal requires the shade to overlap and cover the base.",
-    "sha256": "1716f0af41de8b076013665dd64db2bf7217e7dd27c362cf83aa01e04c140ccf"
+    "learned_original": false,
+    "learned_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The program ran to completion and missed the physical goal."
+    }
   },
   {
     "draw": 9,
     "id": "part2/assemble_disassemble_furniture_bench_stool/8374",
-    "duration": 3.6,
     "title": "Disassemble the stool",
+    "duration": 3.6,
     "profile": "One arm",
+    "sides": [
+      "right"
+    ],
+    "narrated_task_hands": 2,
     "original": false,
     "final": false,
-    "reuse": false,
     "points": 0,
-    "narrated_task_hands": 2,
+    "reuse": false,
+    "sha256": "69896b25ada76468845161a6872585bac8c65394d2afbf4882126cab6bb495dd",
     "moving_object": "lamp shade",
-    "bilateral_contact": false,
-    "control_contact": true,
-    "control_pass": false,
-    "idle_arm_parked_final": false,
-    "diagnosis": "The narration assigns the left hand to hold the base. Qwen\u2019s plan drops that hand. The reconstructed scene represents the visible inverted cup and support with shade and base geometry. The active wrist collided with the idle arm before closing. In the collision diagnostic the fingers reached the cup, but the cup and base ended up displaced together.",
-    "sha256": "69896b25ada76468845161a6872585bac8c65394d2afbf4882126cab6bb495dd"
+    "bilateral_contact": true,
+    "learned_original": false,
+    "learned_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The program ran to completion and missed the physical goal."
+    }
   },
   {
     "draw": 12,
     "id": "part1/charge_uncharge_airpods/270",
-    "duration": 2.2333333333333334,
     "title": "Connect the AirPods cable",
+    "duration": 2.2333333333333334,
     "profile": "Two arms",
+    "sides": [
+      "left",
+      "right"
+    ],
+    "narrated_task_hands": 2,
     "original": false,
     "final": false,
-    "reuse": true,
     "points": 0,
-    "narrated_task_hands": 2,
+    "reuse": true,
+    "sha256": "fd1a257be29259cd5d0bae98e746c6ce03f5fb750e22db383dcdc7908bd25552",
     "moving_object": "cable",
     "bilateral_contact": false,
-    "control_contact": false,
-    "control_pass": false,
-    "idle_arm_parked_final": null,
-    "diagnosis": "The left gripper secured the case. The two hands collided and the right gripper closed short of the connector. The connector also eluded the grasp in the collision diagnostic.",
-    "sha256": "fd1a257be29259cd5d0bae98e746c6ce03f5fb750e22db383dcdc7908bd25552"
+    "learned_original": false,
+    "learned_failure_reason": {
+      "code": "target_not_visible",
+      "label": "No visible target pixels for white case. Contact-GraspNet was never queried for this grasp.",
+      "object": "white case",
+      "model_called": false,
+      "visible_pixels": 0
+    }
   },
   {
     "draw": 14,
     "id": "part2/assemble_disassemble_furniture_bench_lamp/728",
-    "duration": 3.433333333333333,
     "title": "Remove the lamp bulb",
+    "duration": 3.433333333333333,
     "profile": "Two arms",
+    "sides": [
+      "left",
+      "right"
+    ],
+    "narrated_task_hands": 2,
     "original": false,
     "final": false,
-    "reuse": false,
     "points": 0,
-    "narrated_task_hands": 2,
+    "reuse": false,
+    "sha256": "6b3d5092343f7319dbc212eabcc72a28384040547c1fcedd341421645b73a894",
     "moving_object": "lamp bulb",
     "bilateral_contact": false,
-    "control_contact": false,
-    "control_pass": false,
-    "idle_arm_parked_final": null,
-    "diagnosis": "The bulb was a loose ellipsoid resting on the base. During the approach to brace the base it moved off the fixture, so the next pose query returned an already displaced bulb. The generated program also places the bulb back onto the base.",
-    "sha256": "6b3d5092343f7319dbc212eabcc72a28384040547c1fcedd341421645b73a894"
+    "learned_original": false,
+    "learned_failure_reason": {
+      "code": "target_not_visible",
+      "label": "No visible target pixels for lamp bulb. Contact-GraspNet was never queried for this grasp.",
+      "object": "lamp bulb",
+      "model_called": false,
+      "visible_pixels": 0
+    }
   },
   {
     "draw": 16,
     "id": "part5/vertical_pick_place/14573",
-    "duration": 1.8,
     "title": "Stand the box upright",
+    "duration": 1.8,
     "profile": "One arm",
+    "sides": [
+      "right"
+    ],
+    "narrated_task_hands": 1,
     "original": false,
     "final": false,
-    "reuse": true,
     "points": 0,
-    "narrated_task_hands": 1,
+    "reuse": true,
+    "sha256": "b722d371580e8fad7e5834cfb9b3636ec551d8f9f6a289b75096f0f7eb21a01f",
     "moving_object": "small white box",
-    "bilateral_contact": false,
-    "control_contact": true,
-    "control_pass": false,
-    "idle_arm_parked_final": false,
-    "diagnosis": "The active wrist collided with the idle arm before closing. The collision diagnostic recovered brief two-finger contact. The program retains the grasp orientation throughout the transfer and lacks the turn to stand this initially flat box upright.",
-    "sha256": "b722d371580e8fad7e5834cfb9b3636ec551d8f9f6a289b75096f0f7eb21a01f"
+    "bilateral_contact": true,
+    "learned_original": false,
+    "learned_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The program ran to completion and missed the physical goal."
+    }
   },
   {
     "draw": 17,
     "id": "part2/assemble_disassemble_furniture_bench_chair/482",
-    "duration": 4.3,
     "title": "Attach the chair piece",
+    "duration": 4.3,
     "profile": "Two arms",
+    "sides": [
+      "left",
+      "right"
+    ],
+    "narrated_task_hands": 2,
     "original": false,
     "final": false,
-    "reuse": true,
     "points": 0,
-    "narrated_task_hands": 2,
+    "reuse": true,
+    "sha256": "66634deb30eef2ef84348f0f34816891d2d2285e4bcac8a2463b1f8d7d1f368f",
     "moving_object": "small white piece",
     "bilateral_contact": true,
-    "control_contact": true,
-    "control_pass": false,
-    "idle_arm_parked_final": null,
-    "diagnosis": "The right gripper lifted the piece about 15 cm. The code aims at the center of the structure\u2019s top face. The assembly goal uses a corner joint. At the end, both objects lay on the table without touching.",
-    "sha256": "66634deb30eef2ef84348f0f34816891d2d2285e4bcac8a2463b1f8d7d1f368f"
+    "learned_original": false,
+    "learned_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The program ran to completion and missed the physical goal."
+    }
   },
   {
     "draw": 18,
     "id": "part2/basic_pick_place/3781",
-    "duration": 1.8666666666666667,
     "title": "Move the yellow die",
+    "duration": 1.8666666666666667,
     "profile": "One arm",
-    "original": false,
-    "final": false,
-    "reuse": false,
-    "points": 0,
+    "sides": [
+      "left"
+    ],
     "narrated_task_hands": 1,
+    "original": false,
+    "final": true,
+    "points": 1,
+    "reuse": false,
+    "sha256": "25ee09a8881c219dd4195681f5fc73f78a9dda0d5ecb608c4a4b73f59294b58a",
     "moving_object": "yellow dice",
-    "bilateral_contact": false,
-    "control_contact": true,
-    "control_pass": false,
-    "idle_arm_parked_final": true,
-    "diagnosis": "The original label names a green bowl, while the recording and reconstruction show an orange plate. The active arm also hit the idle arm. Moving the idle robot base away with collisions enabled let this identical program place the die on the orange plate and pass the revised caption. The original goal still lacked its named receiver.",
-    "sha256": "25ee09a8881c219dd4195681f5fc73f78a9dda0d5ecb608c4a4b73f59294b58a"
+    "bilateral_contact": true,
+    "learned_original": false,
+    "learned_failure_reason": {
+      "code": "no_grasp_candidates",
+      "label": "Contact-GraspNet returned no grasp candidate for yellow dice.",
+      "object": "yellow dice",
+      "model_called": true,
+      "visible_pixels": 248,
+      "candidate_count": 0
+    }
   },
   {
     "draw": 20,
     "id": "part5/stack/4042",
-    "duration": 4.633333333333334,
     "title": "Stack the small white box",
+    "duration": 4.633333333333334,
     "profile": "One arm",
+    "sides": [
+      "right"
+    ],
+    "narrated_task_hands": 1,
     "original": true,
     "final": true,
-    "reuse": false,
     "points": 2,
-    "narrated_task_hands": 1,
+    "reuse": false,
+    "sha256": "83600a20cdc3e0121d6ff10bf3d05180c05c21e7e08bdf7d559b1e0a18f4e9c0",
     "moving_object": "small white box",
     "bilateral_contact": true,
-    "control_contact": true,
-    "control_pass": true,
-    "idle_arm_parked_final": true,
-    "diagnosis": "The gripper pinched the white item, carried it and released it on the brown box. The original caption calls the item tape. Both scene goals use the same visible item and support.",
-    "sha256": "83600a20cdc3e0121d6ff10bf3d05180c05c21e7e08bdf7d559b1e0a18f4e9c0"
+    "learned_original": false,
+    "learned_failure_reason": {
+      "code": "target_not_visible",
+      "label": "No visible target pixels for small white box. Contact-GraspNet was never queried for this grasp.",
+      "object": "small white box",
+      "model_called": false,
+      "visible_pixels": 0
+    }
   }
 ]

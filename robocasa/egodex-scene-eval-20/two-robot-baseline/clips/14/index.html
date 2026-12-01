@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Remove the lamp bulb · EgoDex</title><link rel="stylesheet" href="../../site.css"></head><body><main><nav><a href="../../">All ten policies</a> <a href="../../../../egodex-caption-100/">100-program gallery</a> <a href="../../contact-graspnet/#clip-14">Compare the bulb grasp samplers</a></nav><h1>Remove the lamp bulb</h1><p class="meta">Draw 14 · part2/assemble_disassemble_furniture_bench_lamp/728 · 3.43 s · Two arms</p><div class="stats"><div class="metric"><strong>0/2</strong><span>Scored points</span></div><div class="metric"><strong>Fail</strong><span>Original scene</span></div><div class="metric"><strong>Fail</strong><span>Final-caption scene</span></div></div><section class="summary"><h3>What happened</h3><p>The bulb was a loose ellipsoid resting on the base. During the approach to brace the base it moved off the fixture, so the next pose query returned an already displaced bulb. The generated program also places the bulb back onto the base.</p></section><h2>Recording and execution</h2><div class="panels"><figure><video controls preload="metadata" playsinline src="original.mp4"></video><figcaption>Original EgoDex recording</figcaption></figure><figure><video controls preload="metadata" playsinline src="original-rollout.mp4"></video><figcaption>Executed Python in the frozen original scene</figcaption></figure><figure><video controls preload="metadata" playsinline src="final-rollout.mp4"></video><figcaption>Same Python in the final-caption scene</figcaption></figure></div><div class="panels"><article><h3>Original caption · <span class="fail">Fail</span></h3><p>Disassemble the lamp by removing the bulb while sitting at a wooden table with a red background using the right hand.</p><p class="meta">Ordered goal: out (lamp bulb, lamp base)</p></article><article><h3>Final caption · <span class="fail">Fail</span></h3><p>Hold the lamp base steady and pull the lamp bulb, then place it on top of the lamp base.</p><p class="meta">Ordered goal: on (lamp bulb, lamp base)</p><p class="meta">Same physical layout; new success conditions. The identical program ran again.</p></article></div><details><summary>Timed hand narration and Qwen’s plan</summary><div class="scroll"><table><thead><tr><th>Time</th><th>Left hand</th><th>Right hand</th></tr></thead><tbody><tr><td>0.00–0.50 s</td><td>reach toward lamp base</td><td>reach toward lamp bulb</td></tr><tr><td>0.50–1.00 s</td><td>grasp lamp base</td><td>grasp lamp bulb</td></tr><tr><td>1.00–3.40 s</td><td>hold lamp base</td><td>remove lamp bulb</td></tr></tbody></table></div><h3>Plan sent to the compiler</h3><pre>left|lamp base|REACH|-|NEAR|-|-|NEAR|1|1
+right|lamp bulb|REACH|-|NEAR|-|-|NEAR|1|1
+right|lamp bulb|GRASP|-|HELD|-|-|HELD|2|2
+left|lamp base|GRASP|-|HELD|-|-|HELD|2|2
+right|lamp bulb|REMOVE|lamp base|ON|lamp base|-|HELD|3|3</pre></details><h2>At gripper close</h2><div class="scroll"><table><thead><tr><th>Hand</th><th>Requested object</th><th>Distance from requested grasp pose</th><th>Contacts carrying load just before close</th></tr></thead><tbody><tr><td>left</td><td>lamp base</td><td>0.8 cm</td><td>hand / peer_hand</td></tr><tr><td>right</td><td>lamp bulb</td><td>87.3 cm</td><td>peer_link6 / link6</td></tr></tbody></table></div><p>Two-finger contact with the moving object: no. With only arm-to-arm collision disabled: no. Diagnostic original goal: <span class="fail">Fail</span>.</p><div class="links"><a href="diagnostic.json">Instrumented trace summary</a> <a href="contact-control.json">Collision diagnostic</a></div><h2>Frozen scene</h2><div class="panels"><figure><img src="start.jpg" alt="Initial robot positions and objects"><figcaption>Settled physics state at the first command</figcaption></figure><article><h3>Registration</h3><p>Initial distance from the gripper center to the recorded thumb–index midpoint: left 0.7 cm, right 0.0 cm.</p><div class="links"><a href="scene.json">Scene geometry</a><a href="start.json">Starting state</a><a href="scene.xml">Original MuJoCo scene</a><a href="final-scene.xml">Final MuJoCo scene</a></div></article></div><div class="headingrow"><h2>Executed CaP-X program</h2><button id="copy" type="button">Copy code</button></div><pre><code id="source">import numpy as np
+
+up = np.array([0., 0., 1.])
+
+brace_center = get_object_pose(&#x27;lamp base&#x27;).center
+brace_xyz, brace_quat = sample_grasp_pose(&#x27;lamp base&#x27;, arm_name=&#x27;arm0&#x27;)
+goto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)
+close_gripper_arm0()
+
+item_pose = get_object_pose(&#x27;lamp bulb&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;lamp bulb&#x27;, arm_name=&#x27;arm1&#x27;)
+goto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper_arm1()
+grip_offset = grip_xyz - item_pose.center
+
+forward = grip_xyz - brace_xyz
+forward[2] = 0.0
+if np.linalg.norm(forward) &lt; 0.001:
+    raise ValueError(&#x27;The two grasp positions do not define a horizontal direction&#x27;)
+forward = forward / np.linalg.norm(forward)
+pull_offset_m = [0.15, 0.07, 0.014]
+sideways = np.cross(up, forward)
+grip_xyz = grip_xyz + pull_offset_m[0] * forward + pull_offset_m[1] * sideways + pull_offset_m[2] * up
+goto_pose_arm1(grip_xyz, grip_quat)
+
+goal_pose = get_object_pose(&#x27;lamp base&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2
+release_xyz = landing + grip_offset
+transit_z = max(grip_xyz[2], release_xyz[2]) + 0.065
+goto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)
+goto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)
+goto_pose_arm1(release_xyz, grip_quat)
+open_gripper_arm1()
+goto_pose_arm1(release_xyz + 0.065 * up, grip_quat)
+</code></pre><div class="links"><a href="policy.py">Download Python</a><a href="original-result.json">Original score</a><a href="final-result.json">Final score</a><a href="target.json">Final tests</a><a href="original-trace.json">Original command and state trace</a><a href="caption.json">Caption decision</a><a href="final-trace.json">Final command and state trace</a></div><script>document.getElementById("copy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(document.getElementById("source").textContent);b.textContent="Copied"}catch{b.textContent="Select code to copy";getSelection().selectAllChildren(document.getElementById("source"))}}</script></main></body></html>

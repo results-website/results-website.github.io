@@ -11,11 +11,17 @@
     }
   ],
   "terminal": false,
-  "object_ids_pinched": [],
+  "object_ids_pinched": [
+    0
+  ],
   "draw": 16,
   "policy_sha256": "b722d371580e8fad7e5834cfb9b3636ec551d8f9f6a289b75096f0f7eb21a01f",
-  "scene_sha256": "302e8ef4ca11ddc86387a3544a5d88c3bc8c392e3889b9d28f39ed5fa5e6470d",
-  "start_sha256": "0b3861b92944c082904d52de7212b25e0bdc8676f6d8e9c1c06abd5c0676eed0",
+  "scene_sha256": "c334fee5f48c1fb200796a189477b370fb3368f8bee5a209524cb3fc93516ef0",
+  "start_sha256": "6d402dc3fbfc16552cf132eaf6fb80365520d1116be196e6bc07ee6bdcd2941a",
+  "frozen_scene_sha256": "302e8ef4ca11ddc86387a3544a5d88c3bc8c392e3889b9d28f39ed5fa5e6470d",
+  "sides": [
+    "right"
+  ],
   "error": null,
   "calls": [
     {
@@ -29,23 +35,23 @@
       ],
       "time": 0.0,
       "projected_points_outside_bbox_p95_m": 0.0005727447376252372,
-      "candidates": 2,
-      "score": 0.20944753289222717,
+      "candidates": 1,
+      "score": 0.1638609766960144,
       "point": [
-        0.38903068966980114,
-        0.03380096322302922,
-        0.1366724005298835
+        0.37985706764794214,
+        0.011151531265586323,
+        0.12645229307661343
       ],
       "quaternion_wxyz": [
-        0.06660967128044301,
-        0.40665783074736983,
-        0.891118460463468,
-        0.19000118369361138
+        0.012051924910459196,
+        0.3740704195909586,
+        0.8766375143080182,
+        0.30237847278015045
       ],
       "offset_in_object_frame_m": [
-        0.018812894736537116,
-        0.01890931660083521,
-        -0.003684792823231696
+        0.013190655900945028,
+        -0.004874749944939332,
+        -0.013898083887961368
       ]
     }
   ],
@@ -54,5 +60,9 @@
   "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
   "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
   "camera": "Original rollout viewer camera, 480x360",
-  "original_sampler_pass": false
+  "legacy_geometric_pass": false,
+  "failure_reason": {
+    "code": "physical_goal_failed",
+    "label": "The program ran to completion and missed the physical goal."
+  }
 }

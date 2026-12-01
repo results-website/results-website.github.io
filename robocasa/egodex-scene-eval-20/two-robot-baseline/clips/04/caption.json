@@ -1,0 +1,36 @@
+{
+  "model": "Qwen3.5-9B",
+  "key": "c5054887fce3ee729b64f5c6ac750311f2048cfd162f10892a8b7ca0c798b970",
+  "source_sha256": "272df890269a156b46359ca76eb669c1ba610be74275c275151c8a68202eb9be",
+  "reason": "The code explicitly targets the \"orange bowl\" as the destination without any mention of a \"clear tupperware\" source or a specific \"right hand\" constraint, which are present in the instruction.",
+  "comparison_raw": [
+    "The code explicitly targets the \"orange bowl\" as the destination without any mention of a \"clear tupperware\" source or a specific \"right hand\" constraint, which are present in the instruction.\nCONFLICT"
+  ],
+  "first_vote": "CONFLICT",
+  "verification": {
+    "choice": "CONFLICT",
+    "reason": "The task label specifies moving the brown egg **into** the orange bowl (inside), whereas the decoded action specifies placing the egg **on top of** the orange bowl (outside/on the surface). These represent fundamentally different spatial destinations and manipulation outcomes."
+  },
+  "verification_raw": [
+    "The task label specifies moving the brown egg **into** the orange bowl (inside), whereas the decoded action specifies placing the egg **on top of** the orange bowl (outside/on the surface). These represent fundamentally different spatial destinations and manipulation outcomes.\n\nCONFLICT"
+  ],
+  "decision": "REWRITE",
+  "text": "Pick up the brown egg and place it on top of the orange bowl.",
+  "origin": "code_reading",
+  "codeReading": {
+    "model": "Qwen2.5-Coder-7B-Instruct",
+    "sha256": "272df890269a156b46359ca76eb669c1ba610be74275c275151c8a68202eb9be",
+    "text": "Pick up the brown egg and place it on top of the orange bowl.",
+    "decoding": "constrained",
+    "actions": [
+      {
+        "text": "Pick up the brown egg and place it on top of the orange bowl.",
+        "lines": [
+          5,
+          21
+        ],
+        "decoding": "constrained"
+      }
+    ]
+  }
+}

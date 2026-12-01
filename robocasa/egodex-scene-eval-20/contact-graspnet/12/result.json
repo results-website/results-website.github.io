@@ -17,7 +17,12 @@
   "policy_sha256": "fd1a257be29259cd5d0bae98e746c6ce03f5fb750e22db383dcdc7908bd25552",
   "scene_sha256": "66d08e06adffbad693835f9ddbfc350414e72bb688dc45cd4f75d57840981cb8",
   "start_sha256": "8ae7361435ba734a5a38675a39cc4182bd8a1a6bccea6e61304f4a87bc721477",
-  "error": "Target fully occluded in this camera: white case",
+  "frozen_scene_sha256": "66d08e06adffbad693835f9ddbfc350414e72bb688dc45cd4f75d57840981cb8",
+  "sides": [
+    "left",
+    "right"
+  ],
+  "error": "No visible target pixels in this camera: white case",
   "calls": [
     {
       "object": "white case",
@@ -36,5 +41,12 @@
   "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
   "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
   "camera": "Original rollout viewer camera, 480x360",
-  "original_sampler_pass": false
+  "legacy_geometric_pass": false,
+  "failure_reason": {
+    "code": "target_not_visible",
+    "label": "No visible target pixels for white case. Contact-GraspNet was never queried for this grasp.",
+    "object": "white case",
+    "model_called": false,
+    "visible_pixels": 0
+  }
 }

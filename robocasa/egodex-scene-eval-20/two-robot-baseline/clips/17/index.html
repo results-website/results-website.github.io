@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Attach the chair piece · EgoDex</title><link rel="stylesheet" href="../../site.css"></head><body><main><nav><a href="../../">All ten policies</a> <a href="../../../../egodex-caption-100/">100-program gallery</a></nav><h1>Attach the chair piece</h1><p class="meta">Draw 17 · part2/assemble_disassemble_furniture_bench_chair/482 · 4.30 s · Two arms</p><div class="stats"><div class="metric"><strong>0/2</strong><span>Scored points</span></div><div class="metric"><strong>Fail</strong><span>Original scene</span></div><div class="metric"><strong>Fail</strong><span>Final-caption scene</span></div></div><section class="summary"><h3>What happened</h3><p>The right gripper lifted the piece about 15 cm. The code aims at the center of the structure’s top face. The assembly goal uses a corner joint. At the end, both objects lay on the table without touching.</p></section><h2>Recording and execution</h2><div class="panels"><figure><video controls preload="metadata" playsinline src="original.mp4"></video><figcaption>Original EgoDex recording</figcaption></figure><figure><video controls preload="metadata" playsinline src="original-rollout.mp4"></video><figcaption>Executed Python in the frozen original scene</figcaption></figure></div><div class="panels"><article><h3>Original caption · <span class="fail">Fail</span></h3><p>Assemble a chair while sitting against a lavender background.</p><p class="meta">Ordered goal: mount (small white piece, white structure)</p></article><article><h3>Final caption · <span class="fail">Fail</span></h3><p>Assemble a chair while sitting against a lavender background.</p><p class="meta">Ordered goal: mount (small white piece, white structure)</p><p class="meta">Same caption, layout and success conditions. The original run counts twice.</p></article></div><details><summary>Timed hand narration and Qwen’s plan</summary><div class="scroll"><table><thead><tr><th>Time</th><th>Left hand</th><th>Right hand</th></tr></thead><tbody><tr><td>0.00–2.00 s</td><td>hold the white structure</td><td>grasp a small white piece</td></tr><tr><td>2.00–4.30 s</td><td>hold the structure steady</td><td>place the small piece onto the structure</td></tr></tbody></table></div><h3>Plan sent to the compiler</h3><pre>left|white structure|GRASP|-|HELD|-|-|HELD|1|1
+right|small white piece|GRASP|-|HELD|-|-|HELD|1|1
+right|small white piece|TRANSFER|white structure|ON|white structure|white structure|HELD|2|2
+left|white structure|LIFT|-|NEAR|-|-|RETRACT|2|2</pre></details><h2>At gripper close</h2><div class="scroll"><table><thead><tr><th>Hand</th><th>Requested object</th><th>Distance from requested grasp pose</th><th>Contacts carrying load just before close</th></tr></thead><tbody><tr><td>left</td><td>white structure</td><td>1.5 cm</td><td>left_finger / white structure</td></tr><tr><td>left</td><td>white structure</td><td>3.0 cm</td><td>left_finger / white structure</td></tr><tr><td>right</td><td>small white piece</td><td>0.2 cm</td><td>None above 0.1 N</td></tr></tbody></table></div><p>Two-finger contact with the moving object: yes. With only arm-to-arm collision disabled: yes. Diagnostic original goal: <span class="fail">Fail</span>.</p><div class="links"><a href="diagnostic.json">Instrumented trace summary</a> <a href="contact-control.json">Collision diagnostic</a></div><h2>Frozen scene</h2><div class="panels"><figure><img src="start.jpg" alt="Initial robot positions and objects"><figcaption>Settled physics state at the first command</figcaption></figure><article><h3>Registration</h3><p>Initial distance from the gripper center to the recorded thumb–index midpoint: left 0.1 cm, right 0.1 cm.</p><div class="links"><a href="scene.json">Scene geometry</a><a href="start.json">Starting state</a><a href="scene.xml">Original MuJoCo scene</a><a href="final-scene.xml">Final MuJoCo scene</a></div></article></div><div class="headingrow"><h2>Executed CaP-X program</h2><button id="copy" type="button">Copy code</button></div><pre><code id="source">import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;white structure&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;white structure&#x27;, arm_name=&#x27;arm0&#x27;)
+goto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper_arm0()
+grip_offset = grip_xyz - item_pose.center
+
+table_pose = get_object_pose(&#x27;tabletop&#x27;, return_bbox_extent=True)
+table_z = table_pose.center[2] + table_pose.span[2] / 2
+landing = item_pose.center.copy()
+landing[:2] += np.array([-1, 0]) * 0.04  # near of the pickup
+margin = (table_pose.span[:2] - item_pose.span[:2]) / 2
+landing[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)
+landing[2] = table_z + item_pose.span[2] / 2
+release_xyz = landing + grip_offset
+transit_z = max(grip_xyz[2], release_xyz[2]) + 0.065
+goto_pose_arm0(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)
+goto_pose_arm0(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)
+goto_pose_arm0(release_xyz, grip_quat)
+open_gripper_arm0()
+goto_pose_arm0(release_xyz + 0.065 * up, grip_quat)
+
+brace_center = get_object_pose(&#x27;white structure&#x27;).center
+brace_xyz, brace_quat = sample_grasp_pose(&#x27;white structure&#x27;, arm_name=&#x27;arm0&#x27;)
+goto_pose_arm0(brace_xyz, brace_quat, z_approach=0.065)
+close_gripper_arm0()
+
+item_pose = get_object_pose(&#x27;small white piece&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;small white piece&#x27;, arm_name=&#x27;arm1&#x27;)
+goto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper_arm1()
+grip_offset = grip_xyz - item_pose.center
+
+goal_pose = get_object_pose(&#x27;white structure&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2
+release_xyz = landing + grip_offset
+transit_z = max(grip_xyz[2], release_xyz[2]) + 0.065
+goto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)
+goto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)
+goto_pose_arm1(release_xyz, grip_quat)
+open_gripper_arm1()
+goto_pose_arm1(release_xyz + 0.065 * up, grip_quat)
+</code></pre><div class="links"><a href="policy.py">Download Python</a><a href="original-result.json">Original score</a><a href="final-result.json">Final score</a><a href="target.json">Final tests</a><a href="original-trace.json">Original command and state trace</a><a href="caption.json">Caption decision</a></div><script>document.getElementById("copy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(document.getElementById("source").textContent);b.textContent="Copied"}catch{b.textContent="Select code to copy";getSelection().selectAllChildren(document.getElementById("source"))}}</script></main></body></html>

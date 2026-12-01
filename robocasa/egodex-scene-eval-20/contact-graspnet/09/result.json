@@ -12,41 +12,47 @@
     }
   ],
   "terminal": false,
-  "object_ids_pinched": [],
+  "object_ids_pinched": [
+    1
+  ],
   "draw": 9,
   "policy_sha256": "69896b25ada76468845161a6872585bac8c65394d2afbf4882126cab6bb495dd",
-  "scene_sha256": "84fa9153249487d67be08126ffa4fda15473127690f7866541d8de8c3cd50e42",
-  "start_sha256": "c5969a4f29a8d64d23cb94497f838510eab7302dc60bce49123ef23496d7d9d0",
+  "scene_sha256": "5dd9f0563dd53bafc4794b3f8497e404c3616ecf7b5ffadedc28ed126810cbec",
+  "start_sha256": "405d00dcd6cb5453bfe21b7b9adf0a6662558176f053a3fbc781c064ca908f6e",
+  "frozen_scene_sha256": "84fa9153249487d67be08126ffa4fda15473127690f7866541d8de8c3cd50e42",
+  "sides": [
+    "right"
+  ],
   "error": null,
   "calls": [
     {
       "object": "white cup",
       "arm": null,
-      "pixels": 1357,
+      "pixels": 1358,
       "object_center": [
         0.3940339385451416,
         0.0243472250132157,
         0.17872191553641853
       ],
       "time": 0.0,
-      "projected_points_outside_bbox_p95_m": 0.0006086444773802796,
-      "candidates": 109,
-      "score": 0.29272398352622986,
+      "projected_points_outside_bbox_p95_m": 0.000608954897341852,
+      "candidates": 84,
+      "score": 0.2846190333366394,
       "point": [
-        0.37508368492126465,
-        0.021058201789855957,
-        0.1919553279876709
+        0.3548958897590637,
+        0.036355018615722656,
+        0.20385804772377014
       ],
       "quaternion_wxyz": [
-        0.44234499274930345,
-        0.8344161520359911,
-        -0.3000592211496548,
-        -0.13433188904400623
+        -0.1727255179514449,
+        0.5772318454199811,
+        0.7541530094026687,
+        0.2611944304351575
       ],
       "offset_in_object_frame_m": [
-        -0.018944222818026327,
-        -0.0033149222591806215,
-        0.013235584743961375
+        -0.03916093251429759,
+        0.011952649233143053,
+        0.02512677162394545
       ]
     }
   ],
@@ -55,5 +61,9 @@
   "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
   "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
   "camera": "Original rollout viewer camera, 480x360",
-  "original_sampler_pass": false
+  "legacy_geometric_pass": false,
+  "failure_reason": {
+    "code": "physical_goal_failed",
+    "label": "The program ran to completion and missed the physical goal."
+  }
 }

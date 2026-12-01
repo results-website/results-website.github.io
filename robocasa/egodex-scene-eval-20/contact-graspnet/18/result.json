@@ -14,20 +14,26 @@
   "object_ids_pinched": [],
   "draw": 18,
   "policy_sha256": "25ee09a8881c219dd4195681f5fc73f78a9dda0d5ecb608c4a4b73f59294b58a",
-  "scene_sha256": "84c3e43365aba504e5ef594546db360a4e3d85f9dc07e40aab5c2d01bb4d61f3",
-  "start_sha256": "4b17655b2beeb39c17e914c11e3fb8d1f94da9c97a01939c2b84e45517de3d04",
-  "error": "Target fully occluded in this camera: yellow dice",
+  "scene_sha256": "0f63792a4962e9ec1b06fa894b69695a435ba0eebdb1631887c307adb503ed21",
+  "start_sha256": "edb5e3ab85984ccb0fc1d281593f0d7f6f0c09bbec0363157e0b872a14ee8820",
+  "frozen_scene_sha256": "84c3e43365aba504e5ef594546db360a4e3d85f9dc07e40aab5c2d01bb4d61f3",
+  "sides": [
+    "left"
+  ],
+  "error": "Contact-GraspNet returned zero candidates for yellow dice",
   "calls": [
     {
       "object": "yellow dice",
       "arm": null,
-      "pixels": 0,
+      "pixels": 248,
       "object_center": [
         0.66703,
         -0.04855,
         0.14535643700662448
       ],
-      "time": 0.0
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0007809597669283602,
+      "candidates": 0
     }
   ],
   "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
@@ -35,5 +41,13 @@
   "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
   "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
   "camera": "Original rollout viewer camera, 480x360",
-  "original_sampler_pass": false
+  "legacy_geometric_pass": false,
+  "failure_reason": {
+    "code": "no_grasp_candidates",
+    "label": "Contact-GraspNet returned no grasp candidate for yellow dice.",
+    "object": "yellow dice",
+    "model_called": true,
+    "visible_pixels": 248,
+    "candidate_count": 0
+  }
 }
