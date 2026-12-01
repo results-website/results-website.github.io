@@ -16,10 +16,46 @@
     "sha256": "272df890269a156b46359ca76eb669c1ba610be74275c275151c8a68202eb9be",
     "moving_object": "brown egg",
     "bilateral_contact": false,
+    "original_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The gripper never recorded a two-finger grasp on the brown egg.",
+      "checks": [
+        {
+          "check": "no_target_grasp",
+          "object": "brown egg",
+          "pinched_objects": []
+        }
+      ]
+    },
+    "final_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The gripper never recorded a two-finger grasp on the brown egg. It did grasp the orange bowl.",
+      "checks": [
+        {
+          "check": "no_target_grasp",
+          "object": "brown egg",
+          "pinched_objects": [
+            "orange bowl"
+          ]
+        }
+      ]
+    },
     "learned_original": false,
     "learned_failure_reason": {
       "code": "physical_goal_failed",
-      "label": "The program ran to completion and missed the physical goal."
+      "label": "The gripper never recorded a two-finger grasp on the brown egg. At the last attempt the tool was 31.9 mm from its requested grasp point, and the object had moved 117.8 mm since sampling.",
+      "checks": [
+        {
+          "check": "no_target_grasp",
+          "object": "brown egg",
+          "pinched_objects": []
+        },
+        {
+          "check": "gripper_close",
+          "tool_error_m": 0.031903819098262565,
+          "object_motion_m": 0.11776338720812614
+        }
+      ]
     }
   },
   {
@@ -39,11 +75,30 @@
     "sha256": "aa6316e649ab9aea68cdf0a6f77c8a33ca344d4b37a644deb23c0cc3d653e078",
     "moving_object": "small white piece",
     "bilateral_contact": true,
-    "learned_original": false,
-    "learned_failure_reason": {
+    "original_failure_reason": {
       "code": "physical_goal_failed",
-      "label": "The program ran to completion and missed the physical goal."
-    }
+      "label": "The robot grasped the small white piece. Its greatest movement relative to the white structure was 12.2 mm. Removal requires more than 25 mm and clearance from the other part.",
+      "checks": [
+        {
+          "check": "out",
+          "maximum_relative_motion_m": 0.012220282341780363,
+          "minimum_exclusive_m": 0.025
+        }
+      ]
+    },
+    "final_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The gripper lifted the small white piece 12.3 mm while holding it. The lift check requires at least 20 mm. The gripper was still holding it at the end.",
+      "checks": [
+        {
+          "check": "lift",
+          "maximum_held_rise_m": 0.01233649556150318,
+          "minimum_m": 0.02
+        }
+      ]
+    },
+    "learned_original": true,
+    "learned_failure_reason": null
   },
   {
     "draw": 6,
@@ -62,10 +117,44 @@
     "sha256": "1716f0af41de8b076013665dd64db2bf7217e7dd27c362cf83aa01e04c140ccf",
     "moving_object": "lamp shade",
     "bilateral_contact": false,
+    "original_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The gripper never recorded a two-finger grasp on the lamp shade.",
+      "checks": [
+        {
+          "check": "no_target_grasp",
+          "object": "lamp shade",
+          "pinched_objects": []
+        }
+      ]
+    },
+    "final_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The gripper never recorded a two-finger grasp on the lamp shade.",
+      "checks": [
+        {
+          "check": "no_target_grasp",
+          "object": "lamp shade",
+          "pinched_objects": []
+        }
+      ]
+    },
     "learned_original": false,
     "learned_failure_reason": {
       "code": "physical_goal_failed",
-      "label": "The program ran to completion and missed the physical goal."
+      "label": "The gripper never recorded a two-finger grasp on the lamp shade. At the last attempt the tool was 1.9 mm from its requested grasp point, and the object had moved 14.2 mm since sampling.",
+      "checks": [
+        {
+          "check": "no_target_grasp",
+          "object": "lamp shade",
+          "pinched_objects": []
+        },
+        {
+          "check": "gripper_close",
+          "tool_error_m": 0.0019355636718142528,
+          "object_motion_m": 0.014239220248156013
+        }
+      ]
     }
   },
   {
@@ -85,10 +174,43 @@
     "sha256": "69896b25ada76468845161a6872585bac8c65394d2afbf4882126cab6bb495dd",
     "moving_object": "lamp shade",
     "bilateral_contact": true,
+    "original_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The robot grasped the lamp shade. Its greatest movement relative to the lamp base was 6.0 mm. Removal requires more than 25 mm and clearance from the other part.",
+      "checks": [
+        {
+          "check": "out",
+          "maximum_relative_motion_m": 0.006035425738546905,
+          "minimum_exclusive_m": 0.025
+        }
+      ]
+    },
+    "final_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The lamp shade had no direct contact with the tabletop at the end.",
+      "checks": [
+        {
+          "check": "table_contact",
+          "object": "lamp shade"
+        }
+      ]
+    },
     "learned_original": false,
     "learned_failure_reason": {
       "code": "physical_goal_failed",
-      "label": "The program ran to completion and missed the physical goal."
+      "label": "The gripper never recorded a two-finger grasp on the lamp shade. At the last attempt the tool was 115.1 mm from its requested grasp point, and the object had moved 99.0 mm since sampling.",
+      "checks": [
+        {
+          "check": "no_target_grasp",
+          "object": "lamp shade",
+          "pinched_objects": []
+        },
+        {
+          "check": "gripper_close",
+          "tool_error_m": 0.11511601746719043,
+          "object_motion_m": 0.09900645972431643
+        }
+      ]
     }
   },
   {
@@ -109,13 +231,45 @@
     "sha256": "fd1a257be29259cd5d0bae98e746c6ce03f5fb750e22db383dcdc7908bd25552",
     "moving_object": "cable",
     "bilateral_contact": false,
+    "original_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The gripper never recorded a two-finger grasp on the cable. It did grasp the white case.",
+      "checks": [
+        {
+          "check": "no_target_grasp",
+          "object": "cable",
+          "pinched_objects": [
+            "white case"
+          ]
+        }
+      ]
+    },
+    "final_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The gripper never recorded a two-finger grasp on the cable. It did grasp the white case.",
+      "checks": [
+        {
+          "check": "no_target_grasp",
+          "object": "cable",
+          "pinched_objects": [
+            "white case"
+          ]
+        }
+      ]
+    },
     "learned_original": false,
     "learned_failure_reason": {
-      "code": "target_not_visible",
-      "label": "No visible target pixels for white case. Contact-GraspNet was never queried for this grasp.",
-      "object": "white case",
-      "model_called": false,
-      "visible_pixels": 0
+      "code": "no_grasp_candidates",
+      "label": "Contact-GraspNet returned no grasp candidate for cable.",
+      "object": "cable",
+      "model_called": true,
+      "visible_pixels": 97,
+      "candidate_count": 0,
+      "checks": [
+        {
+          "check": "no_grasp_candidates"
+        }
+      ]
     }
   },
   {
@@ -136,13 +290,59 @@
     "sha256": "6b3d5092343f7319dbc212eabcc72a28384040547c1fcedd341421645b73a894",
     "moving_object": "lamp bulb",
     "bilateral_contact": false,
+    "original_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The gripper never recorded a two-finger grasp on the lamp bulb. It did grasp the lamp base.",
+      "checks": [
+        {
+          "check": "no_target_grasp",
+          "object": "lamp bulb",
+          "pinched_objects": [
+            "lamp base"
+          ]
+        }
+      ]
+    },
+    "final_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The gripper never recorded a two-finger grasp on the lamp bulb. It did grasp the lamp base. The required brace on the lamp base with the left gripper was not verified while the other hand held an object. The required 10 mm pull while grasping the lamp bulb was never recorded.",
+      "checks": [
+        {
+          "check": "no_target_grasp",
+          "object": "lamp bulb",
+          "pinched_objects": [
+            "lamp base"
+          ]
+        },
+        {
+          "check": "steady",
+          "object": "lamp base",
+          "side": "left"
+        },
+        {
+          "check": "pull",
+          "minimum_m": 0.01
+        }
+      ]
+    },
     "learned_original": false,
     "learned_failure_reason": {
-      "code": "target_not_visible",
-      "label": "No visible target pixels for lamp bulb. Contact-GraspNet was never queried for this grasp.",
-      "object": "lamp bulb",
-      "model_called": false,
-      "visible_pixels": 0
+      "code": "physical_goal_failed",
+      "label": "The gripper never recorded a two-finger grasp on the lamp bulb. It did grasp the lamp base. At the last attempt the tool was 450.0 mm from its requested grasp point, and the object had moved 2053.7 mm since sampling.",
+      "checks": [
+        {
+          "check": "no_target_grasp",
+          "object": "lamp bulb",
+          "pinched_objects": [
+            "lamp base"
+          ]
+        },
+        {
+          "check": "gripper_close",
+          "tool_error_m": 0.450037293190669,
+          "object_motion_m": 2.053747495995412
+        }
+      ]
     }
   },
   {
@@ -162,10 +362,43 @@
     "sha256": "b722d371580e8fad7e5834cfb9b3636ec551d8f9f6a289b75096f0f7eb21a01f",
     "moving_object": "small white box",
     "bilateral_contact": true,
+    "original_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The small white box ended 90.0\u00b0 from vertical. Its longest axis must be within 25.8\u00b0 of vertical.",
+      "checks": [
+        {
+          "check": "vertical",
+          "final_angle_deg": 89.99993629904705,
+          "min_vertical_alignment_exclusive": 0.9
+        }
+      ]
+    },
+    "final_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The small white box ended 90.0\u00b0 from vertical. Its longest axis must be within 25.8\u00b0 of vertical.",
+      "checks": [
+        {
+          "check": "vertical",
+          "final_angle_deg": 89.99993629904705,
+          "min_vertical_alignment_exclusive": 0.9
+        }
+      ]
+    },
     "learned_original": false,
     "learned_failure_reason": {
       "code": "physical_goal_failed",
-      "label": "The program ran to completion and missed the physical goal."
+      "label": "The small white box ended 90.0\u00b0 from vertical. Its longest axis must be within 25.8\u00b0 of vertical. The box moved 4.5 mm from its starting position. This goal requires more than 12 mm.",
+      "checks": [
+        {
+          "check": "vertical",
+          "final_angle_deg": 90.0,
+          "min_vertical_alignment_exclusive": 0.9
+        },
+        {
+          "check": "relocation",
+          "displacement_m": 0.004467940058093746
+        }
+      ]
     }
   },
   {
@@ -186,10 +419,49 @@
     "sha256": "66634deb30eef2ef84348f0f34816891d2d2285e4bcac8a2463b1f8d7d1f368f",
     "moving_object": "small white piece",
     "bilateral_contact": true,
+    "original_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The small white piece ended 138.5 mm sideways from the mounting point on the white structure. The allowed distance is under 18 mm. The small white piece and the white structure had no contact at the end.",
+      "checks": [
+        {
+          "check": "mount_alignment",
+          "final_lateral_error_m": 0.13854483131809933,
+          "maximum_exclusive_m": 0.018
+        },
+        {
+          "check": "mount_contact",
+          "contact": false
+        }
+      ]
+    },
+    "final_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The small white piece ended 138.5 mm sideways from the mounting point on the white structure. The allowed distance is under 18 mm. The small white piece and the white structure had no contact at the end.",
+      "checks": [
+        {
+          "check": "mount_alignment",
+          "final_lateral_error_m": 0.13854483131809933,
+          "maximum_exclusive_m": 0.018
+        },
+        {
+          "check": "mount_contact",
+          "contact": false
+        }
+      ]
+    },
     "learned_original": false,
     "learned_failure_reason": {
-      "code": "physical_goal_failed",
-      "label": "The program ran to completion and missed the physical goal."
+      "code": "no_grasp_candidates",
+      "label": "Contact-GraspNet returned no grasp candidate for small white piece.",
+      "object": "small white piece",
+      "model_called": true,
+      "visible_pixels": 871,
+      "candidate_count": 0,
+      "checks": [
+        {
+          "check": "no_grasp_candidates"
+        }
+      ]
     }
   },
   {
@@ -209,14 +481,27 @@
     "sha256": "25ee09a8881c219dd4195681f5fc73f78a9dda0d5ecb608c4a4b73f59294b58a",
     "moving_object": "yellow dice",
     "bilateral_contact": true,
+    "original_failure_reason": {
+      "code": "physical_goal_failed",
+      "label": "The original goal calls for a green bowl, which is absent from the reconstructed scene.",
+      "checks": [
+        {
+          "check": "missing_object",
+          "object": "green bowl"
+        }
+      ]
+    },
+    "final_failure_reason": null,
     "learned_original": false,
     "learned_failure_reason": {
-      "code": "no_grasp_candidates",
-      "label": "Contact-GraspNet returned no grasp candidate for yellow dice.",
-      "object": "yellow dice",
-      "model_called": true,
-      "visible_pixels": 248,
-      "candidate_count": 0
+      "code": "physical_goal_failed",
+      "label": "The original goal calls for a green bowl, which is absent from the reconstructed scene.",
+      "checks": [
+        {
+          "check": "missing_object",
+          "object": "green bowl"
+        }
+      ]
     }
   },
   {
@@ -236,13 +521,31 @@
     "sha256": "83600a20cdc3e0121d6ff10bf3d05180c05c21e7e08bdf7d559b1e0a18f4e9c0",
     "moving_object": "small white box",
     "bilateral_contact": true,
+    "original_failure_reason": null,
+    "final_failure_reason": null,
     "learned_original": false,
     "learned_failure_reason": {
-      "code": "target_not_visible",
-      "label": "No visible target pixels for small white box. Contact-GraspNet was never queried for this grasp.",
-      "object": "small white box",
-      "model_called": false,
-      "visible_pixels": 0
+      "code": "physical_goal_failed",
+      "label": "The robot grasped the small white box, but at the end it had no contact with the brown box. The small white box was touching the tabletop. The center of the small white box ended outside the footprint of the brown box. The bottom of the small white box ended 51.0 mm below the receiving surface. The height tolerance is under 9 mm.",
+      "checks": [
+        {
+          "check": "support_contact",
+          "contact": false
+        },
+        {
+          "check": "on_footprint",
+          "center_in_receiver_m": [
+            -0.025321768172418983,
+            0.06907041064058685,
+            -0.016500000000001295
+          ]
+        },
+        {
+          "check": "on_height",
+          "signed_vertical_gap_m": -0.051000000000005305,
+          "maximum_absolute_m": 0.009
+        }
+      ]
     }
   }
 ]

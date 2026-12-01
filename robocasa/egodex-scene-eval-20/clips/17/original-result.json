@@ -29,5 +29,20 @@
   "source_sha256": "66634deb30eef2ef84348f0f34816891d2d2285e4bcac8a2463b1f8d7d1f368f",
   "scene_sha256": "2c85fd9e94ff8d188c5dd46be540386d3ee30ea9f26017654ff3d154eb362af1",
   "start_sha256": "e9221a81b63c53e47d4947ca25f6d69ad7af873e7fb0a5254451f5c300150316",
-  "frozen_start_sha256": "e9221a81b63c53e47d4947ca25f6d69ad7af873e7fb0a5254451f5c300150316"
+  "frozen_start_sha256": "e9221a81b63c53e47d4947ca25f6d69ad7af873e7fb0a5254451f5c300150316",
+  "failure_reason": {
+    "code": "physical_goal_failed",
+    "label": "The small white piece ended 138.5 mm sideways from the mounting point on the white structure. The allowed distance is under 18 mm. The small white piece and the white structure had no contact at the end.",
+    "checks": [
+      {
+        "check": "mount_alignment",
+        "final_lateral_error_m": 0.13854483131809933,
+        "maximum_exclusive_m": 0.018
+      },
+      {
+        "check": "mount_contact",
+        "contact": false
+      }
+    ]
+  }
 }

@@ -34,6 +34,21 @@
       "object": "brown egg",
       "arm": null,
       "pixels": 250,
+      "view": {
+        "initial_pixels": 250,
+        "selected_pixels": 250,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8084106524929511,
+        "lookat": [
+          0.5018,
+          0.05296,
+          0.2125
+        ]
+      },
+      "model_called": true,
       "object_center": [
         0.5017967243056478,
         0.05295763175445566,
@@ -41,23 +56,23 @@
       ],
       "time": 0.0,
       "projected_points_outside_bbox_p95_m": 0.0,
-      "candidates": 1,
-      "score": 0.15166200697422028,
+      "candidates": 2,
+      "score": 0.1526121348142624,
       "point": [
-        0.4983724355697632,
-        0.04474449157714844,
-        0.1582280695438385
+        0.49806588888168335,
+        0.04550755023956299,
+        0.1297641396522522
       ],
       "quaternion_wxyz": [
-        -0.20344900589762702,
-        0.42579666056307675,
-        0.8088162337024413,
-        -0.35088745482276396
+        -0.22355246224402203,
+        0.8630483637151766,
+        -0.45284784281149265,
+        0.010032436103397008
       ],
       "offset_in_object_frame_m": [
-        -0.003423121093990247,
-        -0.00821229711668213,
-        0.006027515513017632
+        -0.0037351770074581015,
+        -0.007453222695545691,
+        -0.022436461043279714
       ]
     }
   ],
@@ -65,10 +80,22 @@
   "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
   "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
   "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
-  "camera": "Original rollout viewer camera, 480x360",
+  "camera": "Fixed rollout view first; if the mask is empty, orbit the live target and select the largest visible mask, 480x360",
   "legacy_geometric_pass": false,
   "failure_reason": {
     "code": "physical_goal_failed",
-    "label": "The program ran to completion and missed the physical goal."
+    "label": "The gripper never recorded a two-finger grasp on the brown egg. At the last attempt the tool was 31.9 mm from its requested grasp point, and the object had moved 117.8 mm since sampling.",
+    "checks": [
+      {
+        "check": "no_target_grasp",
+        "object": "brown egg",
+        "pinched_objects": []
+      },
+      {
+        "check": "gripper_close",
+        "tool_error_m": 0.031903819098262565,
+        "object_motion_m": 0.11776338720812614
+      }
+    ]
   }
 }

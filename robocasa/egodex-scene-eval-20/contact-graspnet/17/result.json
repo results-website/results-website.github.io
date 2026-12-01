@@ -12,7 +12,9 @@
     }
   ],
   "terminal": false,
-  "object_ids_pinched": [],
+  "object_ids_pinched": [
+    0
+  ],
   "draw": 17,
   "policy_sha256": "66634deb30eef2ef84348f0f34816891d2d2285e4bcac8a2463b1f8d7d1f368f",
   "scene_sha256": "2c85fd9e94ff8d188c5dd46be540386d3ee30ea9f26017654ff3d154eb362af1",
@@ -22,12 +24,27 @@
     "left",
     "right"
   ],
-  "error": null,
+  "error": "Contact-GraspNet returned zero candidates for small white piece",
   "calls": [
     {
       "object": "white structure",
       "arm": "arm0",
       "pixels": 2779,
+      "view": {
+        "initial_pixels": 2779,
+        "selected_pixels": 2779,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.48,
+          0.0,
+          0.2185
+        ]
+      },
+      "model_called": true,
       "object_center": [
         0.4638356386661723,
         0.055715719688958776,
@@ -36,93 +53,115 @@
       "time": 0.0,
       "projected_points_outside_bbox_p95_m": 0.000633263133392586,
       "candidates": 1,
-      "score": 0.15600551664829254,
+      "score": 0.15624184906482697,
       "point": [
-        0.4966600835323334,
-        0.07042807340621948,
-        0.18279919028282166
+        0.5051798820495605,
+        0.06279647350311279,
+        0.18267330527305603
       ],
       "quaternion_wxyz": [
-        -0.11483921437900185,
-        -0.5591126509902865,
-        -0.20767159069385624,
-        0.7944038700573602
+        -0.126431572601872,
+        -0.5819197503895337,
+        -0.1333480768096738,
+        0.7922138296995085
       ],
       "offset_in_object_frame_m": [
-        0.03283874135784208,
-        0.014696705152947334,
-        0.026356051405474566
+        0.041358469143687716,
+        0.007065182722202687,
+        0.026221015354513873
       ]
     },
     {
       "object": "white structure",
       "arm": "arm0",
-      "pixels": 629,
+      "pixels": 3091,
+      "view": {
+        "initial_pixels": 3091,
+        "selected_pixels": 3091,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.48,
+          0.0,
+          0.2185
+        ]
+      },
+      "model_called": true,
       "object_center": [
-        0.6100857449065799,
-        -0.054369744721511834,
-        0.15645922886417335
+        0.45541708962353944,
+        -0.017439098549216537,
+        0.18918105978066938
       ],
-      "time": 12.58000000000087,
-      "projected_points_outside_bbox_p95_m": 0.0006582489421563642,
-      "candidates": 2,
-      "score": 0.1679762452840805,
+      "time": 11.1700000000004,
+      "projected_points_outside_bbox_p95_m": 0.0005550415977478677,
+      "candidates": 36,
+      "score": 0.2938504219055176,
       "point": [
-        0.5884084200284383,
-        0.006504390909220392,
-        0.13684145808048953
+        0.4797509014606476,
+        -0.01276308298110962,
+        0.214057058095932
       ],
       "quaternion_wxyz": [
-        -0.02212147671329573,
-        0.9795685882272797,
-        -0.19629683958335492,
-        -0.037730253060692526
+        0.0632086569177679,
+        0.9760864533908994,
+        -0.20300046668163432,
+        0.045284784690513315
       ],
       "offset_in_object_frame_m": [
-        0.049681987733137284,
-        0.041318682929678024,
-        0.019618620466882123
+        -0.02466832949365475,
+        0.011382762762381106,
+        0.022242325512089454
       ]
     },
     {
       "object": "small white piece",
       "arm": "arm1",
-      "pixels": 659,
+      "pixels": 871,
+      "view": {
+        "initial_pixels": 871,
+        "selected_pixels": 871,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.48,
+          0.0,
+          0.2185
+        ]
+      },
+      "model_called": true,
       "object_center": [
-        0.4757526992891972,
-        -0.06141942547760232,
+        0.4507960134224539,
+        -0.09049225431635184,
         0.16035519565981102
       ],
-      "time": 23.699999999997743,
-      "projected_points_outside_bbox_p95_m": 0.0005796736348136766,
-      "candidates": 1,
-      "score": 0.16247202455997467,
-      "point": [
-        0.4620043933391571,
-        -0.09617908298969269,
-        0.19280359148979187
-      ],
-      "quaternion_wxyz": [
-        0.6509899409038801,
-        0.6018945329841155,
-        -0.3791959275361465,
-        -0.264849988759293
-      ],
-      "offset_in_object_frame_m": [
-        -0.029640324526244932,
-        -0.02277500535307538,
-        0.03244839582998085
-      ]
+      "time": 17.01000000000145,
+      "projected_points_outside_bbox_p95_m": 0.0005569669599365182,
+      "candidates": 0
     }
   ],
   "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
   "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
   "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
   "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
-  "camera": "Original rollout viewer camera, 480x360",
+  "camera": "Fixed rollout view first; if the mask is empty, orbit the live target and select the largest visible mask, 480x360",
   "legacy_geometric_pass": false,
   "failure_reason": {
-    "code": "physical_goal_failed",
-    "label": "The program ran to completion and missed the physical goal."
+    "code": "no_grasp_candidates",
+    "label": "Contact-GraspNet returned no grasp candidate for small white piece.",
+    "object": "small white piece",
+    "model_called": true,
+    "visible_pixels": 871,
+    "candidate_count": 0,
+    "checks": [
+      {
+        "check": "no_grasp_candidates"
+      }
+    ]
   }
 }

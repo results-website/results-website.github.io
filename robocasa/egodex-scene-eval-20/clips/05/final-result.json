@@ -35,5 +35,16 @@
   "source_sha256": "aa6316e649ab9aea68cdf0a6f77c8a33ca344d4b37a644deb23c0cc3d653e078",
   "scene_sha256": "f2d4f3f7f837184c8f5fa4e97c64a9382489d34b311eeab8ef54d53ccb99cc6c",
   "start_sha256": "6902d758e093c12a76e7a7ac378a8385a95b13d09047d1f5147bc7edd87e7cbe",
-  "frozen_start_sha256": "9a866238d372a76bdd63efe092c284ae2877b71a43daca1757feaad8aca05341"
+  "frozen_start_sha256": "9a866238d372a76bdd63efe092c284ae2877b71a43daca1757feaad8aca05341",
+  "failure_reason": {
+    "code": "physical_goal_failed",
+    "label": "The gripper lifted the small white piece 12.3 mm while holding it. The lift check requires at least 20 mm. The gripper was still holding it at the end.",
+    "checks": [
+      {
+        "check": "lift",
+        "maximum_held_rise_m": 0.01233649556150318,
+        "minimum_m": 0.02
+      }
+    ]
+  }
 }

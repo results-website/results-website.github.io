@@ -34,6 +34,21 @@
       "object": "lamp shade",
       "arm": null,
       "pixels": 2423,
+      "view": {
+        "initial_pixels": 2423,
+        "selected_pixels": 2423,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.48,
+          0.0,
+          0.22675
+        ]
+      },
+      "model_called": true,
       "object_center": [
         0.39997000036654495,
         -0.05568000039000662,
@@ -65,10 +80,22 @@
   "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
   "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
   "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
-  "camera": "Original rollout viewer camera, 480x360",
+  "camera": "Fixed rollout view first; if the mask is empty, orbit the live target and select the largest visible mask, 480x360",
   "legacy_geometric_pass": false,
   "failure_reason": {
     "code": "physical_goal_failed",
-    "label": "The program ran to completion and missed the physical goal."
+    "label": "The gripper never recorded a two-finger grasp on the lamp shade. At the last attempt the tool was 1.9 mm from its requested grasp point, and the object had moved 14.2 mm since sampling.",
+    "checks": [
+      {
+        "check": "no_target_grasp",
+        "object": "lamp shade",
+        "pinched_objects": []
+      },
+      {
+        "check": "gripper_close",
+        "tool_error_m": 0.0019355636718142528,
+        "object_motion_m": 0.014239220248156013
+      }
+    ]
   }
 }

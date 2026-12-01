@@ -31,12 +31,27 @@
     "left",
     "right"
   ],
-  "error": "No visible target pixels in this camera: lamp bulb",
+  "error": null,
   "calls": [
     {
       "object": "lamp base",
       "arm": "arm0",
       "pixels": 1139,
+      "view": {
+        "initial_pixels": 1139,
+        "selected_pixels": 1139,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.37424,
+          0.02185,
+          0.262
+        ]
+      },
+      "model_called": true,
       "object_center": [
         0.3742408259582438,
         0.02184953726053321,
@@ -66,26 +81,71 @@
     {
       "object": "lamp bulb",
       "arm": "arm1",
-      "pixels": 0,
+      "pixels": 2142,
+      "view": {
+        "initial_pixels": 0,
+        "selected_pixels": 2142,
+        "views_checked": 25,
+        "repositioned": true,
+        "azimuth_deg": 315.0,
+        "elevation_deg": -45.0,
+        "distance_m": 0.42,
+        "lookat": [
+          0.21435934218887517,
+          0.5599673583149759,
+          0.025404024414776603
+        ]
+      },
+      "model_called": true,
       "object_center": [
         0.21435934218887517,
         0.5599673583149759,
         0.025404024414776603
       ],
-      "time": 3.329999999999855
+      "time": 3.329999999999855,
+      "projected_points_outside_bbox_p95_m": 0.0,
+      "candidates": 6,
+      "score": 0.19148647785186768,
+      "point": [
+        0.21758359670639038,
+        0.5518893003463745,
+        0.019512414932250977
+      ],
+      "quaternion_wxyz": [
+        0.10339260847460531,
+        0.955611372348182,
+        0.2723901373157424,
+        0.043823357296674595
+      ],
+      "offset_in_object_frame_m": [
+        -0.009395852638459098,
+        0.004578200453132508,
+        0.00105826926615399
+      ]
     }
   ],
   "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
   "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
   "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
   "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
-  "camera": "Original rollout viewer camera, 480x360",
+  "camera": "Fixed rollout view first; if the mask is empty, orbit the live target and select the largest visible mask, 480x360",
   "legacy_geometric_pass": false,
   "failure_reason": {
-    "code": "target_not_visible",
-    "label": "No visible target pixels for lamp bulb. Contact-GraspNet was never queried for this grasp.",
-    "object": "lamp bulb",
-    "model_called": false,
-    "visible_pixels": 0
+    "code": "physical_goal_failed",
+    "label": "The gripper never recorded a two-finger grasp on the lamp bulb. It did grasp the lamp base. At the last attempt the tool was 450.0 mm from its requested grasp point, and the object had moved 2053.7 mm since sampling.",
+    "checks": [
+      {
+        "check": "no_target_grasp",
+        "object": "lamp bulb",
+        "pinched_objects": [
+          "lamp base"
+        ]
+      },
+      {
+        "check": "gripper_close",
+        "tool_error_m": 0.450037293190669,
+        "object_motion_m": 2.053747495995412
+      }
+    ]
   }
 }

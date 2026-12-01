@@ -1,6 +1,6 @@
 {
   "requirements": [],
-  "passed": false,
+  "passed": true,
   "milestones": [
     {
       "goal": [
@@ -8,11 +8,13 @@
         1,
         0
       ],
-      "first_time": null
+      "first_time": 4.119999999999768
     }
   ],
-  "terminal": false,
-  "object_ids_pinched": [],
+  "terminal": true,
+  "object_ids_pinched": [
+    1
+  ],
   "draw": 5,
   "policy_sha256": "aa6316e649ab9aea68cdf0a6f77c8a33ca344d4b37a644deb23c0cc3d653e078",
   "scene_sha256": "f2d4f3f7f837184c8f5fa4e97c64a9382489d34b311eeab8ef54d53ccb99cc6c",
@@ -27,6 +29,21 @@
       "object": "white block",
       "arm": null,
       "pixels": 801,
+      "view": {
+        "initial_pixels": 801,
+        "selected_pixels": 801,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.42467,
+          -0.01398,
+          0.245
+        ]
+      },
+      "model_called": true,
       "object_center": [
         0.41246089145825693,
         -0.001249759002409538,
@@ -34,23 +51,23 @@
       ],
       "time": 0.0,
       "projected_points_outside_bbox_p95_m": 0.0005852891351333413,
-      "candidates": 81,
-      "score": 0.2850523591041565,
+      "candidates": 96,
+      "score": 0.2857816219329834,
       "point": [
-        0.43147313594818115,
-        -0.012169569730758667,
-        0.20162531733512878
+        0.43576937913894653,
+        -0.01693156361579895,
+        0.20684823393821716
       ],
       "quaternion_wxyz": [
-        0.06891987896806663,
-        0.5012408943263059,
-        0.8437169827731064,
-        0.17930217265342308
+        0.26814871700958276,
+        0.4378161953952376,
+        0.8509647574493051,
+        0.11078008031681184
       ],
       "offset_in_object_frame_m": [
-        0.018983341950603982,
-        -0.01088802885666427,
-        -0.011603320078713633
+        0.023292608474983004,
+        -0.015664343726036718,
+        -0.00640426367887979
       ]
     }
   ],
@@ -58,10 +75,7 @@
   "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
   "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
   "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
-  "camera": "Original rollout viewer camera, 480x360",
+  "camera": "Fixed rollout view first; if the mask is empty, orbit the live target and select the largest visible mask, 480x360",
   "legacy_geometric_pass": false,
-  "failure_reason": {
-    "code": "physical_goal_failed",
-    "label": "The program ran to completion and missed the physical goal."
-  }
+  "failure_reason": null
 }

@@ -12,9 +12,7 @@
     }
   ],
   "terminal": false,
-  "object_ids_pinched": [
-    1
-  ],
+  "object_ids_pinched": [],
   "draw": 9,
   "policy_sha256": "69896b25ada76468845161a6872585bac8c65394d2afbf4882126cab6bb495dd",
   "scene_sha256": "5dd9f0563dd53bafc4794b3f8497e404c3616ecf7b5ffadedc28ed126810cbec",
@@ -29,6 +27,21 @@
       "object": "white cup",
       "arm": null,
       "pixels": 1358,
+      "view": {
+        "initial_pixels": 1358,
+        "selected_pixels": 1358,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.39429,
+          0.02992,
+          0.24425000000000002
+        ]
+      },
+      "model_called": true,
       "object_center": [
         0.3940339385451416,
         0.0243472250132157,
@@ -36,23 +49,23 @@
       ],
       "time": 0.0,
       "projected_points_outside_bbox_p95_m": 0.000608954897341852,
-      "candidates": 84,
-      "score": 0.2846190333366394,
+      "candidates": 100,
+      "score": 0.29179587960243225,
       "point": [
-        0.3548958897590637,
-        0.036355018615722656,
-        0.20385804772377014
+        0.38056641817092896,
+        0.021866649389266968,
+        0.21858039498329163
       ],
       "quaternion_wxyz": [
-        -0.1727255179514449,
-        0.5772318454199811,
-        0.7541530094026687,
-        0.2611944304351575
+        -0.2015047885041293,
+        0.7623146799476175,
+        0.28075194132044035,
+        0.54722070172013
       ],
       "offset_in_object_frame_m": [
-        -0.03916093251429759,
-        0.011952649233143053,
-        0.02512677162394545
+        -0.013463403687530415,
+        -0.0024765512387586,
+        0.03986012041353065
       ]
     }
   ],
@@ -60,10 +73,22 @@
   "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
   "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
   "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
-  "camera": "Original rollout viewer camera, 480x360",
+  "camera": "Fixed rollout view first; if the mask is empty, orbit the live target and select the largest visible mask, 480x360",
   "legacy_geometric_pass": false,
   "failure_reason": {
     "code": "physical_goal_failed",
-    "label": "The program ran to completion and missed the physical goal."
+    "label": "The gripper never recorded a two-finger grasp on the lamp shade. At the last attempt the tool was 115.1 mm from its requested grasp point, and the object had moved 99.0 mm since sampling.",
+    "checks": [
+      {
+        "check": "no_target_grasp",
+        "object": "lamp shade",
+        "pinched_objects": []
+      },
+      {
+        "check": "gripper_close",
+        "tool_error_m": 0.11511601746719043,
+        "object_motion_m": 0.09900645972431643
+      }
+    ]
   }
 }

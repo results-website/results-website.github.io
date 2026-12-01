@@ -28,6 +28,21 @@
       "object": "small white box",
       "arm": null,
       "pixels": 747,
+      "view": {
+        "initial_pixels": 747,
+        "selected_pixels": 747,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.810986974826528,
+        "lookat": [
+          0.48,
+          0.0,
+          0.21275
+        ]
+      },
+      "model_called": true,
       "object_center": [
         0.3675608037103747,
         0.017971578515660867,
@@ -36,22 +51,22 @@
       "time": 0.0,
       "projected_points_outside_bbox_p95_m": 0.0005727447376252372,
       "candidates": 1,
-      "score": 0.1638609766960144,
+      "score": 0.15365223586559296,
       "point": [
-        0.37985706764794214,
-        0.011151531265586323,
-        0.12645229307661343
+        0.3808356523513794,
+        0.020689547061920166,
+        0.1359843611717224
       ],
       "quaternion_wxyz": [
-        0.012051924910459196,
-        0.3740704195909586,
-        0.8766375143080182,
-        0.30237847278015045
+        -0.205238632308077,
+        0.6638492022827809,
+        0.6076692315646663,
+        0.38460297118773457
       ],
       "offset_in_object_frame_m": [
-        0.013190655900945028,
-        -0.004874749944939332,
-        -0.013898083887961368
+        0.012707165457081428,
+        0.004703913966462619,
+        -0.004368806361002237
       ]
     }
   ],
@@ -59,10 +74,21 @@
   "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
   "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
   "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
-  "camera": "Original rollout viewer camera, 480x360",
+  "camera": "Fixed rollout view first; if the mask is empty, orbit the live target and select the largest visible mask, 480x360",
   "legacy_geometric_pass": false,
   "failure_reason": {
     "code": "physical_goal_failed",
-    "label": "The program ran to completion and missed the physical goal."
+    "label": "The small white box ended 90.0\u00b0 from vertical. Its longest axis must be within 25.8\u00b0 of vertical. The box moved 4.5 mm from its starting position. This goal requires more than 12 mm.",
+    "checks": [
+      {
+        "check": "vertical",
+        "final_angle_deg": 90.0,
+        "min_vertical_alignment_exclusive": 0.9
+      },
+      {
+        "check": "relocation",
+        "displacement_m": 0.004467940058093746
+      }
+    ]
   }
 }

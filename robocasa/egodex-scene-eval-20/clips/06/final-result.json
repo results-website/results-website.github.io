@@ -32,5 +32,16 @@
   "source_sha256": "1716f0af41de8b076013665dd64db2bf7217e7dd27c362cf83aa01e04c140ccf",
   "scene_sha256": "35db7ba543bfe78a0fee2c1f8f3cbb0b626de5cca2e060982b574e9c5aade61e",
   "start_sha256": "83b592bf16e8818a4a207a9adfaa648c37b02e6e66e716c3c3e8217dd6c5aaa0",
-  "frozen_start_sha256": "1b41ce5343914b0e2bde57ab2f0369c576eba102a1e0cf6816e40567c5ba06ce"
+  "frozen_start_sha256": "1b41ce5343914b0e2bde57ab2f0369c576eba102a1e0cf6816e40567c5ba06ce",
+  "failure_reason": {
+    "code": "physical_goal_failed",
+    "label": "The gripper never recorded a two-finger grasp on the lamp shade.",
+    "checks": [
+      {
+        "check": "no_target_grasp",
+        "object": "lamp shade",
+        "pinched_objects": []
+      }
+    ]
+  }
 }

@@ -12,7 +12,10 @@
     }
   ],
   "terminal": false,
-  "object_ids_pinched": [],
+  "object_ids_pinched": [
+    0,
+    1
+  ],
   "draw": 20,
   "policy_sha256": "83600a20cdc3e0121d6ff10bf3d05180c05c21e7e08bdf7d559b1e0a18f4e9c0",
   "scene_sha256": "b78306b0b9e781b824c0a0fd113ec2613209d98dce9723bd2a433cc4f9c4ba87",
@@ -21,31 +24,81 @@
   "sides": [
     "right"
   ],
-  "error": "No visible target pixels in this camera: small white box",
+  "error": null,
   "calls": [
     {
       "object": "small white box",
       "arm": null,
-      "pixels": 0,
+      "pixels": 2754,
+      "view": {
+        "initial_pixels": 0,
+        "selected_pixels": 2754,
+        "views_checked": 25,
+        "repositioned": true,
+        "azimuth_deg": 0.0,
+        "elevation_deg": -75.0,
+        "distance_m": 0.42,
+        "lookat": [
+          0.52399,
+          0.06044,
+          0.13885460864658586
+        ]
+      },
+      "model_called": true,
       "object_center": [
         0.52399,
         0.06044,
         0.13885460864658586
       ],
-      "time": 0.0
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 9.340620018947511e-05,
+      "candidates": 1,
+      "score": 0.16432690620422363,
+      "point": [
+        0.5171632766723633,
+        0.07075373083353043,
+        0.12500977516174316
+      ],
+      "quaternion_wxyz": [
+        0.13610012858039341,
+        0.9875960608471028,
+        -0.07693327340307914,
+        -0.01456183515814167
+      ],
+      "offset_in_object_frame_m": [
+        -0.0068267233276366746,
+        0.010313730833530425,
+        -0.013844833484842695
+      ]
     }
   ],
   "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
   "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
   "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
   "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
-  "camera": "Original rollout viewer camera, 480x360",
+  "camera": "Fixed rollout view first; if the mask is empty, orbit the live target and select the largest visible mask, 480x360",
   "legacy_geometric_pass": true,
   "failure_reason": {
-    "code": "target_not_visible",
-    "label": "No visible target pixels for small white box. Contact-GraspNet was never queried for this grasp.",
-    "object": "small white box",
-    "model_called": false,
-    "visible_pixels": 0
+    "code": "physical_goal_failed",
+    "label": "The robot grasped the small white box, but at the end it had no contact with the brown box. The small white box was touching the tabletop. The center of the small white box ended outside the footprint of the brown box. The bottom of the small white box ended 51.0 mm below the receiving surface. The height tolerance is under 9 mm.",
+    "checks": [
+      {
+        "check": "support_contact",
+        "contact": false
+      },
+      {
+        "check": "on_footprint",
+        "center_in_receiver_m": [
+          -0.025321768172418983,
+          0.06907041064058685,
+          -0.016500000000001295
+        ]
+      },
+      {
+        "check": "on_height",
+        "signed_vertical_gap_m": -0.051000000000005305,
+        "maximum_absolute_m": 0.009
+      }
+    ]
   }
 }

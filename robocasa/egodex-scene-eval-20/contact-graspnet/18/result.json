@@ -11,7 +11,9 @@
     }
   ],
   "terminal": false,
-  "object_ids_pinched": [],
+  "object_ids_pinched": [
+    0
+  ],
   "draw": 18,
   "policy_sha256": "25ee09a8881c219dd4195681f5fc73f78a9dda0d5ecb608c4a4b73f59294b58a",
   "scene_sha256": "0f63792a4962e9ec1b06fa894b69695a435ba0eebdb1631887c307adb503ed21",
@@ -20,12 +22,27 @@
   "sides": [
     "left"
   ],
-  "error": "Contact-GraspNet returned zero candidates for yellow dice",
+  "error": null,
   "calls": [
     {
       "object": "yellow dice",
       "arm": null,
       "pixels": 248,
+      "view": {
+        "initial_pixels": 248,
+        "selected_pixels": 248,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.909790895510523,
+        "lookat": [
+          0.47736,
+          -0.006975000000000002,
+          0.20425
+        ]
+      },
+      "model_called": true,
       "object_center": [
         0.66703,
         -0.04855,
@@ -33,21 +50,40 @@
       ],
       "time": 0.0,
       "projected_points_outside_bbox_p95_m": 0.0007809597669283602,
-      "candidates": 0
+      "candidates": 8,
+      "score": 0.20239509642124176,
+      "point": [
+        0.650718679399333,
+        -0.052468932041080274,
+        0.13023667035261344
+      ],
+      "quaternion_wxyz": [
+        0.042086625524894596,
+        0.7460405655259762,
+        -0.6592159008284848,
+        -0.08418186643510792
+      ],
+      "offset_in_object_frame_m": [
+        -0.01631132060066698,
+        -0.003918932041080272,
+        -0.015119766654011046
+      ]
     }
   ],
   "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
   "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
   "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
   "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
-  "camera": "Original rollout viewer camera, 480x360",
+  "camera": "Fixed rollout view first; if the mask is empty, orbit the live target and select the largest visible mask, 480x360",
   "legacy_geometric_pass": false,
   "failure_reason": {
-    "code": "no_grasp_candidates",
-    "label": "Contact-GraspNet returned no grasp candidate for yellow dice.",
-    "object": "yellow dice",
-    "model_called": true,
-    "visible_pixels": 248,
-    "candidate_count": 0
+    "code": "physical_goal_failed",
+    "label": "The original goal calls for a green bowl, which is absent from the reconstructed scene.",
+    "checks": [
+      {
+        "check": "missing_object",
+        "object": "green bowl"
+      }
+    ]
   }
 }

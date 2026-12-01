@@ -7,13 +7,40 @@
     "normal": true,
     "failure_reason": {
       "code": "physical_goal_failed",
-      "label": "The program ran to completion and missed the physical goal."
+      "label": "The gripper never recorded a two-finger grasp on the brown egg. At the last attempt the tool was 31.9 mm from its requested grasp point, and the object had moved 117.8 mm since sampling.",
+      "checks": [
+        {
+          "check": "no_target_grasp",
+          "object": "brown egg",
+          "pinched_objects": []
+        },
+        {
+          "check": "gripper_close",
+          "tool_error_m": 0.031903819098262565,
+          "object_motion_m": 0.11776338720812614
+        }
+      ]
     },
     "queries": [
       {
         "object": "brown egg",
         "arm": null,
         "pixels": 250,
+        "view": {
+          "initial_pixels": 250,
+          "selected_pixels": 250,
+          "views_checked": 1,
+          "repositioned": false,
+          "azimuth_deg": 28.0,
+          "elevation_deg": -32.0,
+          "distance_m": 0.8084106524929511,
+          "lookat": [
+            0.5018,
+            0.05296,
+            0.2125
+          ]
+        },
+        "model_called": true,
         "object_center": [
           0.5017967243056478,
           0.05295763175445566,
@@ -21,23 +48,23 @@
         ],
         "time": 0.0,
         "projected_points_outside_bbox_p95_m": 0.0,
-        "candidates": 1,
-        "score": 0.15166200697422028,
+        "candidates": 2,
+        "score": 0.1526121348142624,
         "point": [
-          0.4983724355697632,
-          0.04474449157714844,
-          0.1582280695438385
+          0.49806588888168335,
+          0.04550755023956299,
+          0.1297641396522522
         ],
         "quaternion_wxyz": [
-          -0.20344900589762702,
-          0.42579666056307675,
-          0.8088162337024413,
-          -0.35088745482276396
+          -0.22355246224402203,
+          0.8630483637151766,
+          -0.45284784281149265,
+          0.010032436103397008
         ],
         "offset_in_object_frame_m": [
-          -0.003423121093990247,
-          -0.00821229711668213,
-          0.006027515513017632
+          -0.0037351770074581015,
+          -0.007453222695545691,
+          -0.022436461043279714
         ]
       }
     ],
@@ -45,12 +72,12 @@
       {
         "object": "brown egg",
         "actual_tcp_before_close": [
-          0.49292578452882185,
-          0.05758442252739478,
-          0.17652363956832678
+          0.48253730073020634,
+          0.03514323249867915,
+          0.15563492512240118
         ],
-        "tcp_error_m": 0.023005601858891573,
-        "object_motion_before_close_m": 0.13616560519329163,
+        "tcp_error_m": 0.031903819098262565,
+        "object_motion_before_close_m": 0.11776338720812614,
         "pinched_during_close": []
       }
     ],
@@ -63,17 +90,29 @@
     "draw": 5,
     "title": "Remove the desk leg",
     "geometric": false,
-    "network": false,
+    "network": true,
     "normal": true,
-    "failure_reason": {
-      "code": "physical_goal_failed",
-      "label": "The program ran to completion and missed the physical goal."
-    },
+    "failure_reason": null,
     "queries": [
       {
         "object": "white block",
         "arm": null,
         "pixels": 801,
+        "view": {
+          "initial_pixels": 801,
+          "selected_pixels": 801,
+          "views_checked": 1,
+          "repositioned": false,
+          "azimuth_deg": 28.0,
+          "elevation_deg": -32.0,
+          "distance_m": 0.8,
+          "lookat": [
+            0.42467,
+            -0.01398,
+            0.245
+          ]
+        },
+        "model_called": true,
         "object_center": [
           0.41246089145825693,
           -0.001249759002409538,
@@ -81,23 +120,23 @@
         ],
         "time": 0.0,
         "projected_points_outside_bbox_p95_m": 0.0005852891351333413,
-        "candidates": 81,
-        "score": 0.2850523591041565,
+        "candidates": 96,
+        "score": 0.2857816219329834,
         "point": [
-          0.43147313594818115,
-          -0.012169569730758667,
-          0.20162531733512878
+          0.43576937913894653,
+          -0.01693156361579895,
+          0.20684823393821716
         ],
         "quaternion_wxyz": [
-          0.06891987896806663,
-          0.5012408943263059,
-          0.8437169827731064,
-          0.17930217265342308
+          0.26814871700958276,
+          0.4378161953952376,
+          0.8509647574493051,
+          0.11078008031681184
         ],
         "offset_in_object_frame_m": [
-          0.018983341950603982,
-          -0.01088802885666427,
-          -0.011603320078713633
+          0.023292608474983004,
+          -0.015664343726036718,
+          -0.00640426367887979
         ]
       }
     ],
@@ -105,13 +144,15 @@
       {
         "object": "white block",
         "actual_tcp_before_close": [
-          0.43250177801461975,
-          -0.012188800861258585,
-          0.2036574332443219
+          0.4393118060210643,
+          -0.017952311014739056,
+          0.2120722098959094
         ],
-        "tcp_error_m": 0.0022777114403767485,
-        "object_motion_before_close_m": 0.0469424029939716,
-        "pinched_during_close": []
+        "tcp_error_m": 0.006393796858998586,
+        "object_motion_before_close_m": 0.02600815373322914,
+        "pinched_during_close": [
+          "small white piece"
+        ]
       }
     ],
     "sides": [
@@ -127,13 +168,40 @@
     "normal": true,
     "failure_reason": {
       "code": "physical_goal_failed",
-      "label": "The program ran to completion and missed the physical goal."
+      "label": "The gripper never recorded a two-finger grasp on the lamp shade. At the last attempt the tool was 1.9 mm from its requested grasp point, and the object had moved 14.2 mm since sampling.",
+      "checks": [
+        {
+          "check": "no_target_grasp",
+          "object": "lamp shade",
+          "pinched_objects": []
+        },
+        {
+          "check": "gripper_close",
+          "tool_error_m": 0.0019355636718142528,
+          "object_motion_m": 0.014239220248156013
+        }
+      ]
     },
     "queries": [
       {
         "object": "lamp shade",
         "arm": null,
         "pixels": 2423,
+        "view": {
+          "initial_pixels": 2423,
+          "selected_pixels": 2423,
+          "views_checked": 1,
+          "repositioned": false,
+          "azimuth_deg": 28.0,
+          "elevation_deg": -32.0,
+          "distance_m": 0.8,
+          "lookat": [
+            0.48,
+            0.0,
+            0.22675
+          ]
+        },
+        "model_called": true,
         "object_center": [
           0.39997000036654495,
           -0.05568000039000662,
@@ -187,13 +255,40 @@
     "normal": true,
     "failure_reason": {
       "code": "physical_goal_failed",
-      "label": "The program ran to completion and missed the physical goal."
+      "label": "The gripper never recorded a two-finger grasp on the lamp shade. At the last attempt the tool was 115.1 mm from its requested grasp point, and the object had moved 99.0 mm since sampling.",
+      "checks": [
+        {
+          "check": "no_target_grasp",
+          "object": "lamp shade",
+          "pinched_objects": []
+        },
+        {
+          "check": "gripper_close",
+          "tool_error_m": 0.11511601746719043,
+          "object_motion_m": 0.09900645972431643
+        }
+      ]
     },
     "queries": [
       {
         "object": "white cup",
         "arm": null,
         "pixels": 1358,
+        "view": {
+          "initial_pixels": 1358,
+          "selected_pixels": 1358,
+          "views_checked": 1,
+          "repositioned": false,
+          "azimuth_deg": 28.0,
+          "elevation_deg": -32.0,
+          "distance_m": 0.8,
+          "lookat": [
+            0.39429,
+            0.02992,
+            0.24425000000000002
+          ]
+        },
+        "model_called": true,
         "object_center": [
           0.3940339385451416,
           0.0243472250132157,
@@ -201,23 +296,23 @@
         ],
         "time": 0.0,
         "projected_points_outside_bbox_p95_m": 0.000608954897341852,
-        "candidates": 84,
-        "score": 0.2846190333366394,
+        "candidates": 100,
+        "score": 0.29179587960243225,
         "point": [
-          0.3548958897590637,
-          0.036355018615722656,
-          0.20385804772377014
+          0.38056641817092896,
+          0.021866649389266968,
+          0.21858039498329163
         ],
         "quaternion_wxyz": [
-          -0.1727255179514449,
-          0.5772318454199811,
-          0.7541530094026687,
-          0.2611944304351575
+          -0.2015047885041293,
+          0.7623146799476175,
+          0.28075194132044035,
+          0.54722070172013
         ],
         "offset_in_object_frame_m": [
-          -0.03916093251429759,
-          0.011952649233143053,
-          0.02512677162394545
+          -0.013463403687530415,
+          -0.0024765512387586,
+          0.03986012041353065
         ]
       }
     ],
@@ -225,12 +320,12 @@
       {
         "object": "white cup",
         "actual_tcp_before_close": [
-          0.3538056925087458,
-          0.03702311622124205,
-          0.2069743177275315
+          0.4581715281075267,
+          0.09739016069283571,
+          0.17952474712520597
         ],
-        "tcp_error_m": 0.003368385843611798,
-        "object_motion_before_close_m": 0.0035756648477002773,
+        "tcp_error_m": 0.11511601746719043,
+        "object_motion_before_close_m": 0.09900645972431643,
         "pinched_during_close": []
       }
     ],
@@ -246,26 +341,106 @@
     "network": false,
     "normal": false,
     "failure_reason": {
-      "code": "target_not_visible",
-      "label": "No visible target pixels for white case. Contact-GraspNet was never queried for this grasp.",
-      "object": "white case",
-      "model_called": false,
-      "visible_pixels": 0
+      "code": "no_grasp_candidates",
+      "label": "Contact-GraspNet returned no grasp candidate for cable.",
+      "object": "cable",
+      "model_called": true,
+      "visible_pixels": 97,
+      "candidate_count": 0,
+      "checks": [
+        {
+          "check": "no_grasp_candidates"
+        }
+      ]
     },
     "queries": [
       {
         "object": "white case",
         "arm": "arm0",
-        "pixels": 0,
+        "pixels": 3040,
+        "view": {
+          "initial_pixels": 0,
+          "selected_pixels": 3040,
+          "views_checked": 25,
+          "repositioned": true,
+          "azimuth_deg": 315.0,
+          "elevation_deg": -45.0,
+          "distance_m": 0.42,
+          "lookat": [
+            0.5244255000576292,
+            0.02951,
+            0.14243262734044218
+          ]
+        },
+        "model_called": true,
         "object_center": [
           0.5244255000576292,
           0.02951,
           0.14243262734044218
         ],
-        "time": 0.0
+        "time": 0.0,
+        "projected_points_outside_bbox_p95_m": 0.0002596661729883095,
+        "candidates": 9,
+        "score": 0.2079039365053177,
+        "point": [
+          0.5103123280471359,
+          0.031602894065999004,
+          0.1394542804124193
+        ],
+        "quaternion_wxyz": [
+          -0.26432387070003965,
+          -0.67131231286935,
+          0.6910966263665106,
+          -0.04310595078385896
+        ],
+        "offset_in_object_frame_m": [
+          -0.014104641230072398,
+          0.002092894065999003,
+          -0.0030184880971071545
+        ]
+      },
+      {
+        "object": "cable",
+        "arm": "arm1",
+        "pixels": 97,
+        "view": {
+          "initial_pixels": 97,
+          "selected_pixels": 97,
+          "views_checked": 1,
+          "repositioned": false,
+          "azimuth_deg": 28.0,
+          "elevation_deg": -32.0,
+          "distance_m": 0.8,
+          "lookat": [
+            0.48,
+            0.0,
+            0.19874999999999998
+          ]
+        },
+        "model_called": true,
+        "object_center": [
+          0.43561,
+          -0.02951,
+          0.13485519565981105
+        ],
+        "time": 3.399999999999847,
+        "projected_points_outside_bbox_p95_m": 0.0005796520340914811,
+        "candidates": 0
       }
     ],
-    "closes": [],
+    "closes": [
+      {
+        "object": "white case",
+        "actual_tcp_before_close": [
+          0.5208004687195509,
+          0.03172939545232309,
+          0.15249877718239646
+        ],
+        "tcp_error_m": 0.0167384585116746,
+        "object_motion_before_close_m": 6.826115321218156e-07,
+        "pinched_during_close": []
+      }
+    ],
     "sides": [
       "left",
       "right"
@@ -277,19 +452,45 @@
     "title": "Remove the lamp bulb",
     "geometric": false,
     "network": false,
-    "normal": false,
+    "normal": true,
     "failure_reason": {
-      "code": "target_not_visible",
-      "label": "No visible target pixels for lamp bulb. Contact-GraspNet was never queried for this grasp.",
-      "object": "lamp bulb",
-      "model_called": false,
-      "visible_pixels": 0
+      "code": "physical_goal_failed",
+      "label": "The gripper never recorded a two-finger grasp on the lamp bulb. It did grasp the lamp base. At the last attempt the tool was 450.0 mm from its requested grasp point, and the object had moved 2053.7 mm since sampling.",
+      "checks": [
+        {
+          "check": "no_target_grasp",
+          "object": "lamp bulb",
+          "pinched_objects": [
+            "lamp base"
+          ]
+        },
+        {
+          "check": "gripper_close",
+          "tool_error_m": 0.450037293190669,
+          "object_motion_m": 2.053747495995412
+        }
+      ]
     },
     "queries": [
       {
         "object": "lamp base",
         "arm": "arm0",
         "pixels": 1139,
+        "view": {
+          "initial_pixels": 1139,
+          "selected_pixels": 1139,
+          "views_checked": 1,
+          "repositioned": false,
+          "azimuth_deg": 28.0,
+          "elevation_deg": -32.0,
+          "distance_m": 0.8,
+          "lookat": [
+            0.37424,
+            0.02185,
+            0.262
+          ]
+        },
+        "model_called": true,
         "object_center": [
           0.3742408259582438,
           0.02184953726053321,
@@ -319,13 +520,47 @@
       {
         "object": "lamp bulb",
         "arm": "arm1",
-        "pixels": 0,
+        "pixels": 2142,
+        "view": {
+          "initial_pixels": 0,
+          "selected_pixels": 2142,
+          "views_checked": 25,
+          "repositioned": true,
+          "azimuth_deg": 315.0,
+          "elevation_deg": -45.0,
+          "distance_m": 0.42,
+          "lookat": [
+            0.21435934218887517,
+            0.5599673583149759,
+            0.025404024414776603
+          ]
+        },
+        "model_called": true,
         "object_center": [
           0.21435934218887517,
           0.5599673583149759,
           0.025404024414776603
         ],
-        "time": 3.329999999999855
+        "time": 3.329999999999855,
+        "projected_points_outside_bbox_p95_m": 0.0,
+        "candidates": 6,
+        "score": 0.19148647785186768,
+        "point": [
+          0.21758359670639038,
+          0.5518893003463745,
+          0.019512414932250977
+        ],
+        "quaternion_wxyz": [
+          0.10339260847460531,
+          0.955611372348182,
+          0.2723901373157424,
+          0.043823357296674595
+        ],
+        "offset_in_object_frame_m": [
+          -0.009395852638459098,
+          0.004578200453132508,
+          0.00105826926615399
+        ]
       }
     ],
     "closes": [
@@ -341,6 +576,17 @@
         "pinched_during_close": [
           "lamp base"
         ]
+      },
+      {
+        "object": "lamp bulb",
+        "actual_tcp_before_close": [
+          0.25396383851563137,
+          0.11889658415305675,
+          0.13667619342978107
+        ],
+        "tcp_error_m": 0.450037293190669,
+        "object_motion_before_close_m": 2.053747495995412,
+        "pinched_during_close": []
       }
     ],
     "sides": [
@@ -357,13 +603,39 @@
     "normal": true,
     "failure_reason": {
       "code": "physical_goal_failed",
-      "label": "The program ran to completion and missed the physical goal."
+      "label": "The small white box ended 90.0\u00b0 from vertical. Its longest axis must be within 25.8\u00b0 of vertical. The box moved 4.5 mm from its starting position. This goal requires more than 12 mm.",
+      "checks": [
+        {
+          "check": "vertical",
+          "final_angle_deg": 90.0,
+          "min_vertical_alignment_exclusive": 0.9
+        },
+        {
+          "check": "relocation",
+          "displacement_m": 0.004467940058093746
+        }
+      ]
     },
     "queries": [
       {
         "object": "small white box",
         "arm": null,
         "pixels": 747,
+        "view": {
+          "initial_pixels": 747,
+          "selected_pixels": 747,
+          "views_checked": 1,
+          "repositioned": false,
+          "azimuth_deg": 28.0,
+          "elevation_deg": -32.0,
+          "distance_m": 0.810986974826528,
+          "lookat": [
+            0.48,
+            0.0,
+            0.21275
+          ]
+        },
+        "model_called": true,
         "object_center": [
           0.3675608037103747,
           0.017971578515660867,
@@ -372,22 +644,22 @@
         "time": 0.0,
         "projected_points_outside_bbox_p95_m": 0.0005727447376252372,
         "candidates": 1,
-        "score": 0.1638609766960144,
+        "score": 0.15365223586559296,
         "point": [
-          0.37985706764794214,
-          0.011151531265586323,
-          0.12645229307661343
+          0.3808356523513794,
+          0.020689547061920166,
+          0.1359843611717224
         ],
         "quaternion_wxyz": [
-          0.012051924910459196,
-          0.3740704195909586,
-          0.8766375143080182,
-          0.30237847278015045
+          -0.205238632308077,
+          0.6638492022827809,
+          0.6076692315646663,
+          0.38460297118773457
         ],
         "offset_in_object_frame_m": [
-          0.013190655900945028,
-          -0.004874749944939332,
-          -0.013898083887961368
+          0.012707165457081428,
+          0.004703913966462619,
+          -0.004368806361002237
         ]
       }
     ],
@@ -395,15 +667,13 @@
       {
         "object": "small white box",
         "actual_tcp_before_close": [
-          0.35990899414904176,
-          0.01728092751950923,
-          0.16007457493272784
+          0.3736597643569074,
+          0.02238339455443121,
+          0.1484409957976439
         ],
-        "tcp_error_m": 0.03957212367269585,
+        "tcp_error_m": 0.014475159206060538,
         "object_motion_before_close_m": 4.4152791985428186e-06,
-        "pinched_during_close": [
-          "small white box"
-        ]
+        "pinched_during_close": []
       }
     ],
     "sides": [
@@ -416,16 +686,40 @@
     "title": "Attach the chair piece",
     "geometric": false,
     "network": false,
-    "normal": true,
+    "normal": false,
     "failure_reason": {
-      "code": "physical_goal_failed",
-      "label": "The program ran to completion and missed the physical goal."
+      "code": "no_grasp_candidates",
+      "label": "Contact-GraspNet returned no grasp candidate for small white piece.",
+      "object": "small white piece",
+      "model_called": true,
+      "visible_pixels": 871,
+      "candidate_count": 0,
+      "checks": [
+        {
+          "check": "no_grasp_candidates"
+        }
+      ]
     },
     "queries": [
       {
         "object": "white structure",
         "arm": "arm0",
         "pixels": 2779,
+        "view": {
+          "initial_pixels": 2779,
+          "selected_pixels": 2779,
+          "views_checked": 1,
+          "repositioned": false,
+          "azimuth_deg": 28.0,
+          "elevation_deg": -32.0,
+          "distance_m": 0.8,
+          "lookat": [
+            0.48,
+            0.0,
+            0.2185
+          ]
+        },
+        "model_called": true,
         "object_center": [
           0.4638356386661723,
           0.055715719688958776,
@@ -434,117 +728,119 @@
         "time": 0.0,
         "projected_points_outside_bbox_p95_m": 0.000633263133392586,
         "candidates": 1,
-        "score": 0.15600551664829254,
+        "score": 0.15624184906482697,
         "point": [
-          0.4966600835323334,
-          0.07042807340621948,
-          0.18279919028282166
+          0.5051798820495605,
+          0.06279647350311279,
+          0.18267330527305603
         ],
         "quaternion_wxyz": [
-          -0.11483921437900185,
-          -0.5591126509902865,
-          -0.20767159069385624,
-          0.7944038700573602
+          -0.126431572601872,
+          -0.5819197503895337,
+          -0.1333480768096738,
+          0.7922138296995085
         ],
         "offset_in_object_frame_m": [
-          0.03283874135784208,
-          0.014696705152947334,
-          0.026356051405474566
+          0.041358469143687716,
+          0.007065182722202687,
+          0.026221015354513873
         ]
       },
       {
         "object": "white structure",
         "arm": "arm0",
-        "pixels": 629,
+        "pixels": 3091,
+        "view": {
+          "initial_pixels": 3091,
+          "selected_pixels": 3091,
+          "views_checked": 1,
+          "repositioned": false,
+          "azimuth_deg": 28.0,
+          "elevation_deg": -32.0,
+          "distance_m": 0.8,
+          "lookat": [
+            0.48,
+            0.0,
+            0.2185
+          ]
+        },
+        "model_called": true,
         "object_center": [
-          0.6100857449065799,
-          -0.054369744721511834,
-          0.15645922886417335
+          0.45541708962353944,
+          -0.017439098549216537,
+          0.18918105978066938
         ],
-        "time": 12.58000000000087,
-        "projected_points_outside_bbox_p95_m": 0.0006582489421563642,
-        "candidates": 2,
-        "score": 0.1679762452840805,
+        "time": 11.1700000000004,
+        "projected_points_outside_bbox_p95_m": 0.0005550415977478677,
+        "candidates": 36,
+        "score": 0.2938504219055176,
         "point": [
-          0.5884084200284383,
-          0.006504390909220392,
-          0.13684145808048953
+          0.4797509014606476,
+          -0.01276308298110962,
+          0.214057058095932
         ],
         "quaternion_wxyz": [
-          -0.02212147671329573,
-          0.9795685882272797,
-          -0.19629683958335492,
-          -0.037730253060692526
+          0.0632086569177679,
+          0.9760864533908994,
+          -0.20300046668163432,
+          0.045284784690513315
         ],
         "offset_in_object_frame_m": [
-          0.049681987733137284,
-          0.041318682929678024,
-          0.019618620466882123
+          -0.02466832949365475,
+          0.011382762762381106,
+          0.022242325512089454
         ]
       },
       {
         "object": "small white piece",
         "arm": "arm1",
-        "pixels": 659,
+        "pixels": 871,
+        "view": {
+          "initial_pixels": 871,
+          "selected_pixels": 871,
+          "views_checked": 1,
+          "repositioned": false,
+          "azimuth_deg": 28.0,
+          "elevation_deg": -32.0,
+          "distance_m": 0.8,
+          "lookat": [
+            0.48,
+            0.0,
+            0.2185
+          ]
+        },
+        "model_called": true,
         "object_center": [
-          0.4757526992891972,
-          -0.06141942547760232,
+          0.4507960134224539,
+          -0.09049225431635184,
           0.16035519565981102
         ],
-        "time": 23.699999999997743,
-        "projected_points_outside_bbox_p95_m": 0.0005796736348136766,
-        "candidates": 1,
-        "score": 0.16247202455997467,
-        "point": [
-          0.4620043933391571,
-          -0.09617908298969269,
-          0.19280359148979187
-        ],
-        "quaternion_wxyz": [
-          0.6509899409038801,
-          0.6018945329841155,
-          -0.3791959275361465,
-          -0.264849988759293
-        ],
-        "offset_in_object_frame_m": [
-          -0.029640324526244932,
-          -0.02277500535307538,
-          0.03244839582998085
-        ]
+        "time": 17.01000000000145,
+        "projected_points_outside_bbox_p95_m": 0.0005569669599365182,
+        "candidates": 0
       }
     ],
     "closes": [
       {
         "object": "white structure",
         "actual_tcp_before_close": [
-          0.5152984749853131,
-          0.015797639554187032,
-          0.2932752808681997
+          0.5249843561119367,
+          0.06042578516925678,
+          0.2863693698727168
         ],
-        "tcp_error_m": 0.12464686329725452,
-        "object_motion_before_close_m": 0.0832271884129132,
+        "tcp_error_m": 0.10559692784129955,
+        "object_motion_before_close_m": 0.05705258030590046,
         "pinched_during_close": []
       },
       {
         "object": "white structure",
         "actual_tcp_before_close": [
-          -0.7898726269919978,
-          0.28399438194080945,
-          0.14649250986538054
+          0.752986189467498,
+          0.33992400198397765,
+          0.1969624491031826
         ],
-        "tcp_error_m": 1.4059702992947665,
-        "object_motion_before_close_m": 0.0,
-        "pinched_during_close": []
-      },
-      {
-        "object": "small white piece",
-        "actual_tcp_before_close": [
-          0.4561278323575178,
-          -0.03974435593355195,
-          0.23251250867056453
-        ],
-        "tcp_error_m": 0.06925467847403155,
-        "object_motion_before_close_m": 0.03036442867873712,
+        "tcp_error_m": 0.4464727630774045,
+        "object_motion_before_close_m": 1.97758476261356e-16,
         "pinched_during_close": []
       }
     ],
@@ -559,20 +855,37 @@
     "title": "Move the yellow die",
     "geometric": false,
     "network": false,
-    "normal": false,
+    "normal": true,
     "failure_reason": {
-      "code": "no_grasp_candidates",
-      "label": "Contact-GraspNet returned no grasp candidate for yellow dice.",
-      "object": "yellow dice",
-      "model_called": true,
-      "visible_pixels": 248,
-      "candidate_count": 0
+      "code": "physical_goal_failed",
+      "label": "The original goal calls for a green bowl, which is absent from the reconstructed scene.",
+      "checks": [
+        {
+          "check": "missing_object",
+          "object": "green bowl"
+        }
+      ]
     },
     "queries": [
       {
         "object": "yellow dice",
         "arm": null,
         "pixels": 248,
+        "view": {
+          "initial_pixels": 248,
+          "selected_pixels": 248,
+          "views_checked": 1,
+          "repositioned": false,
+          "azimuth_deg": 28.0,
+          "elevation_deg": -32.0,
+          "distance_m": 0.909790895510523,
+          "lookat": [
+            0.47736,
+            -0.006975000000000002,
+            0.20425
+          ]
+        },
+        "model_called": true,
         "object_center": [
           0.66703,
           -0.04855,
@@ -580,10 +893,39 @@
         ],
         "time": 0.0,
         "projected_points_outside_bbox_p95_m": 0.0007809597669283602,
-        "candidates": 0
+        "candidates": 8,
+        "score": 0.20239509642124176,
+        "point": [
+          0.650718679399333,
+          -0.052468932041080274,
+          0.13023667035261344
+        ],
+        "quaternion_wxyz": [
+          0.042086625524894596,
+          0.7460405655259762,
+          -0.6592159008284848,
+          -0.08418186643510792
+        ],
+        "offset_in_object_frame_m": [
+          -0.01631132060066698,
+          -0.003918932041080272,
+          -0.015119766654011046
+        ]
       }
     ],
-    "closes": [],
+    "closes": [
+      {
+        "object": "yellow dice",
+        "actual_tcp_before_close": [
+          0.6589969869120327,
+          -0.05446800191159281,
+          0.14586699979876022
+        ],
+        "tcp_error_m": 0.017799827364811536,
+        "object_motion_before_close_m": 1.2413468134520045e-06,
+        "pinched_during_close": []
+      }
+    ],
     "sides": [
       "left"
     ],
@@ -594,28 +936,90 @@
     "title": "Stack the small white box",
     "geometric": true,
     "network": false,
-    "normal": false,
+    "normal": true,
     "failure_reason": {
-      "code": "target_not_visible",
-      "label": "No visible target pixels for small white box. Contact-GraspNet was never queried for this grasp.",
-      "object": "small white box",
-      "model_called": false,
-      "visible_pixels": 0
+      "code": "physical_goal_failed",
+      "label": "The robot grasped the small white box, but at the end it had no contact with the brown box. The small white box was touching the tabletop. The center of the small white box ended outside the footprint of the brown box. The bottom of the small white box ended 51.0 mm below the receiving surface. The height tolerance is under 9 mm.",
+      "checks": [
+        {
+          "check": "support_contact",
+          "contact": false
+        },
+        {
+          "check": "on_footprint",
+          "center_in_receiver_m": [
+            -0.025321768172418983,
+            0.06907041064058685,
+            -0.016500000000001295
+          ]
+        },
+        {
+          "check": "on_height",
+          "signed_vertical_gap_m": -0.051000000000005305,
+          "maximum_absolute_m": 0.009
+        }
+      ]
     },
     "queries": [
       {
         "object": "small white box",
         "arm": null,
-        "pixels": 0,
+        "pixels": 2754,
+        "view": {
+          "initial_pixels": 0,
+          "selected_pixels": 2754,
+          "views_checked": 25,
+          "repositioned": true,
+          "azimuth_deg": 0.0,
+          "elevation_deg": -75.0,
+          "distance_m": 0.42,
+          "lookat": [
+            0.52399,
+            0.06044,
+            0.13885460864658586
+          ]
+        },
+        "model_called": true,
         "object_center": [
           0.52399,
           0.06044,
           0.13885460864658586
         ],
-        "time": 0.0
+        "time": 0.0,
+        "projected_points_outside_bbox_p95_m": 9.340620018947511e-05,
+        "candidates": 1,
+        "score": 0.16432690620422363,
+        "point": [
+          0.5171632766723633,
+          0.07075373083353043,
+          0.12500977516174316
+        ],
+        "quaternion_wxyz": [
+          0.13610012858039341,
+          0.9875960608471028,
+          -0.07693327340307914,
+          -0.01456183515814167
+        ],
+        "offset_in_object_frame_m": [
+          -0.0068267233276366746,
+          0.010313730833530425,
+          -0.013844833484842695
+        ]
       }
     ],
-    "closes": [],
+    "closes": [
+      {
+        "object": "small white box",
+        "actual_tcp_before_close": [
+          0.5062739174088877,
+          0.08583363598489552,
+          0.14736857381479096
+        ],
+        "tcp_error_m": 0.02908431814140982,
+        "object_motion_before_close_m": 5.870132242791204e-07,
+        "pinched_during_close": []
+      }
+    ],
     "sides": [
       "right"
     ],
