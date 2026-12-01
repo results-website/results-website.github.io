@@ -1,0 +1,156 @@
+{
+  "draw": 14,
+  "verified_identical_original_trace": true,
+  "original_pass": false,
+  "whole_body_contact_score": {
+    "requirements": [
+      {
+        "kind": "pinch",
+        "object": 1,
+        "hand": "right",
+        "passed": false
+      }
+    ],
+    "passed": false,
+    "milestones": [
+      {
+        "goal": [
+          "out",
+          1,
+          0
+        ],
+        "first_time": null
+      }
+    ],
+    "terminal": false,
+    "object_ids_pinched": [
+      0
+    ]
+  },
+  "closes": [
+    {
+      "side": "left",
+      "target": 0,
+      "object": "lamp base",
+      "close_time": 3.809999999999802,
+      "sampled_point": [
+        0.37424086438295795,
+        0.021849476310487198,
+        0.18126362660947706
+      ],
+      "move": {
+        "goal": [
+          0.37424086438295795,
+          0.021849476310487198,
+          0.18126362660947706
+        ],
+        "actual": [
+          0.3799335960580847,
+          0.025383153580052685,
+          0.18621360599321224
+        ],
+        "error_m": 0.008330448059368617,
+        "ik_residual_m": 7.440475719201811e-05,
+        "orientation_error_deg": 1.2632953823468924
+      },
+      "object_shift_before_close_m": 0.0009749274735604783,
+      "center_at_close": [
+        0.3740070218186752,
+        0.02090749994063486,
+        0.16835519565981008
+      ],
+      "pads_before": [
+        [],
+        []
+      ],
+      "loaded_contacts_before_close": [
+        [
+          "hand / peer_hand",
+          21.00150107296623
+        ]
+      ],
+      "held_during_close": [
+        0
+      ],
+      "pads_after": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "side": "right",
+      "target": 1,
+      "object": "lamp bulb",
+      "close_time": 15.740000000001926,
+      "sampled_point": [
+        0.3651233531609336,
+        0.8016533936066137,
+        0.022401850282209708
+      ],
+      "move": {
+        "goal": [
+          0.3651233531609336,
+          0.8016533936066137,
+          0.022401850282209708
+        ],
+        "actual": [
+          0.1310189699201514,
+          -0.014327078278476355,
+          0.22648876134471768
+        ],
+        "error_m": 0.8730867425504738,
+        "ik_residual_m": 0.3978992800199057,
+        "orientation_error_deg": 115.59767569126204
+      },
+      "object_shift_before_close_m": 2.5822225685226075,
+      "center_at_close": [
+        1.6756565801446366,
+        3.026597445075579,
+        0.022550820218828038
+      ],
+      "pads_before": [
+        [],
+        []
+      ],
+      "loaded_contacts_before_close": [
+        [
+          "peer_link6 / link6",
+          118.83184567263989
+        ]
+      ],
+      "held_during_close": [],
+      "pads_after": [
+        [],
+        []
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "object": "lamp base",
+      "ever_pinched": true,
+      "pinch_frames": 735,
+      "max_rise_m": 0.006642909308680833,
+      "final_displacement_m": [
+        0.021373316315285218,
+        -0.02661531838268718,
+        0.000317234787057058
+      ]
+    },
+    {
+      "object": "lamp bulb",
+      "ever_pinched": false,
+      "pinch_frames": 0,
+      "max_rise_m": 0.0,
+      "final_displacement_m": [
+        2.430085205385104,
+        4.8990311117779,
+        -0.2127051828971851
+      ]
+    }
+  ]
+}

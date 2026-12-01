@@ -1,0 +1,29 @@
+{
+  "model": "Qwen3.5-9B",
+  "key": "547fe82397a5d1540ae3303591f43da36dabaee9e262d7af0010662367457f0a",
+  "source_sha256": "fd1a257be29259cd5d0bae98e746c6ce03f5fb750e22db383dcdc7908bd25552",
+  "reason": "The code executes a sequence of grasping, inserting a cable into a case, and placing the case down, which aligns with the core action of charging the device described in the instruction despite the instruction's specific environmental details.",
+  "comparison_raw": [
+    "The code executes a sequence of grasping, inserting a cable into a case, and placing the case down, which aligns with the core action of charging the device described in the instruction despite the instruction's specific environmental details.\nMATCH"
+  ],
+  "first_vote": "MATCH",
+  "decision": "KEEP",
+  "text": "Charge the AirPods using a lightning connector while sitting at a table with a green tablecloth and white background.",
+  "origin": "original",
+  "codeReading": {
+    "model": "Qwen2.5-Coder-7B-Instruct",
+    "sha256": "fd1a257be29259cd5d0bae98e746c6ce03f5fb750e22db383dcdc7908bd25552",
+    "text": "Hold the white case steady and insert the cable into its opening, then place it inside the white case.",
+    "decoding": "constrained",
+    "actions": [
+      {
+        "text": "Hold the white case steady and insert the cable into its opening, then place it inside the white case.",
+        "lines": [
+          5,
+          47
+        ],
+        "decoding": "constrained"
+      }
+    ]
+  }
+}
