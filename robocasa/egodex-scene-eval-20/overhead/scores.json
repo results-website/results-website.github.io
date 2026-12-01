@@ -2,15 +2,33 @@
   "per_query_seed": 20261201,
   "minimum_fingertip_clearance_m": 0.12,
   "two_arm_spacing_m": 0.2,
-  "original_passed": 0,
-  "final_passed": 0,
-  "points": 0,
-  "original_runs_completed": 9,
+  "original_passed": 2,
+  "final_passed": 4,
+  "points": 6,
+  "original_runs_completed": 18,
   "programs": [
     {
       "draw": 4,
+      "clip": "part2/basic_pick_place/1053",
+      "duration_s": 4.4,
       "title": "Transfer the brown egg",
       "policy_sha256": "272df890269a156b46359ca76eb669c1ba610be74275c275151c8a68202eb9be",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "ded9db64cba91f32128b8373b15f28156c2418dd00ce26f8f22359cb726ada1c",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "brown egg"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "orange bowl"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "brown egg"
+        }
+      ],
       "clearance_m": {
         "right": 0.12099951357772393
       },
@@ -21,6 +39,9 @@
         "goal": "Pick up the brown egg from the clear tupperware with the right hand and place it into the orange bowl.",
         "passed": false,
         "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "22b734a0eb3194b059bb88800f1010227d8cad60d23926e2fee48b96f3751987",
         "returned": true,
         "failure_reason": {
           "code": "physical_goal_failed",
@@ -44,6 +65,9 @@
         "goal": "Pick up the brown egg and place it on top of the orange bowl.",
         "passed": false,
         "reused": false,
+        "score_from_original": false,
+        "video": "final-rollout.mp4",
+        "video_sha256": "4c61775e2ce7d86786b7443fc7d06dad9630f5f4a61d1b80f3265944560afe9c",
         "returned": true,
         "failure_reason": {
           "code": "physical_goal_failed",
@@ -65,8 +89,22 @@
     },
     {
       "draw": 5,
+      "clip": "part2/assemble_disassemble_furniture_bench_square_table/5047",
+      "duration_s": 3.2666666666666666,
       "title": "Remove the desk leg",
       "policy_sha256": "aa6316e649ab9aea68cdf0a6f77c8a33ca344d4b37a644deb23c0cc3d653e078",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "46ecdb602585ba121d4ca418532c3ff1ec0cbedf812cc29149fceedda804a401",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "white block"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "white block"
+        }
+      ],
       "clearance_m": {
         "left": 0.12106025030285922
       },
@@ -77,6 +115,9 @@
         "goal": "Disassemble the square table while sitting at a green tablecloth-covered table with a white background.",
         "passed": false,
         "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "f7a97d3e7288b22a69acf8c9596b93678abcb986f07310fb1804b0b7819d50a3",
         "returned": true,
         "failure_reason": {
           "code": "physical_goal_failed",
@@ -95,6 +136,9 @@
         "goal": "Lift the white block and hold it.",
         "passed": false,
         "reused": false,
+        "score_from_original": false,
+        "video": "final-rollout.mp4",
+        "video_sha256": "f7a97d3e7288b22a69acf8c9596b93678abcb986f07310fb1804b0b7819d50a3",
         "returned": true,
         "failure_reason": {
           "code": "physical_goal_failed",
@@ -111,8 +155,26 @@
     },
     {
       "draw": 6,
+      "clip": "part2/assemble_disassemble_furniture_bench_lamp/1513",
+      "duration_s": 1.2666666666666666,
       "title": "Fit the lampshade",
       "policy_sha256": "1716f0af41de8b076013665dd64db2bf7217e7dd27c362cf83aa01e04c140ccf",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "567492904146190b24db12ec53441d9d6206beba320770664a734b87a95e6daf",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "lamp base"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "lamp shade"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "lamp shade"
+        }
+      ],
       "clearance_m": {
         "right": 0.12136921141021487
       },
@@ -123,6 +185,9 @@
         "goal": "Assemble the shade onto the lamp while sitting at a wooden table with a red background using the right hand.",
         "passed": false,
         "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "f75d2da441ff32caf1217b3a958b50fef1065ac87892dfb0a15a6f951d382166",
         "returned": true,
         "failure_reason": {
           "code": "physical_goal_failed",
@@ -143,7 +208,10 @@
       "final": {
         "goal": "Assemble the shade onto the lamp while sitting at a wooden table with a red background using the right hand.",
         "passed": false,
-        "reused": true,
+        "reused": false,
+        "score_from_original": true,
+        "video": "final-rollout.mp4",
+        "video_sha256": "072efa89cd9733e549a80cb8c636d52bde9886cbd5c13c849d0515da04b2eacf",
         "returned": true,
         "failure_reason": {
           "code": "physical_goal_failed",
@@ -163,8 +231,26 @@
     },
     {
       "draw": 9,
+      "clip": "part2/assemble_disassemble_furniture_bench_stool/8374",
+      "duration_s": 3.6,
       "title": "Disassemble the stool",
       "policy_sha256": "69896b25ada76468845161a6872585bac8c65394d2afbf4882126cab6bb495dd",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "c33bf00fb9dc61b00513eb594598b236ff12a8c2029b4522f98c05b496996120",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "tabletop"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "white cup"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "white cup"
+        }
+      ],
       "clearance_m": {
         "right": 0.12099797225400255
       },
@@ -175,6 +261,9 @@
         "goal": "Disassemble a bench stool on a green tablecloth while sitting against a blue background.",
         "passed": false,
         "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "1c9407d260c203047afd61388c7cc91f7bc1a2c79646c452fb5c4de278082e38",
         "returned": true,
         "failure_reason": {
           "code": "physical_goal_failed",
@@ -198,6 +287,9 @@
         "goal": "Pick up the white cup and place it on the table.",
         "passed": false,
         "reused": false,
+        "score_from_original": false,
+        "video": "final-rollout.mp4",
+        "video_sha256": "6f9c80d0cbbcde3f4c5d135bfdbf37d15d45946a246d047827e035cddf91129b",
         "returned": true,
         "failure_reason": {
           "code": "physical_goal_failed",
@@ -219,8 +311,34 @@
     },
     {
       "draw": 12,
+      "clip": "part1/charge_uncharge_airpods/270",
+      "duration_s": 2.2333333333333334,
       "title": "Connect the AirPods cable",
       "policy_sha256": "fd1a257be29259cd5d0bae98e746c6ce03f5fb750e22db383dcdc7908bd25552",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "870140f5831554c85e95ef8158774c3ab79c8954701d3570fe700a9dd0445faf",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "cable"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "opening for cable on white case"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "white case"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "cable"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "white case"
+        }
+      ],
       "clearance_m": {
         "left": 0.12110250062382016,
         "right": 0.12126093426393458
@@ -233,6 +351,9 @@
         "goal": "Charge the AirPods using a lightning connector while sitting at a table with a green tablecloth and white background.",
         "passed": false,
         "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "3cf2d099f79a66c3cd74baf97b752d95ab8dd701342584cca073f53e9520f31a",
         "returned": true,
         "failure_reason": {
           "code": "physical_goal_failed",
@@ -257,7 +378,10 @@
       "final": {
         "goal": "Charge the AirPods using a lightning connector while sitting at a table with a green tablecloth and white background.",
         "passed": false,
-        "reused": true,
+        "reused": false,
+        "score_from_original": true,
+        "video": "final-rollout.mp4",
+        "video_sha256": "37ffc6ef317550b46c3a71df14533414956cb12ed12c84b8012577c550ffc3bf",
         "returned": true,
         "failure_reason": {
           "code": "physical_goal_failed",
@@ -281,8 +405,30 @@
     },
     {
       "draw": 14,
+      "clip": "part2/assemble_disassemble_furniture_bench_lamp/728",
+      "duration_s": 3.433333333333333,
       "title": "Remove the lamp bulb",
       "policy_sha256": "6b3d5092343f7319dbc212eabcc72a28384040547c1fcedd341421645b73a894",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "1a74f98884861e71593ec974c0d5190acd493eb1417589207bacef769c477dab",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "lamp base"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "lamp bulb"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "lamp base"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "lamp bulb"
+        }
+      ],
       "clearance_m": {
         "left": 0.12097015974832925,
         "right": 0.12102034717208532
@@ -295,6 +441,9 @@
         "goal": "Disassemble the lamp by removing the bulb while sitting at a wooden table with a red background using the right hand.",
         "passed": false,
         "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "8ebaac4965659fcd062f4c381a4d1a86df7f1e9d7211a8d0e285c89d8638e843",
         "returned": true,
         "failure_reason": {
           "code": "physical_goal_failed",
@@ -318,6 +467,9 @@
         "goal": "Hold the lamp base steady and pull the lamp bulb, then place it on top of the lamp base.",
         "passed": false,
         "reused": false,
+        "score_from_original": false,
+        "video": "final-rollout.mp4",
+        "video_sha256": "6f32cde0586af0111194e49936345330e85d976634d7c63a580418e362fd6aa0",
         "returned": true,
         "failure_reason": {
           "code": "physical_goal_failed",
@@ -348,8 +500,26 @@
     },
     {
       "draw": 16,
+      "clip": "part5/vertical_pick_place/14573",
+      "duration_s": 1.8,
       "title": "Stand the box upright",
       "policy_sha256": "b722d371580e8fad7e5834cfb9b3636ec551d8f9f6a289b75096f0f7eb21a01f",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "5081542132222b0d468bb8dd4f6350d2ac810240087f7d7927d70879b9884faa",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "container"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "small white box"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "small white box"
+        }
+      ],
       "clearance_m": {
         "right": 0.12101674038866575
       },
@@ -360,6 +530,9 @@
         "goal": "Pick up the box from the wooden table and place it vertically at a new location.",
         "passed": false,
         "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "a0b7b548e644801b3c3c5efe596e25629087dff7055b8fc7ff20290af1a6124d",
         "returned": true,
         "failure_reason": {
           "code": "physical_goal_failed",
@@ -377,7 +550,10 @@
       "final": {
         "goal": "Pick up the box from the wooden table and place it vertically at a new location.",
         "passed": false,
-        "reused": true,
+        "reused": false,
+        "score_from_original": true,
+        "video": "final-rollout.mp4",
+        "video_sha256": "78a611042160986b9317ce6bc71de532bb3476a6548c6a319dce94934ce8fe45",
         "returned": true,
         "failure_reason": {
           "code": "physical_goal_failed",
@@ -394,8 +570,34 @@
     },
     {
       "draw": 17,
+      "clip": "part2/assemble_disassemble_furniture_bench_chair/482",
+      "duration_s": 4.3,
       "title": "Attach the chair piece",
       "policy_sha256": "66634deb30eef2ef84348f0f34816891d2d2285e4bcac8a2463b1f8d7d1f368f",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "e3e4c74e10d2308289614605990d0294a159dd8fef61e18de2cfae318c2d703a",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "small white piece"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "tabletop"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "white structure"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "small white piece"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "white structure"
+        }
+      ],
       "clearance_m": {
         "left": 0.12102881257659032,
         "right": 0.1210555252147601
@@ -408,6 +610,9 @@
         "goal": "Assemble a chair while sitting against a lavender background.",
         "passed": false,
         "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "a90485b918dc438f29d7d628108708440bc5e0a7d06fe5f69b786cced823766e",
         "returned": true,
         "failure_reason": {
           "code": "physical_goal_failed",
@@ -432,7 +637,10 @@
       "final": {
         "goal": "Assemble a chair while sitting against a lavender background.",
         "passed": false,
-        "reused": true,
+        "reused": false,
+        "score_from_original": true,
+        "video": "final-rollout.mp4",
+        "video_sha256": "a90485b918dc438f29d7d628108708440bc5e0a7d06fe5f69b786cced823766e",
         "returned": true,
         "failure_reason": {
           "code": "physical_goal_failed",
@@ -456,8 +664,26 @@
     },
     {
       "draw": 18,
+      "clip": "part2/basic_pick_place/3781",
+      "duration_s": 1.8666666666666667,
       "title": "Move the yellow die",
       "policy_sha256": "25ee09a8881c219dd4195681f5fc73f78a9dda0d5ecb608c4a4b73f59294b58a",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "582b5641a283a2bb7d2dc054fd8038d6f223ca5fb7701a6bee3cd655497c9690",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "orange plate"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "yellow dice"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "yellow dice"
+        }
+      ],
       "clearance_m": {
         "left": 0.12100443809957545
       },
@@ -468,6 +694,9 @@
         "goal": "Pick up the yellow dice from the table with the left hand and place it into the green bowl.",
         "passed": false,
         "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "4590c2ea35c98d89af63f2d33cecd3c8bc55a6bddd962e3e8d735cca9f0d4706",
         "returned": false,
         "failure_reason": {
           "code": "no_grasp_candidates",
@@ -492,6 +721,9 @@
         "goal": "Pick up the yellow dice and place them on top of the orange plate.",
         "passed": false,
         "reused": false,
+        "score_from_original": false,
+        "video": "final-rollout.mp4",
+        "video_sha256": "4590c2ea35c98d89af63f2d33cecd3c8bc55a6bddd962e3e8d735cca9f0d4706",
         "returned": false,
         "failure_reason": {
           "code": "no_grasp_candidates",
@@ -510,8 +742,26 @@
     },
     {
       "draw": 20,
+      "clip": "part5/stack/4042",
+      "duration_s": 4.633333333333334,
       "title": "Stack the small white box",
       "policy_sha256": "83600a20cdc3e0121d6ff10bf3d05180c05c21e7e08bdf7d559b1e0a18f4e9c0",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "a793c2eb9268b8c2244215e05f39141fffa2fbc821fff5548d780f4fcfcbb2d5",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "brown box"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "small white box"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "small white box"
+        }
+      ],
       "clearance_m": {
         "right": 0.12100364937081318
       },
@@ -522,6 +772,9 @@
         "goal": "Stack the tape on top of another object on a green tablecloth while sitting against a blue background.",
         "passed": false,
         "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "d524b33a37f7407e16382ef1d15c3220d3f7908a9cc649c4e9eada8986c0fe4b",
         "returned": true,
         "failure_reason": {
           "code": "physical_goal_failed",
@@ -552,6 +805,9 @@
         "goal": "Pick up the small white box and place it on top of the brown box.",
         "passed": false,
         "reused": false,
+        "score_from_original": false,
+        "video": "final-rollout.mp4",
+        "video_sha256": "894c44e9b981e75b78c1ada3cf7747ca5d8dd14e46423efa663845725ba56602",
         "returned": true,
         "failure_reason": {
           "code": "physical_goal_failed",
@@ -573,6 +829,1159 @@
               "check": "on_height",
               "signed_vertical_gap_m": -0.05100000000000002,
               "maximum_absolute_m": 0.009
+            }
+          ]
+        }
+      }
+    },
+    {
+      "draw": 21,
+      "clip": "part2/assemble_disassemble_furniture_bench_lamp/2109",
+      "duration_s": 1.0666666666666667,
+      "title": "Disassemble the shade from the lamp",
+      "policy_sha256": "88d58d5c4c991da7edf3182257a501d436bca4d5f7dc518ea0ffb07bb000ab3a",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "7b7a3fa9b7c169ca4a0cf8d60dc3f5efe2ee0c0058b3177b88d757b7248c9d46",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "lamp base"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "lamp shade"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "tabletop"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "lamp base"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "lamp shade"
+        }
+      ],
+      "clearance_m": {
+        "left": 0.12099548282117215,
+        "right": 0.12101402640150041
+      },
+      "sides": [
+        "left",
+        "right"
+      ],
+      "original": {
+        "goal": "Disassemble the shade from the lamp while sitting at a wooden table with a red background using the right hand.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "a1eb91fa96c62db8dd30bac1600efa643839b8b4e99ef8934aa0792b89112f2b",
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The end pose failed the required 2 mm clearance between the parts\u2019 bounding boxes. The right gripper never recorded the required two-finger grasp on the lamp shade.",
+          "checks": [
+            {
+              "check": "out_clearance",
+              "final_signed_clearance_m": -0.04305070913348956,
+              "minimum_exclusive_m": 0.002
+            },
+            {
+              "check": "pinch",
+              "object": "lamp shade",
+              "side": "right"
+            }
+          ]
+        },
+        "closed_on_requested_object": false
+      },
+      "final": {
+        "goal": "Place the lamp base and the lamp shade on the table in that order.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": false,
+        "video": "final-rollout.mp4",
+        "video_sha256": "a4c3a4aca5036e8b07a0c376a5f2545bbca3fddfcce3b68e506add6d8e343c0e",
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The gripper never recorded a two-finger grasp on the lamp base. It did grasp the lamp shade. At the last attempt the tool was 392.0 mm from its requested grasp point, and the object had moved 0.0 mm since sampling. The lamp shade had no direct contact with the tabletop at the end.",
+          "checks": [
+            {
+              "check": "no_target_grasp",
+              "object": "lamp base",
+              "pinched_objects": [
+                "lamp shade"
+              ]
+            },
+            {
+              "check": "gripper_close",
+              "tool_error_m": 0.39198739976870567,
+              "object_motion_m": 4.6266995414772677e-07
+            },
+            {
+              "check": "table_contact",
+              "object": "lamp shade"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "draw": 23,
+      "clip": "part2/basic_pick_place/5309",
+      "duration_s": 4.233333333333333,
+      "title": "Pick up the blue plushie from the wooden table with the right hand and place it in the brown barrel",
+      "policy_sha256": "184b70fa4b65a280ea44cc9dce083f375ec2e1d2ee4fe5117131d595866397a7",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "8caab53a1f7b62fd5d760b11b184d4e90f921fbb5a4fbd85a5741d3627c56010",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "blue plushie"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "tabletop"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "blue plushie"
+        }
+      ],
+      "clearance_m": {
+        "right": 0.12111941429045595
+      },
+      "sides": [
+        "right"
+      ],
+      "original": {
+        "goal": "Pick up the blue plushie from the wooden table with the right hand and place it in the brown barrel.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "ce214c801b55c8bd425794841ff27c169a02da7c17d90fecd997f875cafe2b17",
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The gripper never recorded a two-finger grasp on the blue plushie. At the last attempt the tool was 76.7 mm from its requested grasp point, and the object had moved 0.0 mm since sampling.",
+          "checks": [
+            {
+              "check": "no_target_grasp",
+              "object": "blue plushie",
+              "pinched_objects": []
+            },
+            {
+              "check": "gripper_close",
+              "tool_error_m": 0.0766678556304079,
+              "object_motion_m": 1.8104181838639383e-05
+            }
+          ]
+        },
+        "closed_on_requested_object": false
+      },
+      "final": {
+        "goal": "Pick up the blue plushie and place it on the table.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": false,
+        "video": "final-rollout.mp4",
+        "video_sha256": "76a4bc9ee8ce74131dd4dbd6561abaa464d3e0fdbfcd23de48f28b7b107b4091",
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The gripper never recorded a two-finger grasp on the blue plushie. At the last attempt the tool was 76.7 mm from its requested grasp point, and the object had moved 0.0 mm since sampling.",
+          "checks": [
+            {
+              "check": "no_target_grasp",
+              "object": "blue plushie",
+              "pinched_objects": []
+            },
+            {
+              "check": "gripper_close",
+              "tool_error_m": 0.0766678556304079,
+              "object_motion_m": 1.8104181838639383e-05
+            }
+          ]
+        }
+      }
+    },
+    {
+      "draw": 25,
+      "clip": "part2/assemble_disassemble_furniture_bench_desk/57",
+      "duration_s": 6.966666666666667,
+      "title": "Disassemble a desk",
+      "policy_sha256": "d9152b6e3d73a75c01d283f5731938aa90632d3247b56e4351462a0b881e4a92",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "3e4408ccfc0f870fb68faabc81cc1d7ceb9811f95e704b4564de169788e0538e",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "tabletop"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "white block"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "white block"
+        }
+      ],
+      "clearance_m": {
+        "left": 0.12112446295440071
+      },
+      "sides": [
+        "left"
+      ],
+      "original": {
+        "goal": "Disassemble a desk while sitting at a table with a green tablecloth and white background.",
+        "passed": true,
+        "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "8227bf1081a5ee974119c5c3c68187abe496e85629682d661c37a160136ce3c6",
+        "returned": true,
+        "failure_reason": null,
+        "closed_on_requested_object": true
+      },
+      "final": {
+        "goal": "Pick up the white block and place it on the table.",
+        "passed": true,
+        "reused": false,
+        "score_from_original": false,
+        "video": "final-rollout.mp4",
+        "video_sha256": "8227bf1081a5ee974119c5c3c68187abe496e85629682d661c37a160136ce3c6",
+        "returned": true,
+        "failure_reason": null
+      }
+    },
+    {
+      "draw": 27,
+      "clip": "part2/basic_pick_place/1131",
+      "duration_s": 3.533333333333333,
+      "title": "Pick up the pink plate from the wood table with the right hand and place it on the gray Tupperware",
+      "policy_sha256": "0c2c4b76a347973e3f2888515842c72faecee795db93bb63ad50b93f12afffb1",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "15c9788e6420a0ad236dfd05a427e719a4d41214d7c9b36da3fbf7b6f21c653b",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "gray container"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "pink plate"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "pink plate"
+        }
+      ],
+      "clearance_m": {
+        "right": 0.12102113660491343
+      },
+      "sides": [
+        "right"
+      ],
+      "original": {
+        "goal": "Pick up the pink plate from the wood table with the right hand and place it on the gray Tupperware.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "d307e5f5ef10086dcabe9aaa376f08a5719644e639907691100195ca2d0abad3",
+        "returned": false,
+        "failure_reason": {
+          "code": "no_grasp_candidates",
+          "label": "Contact-GraspNet returned no grasp candidate for pink plate.",
+          "object": "pink plate",
+          "model_called": true,
+          "visible_pixels": 244,
+          "candidate_count": 0,
+          "checks": [
+            {
+              "check": "no_grasp_candidates"
+            }
+          ]
+        },
+        "closed_on_requested_object": false
+      },
+      "final": {
+        "goal": "Pick up the pink plate from the wood table with the right hand and place it on the gray Tupperware.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": true,
+        "video": "final-rollout.mp4",
+        "video_sha256": "d307e5f5ef10086dcabe9aaa376f08a5719644e639907691100195ca2d0abad3",
+        "returned": false,
+        "failure_reason": {
+          "code": "no_grasp_candidates",
+          "label": "Contact-GraspNet returned no grasp candidate for pink plate.",
+          "object": "pink plate",
+          "model_called": true,
+          "visible_pixels": 244,
+          "candidate_count": 0,
+          "checks": [
+            {
+              "check": "no_grasp_candidates"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "draw": 28,
+      "clip": "part5/stack/5824",
+      "duration_s": 2.0,
+      "title": "Stack the Plushie on top of the box on the red tablecloth",
+      "policy_sha256": "2ab40cd4f796040ed9606f70e9673225f77fb50f4fd78e5853646bd678f75542",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "88f2a52caf835b87ca66113e50cffd2b1e30480a6fca4997ef864862e1c68105",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "box"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "plushie"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "plushie"
+        }
+      ],
+      "clearance_m": {
+        "right": 0.12131537221402364
+      },
+      "sides": [
+        "right"
+      ],
+      "original": {
+        "goal": "Stack the Plushie on top of the box on the red tablecloth.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "1a1e3cfb63c16aef5a3bdd3c0dde52f5b4bef8b8e338a29cd6e2fea45fbcfde8",
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The robot grasped the plushie, but at the end it had no contact with the brown box. The plushie was touching the tabletop. The center of the plushie ended outside the footprint of the brown box. The bottom of the plushie ended 75.1 mm below the receiving surface. The height tolerance is under 9 mm.",
+          "checks": [
+            {
+              "check": "support_contact",
+              "contact": false
+            },
+            {
+              "check": "on_footprint",
+              "center_in_receiver_m": [
+                -0.18931588635889504,
+                0.0007435441690340169,
+                -0.014163306734872164
+              ]
+            },
+            {
+              "check": "on_height",
+              "signed_vertical_gap_m": -0.07512067446213594,
+              "maximum_absolute_m": 0.009
+            }
+          ]
+        },
+        "closed_on_requested_object": false
+      },
+      "final": {
+        "goal": "Stack the Plushie on top of the box on the red tablecloth.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": true,
+        "video": "final-rollout.mp4",
+        "video_sha256": "3aa5665d3dd495997f4ef2eb91b8cc8804813472bb5376bdb84b4fa07ad94f16",
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The robot grasped the plushie, but at the end it had no contact with the brown box. The plushie was touching the tabletop. The center of the plushie ended outside the footprint of the brown box. The bottom of the plushie ended 75.1 mm below the receiving surface. The height tolerance is under 9 mm.",
+          "checks": [
+            {
+              "check": "support_contact",
+              "contact": false
+            },
+            {
+              "check": "on_footprint",
+              "center_in_receiver_m": [
+                -0.18931588635889504,
+                0.0007435441690340169,
+                -0.014163306734872164
+              ]
+            },
+            {
+              "check": "on_height",
+              "signed_vertical_gap_m": -0.07512067446213594,
+              "maximum_absolute_m": 0.009
+            }
+          ]
+        }
+      }
+    },
+    {
+      "draw": 29,
+      "clip": "part2/basic_pick_place/11208",
+      "duration_s": 1.9,
+      "title": "Pick up the white ice cube from the table with the right hand and place it into the green bowl",
+      "policy_sha256": "bf04b40adfb69e37672404cf08caaf0823c21b814523d917ca3d8d205c894a6b",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "a930ff390f4e6959478d88a3571429de4b2e84a2d671203f930110dff7fe6369",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "green bowl"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "white ice cube"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "white ice cube"
+        }
+      ],
+      "clearance_m": {
+        "right": 0.12101099763291184
+      },
+      "sides": [
+        "right"
+      ],
+      "original": {
+        "goal": "Pick up the white ice cube from the table with the right hand and place it into the green bowl.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "c8818fac20692686fd16a28eaec3d4c71a65e7dfbb6bffbdc5cabef7e7be0cf1",
+        "returned": false,
+        "failure_reason": {
+          "code": "no_grasp_candidates",
+          "label": "Contact-GraspNet returned no grasp candidate for white ice cube.",
+          "object": "white ice cube",
+          "model_called": true,
+          "visible_pixels": 105,
+          "candidate_count": 0,
+          "checks": [
+            {
+              "check": "no_grasp_candidates"
+            }
+          ]
+        },
+        "closed_on_requested_object": false
+      },
+      "final": {
+        "goal": "Pick up the white ice cube from the table with the right hand and place it into the green bowl.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": true,
+        "video": "final-rollout.mp4",
+        "video_sha256": "c8818fac20692686fd16a28eaec3d4c71a65e7dfbb6bffbdc5cabef7e7be0cf1",
+        "returned": false,
+        "failure_reason": {
+          "code": "no_grasp_candidates",
+          "label": "Contact-GraspNet returned no grasp candidate for white ice cube.",
+          "object": "white ice cube",
+          "model_called": true,
+          "visible_pixels": 105,
+          "candidate_count": 0,
+          "checks": [
+            {
+              "check": "no_grasp_candidates"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "draw": 31,
+      "clip": "part2/basic_pick_place/2989",
+      "duration_s": 2.533333333333333,
+      "title": "Pick up the green block from the table with the right hand and place it in the gray tray",
+      "policy_sha256": "1f3824ea2c8013f5c77f07cd6dc5fcd12b57ad4ba9791f2cc003abea5858ca0f",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "40556b8a303c42cab21c81c383e08aa9362a2e81573ccf57946dd1820647630d",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "gray tray"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "green block"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "green block"
+        }
+      ],
+      "clearance_m": {
+        "right": 0.12099761900173145
+      },
+      "sides": [
+        "right"
+      ],
+      "original": {
+        "goal": "Pick up the green block from the table with the right hand and place it in the gray tray.",
+        "passed": true,
+        "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "3ac79ba7a26580be1362e6af6f1872abf6f61036e2e7b0984484dfb1b38d952a",
+        "returned": true,
+        "failure_reason": null,
+        "closed_on_requested_object": true
+      },
+      "final": {
+        "goal": "Pick up the green block from the table with the right hand and place it in the gray tray.",
+        "passed": true,
+        "reused": false,
+        "score_from_original": true,
+        "video": "final-rollout.mp4",
+        "video_sha256": "3ac79ba7a26580be1362e6af6f1872abf6f61036e2e7b0984484dfb1b38d952a",
+        "returned": true,
+        "failure_reason": null
+      }
+    },
+    {
+      "draw": 32,
+      "clip": "part4/pick_place_food/789",
+      "duration_s": 3.566666666666667,
+      "title": "Pick the food item from the plate and place it back into the food basket",
+      "policy_sha256": "d70dcc77b6c405f1470b60739fdd9bf3c44ff42df2b51fa3fd8587147c058dc2",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "9679d0862f3ed122e345991f245b373eed137d1db039f4fed52a8fb11ba91cfc",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "basket"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "lime"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "mango"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "lime"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "mango"
+        }
+      ],
+      "clearance_m": {
+        "right": 0.12100063011943318
+      },
+      "sides": [
+        "right"
+      ],
+      "original": {
+        "goal": "Pick the food item from the plate and place it back into the food basket.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "3ce0e165cbe9cbfb36d2ac07d6a1c64810e3fdc46c7c76e4936baedf0286c8df",
+        "returned": false,
+        "failure_reason": {
+          "code": "no_grasp_candidates",
+          "label": "Contact-GraspNet returned no grasp candidate for mango.",
+          "object": "mango",
+          "model_called": true,
+          "visible_pixels": 153,
+          "candidate_count": 0,
+          "checks": [
+            {
+              "check": "no_grasp_candidates"
+            }
+          ]
+        },
+        "closed_on_requested_object": false
+      },
+      "final": {
+        "goal": "Pick the food item from the plate and place it back into the food basket.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": true,
+        "video": "final-rollout.mp4",
+        "video_sha256": "3ce0e165cbe9cbfb36d2ac07d6a1c64810e3fdc46c7c76e4936baedf0286c8df",
+        "returned": false,
+        "failure_reason": {
+          "code": "no_grasp_candidates",
+          "label": "Contact-GraspNet returned no grasp candidate for mango.",
+          "object": "mango",
+          "model_called": true,
+          "visible_pixels": 153,
+          "candidate_count": 0,
+          "checks": [
+            {
+              "check": "no_grasp_candidates"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "draw": 33,
+      "clip": "part5/stack_remove_jenga/144",
+      "duration_s": 3.466666666666667,
+      "title": "Pick up the block from the table and stack it back onto the jenga tower",
+      "policy_sha256": "a59fabf6d744637a8c19b561f0afa030caeef7473da2feceafc8bc563af98924",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "0086d3150d0d43d20a0e21c4372ef1525c7e4fb71851ffda1cd6cd5b973381a7",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "block"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "tower"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "block"
+        }
+      ],
+      "clearance_m": {
+        "right": 0.1211516294194277
+      },
+      "sides": [
+        "right"
+      ],
+      "original": {
+        "goal": "Pick up the block from the table and stack it back onto the jenga tower.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "d867bf528a5d24c66c5cb68faac8c93c2bcb1d2db3c8151a64e2e74affd14538",
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The robot grasped the block, but at the end it had no contact with the jenga tower. The block was touching the tabletop. The center of the block ended outside the footprint of the jenga tower. The bottom of the block ended 108.0 mm below the receiving surface. The height tolerance is under 9 mm.",
+          "checks": [
+            {
+              "check": "support_contact",
+              "contact": false
+            },
+            {
+              "check": "on_footprint",
+              "center_in_receiver_m": [
+                -0.14685334578393333,
+                -0.007558809906329156,
+                -0.04804626029218484
+              ]
+            },
+            {
+              "check": "on_height",
+              "signed_vertical_gap_m": -0.10804626029426358,
+              "maximum_absolute_m": 0.009
+            }
+          ]
+        },
+        "closed_on_requested_object": false
+      },
+      "final": {
+        "goal": "Pick up the block from the table and stack it back onto the jenga tower.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": true,
+        "video": "final-rollout.mp4",
+        "video_sha256": "61616b2dbd634724bd55ed2ad4a08afdd92228d84af0a7fb40b2aae90c8ee3d6",
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The robot grasped the block, but at the end it had no contact with the jenga tower. The block was touching the tabletop. The center of the block ended outside the footprint of the jenga tower. The bottom of the block ended 108.0 mm below the receiving surface. The height tolerance is under 9 mm.",
+          "checks": [
+            {
+              "check": "support_contact",
+              "contact": false
+            },
+            {
+              "check": "on_footprint",
+              "center_in_receiver_m": [
+                -0.14685334578393333,
+                -0.007558809906329156,
+                -0.04804626029218484
+              ]
+            },
+            {
+              "check": "on_height",
+              "signed_vertical_gap_m": -0.10804626029426358,
+              "maximum_absolute_m": 0.009
+            }
+          ]
+        }
+      }
+    },
+    {
+      "draw": 34,
+      "clip": "part1/charge_uncharge_airpods/2199",
+      "duration_s": 3.3333333333333335,
+      "title": "Charge the AirPods using the lightning connector with the left hand",
+      "policy_sha256": "84ad957fa69b7eefdc50e3ba424407c7442e7df85479c96567e73f6d67a4d719",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "9aebaa72000fc01b7089ed33b8aa5367b7d07c6c4652d2ae9388b308e46f5e7d",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "airpods case"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "lightning connector"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "opening for lightning connector on airpods case"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "airpods case"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "lightning connector"
+        }
+      ],
+      "clearance_m": {
+        "left": 0.12113826964477811,
+        "right": 0.1210977960068371
+      },
+      "sides": [
+        "left",
+        "right"
+      ],
+      "original": {
+        "goal": "Charge the AirPods using the lightning connector with the left hand while sitting at a pink tablecloth with a lavender background.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "eddb98249c47cb9e09b93eb7117678ef788df6f5a6af05ec7b68315a029fc7cf",
+        "returned": false,
+        "failure_reason": {
+          "code": "no_grasp_candidates",
+          "label": "Contact-GraspNet returned no grasp candidate for lightning connector.",
+          "object": "lightning connector",
+          "model_called": true,
+          "visible_pixels": 3,
+          "candidate_count": 0,
+          "checks": [
+            {
+              "check": "no_grasp_candidates"
+            }
+          ]
+        },
+        "closed_on_requested_object": false
+      },
+      "final": {
+        "goal": "Charge the AirPods using the lightning connector with the left hand while sitting at a pink tablecloth with a lavender background.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": true,
+        "video": "final-rollout.mp4",
+        "video_sha256": "0fc1fd74969d02dc4c2112e381ceaaddacc817d207e24c95c6cd900b101a7755",
+        "returned": false,
+        "failure_reason": {
+          "code": "no_grasp_candidates",
+          "label": "Contact-GraspNet returned no grasp candidate for lightning connector.",
+          "object": "lightning connector",
+          "model_called": true,
+          "visible_pixels": 3,
+          "candidate_count": 0,
+          "checks": [
+            {
+              "check": "no_grasp_candidates"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "draw": 35,
+      "clip": "part2/insert_remove_furniture_bench_cabinet/2128",
+      "duration_s": 1.3,
+      "title": "Remove the dice from the cabinet on the furniture bench",
+      "policy_sha256": "91df5c26450684ffeb8d65c1d10afa6dd629649cd6f6689a56483b8094368c36",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "2eb6f9ef13615e25a93c2d26cb69fb3673b77709768d1765b3e7951a93e178bc",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "dice"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "dice"
+        }
+      ],
+      "clearance_m": {
+        "left": 0.12101386077016596
+      },
+      "sides": [
+        "left"
+      ],
+      "original": {
+        "goal": "Remove the dice from the cabinet on the furniture bench.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "e12997c69180a8054ea5bcdd2d0f38b11f5f85fd5ef975d2adea3515911a19b8",
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The original goal calls for a cabinet, which is absent from the reconstructed scene.",
+          "checks": [
+            {
+              "check": "missing_object",
+              "object": "cabinet"
+            }
+          ]
+        },
+        "closed_on_requested_object": false
+      },
+      "final": {
+        "goal": "Hold the dice.",
+        "passed": true,
+        "reused": false,
+        "score_from_original": false,
+        "video": "final-rollout.mp4",
+        "video_sha256": "e12997c69180a8054ea5bcdd2d0f38b11f5f85fd5ef975d2adea3515911a19b8",
+        "returned": true,
+        "failure_reason": null
+      }
+    },
+    {
+      "draw": 37,
+      "clip": "part2/assemble_disassemble_furniture_bench_drawer/4939",
+      "duration_s": 1.4,
+      "title": "Disassemble the drawer from the furniture bench back to stage 2",
+      "policy_sha256": "1c5ed789552c9e37787aac4905ae6e915762be39b8ce615c9289e09d47bba724",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "a2513cae2cc0e75b77f5b21e39c017d4759fee9fa3836c7ff43f63652d16da7a",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "white box"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "white box"
+        }
+      ],
+      "clearance_m": {
+        "right": 0.12100051306874363
+      },
+      "sides": [
+        "right"
+      ],
+      "original": {
+        "goal": "Disassemble the drawer from the furniture bench back to stage 2 while sitting at a table with a blue tablecloth and pink background.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "013d801e602401ff74c115b91cd5c9badd715020713888aeb113c394ac282c78",
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The robot grasped the white drawer. Its greatest movement relative to the white box was 5.5 mm. Removal requires more than 25 mm and clearance from the other part.",
+          "checks": [
+            {
+              "check": "out",
+              "maximum_relative_motion_m": 0.005452227445829599,
+              "minimum_exclusive_m": 0.025
+            }
+          ]
+        },
+        "closed_on_requested_object": true
+      },
+      "final": {
+        "goal": "Hold the white box.",
+        "passed": true,
+        "reused": false,
+        "score_from_original": false,
+        "video": "final-rollout.mp4",
+        "video_sha256": "2c50c6bfe496ff88a9f2dd03239357c7aa5e7edfa9733b9a52b718fb66fe1eff",
+        "returned": true,
+        "failure_reason": null
+      }
+    },
+    {
+      "draw": 38,
+      "clip": "part2/assemble_disassemble_furniture_bench_drawer/5980",
+      "duration_s": 1.9333333333333333,
+      "title": "Disassemble the drawer from furniture bench on a blue tablecloth with a pink background",
+      "policy_sha256": "d3997de258829f19dcc01e89c1e43921d4c24ce8242df50adbb9474da2fcfe82",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "096d70880238c2df9feb31b7eb00ad3d30908d4f37401d75b84e177661ff2f93",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "stack of white blocks"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "top block"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "stack of white blocks"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "top block"
+        }
+      ],
+      "clearance_m": {
+        "left": 0.12100996555307394,
+        "right": 0.12106580181961826
+      },
+      "sides": [
+        "left",
+        "right"
+      ],
+      "original": {
+        "goal": "Disassemble the drawer from furniture bench on a blue tablecloth with a pink background while sitting.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "1a70bab7c0b385afcb9fe7b9024117cbb7f36b1bcc0fab7180ed4710affd0b40",
+        "returned": false,
+        "failure_reason": {
+          "code": "execution_error",
+          "label": "'No independently registered scene object: stack of white blocks'",
+          "checks": [
+            {
+              "check": "execution_error"
+            }
+          ]
+        },
+        "closed_on_requested_object": false
+      },
+      "final": {
+        "goal": "Hold the stack of white blocks steady and take hold of the top block.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": false,
+        "video": "final-rollout.mp4",
+        "video_sha256": "43beed20dcd7138261e787f59e0dfe7d953c22c791a07a9b8986fbc08f6c6478",
+        "returned": false,
+        "failure_reason": {
+          "code": "no_grasp_candidates",
+          "label": "Contact-GraspNet returned no grasp candidate for top block.",
+          "object": "top block",
+          "model_called": true,
+          "visible_pixels": 44,
+          "candidate_count": 0,
+          "checks": [
+            {
+              "check": "no_grasp_candidates"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "draw": 39,
+      "clip": "part1/charge_uncharge_device/662",
+      "duration_s": 2.933333333333333,
+      "title": "Plug the gray phone into the USB-C cable on the blue tablecloth",
+      "policy_sha256": "4e25ae06b1ffba9289764d5c6d4fb2c5ea5bc612f74be8d075ba1ffe04a72632",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "7e1561a993d959dc90002eaec2a2117624701ca2d5391a2c4df34d0751196f5e",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "gray phone"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "opening for white cable on gray phone"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "white cable"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "gray phone"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "white cable"
+        }
+      ],
+      "clearance_m": {
+        "left": 0.12101643519850136,
+        "right": 0.12125824359123805
+      },
+      "sides": [
+        "left",
+        "right"
+      ],
+      "original": {
+        "goal": "Plug the gray phone into the USB-C cable on the blue tablecloth.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "9145394b7cd10f3ef0cfb35d62780243def21bd3ea35903d4e50710898f36b56",
+        "returned": false,
+        "failure_reason": {
+          "code": "no_grasp_candidates",
+          "label": "Contact-GraspNet returned no grasp candidate for white cable.",
+          "object": "white cable",
+          "model_called": true,
+          "visible_pixels": 82,
+          "candidate_count": 0,
+          "checks": [
+            {
+              "check": "no_grasp_candidates"
+            }
+          ]
+        },
+        "closed_on_requested_object": false
+      },
+      "final": {
+        "goal": "Hold the gray phone steady and insert the white cable into its opening, then place it on top of the gray phone.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": false,
+        "video": "final-rollout.mp4",
+        "video_sha256": "9145394b7cd10f3ef0cfb35d62780243def21bd3ea35903d4e50710898f36b56",
+        "returned": false,
+        "failure_reason": {
+          "code": "no_grasp_candidates",
+          "label": "Contact-GraspNet returned no grasp candidate for white cable.",
+          "object": "white cable",
+          "model_called": true,
+          "visible_pixels": 82,
+          "candidate_count": 0,
+          "checks": [
+            {
+              "check": "no_grasp_candidates"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "draw": 41,
+      "clip": "part1/charge_uncharge_device/4381",
+      "duration_s": 3.7666666666666666,
+      "title": "Plug the pink phone into the usb-c cable",
+      "policy_sha256": "965b495f01de390d51a46e10d6e639bf2a3d6b138b967db6be1f88f9a0c0c560",
+      "egocentric_video": "egocentric.mp4",
+      "egocentric_sha256": "2e6d1cacd3ba9a52a67a752267ede507a346dfdd809de01a6aa812d325106bfe",
+      "final_references": [
+        {
+          "api": "get_object_pose",
+          "name": "cable connector"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "opening for cable connector on phone"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "phone"
+        },
+        {
+          "api": "get_object_pose",
+          "name": "tabletop"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "cable connector"
+        },
+        {
+          "api": "sample_grasp_pose",
+          "name": "phone"
+        }
+      ],
+      "clearance_m": {
+        "left": 0.12101605099613669,
+        "right": 0.12131060388472845
+      },
+      "sides": [
+        "left",
+        "right"
+      ],
+      "original": {
+        "goal": "Plug the pink phone into the usb-c cable.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": false,
+        "video": "original-rollout.mp4",
+        "video_sha256": "b96f9e2f4ca84caf9fc559ffdbdd4b86515efc70ee6edeff04a2b515dd1aa6ab",
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The gripper never recorded a two-finger grasp on the white cable. At the last attempt the tool was 37.4 mm from its requested grasp point, and the object had moved 0.0 mm since sampling.",
+          "checks": [
+            {
+              "check": "no_target_grasp",
+              "object": "white cable",
+              "pinched_objects": []
+            },
+            {
+              "check": "gripper_close",
+              "tool_error_m": 0.03744190583647863,
+              "object_motion_m": 0.0
+            }
+          ]
+        },
+        "closed_on_requested_object": false
+      },
+      "final": {
+        "goal": "Pick up the phone and place it on the table, then insert the cable connector into the opening on the phone, then place it on top of the phone.",
+        "passed": false,
+        "reused": false,
+        "score_from_original": false,
+        "video": "final-rollout.mp4",
+        "video_sha256": "240498beffeb3225bbe210bcaf65a7a1562619eae379442387876b1db23c2f1e",
+        "returned": true,
+        "failure_reason": {
+          "code": "physical_goal_failed",
+          "label": "The gripper never recorded a two-finger grasp on the pink phone. At the last attempt the tool was 77.6 mm from its requested grasp point, and the object had moved 6.6 mm since sampling. The gripper never recorded a two-finger grasp on the white cable. At the last attempt the tool was 37.4 mm from its requested grasp point, and the object had moved 0.0 mm since sampling.",
+          "checks": [
+            {
+              "check": "no_target_grasp",
+              "object": "pink phone",
+              "pinched_objects": []
+            },
+            {
+              "check": "gripper_close",
+              "tool_error_m": 0.07755391942530553,
+              "object_motion_m": 0.006616507860934
+            },
+            {
+              "check": "no_target_grasp",
+              "object": "white cable",
+              "pinched_objects": []
+            },
+            {
+              "check": "gripper_close",
+              "tool_error_m": 0.03744190583647863,
+              "object_motion_m": 0.0
             }
           ]
         }

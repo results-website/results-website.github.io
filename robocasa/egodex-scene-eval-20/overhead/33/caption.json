@@ -1,0 +1,29 @@
+{
+  "model": "Qwen3.5-9B",
+  "key": "9174ed588a4d6401b2deea42f6207b156d6aecf3317a3b2332a47d3d354952c5",
+  "source_sha256": "a59fabf6d744637a8c19b561f0afa030caeef7473da2feceafc8bc563af98924",
+  "reason": "The code explicitly targets a \"tower\" object for stacking, which is compatible with the instruction's mention of a \"jenga tower\" despite the specific object name difference.",
+  "comparison_raw": [
+    "The code explicitly targets a \"tower\" object for stacking, which is compatible with the instruction's mention of a \"jenga tower\" despite the specific object name difference.\n\nMATCH"
+  ],
+  "first_vote": "MATCH",
+  "decision": "KEEP",
+  "text": "Pick up the block from the table and stack it back onto the jenga tower.",
+  "origin": "original",
+  "codeReading": {
+    "model": "Qwen2.5-Coder-7B-Instruct",
+    "sha256": "a59fabf6d744637a8c19b561f0afa030caeef7473da2feceafc8bc563af98924",
+    "text": "Pick up the block and place it on top of the tower.",
+    "decoding": "constrained",
+    "actions": [
+      {
+        "text": "Pick up the block and place it on top of the tower.",
+        "lines": [
+          5,
+          26
+        ],
+        "decoding": "constrained"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "model": "Qwen3.5-9B",
+  "key": "d43ed66d1e33ada05720b37622749fd0b50869159fbde80bbecc10ec235b2a5b",
+  "source_sha256": "184b70fa4b65a280ea44cc9dce083f375ec2e1d2ee4fe5117131d595866397a7",
+  "reason": "The code explicitly targets the table as the destination for the object, whereas the instruction requires placing the object into a barrel.",
+  "comparison_raw": [
+    "The code explicitly targets the table as the destination for the object, whereas the instruction requires placing the object into a barrel.\nCONFLICT"
+  ],
+  "first_vote": "CONFLICT",
+  "verification": {
+    "choice": "CONFLICT",
+    "reason": "The task label requires moving the blue plushie **from** the wooden table **to** the brown barrel. In contrast, the decoded actions describe moving the blue plushie **to** the table, implying a destination of the table rather than the barrel. These goals are directionally opposite regarding the final location of the object."
+  },
+  "verification_raw": [
+    "The task label requires moving the blue plushie **from** the wooden table **to** the brown barrel. In contrast, the decoded actions describe moving the blue plushie **to** the table, implying a destination of the table rather than the barrel. These goals are directionally opposite regarding the final location of the object.\n\nCONFLICT"
+  ],
+  "decision": "REWRITE",
+  "text": "Pick up the blue plushie and place it on the table.",
+  "origin": "code_reading",
+  "codeReading": {
+    "model": "Qwen2.5-Coder-7B-Instruct",
+    "sha256": "184b70fa4b65a280ea44cc9dce083f375ec2e1d2ee4fe5117131d595866397a7",
+    "text": "Pick up the blue plushie and place it on the table.",
+    "decoding": "constrained",
+    "actions": [
+      {
+        "text": "Pick up the blue plushie and place it on the table.",
+        "lines": [
+          5,
+          25
+        ],
+        "decoding": "constrained"
+      }
+    ]
+  }
+}

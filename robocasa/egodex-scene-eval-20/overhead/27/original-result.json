@@ -1,0 +1,85 @@
+{
+  "requirements": [
+    {
+      "kind": "pinch",
+      "object": 0,
+      "hand": "right",
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "milestones": [
+    {
+      "goal": [
+        "on",
+        0,
+        1
+      ],
+      "first_time": null
+    }
+  ],
+  "terminal": false,
+  "object_ids_pinched": [],
+  "excursions": [],
+  "draw": 27,
+  "goal": "Pick up the pink plate from the wood table with the right hand and place it on the gray Tupperware.",
+  "reused": false,
+  "policy_sha256": "0c2c4b76a347973e3f2888515842c72faecee795db93bb63ad50b93f12afffb1",
+  "scene_sha256": "0204fcf37ec33e73bd2aa80d5423df59635a051e40dd4bfc506d976165585920",
+  "start_sha256": "3de28465b59245ca0484c803ad0fd484f79b8f3b14bfcf5cd61cb4ddbcb921c0",
+  "frozen_scene_sha256": "31578797b894b4e691af31dd521d65daa1bc530ec45ab01d34d1864c1a82ed60",
+  "sides": [
+    "right"
+  ],
+  "error": "Contact-GraspNet returned zero candidates for pink plate",
+  "calls": [
+    {
+      "object": "pink plate",
+      "arm": null,
+      "pixels": 244,
+      "view": {
+        "initial_pixels": 244,
+        "selected_pixels": 244,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 1.1566244890912873,
+        "lookat": [
+          0.48,
+          0.0,
+          0.2005
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.4799999600481386,
+        1.8355807781901262e-08,
+        0.13443908708582702
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0008829877391282913,
+      "candidates": 0
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": {
+    "code": "no_grasp_candidates",
+    "label": "Contact-GraspNet returned no grasp candidate for pink plate.",
+    "object": "pink plate",
+    "model_called": true,
+    "visible_pixels": 244,
+    "candidate_count": 0,
+    "checks": [
+      {
+        "check": "no_grasp_candidates"
+      }
+    ]
+  }
+}

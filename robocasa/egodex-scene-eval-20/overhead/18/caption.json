@@ -1,0 +1,36 @@
+{
+  "model": "Qwen3.5-9B",
+  "key": "a90b87e0548abdcbcdbcbd25e43a035defa3384d69a40ec14cdcd638d3e96ab6",
+  "source_sha256": "25ee09a8881c219dd4195681f5fc73f78a9dda0d5ecb608c4a4b73f59294b58a",
+  "reason": "The code explicitly targets an orange plate as the destination, which directly contradicts the instruction's requirement to place the item into a green bowl.",
+  "comparison_raw": [
+    "The code explicitly targets an orange plate as the destination, which directly contradicts the instruction's requirement to place the item into a green bowl.\nCONFLICT"
+  ],
+  "first_vote": "CONFLICT",
+  "verification": {
+    "choice": "CONFLICT",
+    "reason": "**Comparison:** Both the task label and the decoded actions agree on the source (yellow dice) and the action type (pick up and place). However, they specify different destinations: the task label requires placing the dice into a **green bowl**, while the decoded actions describe placing them on top of an **orange plate**. Since the destination is a critical component of the manipulation goal, moving an object to a bowl versus a plate represents a clear incompatibility in the intended outcome."
+  },
+  "verification_raw": [
+    "**Comparison:**\nBoth the task label and the decoded actions agree on the source (yellow dice) and the action type (pick up and place). However, they specify different destinations: the task label requires placing the dice into a **green bowl**, while the decoded actions describe placing them on top of an **orange plate**. Since the destination is a critical component of the manipulation goal, moving an object to a bowl versus a plate represents a clear incompatibility in the intended outcome.\n\nCONFLICT"
+  ],
+  "decision": "REWRITE",
+  "text": "Pick up the yellow dice and place them on top of the orange plate.",
+  "origin": "code_reading",
+  "codeReading": {
+    "model": "Qwen2.5-Coder-7B-Instruct",
+    "sha256": "25ee09a8881c219dd4195681f5fc73f78a9dda0d5ecb608c4a4b73f59294b58a",
+    "text": "Pick up the yellow dice and place them on top of the orange plate.",
+    "decoding": "constrained",
+    "actions": [
+      {
+        "text": "Pick up the yellow dice and place them on top of the orange plate.",
+        "lines": [
+          5,
+          26
+        ],
+        "decoding": "constrained"
+      }
+    ]
+  }
+}

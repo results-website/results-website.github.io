@@ -1,0 +1,36 @@
+{
+  "model": "Qwen3.5-9B",
+  "key": "1cea71016c02eac040fb1183aa8d251b8ebe733694d22d358429292b74203e39",
+  "source_sha256": "69896b25ada76468845161a6872585bac8c65394d2afbf4882126cab6bb495dd",
+  "reason": "The code explicitly programs the robot to pick up a white cup and place it on a table, which directly contradicts the instruction's goal of disassembling a bench stool.",
+  "comparison_raw": [
+    "The code explicitly programs the robot to pick up a white cup and place it on a table, which directly contradicts the instruction's goal of disassembling a bench stool.\nCONFLICT"
+  ],
+  "first_vote": "CONFLICT",
+  "verification": {
+    "choice": "CONFLICT",
+    "reason": "The task label describes a complex manipulation involving the disassembly of a bench stool, whereas the decoded actions describe a simple object placement task involving picking up and setting down a white cup. The source objects (bench stool vs. white cup), the moving objects (stool parts vs. cup), the actions (disassembly vs. placement), and the destinations (implied separation vs. table surface) are entirely different. There is no overlap in the core manipulation being performed."
+  },
+  "verification_raw": [
+    "The task label describes a complex manipulation involving the disassembly of a bench stool, whereas the decoded actions describe a simple object placement task involving picking up and setting down a white cup. The source objects (bench stool vs. white cup), the moving objects (stool parts vs. cup), the actions (disassembly vs. placement), and the destinations (implied separation vs. table surface) are entirely different. There is no overlap in the core manipulation being performed.\n\nCONFLICT"
+  ],
+  "decision": "REWRITE",
+  "text": "Pick up the white cup and place it on the table.",
+  "origin": "code_reading",
+  "codeReading": {
+    "model": "Qwen2.5-Coder-7B-Instruct",
+    "sha256": "69896b25ada76468845161a6872585bac8c65394d2afbf4882126cab6bb495dd",
+    "text": "Pick up the white cup and place it on the table.",
+    "decoding": "constrained",
+    "actions": [
+      {
+        "text": "Pick up the white cup and place it on the table.",
+        "lines": [
+          5,
+          25
+        ],
+        "decoding": "constrained"
+      }
+    ]
+  }
+}

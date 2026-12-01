@@ -1,0 +1,105 @@
+{
+  "requirements": [
+    {
+      "kind": "pinch",
+      "object": 0,
+      "hand": "right",
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "milestones": [
+    {
+      "goal": [
+        "inside",
+        0,
+        1
+      ],
+      "first_time": null
+    }
+  ],
+  "terminal": false,
+  "object_ids_pinched": [],
+  "excursions": [],
+  "draw": 23,
+  "goal": "Pick up the blue plushie from the wooden table with the right hand and place it in the brown barrel.",
+  "reused": false,
+  "policy_sha256": "184b70fa4b65a280ea44cc9dce083f375ec2e1d2ee4fe5117131d595866397a7",
+  "scene_sha256": "09765228805981e6f75780d53e833aa17a0f224007e4517d3fd1a555e76bc1aa",
+  "start_sha256": "a7ecc3dc2e272e44f71bc69e6ffa23a159435ca8f20e5287a5117ba648c4688e",
+  "frozen_scene_sha256": "c398ed93aa85ed402d10b1e7048356084f46dd3195ad136aaaa03ec7a4e9bf3e",
+  "sides": [
+    "right"
+  ],
+  "error": null,
+  "calls": [
+    {
+      "object": "blue plushie",
+      "arm": null,
+      "pixels": 212,
+      "view": {
+        "initial_pixels": 212,
+        "selected_pixels": 212,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.9639679713227609,
+        "lookat": [
+          0.48,
+          0.0,
+          0.206
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.4394934445514245,
+        -0.028792093065057037,
+        0.1467334656100007
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.00011040586834729314,
+      "candidates": 1,
+      "score": 0.18881957232952118,
+      "point": [
+        0.4225545823574066,
+        -0.022751927375793457,
+        0.13105803728103638
+      ],
+      "quaternion_wxyz": [
+        0.19993511500429156,
+        0.09213993978739088,
+        0.8504369580055423,
+        0.4778003366914637
+      ],
+      "offset_in_object_frame_m": [
+        -0.01695521738816836,
+        0.00600462741738406,
+        -0.01567139943261401
+      ]
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": {
+    "code": "physical_goal_failed",
+    "label": "The gripper never recorded a two-finger grasp on the blue plushie. At the last attempt the tool was 76.7 mm from its requested grasp point, and the object had moved 0.0 mm since sampling.",
+    "checks": [
+      {
+        "check": "no_target_grasp",
+        "object": "blue plushie",
+        "pinched_objects": []
+      },
+      {
+        "check": "gripper_close",
+        "tool_error_m": 0.0766678556304079,
+        "object_motion_m": 1.8104181838639383e-05
+      }
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "requirements": [
+    {
+      "kind": "steady",
+      "object": 0,
+      "hand": "left",
+      "passed": false
+    },
+    {
+      "kind": "held_end",
+      "object": 1,
+      "hand": "right",
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "milestones": [
+    {
+      "goal": [
+        "hold",
+        1
+      ],
+      "first_time": 2.7599999999999176
+    }
+  ],
+  "terminal": true,
+  "object_ids_pinched": [
+    0,
+    1
+  ],
+  "excursions": [],
+  "draw": 38,
+  "goal": "Hold the stack of white blocks steady and take hold of the top block.",
+  "reused": false,
+  "policy_sha256": "d3997de258829f19dcc01e89c1e43921d4c24ce8242df50adbb9474da2fcfe82",
+  "scene_sha256": "cf87cd078d29863ccf07ed8264aa356f3c8358942bfe0b61854855e1f4882210",
+  "start_sha256": "a85e48528ad1f86a9ef19e9ef89231e9165b3140beaf88e71549189e11a12516",
+  "frozen_scene_sha256": "cf87cd078d29863ccf07ed8264aa356f3c8358942bfe0b61854855e1f4882210",
+  "sides": [
+    "left",
+    "right"
+  ],
+  "error": "Contact-GraspNet returned zero candidates for top block",
+  "calls": [
+    {
+      "object": "stack of white blocks",
+      "arm": "arm0",
+      "pixels": 1023,
+      "view": {
+        "initial_pixels": 1023,
+        "selected_pixels": 1023,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.50223,
+          -0.00509,
+          0.2341
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.50223,
+        -0.00509,
+        0.1552
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 3.370807140894855e-05,
+      "candidates": 28,
+      "score": 0.2471666932106018,
+      "point": [
+        0.4967842698097229,
+        -0.0013175010681152344,
+        0.18421083688735962
+      ],
+      "quaternion_wxyz": [
+        -0.15888199131639702,
+        0.8892012736945089,
+        0.2898893981515987,
+        0.316293763034783
+      ],
+      "offset_in_object_frame_m": [
+        -0.005445730190277054,
+        0.0037724989318847655,
+        0.029010836887359615
+      ]
+    },
+    {
+      "object": "top block",
+      "arm": "arm1",
+      "pixels": 44,
+      "view": {
+        "initial_pixels": 44,
+        "selected_pixels": 44,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.50223,
+          -0.00509,
+          0.2341
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.510053988818755,
+        0.008899261003119363,
+        0.1924223689313354
+      ],
+      "time": 3.109999999999879,
+      "projected_points_outside_bbox_p95_m": 0.0004435342085826843,
+      "candidates": 0
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": {
+    "code": "no_grasp_candidates",
+    "label": "Contact-GraspNet returned no grasp candidate for top block.",
+    "object": "top block",
+    "model_called": true,
+    "visible_pixels": 44,
+    "candidate_count": 0,
+    "checks": [
+      {
+        "check": "no_grasp_candidates"
+      }
+    ]
+  }
+}

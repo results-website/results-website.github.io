@@ -1,0 +1,86 @@
+{
+  "requirements": [],
+  "passed": true,
+  "milestones": [
+    {
+      "goal": [
+        "out",
+        1,
+        0
+      ],
+      "first_time": 3.119999999999878
+    }
+  ],
+  "terminal": true,
+  "object_ids_pinched": [
+    0,
+    1
+  ],
+  "excursions": [],
+  "draw": 25,
+  "goal": "Disassemble a desk while sitting at a table with a green tablecloth and white background.",
+  "reused": false,
+  "policy_sha256": "d9152b6e3d73a75c01d283f5731938aa90632d3247b56e4351462a0b881e4a92",
+  "scene_sha256": "1b83fb658918947baf0cd518269c2807939baa92bf6f740cb89fd3b44c4dfaf3",
+  "start_sha256": "24eb9b90038867c10e14612361248efeae0ca3d8708fa9a84bf6bcdc45543309",
+  "frozen_scene_sha256": "a88464433b59d3953d98a637b69943f50a3a102f678ff6d2b9ac16590a80a8a5",
+  "sides": [
+    "left"
+  ],
+  "error": null,
+  "calls": [
+    {
+      "object": "white block",
+      "arm": null,
+      "pixels": 801,
+      "view": {
+        "initial_pixels": 801,
+        "selected_pixels": 801,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.41449,
+          -0.02829,
+          0.245
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.4022808914582571,
+        -0.015559759002409577,
+        0.2131511914433503
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0005852575510273128,
+      "candidates": 86,
+      "score": 0.28683698177337646,
+      "point": [
+        0.396210253238678,
+        -0.011763185262680054,
+        0.20958158373832703
+      ],
+      "quaternion_wxyz": [
+        -0.23363716115867753,
+        0.8731598760954506,
+        0.41148226850562303,
+        0.11699508711120178
+      ],
+      "offset_in_object_frame_m": [
+        -0.006079527374789147,
+        0.0038063486522329493,
+        -0.0035439775054045587
+      ]
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": null
+}

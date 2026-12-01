@@ -1,0 +1,131 @@
+{
+  "requirements": [
+    {
+      "kind": "pinch",
+      "object": 1,
+      "hand": "left",
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "milestones": [
+    {
+      "goal": [
+        "plug",
+        1,
+        0
+      ],
+      "first_time": null
+    }
+  ],
+  "terminal": false,
+  "object_ids_pinched": [],
+  "excursions": [],
+  "draw": 34,
+  "goal": "Charge the AirPods using the lightning connector with the left hand while sitting at a pink tablecloth with a lavender background.",
+  "reused": false,
+  "policy_sha256": "84ad957fa69b7eefdc50e3ba424407c7442e7df85479c96567e73f6d67a4d719",
+  "scene_sha256": "00a53a4efb973e5b411a3ba575afa916a7ca4f8943196de58f8955a09eece4ef",
+  "start_sha256": "9d2811966a9043e78efb1c85590866dc719b953dfc7a34f09cc083b7d509171a",
+  "frozen_scene_sha256": "00a53a4efb973e5b411a3ba575afa916a7ca4f8943196de58f8955a09eece4ef",
+  "sides": [
+    "left",
+    "right"
+  ],
+  "error": "Contact-GraspNet returned zero candidates for lightning connector",
+  "calls": [
+    {
+      "object": "airpods case",
+      "arm": "arm1",
+      "pixels": 829,
+      "view": {
+        "initial_pixels": 829,
+        "selected_pixels": 829,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.48,
+          0.0,
+          0.19874999999999998
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.44903550010621723,
+        -0.044,
+        0.1424326272676959
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0005851221180825525,
+      "candidates": 15,
+      "score": 0.215887650847435,
+      "point": [
+        0.43722495436668396,
+        -0.05577018857002258,
+        0.11829835176467896
+      ],
+      "quaternion_wxyz": [
+        0.21413650737963874,
+        0.07845384128283087,
+        0.9313152165861504,
+        0.2839762637093286
+      ],
+      "offset_in_object_frame_m": [
+        -0.011741833698585434,
+        -0.011770188570022589,
+        -0.024167779916986484
+      ]
+    },
+    {
+      "object": "lightning connector",
+      "arm": "arm0",
+      "pixels": 3,
+      "view": {
+        "initial_pixels": 3,
+        "selected_pixels": 3,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.48,
+          0.0,
+          0.19874999999999998
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.511,
+        0.044,
+        0.13485519565981105
+      ],
+      "time": 4.129999999999767,
+      "projected_points_outside_bbox_p95_m": 0.00023714854654680766,
+      "candidates": 0
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": {
+    "code": "no_grasp_candidates",
+    "label": "Contact-GraspNet returned no grasp candidate for lightning connector.",
+    "object": "lightning connector",
+    "model_called": true,
+    "visible_pixels": 3,
+    "candidate_count": 0,
+    "checks": [
+      {
+        "check": "no_grasp_candidates"
+      }
+    ]
+  }
+}

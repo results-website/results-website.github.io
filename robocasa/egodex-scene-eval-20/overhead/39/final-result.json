@@ -1,0 +1,139 @@
+{
+  "requirements": [
+    {
+      "kind": "steady",
+      "object": 0,
+      "hand": "left",
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "milestones": [
+    {
+      "goal": [
+        "plug",
+        1,
+        0
+      ],
+      "first_time": null
+    },
+    {
+      "goal": [
+        "on",
+        1,
+        0
+      ],
+      "first_time": null
+    }
+  ],
+  "terminal": false,
+  "object_ids_pinched": [],
+  "excursions": [],
+  "draw": 39,
+  "goal": "Hold the gray phone steady and insert the white cable into its opening, then place it on top of the gray phone.",
+  "reused": false,
+  "policy_sha256": "4e25ae06b1ffba9289764d5c6d4fb2c5ea5bc612f74be8d075ba1ffe04a72632",
+  "scene_sha256": "b32c1aaafe670ce4c0c4eedc98da34b612e7d1b0579d69f0fd7ea661fda4fab5",
+  "start_sha256": "b4e650c195c31d1118ba8521f360b234cf0646adb5f0290306a4dbaadb94ed4f",
+  "frozen_scene_sha256": "b32c1aaafe670ce4c0c4eedc98da34b612e7d1b0579d69f0fd7ea661fda4fab5",
+  "sides": [
+    "left",
+    "right"
+  ],
+  "error": "Contact-GraspNet returned zero candidates for white cable",
+  "calls": [
+    {
+      "object": "gray phone",
+      "arm": "arm0",
+      "pixels": 666,
+      "view": {
+        "initial_pixels": 666,
+        "selected_pixels": 666,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8276260056718658,
+        "lookat": [
+          0.48,
+          0.0,
+          0.19575
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.46294821746310194,
+        0.11867,
+        0.1364226620490773
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0006710106816588833,
+      "candidates": 6,
+      "score": 0.18615829944610596,
+      "point": [
+        0.4851438105106354,
+        0.1406949758529663,
+        0.13517147302627563
+      ],
+      "quaternion_wxyz": [
+        -0.4198701592298118,
+        0.8287578469764266,
+        -0.3053541862711182,
+        0.20887388872243792
+      ],
+      "offset_in_object_frame_m": [
+        0.02219748285817351,
+        0.02202497585296631,
+        -0.0012172014884920064
+      ]
+    },
+    {
+      "object": "white cable",
+      "arm": "arm1",
+      "pixels": 82,
+      "view": {
+        "initial_pixels": 82,
+        "selected_pixels": 82,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8276260056718658,
+        "lookat": [
+          0.48,
+          0.0,
+          0.19575
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.49706,
+        -0.11867,
+        0.13485519565981105
+      ],
+      "time": 3.889999999999793,
+      "projected_points_outside_bbox_p95_m": 0.0006078661315615646,
+      "candidates": 0
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": {
+    "code": "no_grasp_candidates",
+    "label": "Contact-GraspNet returned no grasp candidate for white cable.",
+    "object": "white cable",
+    "model_called": true,
+    "visible_pixels": 82,
+    "candidate_count": 0,
+    "checks": [
+      {
+        "check": "no_grasp_candidates"
+      }
+    ]
+  }
+}

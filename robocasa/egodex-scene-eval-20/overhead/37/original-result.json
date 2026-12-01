@@ -1,0 +1,96 @@
+{
+  "requirements": [],
+  "passed": false,
+  "milestones": [
+    {
+      "goal": [
+        "out",
+        1,
+        0
+      ],
+      "first_time": null
+    }
+  ],
+  "terminal": false,
+  "object_ids_pinched": [
+    0,
+    1
+  ],
+  "excursions": [],
+  "draw": 37,
+  "goal": "Disassemble the drawer from the furniture bench back to stage 2 while sitting at a table with a blue tablecloth and pink background.",
+  "reused": false,
+  "policy_sha256": "1c5ed789552c9e37787aac4905ae6e915762be39b8ce615c9289e09d47bba724",
+  "scene_sha256": "eeaed38c1f61cfb42dd10ae7a753191325ac7d464f4b2350eb6b53b116fbac0f",
+  "start_sha256": "36e93e63ac95944dab01f8626e428f4f316b4ce1e16668c0cbc0b576428d181e",
+  "frozen_scene_sha256": "955b103b030ca4a27cefacac141c9cefab79afd3fa7ad9b52d9df2abaf6c56c7",
+  "sides": [
+    "right"
+  ],
+  "error": null,
+  "calls": [
+    {
+      "object": "white box",
+      "arm": null,
+      "pixels": 2254,
+      "view": {
+        "initial_pixels": 2254,
+        "selected_pixels": 2254,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.49623,
+          -0.01408,
+          0.212
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.4962229504108814,
+        -0.01408,
+        0.1644443175125305
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0006098436137542941,
+      "candidates": 12,
+      "score": 0.18576101958751678,
+      "point": [
+        0.4794967472553253,
+        -0.050952404737472534,
+        0.17015737295150757
+      ],
+      "quaternion_wxyz": [
+        -0.12120817504851454,
+        0.9504899036546139,
+        0.108928124539864,
+        0.264598157658513
+      ],
+      "offset_in_object_frame_m": [
+        -0.016725034953276416,
+        -0.03687240473747254,
+        0.00571647446084048
+      ]
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": {
+    "code": "physical_goal_failed",
+    "label": "The robot grasped the white drawer. Its greatest movement relative to the white box was 5.5 mm. Removal requires more than 25 mm and clearance from the other part.",
+    "checks": [
+      {
+        "check": "out",
+        "maximum_relative_motion_m": 0.005452227445829599,
+        "minimum_exclusive_m": 0.025
+      }
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "requirements": [
+    {
+      "kind": "pinch",
+      "object": 1,
+      "hand": "right",
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "milestones": [
+    {
+      "goal": [
+        "out",
+        1,
+        0
+      ],
+      "first_time": null
+    }
+  ],
+  "terminal": false,
+  "object_ids_pinched": [
+    1
+  ],
+  "excursions": [],
+  "draw": 21,
+  "goal": "Disassemble the shade from the lamp while sitting at a wooden table with a red background using the right hand.",
+  "reused": false,
+  "policy_sha256": "88d58d5c4c991da7edf3182257a501d436bca4d5f7dc518ea0ffb07bb000ab3a",
+  "scene_sha256": "6f2d0c637ce69853429215d5ed8268256df828f3af006382759747ae54cc19ee",
+  "start_sha256": "8ab2f64eca28902c13bb4ed8cd82f3f5a5ed285300da71be86a4264987afe161",
+  "frozen_scene_sha256": "6f2d0c637ce69853429215d5ed8268256df828f3af006382759747ae54cc19ee",
+  "sides": [
+    "left",
+    "right"
+  ],
+  "error": null,
+  "calls": [
+    {
+      "object": "lamp base",
+      "arm": "arm0",
+      "pixels": 271,
+      "view": {
+        "initial_pixels": 271,
+        "selected_pixels": 271,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.39659,
+          0.00699,
+          0.24425000000000002
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.3966059095967484,
+        0.006953998890263626,
+        0.1682437878201864
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 3.5173310013004305e-05,
+      "candidates": 1,
+      "score": 0.15449422597885132,
+      "point": [
+        0.41361455750591036,
+        -0.028975940545892587,
+        0.13482708463473236
+      ],
+      "quaternion_wxyz": [
+        -0.2708218272122068,
+        0.5880344099053221,
+        0.5728742496892079,
+        -0.5026789877404548
+      ],
+      "offset_in_object_frame_m": [
+        0.017017788285938272,
+        -0.03592557230708622,
+        -0.0334167448988038
+      ]
+    },
+    {
+      "object": "lamp shade",
+      "arm": "arm1",
+      "pixels": 1594,
+      "view": {
+        "initial_pixels": 1594,
+        "selected_pixels": 1594,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.39659,
+          0.00699,
+          0.24425000000000002
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.39315857966094014,
+        0.0008215219356362049,
+        0.18067274219261092
+      ],
+      "time": 13.780000000001271,
+      "projected_points_outside_bbox_p95_m": 0.0008295132343053808,
+      "candidates": 11,
+      "score": 0.25461864471435547,
+      "point": [
+        0.4021422863006592,
+        -0.001996636390686035,
+        0.21230241656303406
+      ],
+      "quaternion_wxyz": [
+        0.23013140360180492,
+        0.5023571590468038,
+        0.6605745831444145,
+        0.5082499797680964
+      ],
+      "offset_in_object_frame_m": [
+        -0.02423300865435069,
+        0.0030402017205125374,
+        0.022194678803184122
+      ]
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": {
+    "code": "physical_goal_failed",
+    "label": "The end pose failed the required 2 mm clearance between the parts\u2019 bounding boxes. The right gripper never recorded the required two-finger grasp on the lamp shade.",
+    "checks": [
+      {
+        "check": "out_clearance",
+        "final_signed_clearance_m": -0.04305070913348956,
+        "minimum_exclusive_m": 0.002
+      },
+      {
+        "check": "pinch",
+        "object": "lamp shade",
+        "side": "right"
+      }
+    ]
+  }
+}

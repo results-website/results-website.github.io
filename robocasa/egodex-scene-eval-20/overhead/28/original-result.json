@@ -1,0 +1,107 @@
+{
+  "requirements": [],
+  "passed": false,
+  "milestones": [
+    {
+      "goal": [
+        "on",
+        0,
+        1
+      ],
+      "first_time": null
+    }
+  ],
+  "terminal": false,
+  "object_ids_pinched": [
+    0
+  ],
+  "excursions": [],
+  "draw": 28,
+  "goal": "Stack the Plushie on top of the box on the red tablecloth.",
+  "reused": false,
+  "policy_sha256": "2ab40cd4f796040ed9606f70e9673225f77fb50f4fd78e5853646bd678f75542",
+  "scene_sha256": "bccf97e5f86a7cc7dc827d348654350cd156d02ed627ea79cb9535d962096aea",
+  "start_sha256": "78cf0ae4eb5b60d812cd4daa4f50424efa9c5701164b988d3b6c0943f58170ca",
+  "frozen_scene_sha256": "e30107b1e923b61477a7b7be595e9c0a794f98bc575db3172f57892bd61c1933",
+  "sides": [
+    "right"
+  ],
+  "error": null,
+  "calls": [
+    {
+      "object": "plushie",
+      "arm": null,
+      "pixels": 369,
+      "view": {
+        "initial_pixels": 369,
+        "selected_pixels": 369,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.48,
+          0.0,
+          0.21675
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.4131939655845132,
+        0.001079839042367294,
+        0.1506862605473305
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0,
+      "candidates": 2,
+      "score": 0.1673823744058609,
+      "point": [
+        0.3890797366926184,
+        0.0055209748289347105,
+        0.13371607286437026
+      ],
+      "quaternion_wxyz": [
+        0.014984524180816833,
+        0.25490796404931637,
+        0.9508087402286293,
+        0.17538567046413442
+      ],
+      "offset_in_object_frame_m": [
+        -0.022789375038777364,
+        0.0066659017628624175,
+        -0.01803932180405178
+      ]
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": {
+    "code": "physical_goal_failed",
+    "label": "The robot grasped the plushie, but at the end it had no contact with the brown box. The plushie was touching the tabletop. The center of the plushie ended outside the footprint of the brown box. The bottom of the plushie ended 75.1 mm below the receiving surface. The height tolerance is under 9 mm.",
+    "checks": [
+      {
+        "check": "support_contact",
+        "contact": false
+      },
+      {
+        "check": "on_footprint",
+        "center_in_receiver_m": [
+          -0.18931588635889504,
+          0.0007435441690340169,
+          -0.014163306734872164
+        ]
+      },
+      {
+        "check": "on_height",
+        "signed_vertical_gap_m": -0.07512067446213594,
+        "maximum_absolute_m": 0.009
+      }
+    ]
+  }
+}

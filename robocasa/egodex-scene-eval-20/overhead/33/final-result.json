@@ -1,0 +1,110 @@
+{
+  "requirements": [],
+  "passed": false,
+  "milestones": [
+    {
+      "goal": [
+        "on",
+        0,
+        1
+      ],
+      "first_time": null
+    }
+  ],
+  "terminal": false,
+  "object_ids_pinched": [
+    0,
+    1
+  ],
+  "excursions": [],
+  "score_from_original": true,
+  "repeat_passed": false,
+  "draw": 33,
+  "goal": "Pick up the block from the table and stack it back onto the jenga tower.",
+  "reused": false,
+  "policy_sha256": "a59fabf6d744637a8c19b561f0afa030caeef7473da2feceafc8bc563af98924",
+  "scene_sha256": "c8086f9073673c60f3f2e5bf0bf995cd35480a68de06052664c03ec4ff323f29",
+  "start_sha256": "756512013d5c89a6069df66ff42242595abab52a9c2fe372322d3be82645a86e",
+  "frozen_scene_sha256": "8f22e981a104f0a3c831d015bbc7d98dac9af15190a0933b97a3b99c498365e0",
+  "sides": [
+    "right"
+  ],
+  "error": null,
+  "calls": [
+    {
+      "object": "block",
+      "arm": null,
+      "pixels": 364,
+      "view": {
+        "initial_pixels": 364,
+        "selected_pixels": 364,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8,
+        "lookat": [
+          0.48,
+          0.0,
+          0.22
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.41091,
+        0.00326,
+        0.13585460864658586
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0005920199797823097,
+      "candidates": 1,
+      "score": 0.21709038317203522,
+      "point": [
+        0.393553227186203,
+        -0.01178237795829773,
+        0.11797350645065308
+      ],
+      "quaternion_wxyz": [
+        -0.05367708882683999,
+        0.8847415836115752,
+        -0.45688487099285996,
+        0.07488200732749714
+      ],
+      "offset_in_object_frame_m": [
+        -0.017356772813796995,
+        -0.015042377958297729,
+        -0.01788110219593278
+      ]
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": {
+    "code": "physical_goal_failed",
+    "label": "The robot grasped the block, but at the end it had no contact with the jenga tower. The block was touching the tabletop. The center of the block ended outside the footprint of the jenga tower. The bottom of the block ended 108.0 mm below the receiving surface. The height tolerance is under 9 mm.",
+    "checks": [
+      {
+        "check": "support_contact",
+        "contact": false
+      },
+      {
+        "check": "on_footprint",
+        "center_in_receiver_m": [
+          -0.14685334578393333,
+          -0.007558809906329156,
+          -0.04804626029218484
+        ]
+      },
+      {
+        "check": "on_height",
+        "signed_vertical_gap_m": -0.10804626029426358,
+        "maximum_absolute_m": 0.009
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Disassemble a desk · Overhead start · EgoDex</title><link rel="stylesheet" href="../../site.css"></head><body><main><nav><a href="../">All overhead runs</a></nav><h1>Disassemble a desk</h1><p class="meta">Draw 25 · Contact-GraspNet · Starting fingertip clearance · left 12.1 cm</p><div class="panels"><figure><figcaption><strong>EgoDex recording</strong></figcaption><video controls playsinline preload="metadata" src="egocentric.mp4"></video><p>6.97 s · part2/assemble_disassemble_furniture_bench_desk/57</p></figure><figure><figcaption><strong>Scene 1 · Original goal</strong> · <span class="pass">Pass</span></figcaption><video controls playsinline preload="metadata" src="original-rollout.mp4"></video><p>Disassemble a desk while sitting at a table with a green tablecloth and white background.</p></figure><figure><figcaption><strong>Scene 2 · Final-caption goal</strong> · <span class="pass">Pass</span></figcaption><video controls playsinline preload="metadata" src="final-rollout.mp4"></video><p>Pick up the white block and place it on the table.</p></figure></div><p>Same physical layout; new success conditions.</p><div class="headingrow"><h2>Executed Python</h2><button id="copy" type="button">Copy code</button></div><pre><code id="source">import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;white block&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;white block&#x27;)
+goto_pose(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper()
+grip_offset = grip_xyz - item_pose.center
+
+table_pose = get_object_pose(&#x27;tabletop&#x27;, return_bbox_extent=True)
+table_z = table_pose.center[2] + table_pose.span[2] / 2
+landing = item_pose.center.copy()
+landing[:2] += np.array([0.017, 0.029])
+margin = (table_pose.span[:2] - item_pose.span[:2]) / 2
+landing[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)
+landing[2] = table_z + item_pose.span[2] / 2
+release_xyz = landing + grip_offset
+transit_z = max(grip_xyz[2], release_xyz[2]) + 0.065
+goto_pose(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)
+goto_pose(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)
+goto_pose(release_xyz, grip_quat)
+open_gripper()
+goto_pose(release_xyz + 0.065 * up, grip_quat)
+</code></pre><script>document.getElementById("copy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(document.getElementById("source").textContent);b.textContent="Copied"}catch{getSelection().selectAllChildren(document.getElementById("source"))}}</script><h2>Run details</h2><details><summary>Scene 1 · Original goal · Grasp measurements</summary><div class="scroll"><table><thead><tr><th>Target</th><th>Initial pixels</th><th>Selected pixels</th><th>Candidates</th><th>Camera input</th></tr></thead><tbody><tr><td>white block</td><td>801</td><td>801</td><td>86</td><td><a href="original-query-1-view.jpg">Selected mask</a></td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>Target at close</th><th>Tool error</th><th>Object movement since sampling</th></tr></thead><tbody><tr><td>white block</td><td>2.0 mm</td><td>0.5 mm</td></tr></tbody></table></div><div class="links"><a href="original-result.json">Score and model output</a><a href="original-trace.json">Execution trace</a><a href="original-closes.json">Gripper measurements</a></div></details><details><summary>Scene 2 · Final-caption goal · Grasp measurements</summary><div class="scroll"><table><thead><tr><th>Target</th><th>Initial pixels</th><th>Selected pixels</th><th>Candidates</th><th>Camera input</th></tr></thead><tbody><tr><td>white block</td><td>801</td><td>801</td><td>86</td><td><a href="final-query-1-view.jpg">Selected mask</a></td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>Target at close</th><th>Tool error</th><th>Object movement since sampling</th></tr></thead><tbody><tr><td>white block</td><td>2.0 mm</td><td>0.5 mm</td></tr></tbody></table></div><div class="links"><a href="final-result.json">Score and model output</a><a href="final-trace.json">Execution trace</a><a href="final-closes.json">Gripper measurements</a></div></details><details><summary>Scene 2 object references</summary><p>Each named object and feature resolves in the final scene, including calls after an early stop.</p><div class="scroll"><table><thead><tr><th>API</th><th>Reference</th></tr></thead><tbody><tr><td>get_object_pose</td><td>tabletop</td></tr><tr><td>get_object_pose</td><td>white block</td></tr><tr><td>sample_grasp_pose</td><td>white block</td></tr></tbody></table></div></details><div class="links"><a href="scene.xml">Scene 1 model</a> <a href="final-scene.xml">Scene 2 model</a> <a href="start.json">Scene 1 start</a> <a href="final-start.json">Scene 2 start</a> <a href="original-result.json">Scene 1 score</a> <a href="final-result.json">Scene 2 score</a> <a href="policy.py">Download Python</a> <a href="caption.json">Caption decision</a> <a href="scene.json">Original goal definition</a> <a href="target.json">Final goal definition</a></div></main></body></html>

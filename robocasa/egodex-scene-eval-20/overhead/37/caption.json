@@ -1,0 +1,36 @@
+{
+  "model": "Qwen3.5-9B",
+  "key": "06658f1573d93b36e4819c9a8ba907e293968df38ed44ecd990d0e723d2a6390",
+  "source_sha256": "1c5ed789552c9e37787aac4905ae6e915762be39b8ce615c9289e09d47bba724",
+  "reason": "The code only commands the robot to grasp a white box, whereas the instruction requires the complex task of disassembling a drawer from furniture.",
+  "comparison_raw": [
+    "The code only commands the robot to grasp a white box, whereas the instruction requires the complex task of disassembling a drawer from furniture.\nCONFLICT"
+  ],
+  "first_vote": "CONFLICT",
+  "verification": {
+    "choice": "CONFLICT",
+    "reason": "The task label describes a complex disassembly process involving a drawer, furniture bench, and specific environmental context (sitting at a table with a blue tablecloth), whereas the decoded actions describe a simple, static state of holding a white box. There is no mention of a drawer, bench, or disassembly motion in the actions; the object (white box vs. drawer/furniture) and the activity (holding vs. disassembling) are fundamentally different."
+  },
+  "verification_raw": [
+    "The task label describes a complex disassembly process involving a drawer, furniture bench, and specific environmental context (sitting at a table with a blue tablecloth), whereas the decoded actions describe a simple, static state of holding a white box. There is no mention of a drawer, bench, or disassembly motion in the actions; the object (white box vs. drawer/furniture) and the activity (holding vs. disassembling) are fundamentally different.\n\nCONFLICT"
+  ],
+  "decision": "REWRITE",
+  "text": "Hold the white box.",
+  "origin": "code_reading",
+  "codeReading": {
+    "model": "Qwen2.5-Coder-7B-Instruct",
+    "sha256": "1c5ed789552c9e37787aac4905ae6e915762be39b8ce615c9289e09d47bba724",
+    "text": "Hold the white box.",
+    "decoding": "constrained",
+    "actions": [
+      {
+        "text": "Hold the white box.",
+        "lines": [
+          5,
+          12
+        ],
+        "decoding": "constrained"
+      }
+    ]
+  }
+}

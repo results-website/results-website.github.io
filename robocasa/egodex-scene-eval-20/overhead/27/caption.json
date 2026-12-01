@@ -1,0 +1,29 @@
+{
+  "model": "Qwen3.5-9B",
+  "key": "f99d1b4ee969043c1a34b5c0ce539e87a0b2d51a1dd49a05503815b3d530e71c",
+  "source_sha256": "0c2c4b76a347973e3f2888515842c72faecee795db93bb63ad50b93f12afffb1",
+  "reason": "The code successfully executes the core action of picking up the pink plate and placing it on the gray container, which aligns with the instruction's primary goal despite the instruction specifying a \"wood table\" and \"right hand\" that are not explicitly defined in the code.",
+  "comparison_raw": [
+    "The code successfully executes the core action of picking up the pink plate and placing it on the gray container, which aligns with the instruction's primary goal despite the instruction specifying a \"wood table\" and \"right hand\" that are not explicitly defined in the code.\nMATCH"
+  ],
+  "first_vote": "MATCH",
+  "decision": "KEEP",
+  "text": "Pick up the pink plate from the wood table with the right hand and place it on the gray Tupperware.",
+  "origin": "original",
+  "codeReading": {
+    "model": "Qwen2.5-Coder-7B-Instruct",
+    "sha256": "0c2c4b76a347973e3f2888515842c72faecee795db93bb63ad50b93f12afffb1",
+    "text": "Pick up the pink plate and place it on top of the gray container.",
+    "decoding": "constrained",
+    "actions": [
+      {
+        "text": "Pick up the pink plate and place it on top of the gray container.",
+        "lines": [
+          5,
+          21
+        ],
+        "decoding": "constrained"
+      }
+    ]
+  }
+}

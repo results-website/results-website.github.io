@@ -1,0 +1,151 @@
+{
+  "requirements": [
+    {
+      "kind": "pinch",
+      "object": 1,
+      "hand": "right",
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "milestones": [
+    {
+      "goal": [
+        "plug",
+        1,
+        0
+      ],
+      "first_time": null
+    }
+  ],
+  "terminal": false,
+  "object_ids_pinched": [],
+  "excursions": [],
+  "draw": 41,
+  "goal": "Plug the pink phone into the usb-c cable.",
+  "reused": false,
+  "policy_sha256": "965b495f01de390d51a46e10d6e639bf2a3d6b138b967db6be1f88f9a0c0c560",
+  "scene_sha256": "34de850dd8fce8ff1ef229eb433352a099cc9cc57a114d86f465cf613aa2e53b",
+  "start_sha256": "3460337486d7ab5574bbad5775d51ba5d3e4436d96b7c9bfda9316d21922244a",
+  "frozen_scene_sha256": "34de850dd8fce8ff1ef229eb433352a099cc9cc57a114d86f465cf613aa2e53b",
+  "sides": [
+    "left",
+    "right"
+  ],
+  "error": null,
+  "calls": [
+    {
+      "object": "phone",
+      "arm": "arm0",
+      "pixels": 863,
+      "view": {
+        "initial_pixels": 863,
+        "selected_pixels": 863,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 0.8507158004252922,
+        "lookat": [
+          0.48,
+          0.0,
+          0.19525
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.36084709656173736,
+        -0.043,
+        0.1354227582775448
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0005863999276498699,
+      "candidates": 1,
+      "score": 0.1644330769777298,
+      "point": [
+        0.3873145580291748,
+        -0.03596848249435425,
+        0.13013488054275513
+      ],
+      "quaternion_wxyz": [
+        -0.33552824752966354,
+        0.7753291282730821,
+        -0.49088118054849555,
+        0.21288777452989388
+      ],
+      "offset_in_object_frame_m": [
+        0.026475621269525056,
+        0.007031517505645749,
+        -0.005246870101407392
+      ]
+    },
+    {
+      "object": "cable connector",
+      "arm": "arm1",
+      "pixels": 442,
+      "view": {
+        "initial_pixels": 0,
+        "selected_pixels": 442,
+        "views_checked": 25,
+        "repositioned": true,
+        "azimuth_deg": 90.0,
+        "elevation_deg": -45.0,
+        "distance_m": 0.42,
+        "lookat": [
+          0.59916,
+          0.043,
+          0.13485519565981105
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.59916,
+        0.043,
+        0.13485519565981105
+      ],
+      "time": 9.199999999999742,
+      "projected_points_outside_bbox_p95_m": 0.00025599786336236597,
+      "candidates": 2,
+      "score": 0.18565551936626434,
+      "point": [
+        0.6001494184607996,
+        0.0431174928288694,
+        0.11974757914047102
+      ],
+      "quaternion_wxyz": [
+        0.12555092631520803,
+        0.8845171159016482,
+        0.43491425833076597,
+        0.11276535141178423
+      ],
+      "offset_in_object_frame_m": [
+        0.0009894184607995846,
+        0.00011749282886940096,
+        -0.015107616519340034
+      ]
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": {
+    "code": "physical_goal_failed",
+    "label": "The gripper never recorded a two-finger grasp on the white cable. At the last attempt the tool was 37.4 mm from its requested grasp point, and the object had moved 0.0 mm since sampling.",
+    "checks": [
+      {
+        "check": "no_target_grasp",
+        "object": "white cable",
+        "pinched_objects": []
+      },
+      {
+        "check": "gripper_close",
+        "tool_error_m": 0.03744190583647863,
+        "object_motion_m": 0.0
+      }
+    ]
+  }
+}

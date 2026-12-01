@@ -1,0 +1,29 @@
+{
+  "model": "Qwen3.5-9B",
+  "key": "26392303f69da9f0ad90e77814bdeb75e87e00eddee126b4057c348a2b5434c5",
+  "source_sha256": "bf04b40adfb69e37672404cf08caaf0823c21b814523d917ca3d8d205c894a6b",
+  "reason": "The code correctly identifies the white ice cube as the item and the green bowl as the destination, executing a pick-and-place sequence that aligns with the instruction's core goal despite minor differences in the described hand and specific placement location.",
+  "comparison_raw": [
+    "The code correctly identifies the white ice cube as the item and the green bowl as the destination, executing a pick-and-place sequence that aligns with the instruction's core goal despite minor differences in the described hand and specific placement location.\nMATCH"
+  ],
+  "first_vote": "MATCH",
+  "decision": "KEEP",
+  "text": "Pick up the white ice cube from the table with the right hand and place it into the green bowl.",
+  "origin": "original",
+  "codeReading": {
+    "model": "Qwen2.5-Coder-7B-Instruct",
+    "sha256": "bf04b40adfb69e37672404cf08caaf0823c21b814523d917ca3d8d205c894a6b",
+    "text": "Pick up the white ice cube and place it on top of the green bowl.",
+    "decoding": "constrained",
+    "actions": [
+      {
+        "text": "Pick up the white ice cube and place it on top of the green bowl.",
+        "lines": [
+          5,
+          26
+        ],
+        "decoding": "constrained"
+      }
+    ]
+  }
+}

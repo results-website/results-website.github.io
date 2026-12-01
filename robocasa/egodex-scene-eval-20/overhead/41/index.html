@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plug the pink phone into the usb-c cable · Overhead start · EgoDex</title><link rel="stylesheet" href="../../site.css"></head><body><main><nav><a href="../">All overhead runs</a></nav><h1>Plug the pink phone into the usb-c cable</h1><p class="meta">Draw 41 · Contact-GraspNet · Starting fingertip clearance · left 12.1 cm, right 12.1 cm</p><div class="panels"><figure><figcaption><strong>EgoDex recording</strong></figcaption><video controls playsinline preload="metadata" src="egocentric.mp4"></video><p>3.77 s · part1/charge_uncharge_device/4381</p></figure><figure><figcaption><strong>Scene 1 · Original goal</strong> · <span class="fail">Fail</span></figcaption><video controls playsinline preload="metadata" src="original-rollout.mp4"></video><p>Plug the pink phone into the usb-c cable.</p></figure><figure><figcaption><strong>Scene 2 · Final-caption goal</strong> · <span class="fail">Fail</span></figcaption><video controls playsinline preload="metadata" src="final-rollout.mp4"></video><p>Pick up the phone and place it on the table, then insert the cable connector into the opening on the phone, then place it on top of the phone.</p></figure></div><p>Same physical layout; new success conditions.</p><h2>Why the goal failed</h2><dl><dt><strong>Scene 1 · Original goal</strong></dt><dd>The gripper never recorded a two-finger grasp on the white cable. At the last attempt the tool was 37.4 mm from its requested grasp point, and the object had moved 0.0 mm since sampling.</dd><dt><strong>Scene 2 · Final-caption goal</strong></dt><dd>The gripper never recorded a two-finger grasp on the pink phone. At the last attempt the tool was 77.6 mm from its requested grasp point, and the object had moved 6.6 mm since sampling. The gripper never recorded a two-finger grasp on the white cable. At the last attempt the tool was 37.4 mm from its requested grasp point, and the object had moved 0.0 mm since sampling.</dd></dl><div class="headingrow"><h2>Executed Python</h2><button id="copy" type="button">Copy code</button></div><pre><code id="source">import numpy as np
+
+up = np.array([0., 0., 1.])
+
+item_pose = get_object_pose(&#x27;phone&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;phone&#x27;, arm_name=&#x27;arm0&#x27;)
+goto_pose_arm0(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper_arm0()
+grip_offset = grip_xyz - item_pose.center
+
+table_pose = get_object_pose(&#x27;tabletop&#x27;, return_bbox_extent=True)
+table_z = table_pose.center[2] + table_pose.span[2] / 2
+landing = item_pose.center.copy()
+landing[:2] += np.array([0.086, -0.034])
+margin = (table_pose.span[:2] - item_pose.span[:2]) / 2
+landing[:2] = np.clip(landing[:2], table_pose.center[:2] - margin, table_pose.center[:2] + margin)
+landing[2] = table_z + item_pose.span[2] / 2
+release_xyz = landing + grip_offset
+transit_z = max(grip_xyz[2], release_xyz[2]) + 0.065
+goto_pose_arm0(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)
+goto_pose_arm0(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)
+goto_pose_arm0(release_xyz, grip_quat)
+open_gripper_arm0()
+goto_pose_arm0(release_xyz + 0.065 * up, grip_quat)
+
+item_pose = get_object_pose(&#x27;cable connector&#x27;, return_bbox_extent=True)
+
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;cable connector&#x27;, arm_name=&#x27;arm1&#x27;)
+goto_pose_arm1(grip_xyz, grip_quat, z_approach=0.065)
+close_gripper_arm1()
+grip_offset = grip_xyz - item_pose.center
+
+fitting_pose = get_object_pose(&#x27;opening for cable connector on phone&#x27;, return_bbox_extent=True)
+# Approximate the opening normal by the thin axis of its visible face.
+thin = np.argmin(fitting_pose.size)
+if fitting_pose.size[thin] &gt;= 0.85 * max(fitting_pose.size):
+    raise ValueError(&quot;The visible fitting has no distinguishable approach axis&quot;)
+axis = fitting_pose.axes[:, thin]
+outward = item_pose.center - fitting_pose.center
+facing = np.dot(axis, outward)
+if abs(facing) &lt; 0.002:
+    raise ValueError(&quot;Cannot distinguish the outward side of the fitting&quot;)
+axis = -axis if facing &lt; 0 else axis
+part_length = np.dot(np.abs(item_pose.axes.T @ axis), item_pose.size)
+# Put the leading end of the part at the opening, then advance by its visible thickness.
+entry = fitting_pose.center + axis * (part_length / 2 + fitting_pose.size[thin] / 2) + grip_offset
+goto_pose_arm1(grip_xyz + 0.065 * up, grip_quat)
+goto_pose_arm1(entry + 0.04 * axis, grip_quat)
+goto_pose_arm1(entry, grip_quat)
+grip_xyz = entry - axis * fitting_pose.size[thin]
+goto_pose_arm1(grip_xyz, grip_quat)
+
+goal_pose = get_object_pose(&#x27;phone&#x27;, return_bbox_extent=True)
+landing = goal_pose.center.copy()
+landing[2] += (goal_pose.span[2] + item_pose.span[2]) / 2
+release_xyz = landing + grip_offset
+transit_z = max(grip_xyz[2], release_xyz[2]) + 0.065
+goto_pose_arm1(np.array([grip_xyz[0], grip_xyz[1], transit_z]), grip_quat)
+goto_pose_arm1(np.array([release_xyz[0], release_xyz[1], transit_z]), grip_quat)
+goto_pose_arm1(release_xyz, grip_quat)
+open_gripper_arm1()
+goto_pose_arm1(release_xyz + 0.065 * up, grip_quat)
+</code></pre><script>document.getElementById("copy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(document.getElementById("source").textContent);b.textContent="Copied"}catch{getSelection().selectAllChildren(document.getElementById("source"))}}</script><h2>Run details</h2><details><summary>Scene 1 · Original goal · Grasp measurements</summary><div class="scroll"><table><thead><tr><th>Target</th><th>Initial pixels</th><th>Selected pixels</th><th>Candidates</th><th>Camera input</th></tr></thead><tbody><tr><td>phone</td><td>863</td><td>863</td><td>1</td><td><a href="original-query-1-view.jpg">Selected mask</a></td></tr><tr><td>cable connector</td><td>0</td><td>442</td><td>2</td><td><a href="original-query-2-view.jpg">Selected mask</a> · <a href="original-query-2-initial.jpg">Initial view</a></td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>Target at close</th><th>Tool error</th><th>Object movement since sampling</th></tr></thead><tbody><tr><td>phone</td><td>77.6 mm</td><td>6.6 mm</td></tr><tr><td>cable connector</td><td>37.4 mm</td><td>0.0 mm</td></tr></tbody></table></div><div class="links"><a href="original-result.json">Score and model output</a><a href="original-trace.json">Execution trace</a><a href="original-closes.json">Gripper measurements</a></div></details><details><summary>Scene 2 · Final-caption goal · Grasp measurements</summary><div class="scroll"><table><thead><tr><th>Target</th><th>Initial pixels</th><th>Selected pixels</th><th>Candidates</th><th>Camera input</th></tr></thead><tbody><tr><td>phone</td><td>863</td><td>863</td><td>1</td><td><a href="final-query-1-view.jpg">Selected mask</a></td></tr><tr><td>cable connector</td><td>0</td><td>442</td><td>2</td><td><a href="final-query-2-view.jpg">Selected mask</a> · <a href="final-query-2-initial.jpg">Initial view</a></td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>Target at close</th><th>Tool error</th><th>Object movement since sampling</th></tr></thead><tbody><tr><td>phone</td><td>77.6 mm</td><td>6.6 mm</td></tr><tr><td>cable connector</td><td>37.4 mm</td><td>0.0 mm</td></tr></tbody></table></div><div class="links"><a href="final-result.json">Score and model output</a><a href="final-trace.json">Execution trace</a><a href="final-closes.json">Gripper measurements</a></div></details><details><summary>Scene 2 object references</summary><p>Each named object and feature resolves in the final scene, including calls after an early stop.</p><div class="scroll"><table><thead><tr><th>API</th><th>Reference</th></tr></thead><tbody><tr><td>get_object_pose</td><td>cable connector</td></tr><tr><td>get_object_pose</td><td>opening for cable connector on phone</td></tr><tr><td>get_object_pose</td><td>phone</td></tr><tr><td>get_object_pose</td><td>tabletop</td></tr><tr><td>sample_grasp_pose</td><td>cable connector</td></tr><tr><td>sample_grasp_pose</td><td>phone</td></tr></tbody></table></div></details><div class="links"><a href="scene.xml">Scene 1 model</a> <a href="final-scene.xml">Scene 2 model</a> <a href="start.json">Scene 1 start</a> <a href="final-start.json">Scene 2 start</a> <a href="original-result.json">Scene 1 score</a> <a href="final-result.json">Scene 2 score</a> <a href="policy.py">Download Python</a> <a href="caption.json">Caption decision</a> <a href="scene.json">Original goal definition</a> <a href="target.json">Final goal definition</a></div></main></body></html>

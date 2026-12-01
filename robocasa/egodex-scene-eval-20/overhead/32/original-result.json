@@ -1,0 +1,133 @@
+{
+  "requirements": [],
+  "passed": false,
+  "milestones": [
+    {
+      "goal": [
+        "inside",
+        0,
+        2
+      ],
+      "first_time": null
+    },
+    {
+      "goal": [
+        "inside",
+        1,
+        2
+      ],
+      "first_time": null
+    }
+  ],
+  "terminal": false,
+  "object_ids_pinched": [
+    0
+  ],
+  "excursions": [],
+  "draw": 32,
+  "goal": "Pick the food item from the plate and place it back into the food basket.",
+  "reused": false,
+  "policy_sha256": "d70dcc77b6c405f1470b60739fdd9bf3c44ff42df2b51fa3fd8587147c058dc2",
+  "scene_sha256": "9bea111ce69b6e07dfe5b63581cafa9138eeab61f71d9320bee49194d2b2b307",
+  "start_sha256": "addf3406597ccaff65471bc0396eef71f0c7d72adab6e7d877fb34b774126435",
+  "frozen_scene_sha256": "b2e7300f098625f253ef6556ad255f9af7fdcb413cfc93ecac8eee9c365adaae",
+  "sides": [
+    "right"
+  ],
+  "error": "Contact-GraspNet returned zero candidates for mango",
+  "calls": [
+    {
+      "object": "lime",
+      "arm": null,
+      "pixels": 86,
+      "view": {
+        "initial_pixels": 86,
+        "selected_pixels": 86,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 1.5990140935281478,
+        "lookat": [
+          0.47862,
+          -0.11046,
+          0.2205
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.4347002743952553,
+        -0.11043384975710765,
+        0.16018497175923704
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0005900353040747446,
+      "candidates": 5,
+      "score": 0.2146005779504776,
+      "point": [
+        0.43998944759368896,
+        -0.11980944871902466,
+        0.143419086933136
+      ],
+      "quaternion_wxyz": [
+        -0.22366002179464378,
+        0.8232185520716756,
+        -0.5140409250398321,
+        0.08971810051504145
+      ],
+      "offset_in_object_frame_m": [
+        0.005358919773934449,
+        -0.00935444331048461,
+        -0.01675555049012947
+      ]
+    },
+    {
+      "object": "mango",
+      "arm": null,
+      "pixels": 153,
+      "view": {
+        "initial_pixels": 153,
+        "selected_pixels": 153,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 1.5990140935281478,
+        "lookat": [
+          0.47862,
+          -0.11046,
+          0.2205
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.5153921271623523,
+        -0.05978902032844607,
+        0.16016538580686712
+      ],
+      "time": 12.79000000000094,
+      "projected_points_outside_bbox_p95_m": 0.0006013512446677629,
+      "candidates": 0
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": {
+    "code": "no_grasp_candidates",
+    "label": "Contact-GraspNet returned no grasp candidate for mango.",
+    "object": "mango",
+    "model_called": true,
+    "visible_pixels": 153,
+    "candidate_count": 0,
+    "checks": [
+      {
+        "check": "no_grasp_candidates"
+      }
+    ]
+  }
+}

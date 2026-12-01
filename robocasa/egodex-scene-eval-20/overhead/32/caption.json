@@ -1,0 +1,37 @@
+{
+  "model": "Qwen3.5-9B",
+  "key": "449441f1c58ee99e1cc4099b5f8fb5076b4d7a78508d65b5c2d24df328ffdc33",
+  "source_sha256": "d70dcc77b6c405f1470b60739fdd9bf3c44ff42df2b51fa3fd8587147c058dc2",
+  "reason": "The code explicitly sequences two distinct items (lime and mango) into a basket, whereas the instruction describes a single generic action of moving an item from a plate to a basket without specifying the multiple items or the required order.",
+  "comparison_raw": [
+    "The code explicitly sequences two distinct items (lime and mango) into a basket, whereas the instruction describes a single generic action of moving an item from a plate to a basket without specifying the multiple items or the required order.\n\nMATCH"
+  ],
+  "first_vote": "MATCH",
+  "decision": "KEEP",
+  "text": "Pick the food item from the plate and place it back into the food basket.",
+  "origin": "original",
+  "codeReading": {
+    "model": "Qwen2.5-Coder-7B-Instruct",
+    "sha256": "d21b81ffdbe97fdba8a9adb690bd1bdb5a3ae6c43a9e893b7bb0253e3cd44e60",
+    "text": "Place the lime and the mango inside the basket in that order.",
+    "decoding": "constrained",
+    "actions": [
+      {
+        "text": "Pick up the lime and place it inside the basket.",
+        "lines": [
+          5,
+          22
+        ],
+        "decoding": "constrained"
+      },
+      {
+        "text": "Pick up the mango and place it inside the basket.",
+        "lines": [
+          24,
+          41
+        ],
+        "decoding": "constrained"
+      }
+    ]
+  }
+}

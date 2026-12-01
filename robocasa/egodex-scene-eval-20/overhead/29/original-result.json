@@ -1,0 +1,85 @@
+{
+  "requirements": [
+    {
+      "kind": "pinch",
+      "object": 0,
+      "hand": "right",
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "milestones": [
+    {
+      "goal": [
+        "inside",
+        0,
+        1
+      ],
+      "first_time": null
+    }
+  ],
+  "terminal": false,
+  "object_ids_pinched": [],
+  "excursions": [],
+  "draw": 29,
+  "goal": "Pick up the white ice cube from the table with the right hand and place it into the green bowl.",
+  "reused": false,
+  "policy_sha256": "bf04b40adfb69e37672404cf08caaf0823c21b814523d917ca3d8d205c894a6b",
+  "scene_sha256": "bcaeb5d19e89bf7989b3169629ef34904317051452c3a3a43098139437ecfa2d",
+  "start_sha256": "f216196887da030c6d82540cd6587651eda77f73cea8cdbf6c00851aca6b0669",
+  "frozen_scene_sha256": "0115f90257f7586fab09119766b3ae2a53856b9421cce341782c1d2e28bb6465",
+  "sides": [
+    "right"
+  ],
+  "error": "Contact-GraspNet returned zero candidates for white ice cube",
+  "calls": [
+    {
+      "object": "white ice cube",
+      "arm": null,
+      "pixels": 105,
+      "view": {
+        "initial_pixels": 105,
+        "selected_pixels": 105,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 1.0673002704587724,
+        "lookat": [
+          0.48057,
+          -0.0008599999999999997,
+          0.2025
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.47362,
+        0.01973,
+        0.13985460864658586
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0008087528569832112,
+      "candidates": 0
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": {
+    "code": "no_grasp_candidates",
+    "label": "Contact-GraspNet returned no grasp candidate for white ice cube.",
+    "object": "white ice cube",
+    "model_called": true,
+    "visible_pixels": 105,
+    "candidate_count": 0,
+    "checks": [
+      {
+        "check": "no_grasp_candidates"
+      }
+    ]
+  }
+}

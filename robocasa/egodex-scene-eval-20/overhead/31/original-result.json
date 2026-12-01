@@ -1,0 +1,92 @@
+{
+  "requirements": [
+    {
+      "kind": "pinch",
+      "object": 0,
+      "hand": "right",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "milestones": [
+    {
+      "goal": [
+        "inside",
+        0,
+        1
+      ],
+      "first_time": 9.039999999999688
+    }
+  ],
+  "terminal": true,
+  "object_ids_pinched": [
+    0
+  ],
+  "excursions": [],
+  "draw": 31,
+  "goal": "Pick up the green block from the table with the right hand and place it in the gray tray.",
+  "reused": false,
+  "policy_sha256": "1f3824ea2c8013f5c77f07cd6dc5fcd12b57ad4ba9791f2cc003abea5858ca0f",
+  "scene_sha256": "0ef5fe47d7bfba1ee60c98abee57936d798ac46bceec89b48c209b1b17ac0280",
+  "start_sha256": "ba69a2a3965d7daa62cec992bbb750a99844597d48f72a4d2958414fe47b52eb",
+  "frozen_scene_sha256": "0633f14227d3500cb6259a221baec7b8afb79658468079f4481f1fb981453722",
+  "sides": [
+    "right"
+  ],
+  "error": null,
+  "calls": [
+    {
+      "object": "green block",
+      "arm": null,
+      "pixels": 180,
+      "view": {
+        "initial_pixels": 180,
+        "selected_pixels": 180,
+        "views_checked": 1,
+        "repositioned": false,
+        "azimuth_deg": 28.0,
+        "elevation_deg": -32.0,
+        "distance_m": 1.2268228318955778,
+        "lookat": [
+          0.487845,
+          -0.0008050000000000002,
+          0.20475
+        ]
+      },
+      "model_called": true,
+      "object_center": [
+        0.54917,
+        -0.11875,
+        0.14535643700662448
+      ],
+      "time": 0.0,
+      "projected_points_outside_bbox_p95_m": 0.0009209475415823482,
+      "candidates": 9,
+      "score": 0.17547643184661865,
+      "point": [
+        0.534280199923178,
+        -0.12956577750487885,
+        0.1346746777828679
+      ],
+      "quaternion_wxyz": [
+        0.1214548343761166,
+        0.7867220757589588,
+        -0.6030403770447329,
+        -0.05156939377122231
+      ],
+      "offset_in_object_frame_m": [
+        -0.014889800076822057,
+        -0.010815777504878861,
+        -0.01068175922375658
+      ]
+    }
+  ],
+  "capx_commit": "acac62fcb1b6f9e02975004a2c729a65e11bffed",
+  "vendor_commit": "da3dcfb2f53e43b186083ee4a9d1e232f73efc98",
+  "checkpoint_sha256": "39fc3439d5814043ba64e0715c127c2e8aca6ea376c22614e11af1bc89317762",
+  "provider": "CaP-X Contact-GraspNet, rendered depth and oracle visible instance mask",
+  "camera": "Start from rollout view and orbit the live target if the mask is empty, 480x360",
+  "start_setting": "overhead",
+  "per_query_seed": 20261201,
+  "failure_reason": null
+}
