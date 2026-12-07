@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Complete CaP-X policies, videos, and review notes for the 100-video EgoDex object-relative compiler experiment.">
+<title>Object-relative programs from EgoDex · Research Results</title>
+<link rel="stylesheet" href="gallery.css">
+<script src="gallery.js" defer></script>
+</head>
+<body>
+<main>
+<nav class="breadcrumb" aria-label="Research site"><a href="../../">Research results</a> <span>/</span> <a href="../egodex-caption-100/">EgoDex program gallery</a></nav>
+<header class="hero">
+  <h1>Object-relative programs from EgoDex</h1>
+  <p>Inspect 16 complete CaP-X policies alongside the original recordings, the action windows used by the compiler, and visual review notes.</p>
+  <nav class="jump" aria-label="Browse examples">
+    <a href="#paint">Painting</a><a href="#wipe">Wiping</a><a href="#on">Placing on</a>
+    <a href="#inside">Placing inside</a><a href="#earlier">Earlier placement fit</a>
+  </nav>
+</header>
+<section class="overview" aria-labelledby="benchmark-title">
+  <div><h2 id="benchmark-title">The 100-video experiment</h2>
+  <p>Each video contributes one action window. For painting and wiping, the Python uses the measured stroke relative to the working surface. For placement, it scales the measured bends by the pickup-to-receiver distance in the execution scene.</p>
+  <p>The revised placement fit increased coverage from 3 to 11 on the same 50 videos. Two pose fixtures checked every saved policy. Physical task success and collision clearance remain unmeasured.</p>
+  <p class="downloads"><a href="benchmark.csv">All 100 results</a><a href="placement-comparison.csv">Paired placement results</a><a href="visual-audit.csv">Visual audit</a><a href="CAPX_RULES.md">CaP-X rules</a></p>
+  </div>
+  <table><thead><tr><th scope="col">Action</th><th scope="col">Videos</th><th scope="col">Policies</th></tr></thead><tbody><tr><th scope="row">Painting</th><td>20</td><td>3</td></tr>
+<tr><th scope="row">Wiping</th><td>20</td><td>2</td></tr>
+<tr><th scope="row">Placing on a surface</th><td>25</td><td>7</td></tr>
+<tr><th scope="row">Placing inside a container</th><td>25</td><td>4</td></tr>
+<tr><th scope="row">Pouring</th><td>5</td><td>0</td></tr>
+<tr><th scope="row">Plug insertion</th><td>5</td><td>0</td></tr></tbody></table>
+</section>
+<section class="group" id="paint"><h2>Painting <span>3 of 20</span></h2>
+<article class="example" id="case-017">
+  <header class="example-head">
+    <div><a class="case-id" href="#case-017">Case 017</a>
+    <h3>Paint on the paper with a brush.</h3></div>
+    <span class="profile">Single-arm CaP-X</span>
+  </header>
+  <div class="panels">
+    <div>
+      <div class="panel-head"><h4>Original recording</h4><a href="videos/017.mp4">Open MP4</a></div>
+      <video controls playsinline preload="none" src="videos/017.mp4" aria-label="EgoDex recording for case 017"></video>
+      <div class="interval"><button type="button" data-start="0.00">Play from 0.00 s</button>
+        <span>Compiler window 0.00–8.00 s</span></div>
+      <p class="recording">EgoDex recording <code>part3/paint_clean_brush/220</code></p>
+    </div>
+    <div>
+      <div class="panel-head"><h4>Complete Python</h4><a href="examples/017.py" download>Download .py</a></div>
+      <pre tabindex="0" aria-label="Complete CaP-X Python for case 017"><code># Setup grasps for the observed work phase.
+surface = get_object_pose(&#x27;paper&#x27;, return_bbox_extent=True)
+working_point = get_object_pose(&#x27;bristles of brush&#x27;).center
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;brush&#x27;)
+width = surface.axes[:, 0] * surface.size[0]
+height = -surface.axes[:, 1] * surface.size[1]
+normal = surface.axes[:, 2]
+face_corner = surface.center + (normal * surface.size[2] - width - height) / 2
+offset = grip_xyz - working_point
+goto_pose(grip_xyz, grip_quat)
+close_gripper()
+stroke_start = face_corner + 0.307 * width + 0.2261 * height
+sweep = 0.0411 * width - 0.0787 * height
+goto_pose(stroke_start + offset, grip_quat)
+passes = 2
+for index in range(passes):
+    goto_pose(stroke_start + sweep + offset, grip_quat)
+    if index + 1 &lt; passes:
+        goto_pose(stroke_start + offset, grip_quat)
+</code></pre>
+    </div>
+  </div>
+  <div class="evidence">
+    <div><h4>Measured motion</h4><p>Repeated sweep. 42% of sampled work frames supported this fit.</p></div>
+    <div><h4>Visual review</h4><p>The paper outline and visible tip look plausible. Tracking covers about 42% of the captioned work samples.</p></div>
+    <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/017.json">Measurements and source digest</a></p>
+  </div>
+</article>
+
+<article class="example" id="case-040">
+  <header class="example-head">
+    <div><a class="case-id" href="#case-040">Case 040</a>
+    <h3>Paint on the paper with a brush.</h3></div>
+    <span class="profile">Single-arm CaP-X</span>
+  </header>
+  <div class="panels">
+    <div>
+      <div class="panel-head"><h4>Original recording</h4><a href="videos/040.mp4">Open MP4</a></div>
+      <video controls playsinline preload="none" src="videos/040.mp4" aria-label="EgoDex recording for case 040"></video>
+      <div class="interval"><button type="button" data-start="0.00">Play from 0.00 s</button>
+        <span>Compiler window 0.00–10.00 s</span></div>
+      <p class="recording">EgoDex recording <code>part3/paint_clean_brush/1108</code></p>
+    </div>
+    <div>
+      <div class="panel-head"><h4>Complete Python</h4><a href="examples/040.py" download>Download .py</a></div>
+      <pre tabindex="0" aria-label="Complete CaP-X Python for case 040"><code># Setup grasps for the observed work phase.
+surface = get_object_pose(&#x27;paper&#x27;, return_bbox_extent=True)
+working_point = get_object_pose(&#x27;bristles of brush&#x27;).center
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;brush&#x27;)
+width = surface.axes[:, 0] * surface.size[0]
+height = -surface.axes[:, 1] * surface.size[1]
+normal = surface.axes[:, 2]
+face_corner = surface.center + (normal * surface.size[2] - width - height) / 2
+offset = grip_xyz - working_point
+goto_pose(grip_xyz, grip_quat)
+close_gripper()
+stroke_start = face_corner + 0.4004 * width + 0.1936 * height
+sweep = -0.0404 * width + 0.0872 * height
+goto_pose(stroke_start + offset, grip_quat)
+passes = 1
+for index in range(passes):
+    goto_pose(stroke_start + sweep + offset, grip_quat)
+    if index + 1 &lt; passes:
+        goto_pose(stroke_start + offset, grip_quat)
+</code></pre>
+    </div>
+  </div>
+  <div class="evidence">
+    <div><h4>Measured motion</h4><p>One straight stroke. 25% of sampled work frames supported this fit.</p></div>
+    <div><h4>Visual review</h4><p>The fitted quadrilateral covers a strip of the paper rather than the full sheet. Tracking covers 25% of the work samples.</p></div>
+    <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/040.json">Measurements and source digest</a></p>
+  </div>
+</article>
+
+<article class="example" id="case-065">
+  <header class="example-head">
+    <div><a class="case-id" href="#case-065">Case 065</a>
+    <h3>Paint on the paper with a blue brush.</h3></div>
+    <span class="profile">Single-arm CaP-X</span>
+  </header>
+  <div class="panels">
+    <div>
+      <div class="panel-head"><h4>Original recording</h4><a href="videos/065.mp4">Open MP4</a></div>
+      <video controls playsinline preload="none" src="videos/065.mp4" aria-label="EgoDex recording for case 065"></video>
+      <div class="interval"><button type="button" data-start="0.00">Play from 0.00 s</button>
+        <span>Compiler window 0.00–5.00 s</span></div>
+      <p class="recording">EgoDex recording <code>part3/paint_clean_brush/662</code></p>
+    </div>
+    <div>
+      <div class="panel-head"><h4>Complete Python</h4><a href="examples/065.py" download>Download .py</a></div>
+      <pre tabindex="0" aria-label="Complete CaP-X Python for case 065"><code># Setup grasps for the observed work phase.
+surface = get_object_pose(&#x27;paper&#x27;, return_bbox_extent=True)
+working_point = get_object_pose(&#x27;bristles of blue brush&#x27;).center
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;blue brush&#x27;)
+width = surface.axes[:, 0] * surface.size[0]
+height = -surface.axes[:, 1] * surface.size[1]
+normal = surface.axes[:, 2]
+face_corner = surface.center + (normal * surface.size[2] - width - height) / 2
+offset = grip_xyz - working_point
+goto_pose(grip_xyz, grip_quat)
+close_gripper()
+stroke_start = face_corner + 0.087 * width + 0.6262 * height
+sweep = -0.0065 * width - 0.0243 * height
+advance = 0.0117 * width + 0.0324 * height
+goto_pose(stroke_start + offset, grip_quat)
+passes = 3
+for index in range(passes):
+    goto_pose(stroke_start + sweep + offset, grip_quat)
+    if index + 1 &lt; passes:
+        stroke_start = stroke_start + advance
+        goto_pose(stroke_start + offset, grip_quat)
+</code></pre>
+    </div>
+  </div>
+  <div class="evidence">
+    <div><h4>Measured motion</h4><p>Repeated sweep with a measured shift. 92% of sampled work frames supported this fit.</p></div>
+    <div><h4>Visual review</h4><p>The paper outline and bristle tip look plausible across the sampled sweep. Tracking covers about 92% of the work samples.</p></div>
+    <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/065.json">Measurements and source digest</a></p>
+  </div>
+</article></section><section class="group" id="wipe"><h2>Wiping <span>2 of 20</span></h2>
+<article class="example" id="case-004">
+  <header class="example-head">
+    <div><a class="case-id" href="#case-004">Case 004</a>
+    <h3>Wipe the screen with the yellow cloth.</h3></div>
+    <span class="profile">Two-arm CaP-X</span>
+  </header>
+  <div class="panels">
+    <div>
+      <div class="panel-head"><h4>Original recording</h4><a href="videos/004.mp4">Open MP4</a></div>
+      <video controls playsinline preload="none" src="videos/004.mp4" aria-label="EgoDex recording for case 004"></video>
+      <div class="interval"><button type="button" data-start="3.00">Play from 3.00 s</button>
+        <span>Compiler window 3.00–6.00 s</span></div>
+      <p class="recording">EgoDex recording <code>part5/wipe_screen/895</code></p>
+    </div>
+    <div>
+      <div class="panel-head"><h4>Complete Python</h4><a href="examples/004.py" download>Download .py</a></div>
+      <pre tabindex="0" aria-label="Complete CaP-X Python for case 004"><code># Setup grasps for the observed work phase.
+support_xyz, support_quat = sample_grasp_pose(&#x27;phone&#x27;, arm_name=&#x27;arm0&#x27;)
+goto_pose_arm0(support_xyz, support_quat)
+close_gripper_arm0()
+surface = get_object_pose(&#x27;phone&#x27;, return_bbox_extent=True)
+working_point = get_object_pose(&#x27;exposed wiping face of yellow cloth&#x27;).center
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;yellow cloth&#x27;, arm_name=&#x27;arm1&#x27;)
+width = surface.axes[:, 0] * surface.size[0]
+height = -surface.axes[:, 1] * surface.size[1]
+normal = surface.axes[:, 2]
+face_corner = surface.center + (normal * surface.size[2] - width - height) / 2
+offset = grip_xyz - working_point
+goto_pose_arm1(grip_xyz, grip_quat)
+close_gripper_arm1()
+stroke_start = face_corner + 0.1207 * width + 0.6251 * height
+sweep = 0.0951 * width - 0.5676 * height
+advance = 0.1376 * width + 0.0243 * height
+goto_pose_arm1(stroke_start + offset, grip_quat)
+passes = 5
+for index in range(passes):
+    goto_pose_arm1(stroke_start + sweep + offset, grip_quat)
+    if index + 1 &lt; passes:
+        stroke_start = stroke_start + advance
+        goto_pose_arm1(stroke_start + offset, grip_quat)
+</code></pre>
+    </div>
+  </div>
+  <div class="evidence">
+    <div><h4>Measured motion</h4><p>Repeated sweep with a measured shift. 76% of sampled work frames supported this fit.</p></div>
+    <div><h4>Visual review</h4><p>Screen frame and wipe path look plausible in the two panels. The cloth contact patch is inferred from image overlap.</p></div>
+    <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/004.json">Measurements and source digest</a></p>
+  </div>
+</article>
+
+<article class="example" id="case-018">
+  <header class="example-head">
+    <div><a class="case-id" href="#case-018">Case 018</a>
+    <h3>Wipe the phone screen with the yellow cloth.</h3></div>
+    <span class="profile">Two-arm CaP-X</span>
+  </header>
+  <div class="panels">
+    <div>
+      <div class="panel-head"><h4>Original recording</h4><a href="videos/018.mp4">Open MP4</a></div>
+      <video controls playsinline preload="none" src="videos/018.mp4" aria-label="EgoDex recording for case 018"></video>
+      <div class="interval"><button type="button" data-start="3.00">Play from 3.00 s</button>
+        <span>Compiler window 3.00–6.00 s</span></div>
+      <p class="recording">EgoDex recording <code>part5/wipe_screen/867</code></p>
+    </div>
+    <div>
+      <div class="panel-head"><h4>Complete Python</h4><a href="examples/018.py" download>Download .py</a></div>
+      <pre tabindex="0" aria-label="Complete CaP-X Python for case 018"><code># Setup grasps for the observed work phase.
+support_xyz, support_quat = sample_grasp_pose(&#x27;phone&#x27;, arm_name=&#x27;arm0&#x27;)
+goto_pose_arm0(support_xyz, support_quat)
+close_gripper_arm0()
+surface = get_object_pose(&#x27;phone&#x27;, return_bbox_extent=True)
+working_point = get_object_pose(&#x27;exposed wiping face of yellow cloth&#x27;).center
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;yellow cloth&#x27;, arm_name=&#x27;arm1&#x27;)
+width = surface.axes[:, 0] * surface.size[0]
+height = -surface.axes[:, 1] * surface.size[1]
+normal = surface.axes[:, 2]
+face_corner = surface.center + (normal * surface.size[2] - width - height) / 2
+offset = grip_xyz - working_point
+goto_pose_arm1(grip_xyz, grip_quat)
+close_gripper_arm1()
+stroke_start = face_corner + 0.7608 * width + 0.3095 * height
+sweep = -0.6723 * width + 0.5741 * height
+goto_pose_arm1(stroke_start + offset, grip_quat)
+passes = 2
+for index in range(passes):
+    goto_pose_arm1(stroke_start + sweep + offset, grip_quat)
+    if index + 1 &lt; passes:
+        goto_pose_arm1(stroke_start + offset, grip_quat)
+</code></pre>
+    </div>
+  </div>
+  <div class="evidence">
+    <div><h4>Measured motion</h4><p>Repeated sweep. 29% of sampled work frames supported this fit.</p></div>
+    <div><h4>Visual review</h4><p>The polygon appears cut short where the cloth occludes the phone. Tracking covers about 29% of the work samples.</p></div>
+    <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/018.json">Measurements and source digest</a></p>
+  </div>
+</article></section><section class="group" id="on"><h2>Placing on a surface <span>7 of 25</span></h2>
+<article class="example" id="case-030">
+  <header class="example-head">
+    <div><a class="case-id" href="#case-030">Case 030</a>
+    <h3>Place the yellow cup on the baking tray.</h3></div>
+    <span class="profile">Single-arm CaP-X</span>
+  </header>
+  <div class="panels">
+    <div>
+      <div class="panel-head"><h4>Original recording</h4><a href="videos/030.mp4">Open MP4</a></div>
+      <video controls playsinline preload="none" src="videos/030.mp4" aria-label="EgoDex recording for case 030"></video>
+      <div class="interval"><button type="button" data-start="0.60">Play from 0.60 s</button>
+        <span>Compiler window 0.60–1.50 s</span></div>
+      <p class="recording">EgoDex recording <code>part2/basic_pick_place/6297</code></p>
+    </div>
+    <div>
+      <div class="panel-head"><h4>Complete Python</h4><a href="examples/030.py" download>Download .py</a></div>
+      <pre tabindex="0" aria-label="Complete CaP-X Python for case 030"><code>import numpy as np
+
+item = get_object_pose(&#x27;yellow cup&#x27;, return_bbox_extent=True)
+receiver = get_object_pose(&#x27;baking tray&#x27;, return_bbox_extent=True)
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;yellow cup&#x27;)
+up = np.array([0., 0., 1.])
+axis = receiver.center - item.center
+axis[2] = 0.
+distance = np.linalg.norm(axis)
+if distance == 0:
+    raise ValueError(&quot;Pickup and receiver need a resolved transfer axis&quot;)
+axis = axis / distance
+side = np.cross(up, axis)
+receiver_along = np.abs(axis @ receiver.axes) @ receiver.size
+receiver_across = np.abs(side @ receiver.axes) @ receiver.size
+goal = receiver.center + (-0.2061 * receiver_along) * axis + (-0.0033 * receiver_across) * side
+goal = goal + (receiver.span[2] + item.span[2]) / 2 * up
+release = goal + (grip_xyz - item.center)
+goto_pose(grip_xyz, grip_quat)
+close_gripper()
+bend = grip_xyz + 0.7258 * (release - grip_xyz)
+bend = bend + distance * (0.1875 * side + 0.3288 * up)
+goto_pose(bend, grip_quat)
+goto_pose(release, grip_quat)
+open_gripper()
+</code></pre>
+    </div>
+  </div>
+  <div class="evidence">
+    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 8.7 cm.</p></div>
+    <div><h4>Visual review</h4><p>The cup and tray remain visible in the revised landing window.</p></div>
+    <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/030.json">Measurements and source digest</a></p>
+  </div>
+</article>
+
+<article class="example" id="case-051">
+  <header class="example-head">
+    <div><a class="case-id" href="#case-051">Case 051</a>
+    <h3>Lift and place the red lego block onto the blue plate.</h3></div>
+    <span class="profile">Single-arm CaP-X</span>
+  </header>
+  <div class="panels">
+    <div>
+      <div class="panel-head"><h4>Original recording</h4><a href="videos/051.mp4">Open MP4</a></div>
+      <video controls playsinline preload="none" src="videos/051.mp4" aria-label="EgoDex recording for case 051"></video>
+      <div class="interval"><button type="button" data-start="1.00">Play from 1.00 s</button>
+        <span>Compiler window 1.00–2.90 s</span></div>
+      <p class="recording">EgoDex recording <code>part2/basic_pick_place/24160</code></p>
+    </div>
+    <div>
+      <div class="panel-head"><h4>Complete Python</h4><a href="examples/051.py" download>Download .py</a></div>
+      <pre tabindex="0" aria-label="Complete CaP-X Python for case 051"><code>import numpy as np
+
+item = get_object_pose(&#x27;red lego block&#x27;, return_bbox_extent=True)
+receiver = get_object_pose(&#x27;blue plate&#x27;, return_bbox_extent=True)
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;red lego block&#x27;)
+up = np.array([0., 0., 1.])
+axis = receiver.center - item.center
+axis[2] = 0.
+distance = np.linalg.norm(axis)
+if distance == 0:
+    raise ValueError(&quot;Pickup and receiver need a resolved transfer axis&quot;)
+axis = axis / distance
+side = np.cross(up, axis)
+receiver_along = np.abs(axis @ receiver.axes) @ receiver.size
+receiver_across = np.abs(side @ receiver.axes) @ receiver.size
+goal = receiver.center + (-0.1633 * receiver_along) * axis + (-0.0765 * receiver_across) * side
+goal = goal + (receiver.span[2] + item.span[2]) / 2 * up
+release = goal + (grip_xyz - item.center)
+goto_pose(grip_xyz, grip_quat)
+close_gripper()
+bend = grip_xyz + 0.3467 * (release - grip_xyz)
+bend = bend + distance * (0.0118 * side + 0.5669 * up)
+goto_pose(bend, grip_quat)
+goto_pose(release, grip_quat)
+open_gripper()
+</code></pre>
+    </div>
+  </div>
+  <div class="evidence">
+    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 13.8 cm.</p></div>
+    <div><h4>Visual review</h4><p>The red brick and blue plate outlines match the landing image.</p></div>
+    <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/051.json">Measurements and source digest</a></p>
+  </div>
+</article>
+
+<article class="example" id="case-053">
+  <header class="example-head">
+    <div><a class="case-id" href="#case-053">Case 053</a>
+    <h3>Place the blue lego brick on the clear lid.</h3></div>
+    <span class="profile">Single-arm CaP-X</span>
+  </header>
+  <div class="panels">
+    <div>
+      <div class="panel-head"><h4>Original recording</h4><a href="videos/053.mp4">Open MP4</a></div>
+      <video controls playsinline preload="none" src="videos/053.mp4" aria-label="EgoDex recording for case 053"></video>
+      <div class="interval"><button type="button" data-start="0.70">Play from 0.70 s</button>
+        <span>Compiler window 0.70–1.67 s</span></div>
+      <p class="recording">EgoDex recording <code>part2/basic_pick_place/22033</code></p>
+    </div>
+    <div>
+      <div class="panel-head"><h4>Complete Python</h4><a href="examples/053.py" download>Download .py</a></div>
+      <pre tabindex="0" aria-label="Complete CaP-X Python for case 053"><code>import numpy as np
+
+item = get_object_pose(&#x27;blue lego brick&#x27;, return_bbox_extent=True)
+receiver = get_object_pose(&#x27;clear lid&#x27;, return_bbox_extent=True)
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;blue lego brick&#x27;)
+up = np.array([0., 0., 1.])
+axis = receiver.center - item.center
+axis[2] = 0.
+distance = np.linalg.norm(axis)
+if distance == 0:
+    raise ValueError(&quot;Pickup and receiver need a resolved transfer axis&quot;)
+axis = axis / distance
+side = np.cross(up, axis)
+receiver_along = np.abs(axis @ receiver.axes) @ receiver.size
+receiver_across = np.abs(side @ receiver.axes) @ receiver.size
+goal = receiver.center + (-0.2431 * receiver_along) * axis + (0.161 * receiver_across) * side
+goal = goal + (receiver.span[2] + item.span[2]) / 2 * up
+release = goal + (grip_xyz - item.center)
+goto_pose(grip_xyz, grip_quat)
+close_gripper()
+bend = grip_xyz + 0.3007 * (release - grip_xyz)
+bend = bend + distance * (0.0827 * side + 0.2219 * up)
+goto_pose(bend, grip_quat)
+goto_pose(release, grip_quat)
+open_gripper()
+</code></pre>
+    </div>
+  </div>
+  <div class="evidence">
+    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 17.5 cm.</p></div>
+    <div><h4>Visual review</h4><p>The clear lid contour is irregular in a scene with several objects. Its inferred support plane needs a separate check.</p></div>
+    <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/053.json">Measurements and source digest</a></p>
+  </div>
+</article>
+
+<article class="example" id="case-057">
+  <header class="example-head">
+    <div><a class="case-id" href="#case-057">Case 057</a>
+    <h3>Lift and place the green apple on the black plate.</h3></div>
+    <span class="profile">Single-arm CaP-X</span>
+  </header>
+  <div class="panels">
+    <div>
+      <div class="panel-head"><h4>Original recording</h4><a href="videos/057.mp4">Open MP4</a></div>
+      <video controls playsinline preload="none" src="videos/057.mp4" aria-label="EgoDex recording for case 057"></video>
+      <div class="interval"><button type="button" data-start="0.80">Play from 0.80 s</button>
+        <span>Compiler window 0.80–2.30 s</span></div>
+      <p class="recording">EgoDex recording <code>part2/basic_pick_place/10573</code></p>
+    </div>
+    <div>
+      <div class="panel-head"><h4>Complete Python</h4><a href="examples/057.py" download>Download .py</a></div>
+      <pre tabindex="0" aria-label="Complete CaP-X Python for case 057"><code>import numpy as np
+
+item = get_object_pose(&#x27;green apple&#x27;, return_bbox_extent=True)
+receiver = get_object_pose(&#x27;black plate&#x27;, return_bbox_extent=True)
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;green apple&#x27;)
+up = np.array([0., 0., 1.])
+axis = receiver.center - item.center
+axis[2] = 0.
+distance = np.linalg.norm(axis)
+if distance == 0:
+    raise ValueError(&quot;Pickup and receiver need a resolved transfer axis&quot;)
+axis = axis / distance
+side = np.cross(up, axis)
+receiver_along = np.abs(axis @ receiver.axes) @ receiver.size
+receiver_across = np.abs(side @ receiver.axes) @ receiver.size
+goal = receiver.center + (0.0669 * receiver_along) * axis + (-0.0611 * receiver_across) * side
+goal = goal + (receiver.span[2] + item.span[2]) / 2 * up
+release = goal + (grip_xyz - item.center)
+goto_pose(grip_xyz, grip_quat)
+close_gripper()
+bend = grip_xyz + 0.3506 * (release - grip_xyz)
+bend = bend + distance * (-0.0122 * side + 0.3616 * up)
+goto_pose(bend, grip_quat)
+goto_pose(release, grip_quat)
+open_gripper()
+</code></pre>
+    </div>
+  </div>
+  <div class="evidence">
+    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 13.6 cm.</p></div>
+    <div><h4>Visual review</h4><p>The apple and black plate outlines match the landing image.</p></div>
+    <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/057.json">Measurements and source digest</a></p>
+  </div>
+</article>
+
+<article class="example" id="case-061">
+  <header class="example-head">
+    <div><a class="case-id" href="#case-061">Case 061</a>
+    <h3>Lift and place the yellow duck on the red plate.</h3></div>
+    <span class="profile">Single-arm CaP-X</span>
+  </header>
+  <div class="panels">
+    <div>
+      <div class="panel-head"><h4>Original recording</h4><a href="videos/061.mp4">Open MP4</a></div>
+      <video controls playsinline preload="none" src="videos/061.mp4" aria-label="EgoDex recording for case 061"></video>
+      <div class="interval"><button type="button" data-start="1.00">Play from 1.00 s</button>
+        <span>Compiler window 1.00–2.57 s</span></div>
+      <p class="recording">EgoDex recording <code>part2/basic_pick_place/27202</code></p>
+    </div>
+    <div>
+      <div class="panel-head"><h4>Complete Python</h4><a href="examples/061.py" download>Download .py</a></div>
+      <pre tabindex="0" aria-label="Complete CaP-X Python for case 061"><code>import numpy as np
+
+item = get_object_pose(&#x27;yellow duck&#x27;, return_bbox_extent=True)
+receiver = get_object_pose(&#x27;red plate&#x27;, return_bbox_extent=True)
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;yellow duck&#x27;)
+up = np.array([0., 0., 1.])
+axis = receiver.center - item.center
+axis[2] = 0.
+distance = np.linalg.norm(axis)
+if distance == 0:
+    raise ValueError(&quot;Pickup and receiver need a resolved transfer axis&quot;)
+axis = axis / distance
+side = np.cross(up, axis)
+receiver_along = np.abs(axis @ receiver.axes) @ receiver.size
+receiver_across = np.abs(side @ receiver.axes) @ receiver.size
+goal = receiver.center + (0.0891 * receiver_along) * axis + (0.1103 * receiver_across) * side
+goal = goal + (receiver.span[2] + item.span[2]) / 2 * up
+release = goal + (grip_xyz - item.center)
+goto_pose(grip_xyz, grip_quat)
+close_gripper()
+bend = grip_xyz + 0.2064 * (release - grip_xyz)
+bend = bend + distance * (0.0176 * side + 0.2247 * up)
+goto_pose(bend, grip_quat)
+bend = grip_xyz + 0.7282 * (release - grip_xyz)
+bend = bend + distance * (0.0342 * side + 0.1742 * up)
+goto_pose(bend, grip_quat)
+goto_pose(release, grip_quat)
+open_gripper()
+</code></pre>
+    </div>
+  </div>
+  <div class="evidence">
+    <div><h4>Measured motion</h4><p>Carry with two measured bends. The observed transfer span was 23.8 cm.</p></div>
+    <div><h4>Visual review</h4><p>The yellow duck arrives on the red plate. It is partly hidden by the hand in the pickup view.</p></div>
+    <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/061.json">Measurements and source digest</a></p>
+  </div>
+</article>
+
+<article class="example" id="case-062">
+  <header class="example-head">
+    <div><a class="case-id" href="#case-062">Case 062</a>
+    <h3>Place the green block on the yellow plate.</h3></div>
+    <span class="profile">Single-arm CaP-X</span>
+  </header>
+  <div class="panels">
+    <div>
+      <div class="panel-head"><h4>Original recording</h4><a href="videos/062.mp4">Open MP4</a></div>
+      <video controls playsinline preload="none" src="videos/062.mp4" aria-label="EgoDex recording for case 062"></video>
+      <div class="interval"><button type="button" data-start="1.00">Play from 1.00 s</button>
+        <span>Compiler window 1.00–3.70 s</span></div>
+      <p class="recording">EgoDex recording <code>part2/basic_pick_place/16802</code></p>
+    </div>
+    <div>
+      <div class="panel-head"><h4>Complete Python</h4><a href="examples/062.py" download>Download .py</a></div>
+      <pre tabindex="0" aria-label="Complete CaP-X Python for case 062"><code>import numpy as np
+
+item = get_object_pose(&#x27;green block&#x27;, return_bbox_extent=True)
+receiver = get_object_pose(&#x27;yellow plate&#x27;, return_bbox_extent=True)
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;green block&#x27;)
+up = np.array([0., 0., 1.])
+axis = receiver.center - item.center
+axis[2] = 0.
+distance = np.linalg.norm(axis)
+if distance == 0:
+    raise ValueError(&quot;Pickup and receiver need a resolved transfer axis&quot;)
+axis = axis / distance
+side = np.cross(up, axis)
+receiver_along = np.abs(axis @ receiver.axes) @ receiver.size
+receiver_across = np.abs(side @ receiver.axes) @ receiver.size
+goal = receiver.center + (-0.012 * receiver_along) * axis + (0.0361 * receiver_across) * side
+goal = goal + (receiver.span[2] + item.span[2]) / 2 * up
+release = goal + (grip_xyz - item.center)
+goto_pose(grip_xyz, grip_quat)
+close_gripper()
+bend = grip_xyz + 0.456 * (release - grip_xyz)
+bend = bend + distance * (0.1772 * side + 0.5374 * up)
+goto_pose(bend, grip_quat)
+bend = grip_xyz + 0.8242 * (release - grip_xyz)
+bend = bend + distance * (0.1921 * side + 0.3915 * up)
+goto_pose(bend, grip_quat)
+goto_pose(release, grip_quat)
+open_gripper()
+</code></pre>
+    </div>
+  </div>
+  <div class="evidence">
+    <div><h4>Measured motion</h4><p>Carry with two measured bends. The observed transfer span was 14.5 cm.</p></div>
+    <div><h4>Visual review</h4><p>The green block and yellow plate outlines match the landing image.</p></div>
+    <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/062.json">Measurements and source digest</a></p>
+  </div>
+</article>
+
+<article class="example" id="case-078">
+  <header class="example-head">
+    <div><a class="case-id" href="#case-078">Case 078</a>
+    <h3>Place the yellow block onto the green plate.</h3></div>
+    <span class="profile">Single-arm CaP-X</span>
+  </header>
+  <div class="panels">
+    <div>
+      <div class="panel-head"><h4>Original recording</h4><a href="videos/078.mp4">Open MP4</a></div>
+      <video controls playsinline preload="none" src="videos/078.mp4" aria-label="EgoDex recording for case 078"></video>
+      <div class="interval"><button type="button" data-start="1.00">Play from 1.00 s</button>
+        <span>Compiler window 1.00–3.50 s</span></div>
+      <p class="recording">EgoDex recording <code>part2/basic_pick_place/15164</code></p>
+    </div>
+    <div>
+      <div class="panel-head"><h4>Complete Python</h4><a href="examples/078.py" download>Download .py</a></div>
+      <pre tabindex="0" aria-label="Complete CaP-X Python for case 078"><code>import numpy as np
+
+item = get_object_pose(&#x27;yellow block&#x27;, return_bbox_extent=True)
+receiver = get_object_pose(&#x27;green plate&#x27;, return_bbox_extent=True)
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;yellow block&#x27;)
+up = np.array([0., 0., 1.])
+axis = receiver.center - item.center
+axis[2] = 0.
+distance = np.linalg.norm(axis)
+if distance == 0:
+    raise ValueError(&quot;Pickup and receiver need a resolved transfer axis&quot;)
+axis = axis / distance
+side = np.cross(up, axis)
+receiver_along = np.abs(axis @ receiver.axes) @ receiver.size
+receiver_across = np.abs(side @ receiver.axes) @ receiver.size
+goal = receiver.center + (-0.1144 * receiver_along) * axis + (0.1622 * receiver_across) * side
+goal = goal + (receiver.span[2] + item.span[2]) / 2 * up
+release = goal + (grip_xyz - item.center)
+goto_pose(grip_xyz, grip_quat)
+close_gripper()
+bend = grip_xyz + 0.4431 * (release - grip_xyz)
+bend = bend + distance * (-0.0368 * side + 0.3397 * up)
+goto_pose(bend, grip_quat)
+bend = grip_xyz + 0.8417 * (release - grip_xyz)
+bend = bend + distance * (-0.0022 * side + -0.07 * up)
+goto_pose(bend, grip_quat)
+goto_pose(release, grip_quat)
+open_gripper()
+</code></pre>
+    </div>
+  </div>
+  <div class="evidence">
+    <div><h4>Measured motion</h4><p>Carry with two measured bends. The observed transfer span was 20.0 cm.</p></div>
+    <div><h4>Visual review</h4><p>The yellow block and green plate outlines match the landing image.</p></div>
+    <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/078.json">Measurements and source digest</a></p>
+  </div>
+</article></section><section class="group" id="inside"><h2>Placing inside a container <span>4 of 25</span></h2>
+<article class="example" id="case-001">
+  <header class="example-head">
+    <div><a class="case-id" href="#case-001">Case 001</a>
+    <h3>Lift and place the green lego brick into the white box.</h3></div>
+    <span class="profile">Single-arm CaP-X</span>
+  </header>
+  <div class="panels">
+    <div>
+      <div class="panel-head"><h4>Original recording</h4><a href="videos/001.mp4">Open MP4</a></div>
+      <video controls playsinline preload="none" src="videos/001.mp4" aria-label="EgoDex recording for case 001"></video>
+      <div class="interval"><button type="button" data-start="0.90">Play from 0.90 s</button>
+        <span>Compiler window 0.90–2.07 s</span></div>
+      <p class="recording">EgoDex recording <code>part2/basic_pick_place/859</code></p>
+    </div>
+    <div>
+      <div class="panel-head"><h4>Complete Python</h4><a href="examples/001.py" download>Download .py</a></div>
+      <pre tabindex="0" aria-label="Complete CaP-X Python for case 001"><code>import numpy as np
+
+item = get_object_pose(&#x27;green lego brick&#x27;, return_bbox_extent=True)
+receiver = get_object_pose(&#x27;white box&#x27;, return_bbox_extent=True)
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;green lego brick&#x27;)
+up = np.array([0., 0., 1.])
+axis = receiver.center - item.center
+axis[2] = 0.
+distance = np.linalg.norm(axis)
+if distance == 0:
+    raise ValueError(&quot;Pickup and receiver need a resolved transfer axis&quot;)
+axis = axis / distance
+side = np.cross(up, axis)
+receiver_along = np.abs(axis @ receiver.axes) @ receiver.size
+receiver_across = np.abs(side @ receiver.axes) @ receiver.size
+goal = receiver.center + (-0.2861 * receiver_along) * axis + (0.2902 * receiver_across) * side
+goal = goal + (0.1523 * receiver.span[2]) * up
+release = goal + (grip_xyz - item.center)
+goto_pose(grip_xyz, grip_quat)
+close_gripper()
+bend = grip_xyz + 0.1837 * (release - grip_xyz)
+bend = bend + distance * (0.0359 * side + 0.1766 * up)
+goto_pose(bend, grip_quat)
+bend = grip_xyz + 0.4696 * (release - grip_xyz)
+bend = bend + distance * (0.0548 * side + 0.2019 * up)
+goto_pose(bend, grip_quat)
+goto_pose(release, grip_quat)
+open_gripper()
+</code></pre>
+    </div>
+  </div>
+  <div class="evidence">
+    <div><h4>Measured motion</h4><p>Carry with two measured bends. The observed transfer span was 38.5 cm.</p></div>
+    <div><h4>Visual review</h4><p>The green brick and white tray are visible before the carry and at landing.</p></div>
+    <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/001.json">Measurements and source digest</a></p>
+  </div>
+</article>
+
+<article class="example" id="case-072">
+  <header class="example-head">
+    <div><a class="case-id" href="#case-072">Case 072</a>
+    <h3>Place the lid into the plastic container.</h3></div>
+    <span class="profile">Single-arm CaP-X</span>
+  </header>
+  <div class="panels">
+    <div>
+      <div class="panel-head"><h4>Original recording</h4><a href="videos/072.mp4">Open MP4</a></div>
+      <video controls playsinline preload="none" src="videos/072.mp4" aria-label="EgoDex recording for case 072"></video>
+      <div class="interval"><button type="button" data-start="0.80">Play from 0.80 s</button>
+        <span>Compiler window 0.80–2.27 s</span></div>
+      <p class="recording">EgoDex recording <code>part5/vertical_pick_place/12866</code></p>
+    </div>
+    <div>
+      <div class="panel-head"><h4>Complete Python</h4><a href="examples/072.py" download>Download .py</a></div>
+      <pre tabindex="0" aria-label="Complete CaP-X Python for case 072"><code>import numpy as np
+
+item = get_object_pose(&#x27;white lid&#x27;, return_bbox_extent=True)
+receiver = get_object_pose(&#x27;plastic container&#x27;, return_bbox_extent=True)
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;white lid&#x27;)
+up = np.array([0., 0., 1.])
+axis = receiver.center - item.center
+axis[2] = 0.
+distance = np.linalg.norm(axis)
+if distance == 0:
+    raise ValueError(&quot;Pickup and receiver need a resolved transfer axis&quot;)
+axis = axis / distance
+side = np.cross(up, axis)
+receiver_along = np.abs(axis @ receiver.axes) @ receiver.size
+receiver_across = np.abs(side @ receiver.axes) @ receiver.size
+goal = receiver.center + (-0.0573 * receiver_along) * axis + (-0.231 * receiver_across) * side
+goal = goal + (0.2754 * receiver.span[2]) * up
+release = goal + (grip_xyz - item.center)
+goto_pose(grip_xyz, grip_quat)
+close_gripper()
+bend = grip_xyz + 0.4273 * (release - grip_xyz)
+bend = bend + distance * (0.0603 * side + 0.3165 * up)
+goto_pose(bend, grip_quat)
+goto_pose(release, grip_quat)
+open_gripper()
+</code></pre>
+    </div>
+  </div>
+  <div class="evidence">
+    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 13.9 cm.</p></div>
+    <div><h4>Visual review</h4><p>The small white lid is visible through the clear bin. The mask establishes identity more directly than its depth.</p></div>
+    <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/072.json">Measurements and source digest</a></p>
+  </div>
+</article>
+
+<article class="example" id="case-080">
+  <header class="example-head">
+    <div><a class="case-id" href="#case-080">Case 080</a>
+    <h3>Place the white egg into the yellow bowl.</h3></div>
+    <span class="profile">Single-arm CaP-X</span>
+  </header>
+  <div class="panels">
+    <div>
+      <div class="panel-head"><h4>Original recording</h4><a href="videos/080.mp4">Open MP4</a></div>
+      <video controls playsinline preload="none" src="videos/080.mp4" aria-label="EgoDex recording for case 080"></video>
+      <div class="interval"><button type="button" data-start="0.80">Play from 0.80 s</button>
+        <span>Compiler window 0.80–2.40 s</span></div>
+      <p class="recording">EgoDex recording <code>part2/basic_pick_place/16209</code></p>
+    </div>
+    <div>
+      <div class="panel-head"><h4>Complete Python</h4><a href="examples/080.py" download>Download .py</a></div>
+      <pre tabindex="0" aria-label="Complete CaP-X Python for case 080"><code>import numpy as np
+
+item = get_object_pose(&#x27;white egg&#x27;, return_bbox_extent=True)
+receiver = get_object_pose(&#x27;yellow bowl&#x27;, return_bbox_extent=True)
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;white egg&#x27;)
+up = np.array([0., 0., 1.])
+axis = receiver.center - item.center
+axis[2] = 0.
+distance = np.linalg.norm(axis)
+if distance == 0:
+    raise ValueError(&quot;Pickup and receiver need a resolved transfer axis&quot;)
+axis = axis / distance
+side = np.cross(up, axis)
+receiver_along = np.abs(axis @ receiver.axes) @ receiver.size
+receiver_across = np.abs(side @ receiver.axes) @ receiver.size
+goal = receiver.center + (-0.0747 * receiver_along) * axis + (0.0313 * receiver_across) * side
+goal = goal + (-0.047 * receiver.span[2]) * up
+release = goal + (grip_xyz - item.center)
+goto_pose(grip_xyz, grip_quat)
+close_gripper()
+bend = grip_xyz + 0.2097 * (release - grip_xyz)
+bend = bend + distance * (0.0577 * side + 0.7608 * up)
+goto_pose(bend, grip_quat)
+bend = grip_xyz + 0.5991 * (release - grip_xyz)
+bend = bend + distance * (0.0664 * side + 0.6203 * up)
+goto_pose(bend, grip_quat)
+goto_pose(release, grip_quat)
+open_gripper()
+</code></pre>
+    </div>
+  </div>
+  <div class="evidence">
+    <div><h4>Measured motion</h4><p>Carry with two measured bends. The observed transfer span was 12.6 cm.</p></div>
+    <div><h4>Visual review</h4><p>Only a small part of the egg is visible at the bottom of the yellow bowl. The inferred whole-item centroid is uncertain.</p></div>
+    <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/080.json">Measurements and source digest</a></p>
+  </div>
+</article>
+
+<article class="example" id="case-085">
+  <header class="example-head">
+    <div><a class="case-id" href="#case-085">Case 085</a>
+    <h3>Place the bread into the container.</h3></div>
+    <span class="profile">Single-arm CaP-X</span>
+  </header>
+  <div class="panels">
+    <div>
+      <div class="panel-head"><h4>Original recording</h4><a href="videos/085.mp4">Open MP4</a></div>
+      <video controls playsinline preload="none" src="videos/085.mp4" aria-label="EgoDex recording for case 085"></video>
+      <div class="interval"><button type="button" data-start="0.80">Play from 0.80 s</button>
+        <span>Compiler window 0.80–2.60 s</span></div>
+      <p class="recording">EgoDex recording <code>part2/basic_pick_place/24230</code></p>
+    </div>
+    <div>
+      <div class="panel-head"><h4>Complete Python</h4><a href="examples/085.py" download>Download .py</a></div>
+      <pre tabindex="0" aria-label="Complete CaP-X Python for case 085"><code>import numpy as np
+
+item = get_object_pose(&#x27;bread&#x27;, return_bbox_extent=True)
+receiver = get_object_pose(&#x27;container&#x27;, return_bbox_extent=True)
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;bread&#x27;)
+up = np.array([0., 0., 1.])
+axis = receiver.center - item.center
+axis[2] = 0.
+distance = np.linalg.norm(axis)
+if distance == 0:
+    raise ValueError(&quot;Pickup and receiver need a resolved transfer axis&quot;)
+axis = axis / distance
+side = np.cross(up, axis)
+receiver_along = np.abs(axis @ receiver.axes) @ receiver.size
+receiver_across = np.abs(side @ receiver.axes) @ receiver.size
+goal = receiver.center + (-0.3657 * receiver_along) * axis + (-0.124 * receiver_across) * side
+goal = goal + (0.07 * receiver.span[2]) * up
+release = goal + (grip_xyz - item.center)
+goto_pose(grip_xyz, grip_quat)
+close_gripper()
+bend = grip_xyz + 0.5329 * (release - grip_xyz)
+bend = bend + distance * (-0.0842 * side + 0.2748 * up)
+goto_pose(bend, grip_quat)
+goto_pose(release, grip_quat)
+open_gripper()
+</code></pre>
+    </div>
+  </div>
+  <div class="evidence">
+    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 32.3 cm.</p></div>
+    <div><h4>Visual review</h4><p>The bread and clear container match the caption. The two-frame view cannot verify exact interior depth.</p></div>
+    <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/085.json">Measurements and source digest</a></p>
+  </div>
+</article></section>
+<section class="group" id="earlier">
+<h2>Earlier placement fit <span>3 variants</span></h2>
+<p>These are the complete policies from the initial transfer fit, including one clip that the revised fit rejected.</p>
+
+<article class="example" id="case-030-first">
+  <header class="example-head">
+    <div><a class="case-id" href="#case-030-first">Case 030 · first fit</a>
+    <h3>Place the yellow cup on the baking tray.</h3></div>
+    <span class="profile">Single-arm CaP-X</span>
+  </header>
+  <div class="panels">
+    <div>
+      <div class="panel-head"><h4>Original recording</h4><a href="videos/030.mp4">Open MP4</a></div>
+      <video controls playsinline preload="none" src="videos/030.mp4" aria-label="EgoDex recording for case 030"></video>
+      <div class="interval"><button type="button" data-start="0.60">Play from 0.60 s</button>
+        <span>Compiler window 0.60–1.50 s</span></div>
+      <p class="recording">EgoDex recording <code>part2/basic_pick_place/6297</code></p>
+    </div>
+    <div>
+      <div class="panel-head"><h4>Complete Python</h4><a href="examples/030-first.py" download>Download .py</a></div>
+      <pre tabindex="0" aria-label="Complete CaP-X Python for case 030"><code>import numpy as np
+
+item = get_object_pose(&#x27;yellow cup&#x27;, return_bbox_extent=True)
+receiver = get_object_pose(&#x27;baking tray&#x27;, return_bbox_extent=True)
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;yellow cup&#x27;)
+up = np.array([0., 0., 1.])
+axis = receiver.center - item.center
+axis[2] = 0.
+distance = np.linalg.norm(axis)
+if distance == 0:
+    raise ValueError(&quot;Pickup and receiver need a resolved transfer axis&quot;)
+axis = axis / distance
+side = np.cross(up, axis)
+receiver_along = np.abs(axis @ receiver.axes) @ receiver.size
+receiver_across = np.abs(side @ receiver.axes) @ receiver.size
+goal = receiver.center + (-0.0056 * receiver_along) * axis + (-0.1798 * receiver_across) * side
+goal = goal + (receiver.span[2] + item.span[2]) / 2 * up
+release = goal + (grip_xyz - item.center)
+goto_pose(grip_xyz, grip_quat)
+close_gripper()
+bend = grip_xyz + 0.3475 * (release - grip_xyz)
+bend = bend + distance * (0.4567 * side + -0.1617 * up)
+goto_pose(bend, grip_quat)
+goto_pose(release, grip_quat)
+open_gripper()
+</code></pre>
+    </div>
+  </div>
+  <div class="evidence">
+    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 17.3 cm.</p></div>
+    <div><h4>Visual review</h4><p>The yellow cup and tray are both outlined at landing. The landing mask does not establish surface height.</p></div>
+    <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/030-first.json">Measurements and source digest</a></p>
+  </div>
+</article>
+
+<article class="example" id="case-076-first">
+  <header class="example-head">
+    <div><a class="case-id" href="#case-076-first">Case 076 · first fit</a>
+    <h3>Place the white plushie on the blue plate.</h3></div>
+    <span class="profile">Single-arm CaP-X</span>
+  </header>
+  <div class="panels">
+    <div>
+      <div class="panel-head"><h4>Original recording</h4><a href="videos/076.mp4">Open MP4</a></div>
+      <video controls playsinline preload="none" src="videos/076.mp4" aria-label="EgoDex recording for case 076"></video>
+      <div class="interval"><button type="button" data-start="1.00">Play from 1.00 s</button>
+        <span>Compiler window 1.00–2.60 s</span></div>
+      <p class="recording">EgoDex recording <code>part2/basic_pick_place/9186</code></p>
+    </div>
+    <div>
+      <div class="panel-head"><h4>Complete Python</h4><a href="examples/076-first.py" download>Download .py</a></div>
+      <pre tabindex="0" aria-label="Complete CaP-X Python for case 076"><code>import numpy as np
+
+item = get_object_pose(&#x27;white plushie&#x27;, return_bbox_extent=True)
+receiver = get_object_pose(&#x27;blue plate&#x27;, return_bbox_extent=True)
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;white plushie&#x27;)
+up = np.array([0., 0., 1.])
+axis = receiver.center - item.center
+axis[2] = 0.
+distance = np.linalg.norm(axis)
+if distance == 0:
+    raise ValueError(&quot;Pickup and receiver need a resolved transfer axis&quot;)
+axis = axis / distance
+side = np.cross(up, axis)
+receiver_along = np.abs(axis @ receiver.axes) @ receiver.size
+receiver_across = np.abs(side @ receiver.axes) @ receiver.size
+goal = receiver.center + (-0.3801 * receiver_along) * axis + (-0.4007 * receiver_across) * side
+goal = goal + (receiver.span[2] + item.span[2]) / 2 * up
+release = goal + (grip_xyz - item.center)
+goto_pose(grip_xyz, grip_quat)
+close_gripper()
+bend = grip_xyz + 0.522 * (release - grip_xyz)
+bend = bend + distance * (0.0174 * side + 0.4268 * up)
+goto_pose(bend, grip_quat)
+goto_pose(release, grip_quat)
+open_gripper()
+</code></pre>
+    </div>
+  </div>
+  <div class="evidence">
+    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 19.8 cm.</p></div>
+    <div><h4>Visual review</h4><p>The hand still covers some of the plush item at the last sampled landing frame. The revised fit rejected the clip.</p></div>
+    <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/076-first.json">Measurements and source digest</a></p>
+  </div>
+</article>
+
+<article class="example" id="case-085-first">
+  <header class="example-head">
+    <div><a class="case-id" href="#case-085-first">Case 085 · first fit</a>
+    <h3>Place the bread into the container.</h3></div>
+    <span class="profile">Single-arm CaP-X</span>
+  </header>
+  <div class="panels">
+    <div>
+      <div class="panel-head"><h4>Original recording</h4><a href="videos/085.mp4">Open MP4</a></div>
+      <video controls playsinline preload="none" src="videos/085.mp4" aria-label="EgoDex recording for case 085"></video>
+      <div class="interval"><button type="button" data-start="0.80">Play from 0.80 s</button>
+        <span>Compiler window 0.80–2.60 s</span></div>
+      <p class="recording">EgoDex recording <code>part2/basic_pick_place/24230</code></p>
+    </div>
+    <div>
+      <div class="panel-head"><h4>Complete Python</h4><a href="examples/085-first.py" download>Download .py</a></div>
+      <pre tabindex="0" aria-label="Complete CaP-X Python for case 085"><code>import numpy as np
+
+item = get_object_pose(&#x27;bread&#x27;, return_bbox_extent=True)
+receiver = get_object_pose(&#x27;container&#x27;, return_bbox_extent=True)
+grip_xyz, grip_quat = sample_grasp_pose(&#x27;bread&#x27;)
+up = np.array([0., 0., 1.])
+axis = receiver.center - item.center
+axis[2] = 0.
+distance = np.linalg.norm(axis)
+if distance == 0:
+    raise ValueError(&quot;Pickup and receiver need a resolved transfer axis&quot;)
+axis = axis / distance
+side = np.cross(up, axis)
+receiver_along = np.abs(axis @ receiver.axes) @ receiver.size
+receiver_across = np.abs(side @ receiver.axes) @ receiver.size
+goal = receiver.center + (0.012 * receiver_along) * axis + (-0.3487 * receiver_across) * side
+goal = goal + (0.0746 * receiver.span[2]) * up
+release = goal + (grip_xyz - item.center)
+goto_pose(grip_xyz, grip_quat)
+close_gripper()
+bend = grip_xyz + 0.2329 * (release - grip_xyz)
+bend = bend + distance * (0.3552 * side + 0.1268 * up)
+goto_pose(bend, grip_quat)
+goto_pose(release, grip_quat)
+open_gripper()
+</code></pre>
+    </div>
+  </div>
+  <div class="evidence">
+    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 49.4 cm.</p></div>
+    <div><h4>Visual review</h4><p>The two panels show the bread move into the clear container. Exact release depth is unresolved by the images alone.</p></div>
+    <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/085-first.json">Measurements and source digest</a></p>
+  </div>
+</article>
+</section>
+<footer><p>Full-length EgoDex recordings by Ryan Hoque, Peide Huang, David J. Yoon, Mouli Sivapurapu and Jian Zhang. Playback copies use H.264 encoding. <a href="https://github.com/apple-aiml-research/ml-egodex">EgoDex dataset</a> · <a href="https://arxiv.org/abs/2505.11709">Research paper</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></p></footer>
+</main>
+</body>
+</html>
