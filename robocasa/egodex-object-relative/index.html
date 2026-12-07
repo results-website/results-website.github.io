@@ -21,7 +21,7 @@
 </header>
 <section class="overview" aria-labelledby="benchmark-title">
   <div><h2 id="benchmark-title">The 100-video experiment</h2>
-  <p>Each video contributes one action window. For painting and wiping, the Python uses the measured stroke relative to the working surface. For placement, it scales the measured bends by the pickup-to-receiver distance in the execution scene.</p>
+  <p>Each video contributes one action window. For painting and wiping, the Python uses the measured stroke relative to the working surface. For placement, it scales the measured bends by the pickup-to-receiver distance in the execution scene. After release, the open gripper lifts by a distance computed from the placed object’s bounds and the receiver’s top.</p>
   <p>The revised placement fit increased coverage from 3 to 11 on the same 50 videos. Two pose fixtures checked every saved policy. Physical task success and collision clearance remain unmeasured.</p>
   <p class="downloads"><a href="benchmark.csv">All 100 results</a><a href="placement-comparison.csv">Paired placement results</a><a href="visual-audit.csv">Visual audit</a><a href="CAPX_RULES.md">CaP-X rules</a></p>
   </div>
@@ -307,6 +307,14 @@ bend = bend + distance * (0.1875 * side + 0.3288 * up)
 goto_pose(bend, grip_quat)
 goto_pose(release, grip_quat)
 open_gripper()
+
+# Withdraw until the volume occupied by the held object clears the landing.
+item_half_height = item.span[2] / 2
+placed_bottom = goal[2] - item_half_height
+placed_top = goal[2] + item_half_height
+receiver_top = receiver.center[2] + receiver.span[2] / 2
+withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
+goto_pose(withdrawal, grip_quat)
 </code></pre>
     </div>
   </div>
@@ -358,6 +366,14 @@ bend = bend + distance * (0.0118 * side + 0.5669 * up)
 goto_pose(bend, grip_quat)
 goto_pose(release, grip_quat)
 open_gripper()
+
+# Withdraw until the volume occupied by the held object clears the landing.
+item_half_height = item.span[2] / 2
+placed_bottom = goal[2] - item_half_height
+placed_top = goal[2] + item_half_height
+receiver_top = receiver.center[2] + receiver.span[2] / 2
+withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
+goto_pose(withdrawal, grip_quat)
 </code></pre>
     </div>
   </div>
@@ -409,6 +425,14 @@ bend = bend + distance * (0.0827 * side + 0.2219 * up)
 goto_pose(bend, grip_quat)
 goto_pose(release, grip_quat)
 open_gripper()
+
+# Withdraw until the volume occupied by the held object clears the landing.
+item_half_height = item.span[2] / 2
+placed_bottom = goal[2] - item_half_height
+placed_top = goal[2] + item_half_height
+receiver_top = receiver.center[2] + receiver.span[2] / 2
+withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
+goto_pose(withdrawal, grip_quat)
 </code></pre>
     </div>
   </div>
@@ -460,6 +484,14 @@ bend = bend + distance * (-0.0122 * side + 0.3616 * up)
 goto_pose(bend, grip_quat)
 goto_pose(release, grip_quat)
 open_gripper()
+
+# Withdraw until the volume occupied by the held object clears the landing.
+item_half_height = item.span[2] / 2
+placed_bottom = goal[2] - item_half_height
+placed_top = goal[2] + item_half_height
+receiver_top = receiver.center[2] + receiver.span[2] / 2
+withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
+goto_pose(withdrawal, grip_quat)
 </code></pre>
     </div>
   </div>
@@ -514,6 +546,14 @@ bend = bend + distance * (0.0342 * side + 0.1742 * up)
 goto_pose(bend, grip_quat)
 goto_pose(release, grip_quat)
 open_gripper()
+
+# Withdraw until the volume occupied by the held object clears the landing.
+item_half_height = item.span[2] / 2
+placed_bottom = goal[2] - item_half_height
+placed_top = goal[2] + item_half_height
+receiver_top = receiver.center[2] + receiver.span[2] / 2
+withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
+goto_pose(withdrawal, grip_quat)
 </code></pre>
     </div>
   </div>
@@ -568,6 +608,14 @@ bend = bend + distance * (0.1921 * side + 0.3915 * up)
 goto_pose(bend, grip_quat)
 goto_pose(release, grip_quat)
 open_gripper()
+
+# Withdraw until the volume occupied by the held object clears the landing.
+item_half_height = item.span[2] / 2
+placed_bottom = goal[2] - item_half_height
+placed_top = goal[2] + item_half_height
+receiver_top = receiver.center[2] + receiver.span[2] / 2
+withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
+goto_pose(withdrawal, grip_quat)
 </code></pre>
     </div>
   </div>
@@ -622,6 +670,14 @@ bend = bend + distance * (-0.0022 * side + -0.07 * up)
 goto_pose(bend, grip_quat)
 goto_pose(release, grip_quat)
 open_gripper()
+
+# Withdraw until the volume occupied by the held object clears the landing.
+item_half_height = item.span[2] / 2
+placed_bottom = goal[2] - item_half_height
+placed_top = goal[2] + item_half_height
+receiver_top = receiver.center[2] + receiver.span[2] / 2
+withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
+goto_pose(withdrawal, grip_quat)
 </code></pre>
     </div>
   </div>
@@ -675,6 +731,14 @@ bend = bend + distance * (0.0548 * side + 0.2019 * up)
 goto_pose(bend, grip_quat)
 goto_pose(release, grip_quat)
 open_gripper()
+
+# Withdraw until the volume occupied by the held object clears the landing.
+item_half_height = item.span[2] / 2
+placed_bottom = goal[2] - item_half_height
+placed_top = goal[2] + item_half_height
+receiver_top = receiver.center[2] + receiver.span[2] / 2
+withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
+goto_pose(withdrawal, grip_quat)
 </code></pre>
     </div>
   </div>
@@ -726,6 +790,14 @@ bend = bend + distance * (0.0603 * side + 0.3165 * up)
 goto_pose(bend, grip_quat)
 goto_pose(release, grip_quat)
 open_gripper()
+
+# Withdraw until the volume occupied by the held object clears the landing.
+item_half_height = item.span[2] / 2
+placed_bottom = goal[2] - item_half_height
+placed_top = goal[2] + item_half_height
+receiver_top = receiver.center[2] + receiver.span[2] / 2
+withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
+goto_pose(withdrawal, grip_quat)
 </code></pre>
     </div>
   </div>
@@ -780,6 +852,14 @@ bend = bend + distance * (0.0664 * side + 0.6203 * up)
 goto_pose(bend, grip_quat)
 goto_pose(release, grip_quat)
 open_gripper()
+
+# Withdraw until the volume occupied by the held object clears the landing.
+item_half_height = item.span[2] / 2
+placed_bottom = goal[2] - item_half_height
+placed_top = goal[2] + item_half_height
+receiver_top = receiver.center[2] + receiver.span[2] / 2
+withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
+goto_pose(withdrawal, grip_quat)
 </code></pre>
     </div>
   </div>
@@ -831,6 +911,14 @@ bend = bend + distance * (-0.0842 * side + 0.2748 * up)
 goto_pose(bend, grip_quat)
 goto_pose(release, grip_quat)
 open_gripper()
+
+# Withdraw until the volume occupied by the held object clears the landing.
+item_half_height = item.span[2] / 2
+placed_bottom = goal[2] - item_half_height
+placed_top = goal[2] + item_half_height
+receiver_top = receiver.center[2] + receiver.span[2] / 2
+withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
+goto_pose(withdrawal, grip_quat)
 </code></pre>
     </div>
   </div>
@@ -885,6 +973,14 @@ bend = bend + distance * (0.4567 * side + -0.1617 * up)
 goto_pose(bend, grip_quat)
 goto_pose(release, grip_quat)
 open_gripper()
+
+# Withdraw until the volume occupied by the held object clears the landing.
+item_half_height = item.span[2] / 2
+placed_bottom = goal[2] - item_half_height
+placed_top = goal[2] + item_half_height
+receiver_top = receiver.center[2] + receiver.span[2] / 2
+withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
+goto_pose(withdrawal, grip_quat)
 </code></pre>
     </div>
   </div>
@@ -936,6 +1032,14 @@ bend = bend + distance * (0.0174 * side + 0.4268 * up)
 goto_pose(bend, grip_quat)
 goto_pose(release, grip_quat)
 open_gripper()
+
+# Withdraw until the volume occupied by the held object clears the landing.
+item_half_height = item.span[2] / 2
+placed_bottom = goal[2] - item_half_height
+placed_top = goal[2] + item_half_height
+receiver_top = receiver.center[2] + receiver.span[2] / 2
+withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
+goto_pose(withdrawal, grip_quat)
 </code></pre>
     </div>
   </div>
@@ -987,6 +1091,14 @@ bend = bend + distance * (0.3552 * side + 0.1268 * up)
 goto_pose(bend, grip_quat)
 goto_pose(release, grip_quat)
 open_gripper()
+
+# Withdraw until the volume occupied by the held object clears the landing.
+item_half_height = item.span[2] / 2
+placed_bottom = goal[2] - item_half_height
+placed_top = goal[2] + item_half_height
+receiver_top = receiver.center[2] + receiver.span[2] / 2
+withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
+goto_pose(withdrawal, grip_quat)
 </code></pre>
     </div>
   </div>
