@@ -21,7 +21,7 @@
 </header>
 <section class="overview" aria-labelledby="benchmark-title">
   <div><h2 id="benchmark-title">The 100-video experiment</h2>
-  <p>Each video contributes one action window. For painting and wiping, the Python uses the measured stroke relative to the working surface. For placement, it scales the measured bends by the pickup-to-receiver distance in the execution scene. After release, the open gripper lifts by a distance computed from the placed object’s bounds and the receiver’s top.</p>
+  <p>Each video contributes one action window. For painting and wiping, the Python uses the measured stroke relative to the working surface. For placement, it scales the measured bends by the pickup-to-receiver distance in the execution scene. After release, the open gripper lifts by a distance computed from the placed object’s bounds and the receiver’s top. When the video provides a reliable upward hand track, the Python includes a measured fraction of the pickup-to-receiver distance. The lift uses whichever distance is greater.</p>
   <p>The revised placement fit increased coverage from 3 to 11 on the same 50 videos. Two pose fixtures checked every saved policy. Physical task success and collision clearance remain unmeasured.</p>
   <p class="downloads"><a href="benchmark.csv">All 100 results</a><a href="placement-comparison.csv">Paired placement results</a><a href="visual-audit.csv">Visual audit</a><a href="CAPX_RULES.md">CaP-X rules</a></p>
   </div>
@@ -313,13 +313,16 @@ item_half_height = item.span[2] / 2
 placed_bottom = goal[2] - item_half_height
 placed_top = goal[2] + item_half_height
 receiver_top = receiver.center[2] + receiver.span[2] / 2
-withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
-goto_pose(withdrawal, grip_quat)
+withdrawal_lift = max(placed_top, receiver_top) - placed_bottom
+# Video-measured lift as a fraction of the pickup-to-receiver distance.
+withdrawal_fraction = 0.2072
+withdrawal_lift = max(withdrawal_lift, withdrawal_fraction * distance)
+goto_pose(release + withdrawal_lift * up, grip_quat)
 </code></pre>
     </div>
   </div>
   <div class="evidence">
-    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 8.7 cm.</p></div>
+    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 8.7 cm. The estimated withdrawal fraction is 0.2072 of the pickup-to-receiver span.</p></div>
     <div><h4>Visual review</h4><p>The cup and tray remain visible in the revised landing window.</p></div>
     <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/030.json">Measurements and source digest</a></p>
   </div>
@@ -372,13 +375,16 @@ item_half_height = item.span[2] / 2
 placed_bottom = goal[2] - item_half_height
 placed_top = goal[2] + item_half_height
 receiver_top = receiver.center[2] + receiver.span[2] / 2
-withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
-goto_pose(withdrawal, grip_quat)
+withdrawal_lift = max(placed_top, receiver_top) - placed_bottom
+# Video-measured lift as a fraction of the pickup-to-receiver distance.
+withdrawal_fraction = 0.297
+withdrawal_lift = max(withdrawal_lift, withdrawal_fraction * distance)
+goto_pose(release + withdrawal_lift * up, grip_quat)
 </code></pre>
     </div>
   </div>
   <div class="evidence">
-    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 13.8 cm.</p></div>
+    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 13.8 cm. The estimated withdrawal fraction is 0.297 of the pickup-to-receiver span.</p></div>
     <div><h4>Visual review</h4><p>The red brick and blue plate outlines match the landing image.</p></div>
     <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/051.json">Measurements and source digest</a></p>
   </div>
@@ -431,13 +437,16 @@ item_half_height = item.span[2] / 2
 placed_bottom = goal[2] - item_half_height
 placed_top = goal[2] + item_half_height
 receiver_top = receiver.center[2] + receiver.span[2] / 2
-withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
-goto_pose(withdrawal, grip_quat)
+withdrawal_lift = max(placed_top, receiver_top) - placed_bottom
+# Video-measured lift as a fraction of the pickup-to-receiver distance.
+withdrawal_fraction = 0.3038
+withdrawal_lift = max(withdrawal_lift, withdrawal_fraction * distance)
+goto_pose(release + withdrawal_lift * up, grip_quat)
 </code></pre>
     </div>
   </div>
   <div class="evidence">
-    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 17.5 cm.</p></div>
+    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 17.5 cm. The estimated withdrawal fraction is 0.3038 of the pickup-to-receiver span.</p></div>
     <div><h4>Visual review</h4><p>The clear lid contour is irregular in a scene with several objects. Its inferred support plane needs a separate check.</p></div>
     <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/053.json">Measurements and source digest</a></p>
   </div>
@@ -490,13 +499,16 @@ item_half_height = item.span[2] / 2
 placed_bottom = goal[2] - item_half_height
 placed_top = goal[2] + item_half_height
 receiver_top = receiver.center[2] + receiver.span[2] / 2
-withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
-goto_pose(withdrawal, grip_quat)
+withdrawal_lift = max(placed_top, receiver_top) - placed_bottom
+# Video-measured lift as a fraction of the pickup-to-receiver distance.
+withdrawal_fraction = 0.2771
+withdrawal_lift = max(withdrawal_lift, withdrawal_fraction * distance)
+goto_pose(release + withdrawal_lift * up, grip_quat)
 </code></pre>
     </div>
   </div>
   <div class="evidence">
-    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 13.6 cm.</p></div>
+    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 13.6 cm. The estimated withdrawal fraction is 0.2771 of the pickup-to-receiver span.</p></div>
     <div><h4>Visual review</h4><p>The apple and black plate outlines match the landing image.</p></div>
     <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/057.json">Measurements and source digest</a></p>
   </div>
@@ -552,13 +564,16 @@ item_half_height = item.span[2] / 2
 placed_bottom = goal[2] - item_half_height
 placed_top = goal[2] + item_half_height
 receiver_top = receiver.center[2] + receiver.span[2] / 2
-withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
-goto_pose(withdrawal, grip_quat)
+withdrawal_lift = max(placed_top, receiver_top) - placed_bottom
+# Video-measured lift as a fraction of the pickup-to-receiver distance.
+withdrawal_fraction = 0.0311
+withdrawal_lift = max(withdrawal_lift, withdrawal_fraction * distance)
+goto_pose(release + withdrawal_lift * up, grip_quat)
 </code></pre>
     </div>
   </div>
   <div class="evidence">
-    <div><h4>Measured motion</h4><p>Carry with two measured bends. The observed transfer span was 23.8 cm.</p></div>
+    <div><h4>Measured motion</h4><p>Carry with two measured bends. The observed transfer span was 23.8 cm. The estimated withdrawal fraction is 0.0311 of the pickup-to-receiver span.</p></div>
     <div><h4>Visual review</h4><p>The yellow duck arrives on the red plate. It is partly hidden by the hand in the pickup view.</p></div>
     <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/061.json">Measurements and source digest</a></p>
   </div>
@@ -614,13 +629,16 @@ item_half_height = item.span[2] / 2
 placed_bottom = goal[2] - item_half_height
 placed_top = goal[2] + item_half_height
 receiver_top = receiver.center[2] + receiver.span[2] / 2
-withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
-goto_pose(withdrawal, grip_quat)
+withdrawal_lift = max(placed_top, receiver_top) - placed_bottom
+# Video-measured lift as a fraction of the pickup-to-receiver distance.
+withdrawal_fraction = 0.2823
+withdrawal_lift = max(withdrawal_lift, withdrawal_fraction * distance)
+goto_pose(release + withdrawal_lift * up, grip_quat)
 </code></pre>
     </div>
   </div>
   <div class="evidence">
-    <div><h4>Measured motion</h4><p>Carry with two measured bends. The observed transfer span was 14.5 cm.</p></div>
+    <div><h4>Measured motion</h4><p>Carry with two measured bends. The observed transfer span was 14.5 cm. The estimated withdrawal fraction is 0.2823 of the pickup-to-receiver span.</p></div>
     <div><h4>Visual review</h4><p>The green block and yellow plate outlines match the landing image.</p></div>
     <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/062.json">Measurements and source digest</a></p>
   </div>
@@ -676,13 +694,16 @@ item_half_height = item.span[2] / 2
 placed_bottom = goal[2] - item_half_height
 placed_top = goal[2] + item_half_height
 receiver_top = receiver.center[2] + receiver.span[2] / 2
-withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
-goto_pose(withdrawal, grip_quat)
+withdrawal_lift = max(placed_top, receiver_top) - placed_bottom
+# Video-measured lift as a fraction of the pickup-to-receiver distance.
+withdrawal_fraction = 0.0332
+withdrawal_lift = max(withdrawal_lift, withdrawal_fraction * distance)
+goto_pose(release + withdrawal_lift * up, grip_quat)
 </code></pre>
     </div>
   </div>
   <div class="evidence">
-    <div><h4>Measured motion</h4><p>Carry with two measured bends. The observed transfer span was 20.0 cm.</p></div>
+    <div><h4>Measured motion</h4><p>Carry with two measured bends. The observed transfer span was 20.0 cm. The estimated withdrawal fraction is 0.0332 of the pickup-to-receiver span.</p></div>
     <div><h4>Visual review</h4><p>The yellow block and green plate outlines match the landing image.</p></div>
     <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/078.json">Measurements and source digest</a></p>
   </div>
@@ -737,13 +758,16 @@ item_half_height = item.span[2] / 2
 placed_bottom = goal[2] - item_half_height
 placed_top = goal[2] + item_half_height
 receiver_top = receiver.center[2] + receiver.span[2] / 2
-withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
-goto_pose(withdrawal, grip_quat)
+withdrawal_lift = max(placed_top, receiver_top) - placed_bottom
+# Video-measured lift as a fraction of the pickup-to-receiver distance.
+withdrawal_fraction = 0.1915
+withdrawal_lift = max(withdrawal_lift, withdrawal_fraction * distance)
+goto_pose(release + withdrawal_lift * up, grip_quat)
 </code></pre>
     </div>
   </div>
   <div class="evidence">
-    <div><h4>Measured motion</h4><p>Carry with two measured bends. The observed transfer span was 38.5 cm.</p></div>
+    <div><h4>Measured motion</h4><p>Carry with two measured bends. The observed transfer span was 38.5 cm. The estimated withdrawal fraction is 0.1915 of the pickup-to-receiver span.</p></div>
     <div><h4>Visual review</h4><p>The green brick and white tray are visible before the carry and at landing.</p></div>
     <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/001.json">Measurements and source digest</a></p>
   </div>
@@ -796,13 +820,16 @@ item_half_height = item.span[2] / 2
 placed_bottom = goal[2] - item_half_height
 placed_top = goal[2] + item_half_height
 receiver_top = receiver.center[2] + receiver.span[2] / 2
-withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
-goto_pose(withdrawal, grip_quat)
+withdrawal_lift = max(placed_top, receiver_top) - placed_bottom
+# Video-measured lift as a fraction of the pickup-to-receiver distance.
+withdrawal_fraction = 0.1086
+withdrawal_lift = max(withdrawal_lift, withdrawal_fraction * distance)
+goto_pose(release + withdrawal_lift * up, grip_quat)
 </code></pre>
     </div>
   </div>
   <div class="evidence">
-    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 13.9 cm.</p></div>
+    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 13.9 cm. The estimated withdrawal fraction is 0.1086 of the pickup-to-receiver span.</p></div>
     <div><h4>Visual review</h4><p>The small white lid is visible through the clear bin. The mask establishes identity more directly than its depth.</p></div>
     <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/072.json">Measurements and source digest</a></p>
   </div>
@@ -858,13 +885,16 @@ item_half_height = item.span[2] / 2
 placed_bottom = goal[2] - item_half_height
 placed_top = goal[2] + item_half_height
 receiver_top = receiver.center[2] + receiver.span[2] / 2
-withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
-goto_pose(withdrawal, grip_quat)
+withdrawal_lift = max(placed_top, receiver_top) - placed_bottom
+# Video-measured lift as a fraction of the pickup-to-receiver distance.
+withdrawal_fraction = 0.9391
+withdrawal_lift = max(withdrawal_lift, withdrawal_fraction * distance)
+goto_pose(release + withdrawal_lift * up, grip_quat)
 </code></pre>
     </div>
   </div>
   <div class="evidence">
-    <div><h4>Measured motion</h4><p>Carry with two measured bends. The observed transfer span was 12.6 cm.</p></div>
+    <div><h4>Measured motion</h4><p>Carry with two measured bends. The observed transfer span was 12.6 cm. The estimated withdrawal fraction is 0.9391 of the pickup-to-receiver span.</p></div>
     <div><h4>Visual review</h4><p>Only a small part of the egg is visible at the bottom of the yellow bowl. The inferred whole-item centroid is uncertain.</p></div>
     <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/080.json">Measurements and source digest</a></p>
   </div>
@@ -917,13 +947,16 @@ item_half_height = item.span[2] / 2
 placed_bottom = goal[2] - item_half_height
 placed_top = goal[2] + item_half_height
 receiver_top = receiver.center[2] + receiver.span[2] / 2
-withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
-goto_pose(withdrawal, grip_quat)
+withdrawal_lift = max(placed_top, receiver_top) - placed_bottom
+# Video-measured lift as a fraction of the pickup-to-receiver distance.
+withdrawal_fraction = 0.2919
+withdrawal_lift = max(withdrawal_lift, withdrawal_fraction * distance)
+goto_pose(release + withdrawal_lift * up, grip_quat)
 </code></pre>
     </div>
   </div>
   <div class="evidence">
-    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 32.3 cm.</p></div>
+    <div><h4>Measured motion</h4><p>Carry with one measured bend. The observed transfer span was 32.3 cm. The estimated withdrawal fraction is 0.2919 of the pickup-to-receiver span.</p></div>
     <div><h4>Visual review</h4><p>The bread and clear container match the caption. The two-frame view cannot verify exact interior depth.</p></div>
     <p class="check">CaP-X API and gripper checks passed. Both pose fixtures passed. <a href="examples/085.json">Measurements and source digest</a></p>
   </div>
@@ -979,8 +1012,8 @@ item_half_height = item.span[2] / 2
 placed_bottom = goal[2] - item_half_height
 placed_top = goal[2] + item_half_height
 receiver_top = receiver.center[2] + receiver.span[2] / 2
-withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
-goto_pose(withdrawal, grip_quat)
+withdrawal_lift = max(placed_top, receiver_top) - placed_bottom
+goto_pose(release + withdrawal_lift * up, grip_quat)
 </code></pre>
     </div>
   </div>
@@ -1038,8 +1071,8 @@ item_half_height = item.span[2] / 2
 placed_bottom = goal[2] - item_half_height
 placed_top = goal[2] + item_half_height
 receiver_top = receiver.center[2] + receiver.span[2] / 2
-withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
-goto_pose(withdrawal, grip_quat)
+withdrawal_lift = max(placed_top, receiver_top) - placed_bottom
+goto_pose(release + withdrawal_lift * up, grip_quat)
 </code></pre>
     </div>
   </div>
@@ -1097,8 +1130,8 @@ item_half_height = item.span[2] / 2
 placed_bottom = goal[2] - item_half_height
 placed_top = goal[2] + item_half_height
 receiver_top = receiver.center[2] + receiver.span[2] / 2
-withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
-goto_pose(withdrawal, grip_quat)
+withdrawal_lift = max(placed_top, receiver_top) - placed_bottom
+goto_pose(release + withdrawal_lift * up, grip_quat)
 </code></pre>
     </div>
   </div>

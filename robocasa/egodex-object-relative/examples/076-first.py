@@ -29,5 +29,5 @@ item_half_height = item.span[2] / 2
 placed_bottom = goal[2] - item_half_height
 placed_top = goal[2] + item_half_height
 receiver_top = receiver.center[2] + receiver.span[2] / 2
-withdrawal = release + (max(placed_top, receiver_top) - placed_bottom) * up
-goto_pose(withdrawal, grip_quat)
+withdrawal_lift = max(placed_top, receiver_top) - placed_bottom
+goto_pose(release + withdrawal_lift * up, grip_quat)
