@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ECS 174 final exam grades</title>
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="./grades.mjs"></script>
+<main>
+<h1>Final exam grades</h1>
+<p id="status" role="status">Open the private link to view scores.</p>
+<section id="sheet-grades" hidden>
+<p>Suggested keys are the highest-scoring supplied versions. Check the printed exam before changing a version. Scores are out of 22.</p>
+<label><input type="checkbox" id="pending"> Show only sheets held for review</label>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Sheet</th><th scope="col">Assigned version</th><th scope="col">Score</th><th scope="col">Status</th><th scope="col">Suggested versions and scores</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+</section>
+<p><a href="../">Open the full reviewer to inspect scans or edit grades</a></p>
+</main>
+</html>
