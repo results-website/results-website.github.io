@@ -73,6 +73,13 @@ export function gradeAll(d,edits={}){
   return rows;
 }
 
+export function suggestedVersions(row){
+  if (row.original.error || !row.flags.some(f=>f==='version_unresolved'||f==='version_score_conflict')) return [];
+  const floor = Math.max(...Object.values(row.scores));
+  const ceiling = Math.max(...Object.values(row.uppers));
+  return Object.keys(row.scores).filter(v=>row.scores[v]===floor&&row.uppers[v]===ceiling);
+}
+
 export function statistics(d,rows,cohort='resolved'){
   const complete=rows.filter(r=>r.version&&!r.unknown.length&&!r.original.error&&!r.flags.includes('version_score_conflict'));
   const included=cohort==='final'?complete.filter(r=>r.status==='GRADED'):complete;
@@ -96,4 +103,4 @@ export function csvText(rows,fields){
   const cell=value=>{let s=value==null?'':String(value);if(typeof value!=='number'&&/^[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
   return '\ufeff'+[fields.map(cell).join(','),...rows.map(r=>fields.map(k=>cell(r[k])).join(','))].join('\r\n');
 }
-export function gradeExport(rows){return rows.map(r=>({page:r.page,name:r.name,student_id:r.student_id,version:r.version,version_source:r.version_source,answers:r.questions.map(q=>['read','reviewed','reviewed_blank'].includes(q.status)?q.answer||'-':'?').join(' '),score_lower:r.score_lower,score_upper:r.score_upper,final_score:r.final_score,out_of:22,percent:r.final_score===null?null:100*r.final_score/22,status:r.status,flags:r.flags.join('; '),...Object.fromEntries(r.questions.map(q=>['q'+q.question,q.answer]))}));}
+export function gradeExport(rows){return rows.map(r=>({page:r.page,name:r.name,student_id:r.student_id,version:r.version,version_source:r.version_source,answers:r.questions.map(q=>['read','reviewed','reviewed_blank'].includes(q.status)?q.answer||'-':'?').join(' '),score_lower:r.score_lower,score_upper:r.score_upper,final_score:r.final_score,out_of:22,suggested_versions:suggestedVersions(r).join(' / '),percent:r.final_score===null?null:100*r.final_score/22,status:r.status,flags:r.flags.join('; '),...Object.fromEntries(r.questions.map(q=>['q'+q.question,q.answer]))}));}
