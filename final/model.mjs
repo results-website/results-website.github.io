@@ -20,7 +20,7 @@ export function validateDataset(d){
     for(const [i,q] of s.questions.entries())if(q.question!==i+1||!['',...LETTERS].includes(q.answer)||typeof q.status!=='string')throw Error('Invalid original answer record.');
     if(!['name','student_id','identity_review'].every(k=>typeof s[k]==='string'))throw Error('Invalid identity record.');
   }
-  for(const value of Object.values(d.media||{}))if(typeof value!=='string'||!/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(value))if(!/^\.\/exam-images\/[a-z]\d+(?:q\d+)?\.jpg$/.test(value))throw Error('Invalid exam image path.');
+  for(const value of Object.values(d.media||{}))if(typeof value!=='string'||!/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(value))throw Error('Review images must be embedded locally.');
   for(const [i,q] of d.questions.entries()){
     if(q.number!==i+1)throw Error('Question order is invalid.');
     for(const v of Object.keys(d.keys))if(!q.option_maps?.[v]||[...LETTERS].some(a=>!LETTERS.includes(q.option_maps[v][a])))throw Error('Missing version-specific option mapping.');
@@ -88,7 +88,7 @@ export function statistics(d,rows,cohort='resolved'){
   const histogram=Array.from({length:23},(_,score)=>({score,count:scores.filter(x=>x===score).length}));
   const perQuestion=d.questions.map((q,i)=>{
     const xs=points.map(p=>p[i]),distribution=Object.fromEntries([...LETTERS].map(a=>[a,0]));let blanks=0;
-    included.forEach(r=>{const a=r.questions[i].answer;if(!a){blanks++;return;}const mapped=q.option_maps[r.version]?.[a];if(mapped)distribution[mapped]++;});
+    included.forEach(r=>{const a=r.questions[i].answer;if(a)distribution[q.option_maps[r.version][a]]++;else blanks++;});
     const allUnknown=rows.filter(r=>!r.version||r.unknown.some(x=>x.question===i+1)).length;
     return {question:i+1,title:q.title,topic:q.topic,n:xs.length,correct:xs.reduce((a,b)=>a+b,0),mean:mean(xs),sd:sd(xs),percent_correct:xs.length?100*mean(xs):null,corrected_item_total:correlation(xs,content.map((total,j)=>total-xs[j])),blank:blanks,unresolved_all_sheets:allUnknown,distribution,canonical_correct:d.keys.V0[i]};
   });
